@@ -62,6 +62,10 @@ export function letterAudience(
       if (!r.registeredAt) return false
       if (new Date(r.registeredAt).getTime() >= new Date(a.signedUpBeforeIso).getTime()) return false
     }
+    if (a.signedUpAfterIso) {
+      if (!r.registeredAt) return false
+      if (new Date(r.registeredAt).getTime() < new Date(a.signedUpAfterIso).getTime()) return false
+    }
     if (a.attended === true && r.attended !== true) return false
     if (a.attended === false && r.attended === true) return false
     if (a.excludePersonFlag && personHas(flags, r.attendeeEmail, a.excludePersonFlag)) return false
