@@ -26,11 +26,11 @@ const person = (email: string, registeredAt: string, extra: Partial<LetterRecipi
   ...extra,
 })
 
-test('voice class carries the 7 approved letters (email 5 back 18 Nov) and no default reminders', () => {
+test('voice class carries the approved letters (email 5 back 18 Nov, late setup copy 30 Nov) and no default reminders', () => {
   assert.equal(event.calendarEvent?.disableDefaultReminders, true)
   assert.deepEqual(
     event.letterSchedule!.map((l) => l.key),
-    ['e2-setup', 'e3-tomorrow', 'e4-one-hour', 'e5-we-started', 'a1-came', 'a1-missed', 'a2-story'],
+    ['e2-setup', 'e2-setup-late', 'e3-tomorrow', 'e4-one-hour', 'e5-we-started', 'a1-came', 'a1-missed', 'a2-story'],
   )
   for (const l of event.letterSchedule!) {
     assert.ok(!/[—]/.test(l.body + l.subject + l.preview), `${l.key} has an em dash`)
@@ -56,6 +56,26 @@ test('email 2 only goes to people who signed up before Fri 27 Nov 17:00 Bali', (
     person('test@x.com', '2026-11-13T00:00:00Z', { acquisitionRef: 'internal-test' }),
   ]
   assert.deepEqual(letterAudience(letter('e2-setup'), r, noFlags()).map((x) => x.attendeeEmail), ['early@x.com'])
+})
+
+test('late sign-ups (after Fri 17:00 Bali) get the same setup letter word for word, until Tue 18:00', () => {
+  const early = letter('e2-setup')
+  const late = letter('e2-setup-late')
+  assert.equal(late.subject, early.subject)
+  assert.equal(late.preview, early.preview)
+  assert.equal(late.body, early.body)
+  assert.deepEqual(late.links, early.links)
+  const people = [
+    person('a@x.com', '2026-11-27T08:59:00Z'),
+    person('b@x.com', '2026-11-27T09:00:00Z'),
+    person('c@x.com', '2026-11-29T17:17:00Z'),
+  ]
+  assert.deepEqual(letterAudience(late, people, noFlags()).map((p) => p.attendeeEmail), ['b@x.com', 'c@x.com'])
+  assert.deepEqual(letterAudience(early, people, noFlags()).map((p) => p.attendeeEmail), ['a@x.com'])
+  assert.equal(isLetterDue(late, new Date('2026-11-30T01:59:00Z')), false)
+  assert.equal(isLetterDue(late, new Date('2026-11-30T02:00:00Z')), true)
+  assert.equal(isLetterDue(late, new Date('2026-12-01T09:59:00Z')), true)
+  assert.equal(isLetterDue(late, new Date('2026-12-01T10:00:00Z')), false)
 })
 
 test('email 3 help line only for early sign-ups who did not reply DONE', () => {
