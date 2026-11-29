@@ -1,38 +1,20 @@
 {
   "mode": "incremental",
-  "analyzedAt": "2026-11-26T20:19:03.135Z",
-  "filesAnalyzed": 21,
+  "analyzedAt": "2026-11-29T20:05:55.887Z",
+  "filesAnalyzed": 3,
   "changedFiles": [
-    "public/downloads/mhq-fx-pack-v1.0.zip.sha256",
-    "scripts/replay-backup-registrations.mjs",
-    "src/app/api/events/checkout-session/route.ts",
-    "src/app/giveaways/free-ai-fx-pack/layout.tsx",
-    "src/app/giveaways/free-ai-fx-pack/page.tsx",
-    "src/app/voice-calendar/page.tsx",
-    "src/components/events/EventRegistrationSection.tsx",
-    "src/lib/email-validation.ts",
-    "src/lib/event-confirmation-email.ts",
-    "src/lib/event-intake.ts",
     "src/lib/events.tsx",
-    "src/lib/free-ai-tool-pack.ts",
-    "src/lib/free-ai-tools.ts",
-    "src/lib/giveaway-offers.ts",
-    "src/lib/giveaways.ts",
-    "tests/email-typo-guard.test.ts",
-    "tests/event-intake.test.ts",
-    "tests/event-pricing-and-data.test.ts",
-    "tests/free-ai-tools.test.ts",
-    "tests/joechella-confirmation.test.ts",
+    "src/lib/letter-schedule.ts",
     "tests/letter-schedule.test.ts"
   ],
   "deletedFiles": [],
-  "extraVerifiedAsset": "public/downloads/mhq-fx-pack-v1.0.zip",
   "totalNodes": 403,
-  "totalEdges": 789,
+  "totalEdges": 799,
   "totalLayers": 9,
-  "tourSteps": 12,
+  "tourSteps": 13,
   "sourceFilesValidated": 610,
-  "representedPaths": 160,
+  "representedPaths": 150,
+  "representedSourcePaths": 147,
   "validationIssues": [],
   "nodeTypes": {
     "file": 146,
@@ -45,16 +27,16 @@
     "contains": 252,
     "exports": 156,
     "imports": 218,
-    "calls": 109,
+    "calls": 116,
+    "tested_by": 32,
+    "related": 14,
     "depends_on": 7,
-    "tested_by": 31,
-    "related": 12,
     "configures": 2,
     "migrates": 1,
     "validates": 1
   },
   "categoriesAnalyzed": {
-    "code": 21
+    "code": 3
   },
   "warnings": [
     "Orphan: file:public/downloads/joes-linkedin-kit-v1.0.zip",
@@ -66,22 +48,25 @@
     "Orphan: function:src/app/api/events/session-reminders/route.ts:acquireEventWindowLock",
     "Orphan: file:src/app/bonus/auto-lead-magnet/page.tsx",
     "Orphan: config:vercel.json",
-    "Inherited partial coverage: 160 represented paths / 610 scanned source files plus verified archives."
+    "Inherited partial coverage: 147 represented paths / 610 scanned paths, plus 3 extra assets."
   ],
   "assembleReview": {
     "fixedSectionOk": true,
     "nodesRecovered": 0,
-    "edgesRestored": 0,
+    "edgesRestored": 2,
     "crossBatchEdgesAdded": 0,
     "typesRemapped": 0,
     "complexityRemapped": 0,
     "notes": [
-      "The linker dropped four duplicate tested_by edges and one orphaned tested_by edge. The orphan links tests/event-intake.test.ts to src/lib/stripe-amount.ts, which the test exercises and the inherited graph does not represent.",
-      "The 40 reported dangling edges reference 36 absent entities across 19 unchanged paths. One of those edges incorrectly claimed that EventRegistrationSection contains WaitlistJoinForm. The graph retains the file import, and the unchanged WaitlistJoinForm symbol remains absent.",
-      "Removed a false contains edge from events.tsx to the imported DinnerPhotoCarousel component. The imports edge still records the dependency.",
-      "Changed the FX Pack page relationship to PackPage from contains to calls, consistent with other pages that render the imported component.",
-      "Added the FX Pack layout-to-page relationship, using the same layout-hierarchy kind as other Next.js route layouts in this graph.",
-      "The import map covers 610 source paths. 463 have no file-level graph node, including 226 paths with no imports. Represented sources reference 38 imports across 28 absent target paths. All imports with both endpoints represented are present."
+      "The merge log reports two tested_by corrections and 31 restored imports. It reports no unfixable issues. The assembled graph has 403 unique nodes and 795 unique edges, with no dangling endpoints or self-loops.",
+      "All 218 scan importMap relationships with two indexed file nodes have imports edges. No existing import incident on the three changed files conflicts with the import map. Relationships touching unindexed files are outside this graph.",
+      "The three changed files retain their 16 node IDs. Compared with the prior graph, their incident edge count went from 80 to 86, with eight added and two removed. The six new calls between functions in the same file are supported by the source.",
+      "Replace the added contains edge from file:src/lib/events.tsx to function:src/components/events/DinnerPhotoCarousel.tsx:DinnerPhotoCarousel with a calls edge. events.tsx imports the component at line 3 and renders it at line 820. The component is defined in its own file.",
+      "Restore the two removed related edges from file:tests/letter-only-events.test.ts to function:src/lib/letter-schedule.ts:letterAudience and function:src/lib/letter-schedule.ts:runLetterSchedule. The unchanged test directly exercises both functions, and the added file-level tested_by edge is also valid.",
+      "Add related edges from file:tests/letter-schedule.test.ts to function:src/lib/letter-schedule.ts:letterAudience and function:src/lib/letter-schedule.ts:isLetterDue. The new test directly verifies both functions for the late signup letter at lines 73–78. This matches the function-specific related edges used by the other letter tests.",
+      "runLetterSchedule directly calls location-reminder.ts dedupeAttendeesByEmail at line 135. The graph already has the file import and only indexes location-reminder.ts at file level. The existing granularity leaves the function-level call unrepresented.",
+      "The parent has the proposed edge corrections. This review did not change the assembled graph.",
+      "Corrections verified after re-merge: 403 nodes, 799 edges, every previous edge retained, and all five reviewer findings addressed."
     ]
   }
 }

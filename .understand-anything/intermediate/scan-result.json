@@ -2902,7 +2902,7 @@
     {
       "path": "src/lib/events.tsx",
       "language": "typescript",
-      "sizeLines": 2523,
+      "sizeLines": 2527,
       "fileCategory": "code"
     },
     {
@@ -3010,7 +3010,7 @@
     {
       "path": "src/lib/letter-schedule.ts",
       "language": "typescript",
-      "sizeLines": 184,
+      "sizeLines": 188,
       "fileCategory": "code"
     },
     {
@@ -3544,7 +3544,7 @@
     {
       "path": "tests/letter-schedule.test.ts",
       "language": "typescript",
-      "sizeLines": 162,
+      "sizeLines": 182,
       "fileCategory": "code"
     },
     {

@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "34452930aa0cb7854f1b34d66b88739f4e72517d",
-  "generatedAt": "2026-11-26T20:12:10.554Z",
+  "gitCommitHash": "474864fc134df804b71f6219913de0c0ba846fcd",
+  "generatedAt": "2026-11-29T20:01:25.863Z",
   "files": {
     ".claude/settings.json": {
       "filePath": ".claude/settings.json",
@@ -18288,7 +18288,7 @@
     },
     "src/lib/events.tsx": {
       "filePath": "src/lib/events.tsx",
-      "contentHash": "7008de5428d73be9d25e26161268d29bcce110b49a1ed373fccf4f1cd1274e04",
+      "contentHash": "e24497f57e13bb6ba81ab8d734ac417597be95ed7abaf2432b8b7e90608b75a7",
       "functions": [
         {
           "name": "getDiscountedPrice",
@@ -18399,7 +18399,7 @@
         "getLiveEvents",
         "getUpcomingLiveEvents"
       ],
-      "totalLines": 2524,
+      "totalLines": 2528,
       "hasStructuralAnalysis": true
     },
     "src/lib/free-ai-tool-email.ts": {
@@ -19698,7 +19698,7 @@
     },
     "src/lib/letter-schedule.ts": {
       "filePath": "src/lib/letter-schedule.ts",
-      "contentHash": "58464a570f92175836dbe79c6ab252490b2e8ef7db6c874d2e7f0593b8b9a0b1",
+      "contentHash": "67114ba2004f9078c20af7630fa3fbd6dbb4d87af04f6c9ba9092218b80438f3",
       "functions": [
         {
           "name": "isLetterDue",
@@ -19730,7 +19730,7 @@
           ],
           "returnType": "LetterRecipient[]",
           "exported": true,
-          "lineCount": 22
+          "lineCount": 26
         },
         {
           "name": "letterBodyFor",
@@ -19789,7 +19789,7 @@
         "buildLetterClaimKey",
         "runLetterSchedule"
       ],
-      "totalLines": 185,
+      "totalLines": 189,
       "hasStructuralAnalysis": true
     },
     "src/lib/list-unsubscribe.ts": {
@@ -23212,7 +23212,7 @@
     },
     "tests/letter-schedule.test.ts": {
       "filePath": "tests/letter-schedule.test.ts",
-      "contentHash": "336533da8215bcf47430170b3331495c3a8c1b2a5779ef40153d3d864a8ba2b4",
+      "contentHash": "6814cf2c1e32236c1664edc3ad7e31e312e7319fe121a23556bd4656641e7ec7",
       "functions": [
         {
           "name": "letter",
@@ -23282,7 +23282,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 163,
+      "totalLines": 183,
       "hasStructuralAnalysis": true
     },
     "tests/linkedin-kit.test.ts": {

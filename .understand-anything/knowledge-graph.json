@@ -23,10 +23,278 @@
       "Vanta"
     ],
     "description": "Masterminds Workshop Site — a Next.js application for displaying workshop information, courses, and giveaways with advanced animations and interactive components.",
-    "analyzedAt": "2026-11-26T20:19:03.135Z",
-    "gitCommitHash": "34452930aa0cb7854f1b34d66b88739f4e72517d"
+    "analyzedAt": "2026-11-29T20:05:55.887Z",
+    "gitCommitHash": "474864fc134df804b71f6219913de0c0ba846fcd"
   },
   "nodes": [
+    {
+      "id": "file:src/lib/events.tsx",
+      "type": "file",
+      "name": "events.tsx",
+      "filePath": "src/lib/events.tsx",
+      "summary": "Defines the workshop site's event catalog, including landing-page content, registration, pricing, calendar details and scheduled letters. Provides event lookup, sorting and promotional or donation pricing helpers.",
+      "tags": [
+        "event-catalog",
+        "pricing",
+        "registration",
+        "calendar",
+        "scheduled-letters",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/lib/events.tsx:getEventDiscountedPrice",
+      "type": "function",
+      "name": "getEventDiscountedPrice",
+      "filePath": "src/lib/events.tsx",
+      "summary": "Calculates the discounted event price from its configured full price and an optional promo.",
+      "tags": [
+        "pricing",
+        "promo-code",
+        "event-catalog"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        365,
+        367
+      ]
+    },
+    {
+      "id": "function:src/lib/events.tsx:resolvePromoCode",
+      "type": "function",
+      "name": "resolvePromoCode",
+      "filePath": "src/lib/events.tsx",
+      "summary": "Trims and normalizes an entered promo code, then looks for a matching code on the event.",
+      "tags": [
+        "pricing",
+        "promo-code",
+        "lookup"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        369,
+        373
+      ]
+    },
+    {
+      "id": "function:src/lib/events.tsx:formatEventPrice",
+      "type": "function",
+      "name": "formatEventPrice",
+      "filePath": "src/lib/events.tsx",
+      "summary": "Formats an event price with its currency symbol or displays a pending-price message.",
+      "tags": [
+        "pricing",
+        "formatting",
+        "event-catalog"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        375,
+        380
+      ]
+    },
+    {
+      "id": "function:src/lib/events.tsx:formatDonationLabelNote",
+      "type": "function",
+      "name": "formatDonationLabelNote",
+      "filePath": "src/lib/events.tsx",
+      "summary": "Formats a custom donation note or the suggested and minimum contributions.",
+      "tags": [
+        "pricing",
+        "donation",
+        "formatting"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        382,
+        392
+      ]
+    },
+    {
+      "id": "function:src/lib/events.tsx:toggleDonationPreset",
+      "type": "function",
+      "name": "toggleDonationPreset",
+      "filePath": "src/lib/events.tsx",
+      "summary": "Toggles a preset contribution and adjusts the running donation total while maintaining the configured minimum.",
+      "tags": [
+        "pricing",
+        "donation",
+        "registration"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        394,
+        411
+      ]
+    },
+    {
+      "id": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "function",
+      "name": "getEventBySlug",
+      "filePath": "src/lib/events.tsx",
+      "summary": "Finds an event definition by its route slug.",
+      "tags": [
+        "event-catalog",
+        "lookup",
+        "routing"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        2504,
+        2506
+      ]
+    },
+    {
+      "id": "function:src/lib/events.tsx:getLiveEvents",
+      "type": "function",
+      "name": "getLiveEvents",
+      "filePath": "src/lib/events.tsx",
+      "summary": "Returns event definitions with the live status.",
+      "tags": [
+        "event-catalog",
+        "filtering",
+        "event-status"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        2508,
+        2510
+      ]
+    },
+    {
+      "id": "function:src/lib/events.tsx:getUpcomingLiveEvents",
+      "type": "function",
+      "name": "getUpcomingLiveEvents",
+      "filePath": "src/lib/events.tsx",
+      "summary": "Filters live events by their end or start time and sorts them by start time, placing undated live events last.",
+      "tags": [
+        "event-catalog",
+        "calendar",
+        "sorting"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        2512,
+        2527
+      ]
+    },
+    {
+      "id": "file:src/lib/letter-schedule.ts",
+      "type": "file",
+      "name": "letter-schedule.ts",
+      "filePath": "src/lib/letter-schedule.ts",
+      "summary": "Runs event letters within configured send windows using injected registration, flag, suppression, claim and delivery dependencies. Applies recipient rules and body variants and releases failed send claims for retry.",
+      "tags": [
+        "email",
+        "scheduler",
+        "audience",
+        "idempotency",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/letter-schedule.ts:isLetterDue",
+      "type": "function",
+      "name": "isLetterDue",
+      "filePath": "src/lib/letter-schedule.ts",
+      "lineRange": [
+        40,
+        45
+      ],
+      "summary": "Checks whether the current time is inside the configured letter send window, with a two-hour default.",
+      "tags": [
+        "email",
+        "scheduler",
+        "audience"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/letter-schedule.ts:letterAudience",
+      "type": "function",
+      "name": "letterAudience",
+      "filePath": "src/lib/letter-schedule.ts",
+      "lineRange": [
+        52,
+        77
+      ],
+      "summary": "Filters recipients by an event-level gate, signup time bounds, attendance, personal stop flags and internal-test exclusion.",
+      "tags": [
+        "email",
+        "audience",
+        "signup-cutoffs",
+        "attendance",
+        "flags"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/letter-schedule.ts:letterBodyFor",
+      "type": "function",
+      "name": "letterBodyFor",
+      "filePath": "src/lib/letter-schedule.ts",
+      "lineRange": [
+        80,
+        89
+      ],
+      "summary": "Selects the first body variant matching signup cutoff and missing-person-flag conditions, falling back to default copy.",
+      "tags": [
+        "email",
+        "scheduler",
+        "audience"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/letter-schedule.ts:buildLetterClaimKey",
+      "type": "function",
+      "name": "buildLetterClaimKey",
+      "filePath": "src/lib/letter-schedule.ts",
+      "lineRange": [
+        91,
+        93
+      ],
+      "summary": "Creates a per-event, per-letter normalized-recipient claim key for delivery deduplication.",
+      "tags": [
+        "email",
+        "scheduler",
+        "audience"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/letter-schedule.ts:runLetterSchedule",
+      "type": "function",
+      "name": "runLetterSchedule",
+      "filePath": "src/lib/letter-schedule.ts",
+      "lineRange": [
+        121,
+        188
+      ],
+      "summary": "Finds due letters, deduplicates registrants, applies flags and suppression, claims recipients and sends through injected dependencies. Supports dry runs and selected-letter forcing and releases failed send claims for retry.",
+      "tags": [
+        "email",
+        "scheduler",
+        "audience"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/letter-schedule.test.ts",
+      "type": "file",
+      "name": "letter-schedule.test.ts",
+      "filePath": "tests/letter-schedule.test.ts",
+      "summary": "Verifies the voice class email schedule, including Bali send windows, matching setup letters for early and late registrants, and follow-ups controlled by attendance, recording readiness, and recipient flags. Checks plain-letter rendering with setup and calendar links, unsubscribe handling, suppression, retries, and duplicate-send prevention.",
+      "tags": [
+        "test",
+        "event-email",
+        "scheduling",
+        "recipient-selection"
+      ],
+      "complexity": "moderate"
+    },
     {
       "id": "file:src/app/api/events/checkout-session/route.ts",
       "type": "file",
@@ -731,158 +999,6 @@
       ]
     },
     {
-      "id": "file:src/lib/events.tsx",
-      "type": "file",
-      "name": "events.tsx",
-      "filePath": "src/lib/events.tsx",
-      "summary": "Defines the event catalog, landing page content, registration and pricing settings, calendar details, and email configuration for the workshop site. Exposes helpers to look up and sort events and calculate promotional or donation pricing.",
-      "tags": [
-        "event-catalog",
-        "pricing",
-        "registration",
-        "event-configuration",
-        "calendar",
-        "tested"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "function:src/lib/events.tsx:getEventDiscountedPrice",
-      "type": "function",
-      "name": "getEventDiscountedPrice",
-      "filePath": "src/lib/events.tsx",
-      "summary": "Calculates the discounted event price from its configured full price and an optional promo.",
-      "tags": [
-        "pricing",
-        "promo-code",
-        "event-catalog"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        363,
-        365
-      ]
-    },
-    {
-      "id": "function:src/lib/events.tsx:resolvePromoCode",
-      "type": "function",
-      "name": "resolvePromoCode",
-      "filePath": "src/lib/events.tsx",
-      "summary": "Trims and normalizes an entered promo code, then looks for a matching code on the event.",
-      "tags": [
-        "pricing",
-        "promo-code",
-        "lookup"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        367,
-        371
-      ]
-    },
-    {
-      "id": "function:src/lib/events.tsx:formatEventPrice",
-      "type": "function",
-      "name": "formatEventPrice",
-      "filePath": "src/lib/events.tsx",
-      "summary": "Formats an event price with its currency symbol or displays a pending-price message.",
-      "tags": [
-        "pricing",
-        "formatting",
-        "event-catalog"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        373,
-        378
-      ]
-    },
-    {
-      "id": "function:src/lib/events.tsx:formatDonationLabelNote",
-      "type": "function",
-      "name": "formatDonationLabelNote",
-      "filePath": "src/lib/events.tsx",
-      "summary": "Formats a custom donation note or the suggested and minimum contributions.",
-      "tags": [
-        "pricing",
-        "donation",
-        "formatting"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        380,
-        390
-      ]
-    },
-    {
-      "id": "function:src/lib/events.tsx:toggleDonationPreset",
-      "type": "function",
-      "name": "toggleDonationPreset",
-      "filePath": "src/lib/events.tsx",
-      "summary": "Toggles a preset contribution and adjusts the running donation total while maintaining the configured minimum.",
-      "tags": [
-        "pricing",
-        "donation",
-        "registration"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        392,
-        409
-      ]
-    },
-    {
-      "id": "function:src/lib/events.tsx:getEventBySlug",
-      "type": "function",
-      "name": "getEventBySlug",
-      "filePath": "src/lib/events.tsx",
-      "summary": "Finds an event definition by its route slug.",
-      "tags": [
-        "event-catalog",
-        "lookup",
-        "routing"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        2500,
-        2502
-      ]
-    },
-    {
-      "id": "function:src/lib/events.tsx:getLiveEvents",
-      "type": "function",
-      "name": "getLiveEvents",
-      "filePath": "src/lib/events.tsx",
-      "summary": "Returns event definitions with the live status.",
-      "tags": [
-        "event-catalog",
-        "filtering",
-        "event-status"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        2504,
-        2506
-      ]
-    },
-    {
-      "id": "function:src/lib/events.tsx:getUpcomingLiveEvents",
-      "type": "function",
-      "name": "getUpcomingLiveEvents",
-      "filePath": "src/lib/events.tsx",
-      "summary": "Filters live events by their end or start time and sorts them by start time, placing undated live events last.",
-      "tags": [
-        "event-catalog",
-        "calendar",
-        "sorting"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        2508,
-        2523
-      ]
-    },
-    {
       "id": "file:tests/event-intake.test.ts",
       "type": "file",
       "name": "event-intake.test.ts",
@@ -924,20 +1040,6 @@
         "html-escaping"
       ],
       "complexity": "simple"
-    },
-    {
-      "id": "file:tests/letter-schedule.test.ts",
-      "type": "file",
-      "name": "letter-schedule.test.ts",
-      "filePath": "tests/letter-schedule.test.ts",
-      "summary": "Verifies the voice class email schedule, including Bali send times, recipient cutoffs, and follow-ups based on attendance, recording readiness, and recipient flags. Covers plain-letter rendering, retry after failure, and duplicate-send prevention.",
-      "tags": [
-        "test",
-        "event-email",
-        "scheduling",
-        "recipient-selection"
-      ],
-      "complexity": "moderate"
     },
     {
       "id": "file:src/app/giveaways/free-ai-fx-pack/page.tsx",
@@ -5974,106 +6076,6 @@
       "complexity": "simple"
     },
     {
-      "id": "file:src/lib/letter-schedule.ts",
-      "type": "file",
-      "name": "letter-schedule.ts",
-      "filePath": "src/lib/letter-schedule.ts",
-      "summary": "Runs time-windowed letters using injected registration, flag, suppression, claim and delivery dependencies. Applies audience rules and body variants and releases failed send claims for retry.",
-      "tags": [
-        "email",
-        "scheduler",
-        "audience",
-        "idempotency",
-        "tested"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:src/lib/letter-schedule.ts:isLetterDue",
-      "type": "function",
-      "name": "isLetterDue",
-      "filePath": "src/lib/letter-schedule.ts",
-      "lineRange": [
-        40,
-        45
-      ],
-      "summary": "Checks whether the current time is inside the configured letter send window, with a two-hour default.",
-      "tags": [
-        "email",
-        "scheduler",
-        "audience"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/letter-schedule.ts:letterAudience",
-      "type": "function",
-      "name": "letterAudience",
-      "filePath": "src/lib/letter-schedule.ts",
-      "lineRange": [
-        52,
-        73
-      ],
-      "summary": "Filters recipients using event flags, signup cutoff, attendance, personal stop flags and internal-test exclusion.",
-      "tags": [
-        "email",
-        "scheduler",
-        "audience"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:src/lib/letter-schedule.ts:letterBodyFor",
-      "type": "function",
-      "name": "letterBodyFor",
-      "filePath": "src/lib/letter-schedule.ts",
-      "lineRange": [
-        76,
-        85
-      ],
-      "summary": "Selects the first body variant matching signup cutoff and missing-person-flag conditions, falling back to default copy.",
-      "tags": [
-        "email",
-        "scheduler",
-        "audience"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/letter-schedule.ts:buildLetterClaimKey",
-      "type": "function",
-      "name": "buildLetterClaimKey",
-      "filePath": "src/lib/letter-schedule.ts",
-      "lineRange": [
-        87,
-        89
-      ],
-      "summary": "Creates a per-event, per-letter normalized-recipient claim key for delivery deduplication.",
-      "tags": [
-        "email",
-        "scheduler",
-        "audience"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/letter-schedule.ts:runLetterSchedule",
-      "type": "function",
-      "name": "runLetterSchedule",
-      "filePath": "src/lib/letter-schedule.ts",
-      "lineRange": [
-        117,
-        184
-      ],
-      "summary": "Finds due letters, deduplicates registrants, applies flags and suppression, claims recipients and sends through injected dependencies. Supports dry runs and selected-letter forcing and releases failed send claims for retry.",
-      "tags": [
-        "email",
-        "scheduler",
-        "audience"
-      ],
-      "complexity": "moderate"
-    },
-    {
       "id": "file:tests/calendar.test.ts",
       "type": "file",
       "name": "calendar.test.ts",
@@ -6711,6 +6713,342 @@
   ],
   "edges": [
     {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:resolvePromoCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:resolvePromoCode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:formatEventPrice",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:formatEventPrice",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:formatDonationLabelNote",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:formatDonationLabelNote",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:toggleDonationPreset",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:toggleDonationPreset",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getLiveEvents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getLiveEvents",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getUpcomingLiveEvents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getUpcomingLiveEvents",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:src/components/events/DinnerPhotoCarousel.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "function:src/lib/letter-schedule.ts:isLetterDue",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "function:src/lib/letter-schedule.ts:isLetterDue",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "function:src/lib/letter-schedule.ts:letterAudience",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "function:src/lib/letter-schedule.ts:letterAudience",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "function:src/lib/letter-schedule.ts:letterBodyFor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "function:src/lib/letter-schedule.ts:letterBodyFor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "function:src/lib/letter-schedule.ts:buildLetterClaimKey",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "function:src/lib/letter-schedule.ts:buildLetterClaimKey",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "function:src/lib/letter-schedule.ts:runLetterSchedule",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "function:src/lib/letter-schedule.ts:runLetterSchedule",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "file:src/lib/location-reminder.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/lib/events.tsx:formatEventPrice",
+      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/events.tsx:getUpcomingLiveEvents",
+      "target": "function:src/lib/events.tsx:getLiveEvents",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/letter-schedule.ts:runLetterSchedule",
+      "target": "function:src/lib/letter-schedule.ts:buildLetterClaimKey",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/letter-schedule.ts:runLetterSchedule",
+      "target": "function:src/lib/letter-schedule.ts:isLetterDue",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/letter-schedule.ts:runLetterSchedule",
+      "target": "function:src/lib/letter-schedule.ts:letterAudience",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/letter-schedule.ts:runLetterSchedule",
+      "target": "function:src/lib/letter-schedule.ts:letterBodyFor",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/components/events/DinnerPhotoCarousel.tsx:DinnerPhotoCarousel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:tests/event-intake.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:tests/event-pricing-and-data.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:tests/joechella-confirmation.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:tests/letter-schedule.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "file:tests/letter-schedule.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "file:tests/letter-only-events.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/letter-schedule.test.ts",
+      "target": "file:src/lib/event-confirmation-email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/event-confirmation-email.ts",
+      "target": "file:tests/letter-schedule.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/letter-schedule.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/letter-schedule.test.ts",
+      "target": "file:src/lib/letter-schedule.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/letter-schedule.test.ts",
+      "target": "function:src/lib/letter-schedule.ts:letterAudience",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/letter-schedule.test.ts",
+      "target": "function:src/lib/letter-schedule.ts:isLetterDue",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
       "source": "file:src/app/api/events/checkout-session/route.ts",
       "target": "function:src/app/api/events/checkout-session/route.ts:POST",
       "type": "contains",
@@ -6769,13 +7107,6 @@
     {
       "source": "file:src/app/api/events/checkout-session/route.ts",
       "target": "file:src/lib/event-status.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/app/api/events/checkout-session/route.ts",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7
@@ -6942,13 +7273,6 @@
       "weight": 0.7
     },
     {
-      "source": "file:src/app/voice-calendar/page.tsx",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "function:src/app/voice-calendar/page.tsx:VoiceCalendarPage",
       "target": "function:src/lib/events.tsx:getEventBySlug",
       "type": "calls",
@@ -7028,13 +7352,6 @@
     {
       "source": "file:src/components/events/EventRegistrationSection.tsx",
       "target": "file:src/lib/event-registration-flow.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/components/events/EventRegistrationSection.tsx",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7
@@ -7363,13 +7680,6 @@
     },
     {
       "source": "file:src/lib/event-confirmation-email.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/event-confirmation-email.ts",
       "target": "file:src/lib/list-unsubscribe.ts",
       "type": "imports",
       "direction": "forward",
@@ -7565,125 +7875,6 @@
       "weight": 0.8
     },
     {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:resolvePromoCode",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:resolvePromoCode",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:formatEventPrice",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:formatEventPrice",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:formatDonationLabelNote",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:formatDonationLabelNote",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:toggleDonationPreset",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:toggleDonationPreset",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getEventBySlug",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getEventBySlug",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getLiveEvents",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getLiveEvents",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getUpcomingLiveEvents",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getUpcomingLiveEvents",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "file:src/components/events/DinnerPhotoCarousel.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:tests/event-intake.test.ts",
       "target": "file:src/lib/event-checkout.ts",
       "type": "imports",
@@ -7706,20 +7897,6 @@
     },
     {
       "source": "file:src/lib/event-intake.ts",
-      "target": "file:tests/event-intake.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:tests/event-intake.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/events.tsx",
       "target": "file:tests/event-intake.test.ts",
       "type": "tested_by",
       "direction": "forward",
@@ -7769,20 +7946,6 @@
     },
     {
       "source": "file:tests/event-pricing-and-data.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "file:tests/event-pricing-and-data.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:tests/event-pricing-and-data.test.ts",
       "target": "file:src/lib/url-utils.ts",
       "type": "imports",
       "direction": "forward",
@@ -7819,62 +7982,6 @@
     {
       "source": "file:src/lib/event-confirmation-email.ts",
       "target": "file:tests/joechella-confirmation.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:tests/joechella-confirmation.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "file:tests/joechella-confirmation.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:tests/letter-schedule.test.ts",
-      "target": "file:src/lib/event-confirmation-email.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/event-confirmation-email.ts",
-      "target": "file:tests/letter-schedule.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:tests/letter-schedule.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "file:tests/letter-schedule.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:tests/letter-schedule.test.ts",
-      "target": "file:src/lib/letter-schedule.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/letter-schedule.ts",
-      "target": "file:tests/letter-schedule.test.ts",
       "type": "tested_by",
       "direction": "forward",
       "weight": 0.5
@@ -11093,13 +11200,6 @@
     },
     {
       "source": "file:src/app/api/events/letter-schedule/route.ts",
-      "target": "file:src/lib/letter-schedule.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/app/api/events/letter-schedule/route.ts",
       "target": "file:src/lib/supabase.ts",
       "type": "imports",
       "direction": "forward",
@@ -11190,90 +11290,6 @@
       "weight": 0.8
     },
     {
-      "source": "file:src/lib/letter-only-events.ts",
-      "target": "file:src/lib/letter-schedule.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/letter-schedule.ts",
-      "target": "function:src/lib/letter-schedule.ts:isLetterDue",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/letter-schedule.ts",
-      "target": "function:src/lib/letter-schedule.ts:isLetterDue",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/letter-schedule.ts",
-      "target": "function:src/lib/letter-schedule.ts:letterAudience",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/letter-schedule.ts",
-      "target": "function:src/lib/letter-schedule.ts:letterAudience",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/letter-schedule.ts",
-      "target": "function:src/lib/letter-schedule.ts:letterBodyFor",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/letter-schedule.ts",
-      "target": "function:src/lib/letter-schedule.ts:letterBodyFor",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/letter-schedule.ts",
-      "target": "function:src/lib/letter-schedule.ts:buildLetterClaimKey",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/letter-schedule.ts",
-      "target": "function:src/lib/letter-schedule.ts:buildLetterClaimKey",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/letter-schedule.ts",
-      "target": "function:src/lib/letter-schedule.ts:runLetterSchedule",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/letter-schedule.ts",
-      "target": "function:src/lib/letter-schedule.ts:runLetterSchedule",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/letter-schedule.ts",
-      "target": "file:src/lib/location-reminder.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:tests/calendar.test.ts",
       "target": "file:src/lib/calendar.ts",
       "type": "imports",
@@ -11283,13 +11299,6 @@
     {
       "source": "file:tests/letter-only-events.test.ts",
       "target": "file:src/lib/letter-only-events.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:tests/letter-only-events.test.ts",
-      "target": "file:src/lib/letter-schedule.ts",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7
@@ -11878,36 +11887,8 @@
       "weight": 0.7
     },
     {
-      "source": "file:src/app/api/events/letter-schedule/route.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:src/app/api/lead-magnet/route.ts",
       "target": "file:src/lib/free-ai-tools.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/app/events/[slug]/page.tsx",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/app/events/[slug]/setup/page.tsx",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/app/events/page.tsx",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7
@@ -11990,43 +11971,8 @@
       "weight": 0.7
     },
     {
-      "source": "file:src/components/events/EventPageView.tsx",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/components/events/joechella/FestivalHero.tsx",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/components/events/joechella/ProgramTimeline.tsx",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/components/events/joechella/VenueGallery.tsx",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:src/components/events/voice-studio/VoiceStudioPage.tsx",
       "target": "file:src/components/events/EventRegistrationSection.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/components/events/voice-studio/VoiceStudioPage.tsx",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7
@@ -12046,36 +11992,8 @@
       "weight": 0.7
     },
     {
-      "source": "file:src/lib/event-checkout.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/event-status.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:src/lib/free-ai-tool-email.ts",
       "target": "file:src/lib/free-ai-tools.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/google-calendar-invite.ts",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7
@@ -12088,29 +12006,8 @@
       "weight": 0.7
     },
     {
-      "source": "file:src/lib/letter-schedule.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/location-reminder.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:src/lib/pack-page.ts",
       "target": "file:src/lib/giveaway-offers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/session-reminder.ts",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7
@@ -12123,13 +12020,6 @@
       "weight": 0.7
     },
     {
-      "source": "file:tests/event-checkout.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:tests/event-confirmation-location-privacy.test.ts",
       "target": "file:src/lib/event-confirmation-email.ts",
       "type": "imports",
@@ -12137,36 +12027,8 @@
       "weight": 0.7
     },
     {
-      "source": "file:tests/event-confirmation-location-privacy.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:tests/event-status.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:tests/letter-confirmation.test.ts",
       "target": "file:src/lib/event-confirmation-email.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:tests/letter-confirmation.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:tests/letter-only-events.test.ts",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7
@@ -12188,13 +12050,6 @@
     {
       "source": "file:tests/session-reminder.test.ts",
       "target": "file:src/lib/event-confirmation-email.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:tests/session-reminder.test.ts",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7
@@ -12298,6 +12153,254 @@
       "description": "Layout component wraps the FX Pack page",
       "direction": "forward",
       "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/events/checkout-session/route.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/app/api/events/letter-schedule/route.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/app/api/events/letter-schedule/route.ts",
+      "target": "file:src/lib/letter-schedule.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/app/events/[slug]/page.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/app/events/[slug]/setup/page.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/app/events/page.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/app/voice-calendar/page.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/components/events/EventPageView.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/components/events/EventRegistrationSection.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/components/events/joechella/FestivalHero.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/components/events/joechella/ProgramTimeline.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/components/events/joechella/VenueGallery.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/components/events/voice-studio/VoiceStudioPage.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/event-checkout.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/event-confirmation-email.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/event-status.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/google-calendar-invite.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/letter-only-events.ts",
+      "target": "file:src/lib/letter-schedule.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/location-reminder.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/session-reminder.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/event-checkout.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/event-confirmation-location-privacy.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/event-intake.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/event-pricing-and-data.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/event-status.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/joechella-confirmation.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/letter-confirmation.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/letter-only-events.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/letter-only-events.test.ts",
+      "target": "file:src/lib/letter-schedule.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/session-reminder.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
     }
   ],
   "layers": [
@@ -12518,8 +12621,8 @@
   ],
   "tour": [
     {
-      "title": "Explore the Workshop Portal",
       "order": 1,
+      "title": "Explore the Workshop Portal",
       "description": "Start at the event listing, where visitors find upcoming live workshops and see their dates, formats, and prices. The dynamic event route resolves the selected slug and any promotional code, then passes the event data to a shared page. The portal also offers downloadable tools, which the second half of the tour follows.",
       "nodeIds": [
         "file:src/app/events/page.tsx",
@@ -12528,8 +12631,8 @@
       "languageLesson": "Next.js App Router maps folders to URL segments. A folder named [slug] captures that part of the URL and passes it to the page."
     },
     {
-      "title": "Catalog, Pricing, and Availability",
       "order": 2,
+      "title": "Catalog, Pricing, and Availability",
       "description": "The shared event catalog supplies the content behind the listing and detail pages, along with registration settings, prices, calendar details, and email configuration. Event status rules decide when registration closes, while checkout helpers apply donation minimums and promotions and build Stripe parameters. The pricing tests show how those rules apply to individual events.",
       "nodeIds": [
         "file:src/lib/events.tsx",
@@ -12539,8 +12642,8 @@
       ]
     },
     {
-      "title": "Registration Form and Intake",
       "order": 3,
+      "title": "Registration Form and Intake",
       "description": "The shared event view turns catalog entries into workshop, festival, and Voice Studio pages, then delegates registration to a common form. The form supports waitlisting, promo codes, and embedded Stripe Checkout with a hosted fallback. Its shared intake rules normalize international WhatsApp numbers and check business context and AI-level answers, while the email validator suggests corrections for recognized domain typos.",
       "nodeIds": [
         "file:src/components/events/EventPageView.tsx",
@@ -12551,8 +12654,8 @@
       ]
     },
     {
-      "title": "Checkout and Registration Storage",
       "order": 4,
+      "title": "Checkout and Registration Storage",
       "description": "The checkout API validates the submitted intake and checks event availability on the server. It coordinates seat reservations where needed and either creates a Stripe session or handles a free registration directly. The Supabase layer persists registrations and intake, and the recovery helper checks whether a confirmation reached storage before retrying with bounded timeouts.",
       "nodeIds": [
         "file:src/app/api/events/checkout-session/route.ts",
@@ -12562,8 +12665,8 @@
       ]
     },
     {
-      "title": "Confirmations and Calendar Choices",
       "order": 5,
+      "title": "Confirmations and Calendar Choices",
       "description": "The confirmation email service uses Resend to deliver attendee messages and applies event-specific rules for venue details and calendar invitations. The Voice Class setup email links to a calendar-choice page that builds Google Calendar, Outlook, and iCalendar options from the event definition. The Joechella test shows how weekend-only chat and intake links are scoped to their event.",
       "nodeIds": [
         "file:src/lib/event-confirmation-email.ts",
@@ -12574,20 +12677,30 @@
       ]
     },
     {
-      "title": "Scheduled Letters and Eligibility",
       "order": 6,
-      "description": "After registration, the authenticated cron route loads confirmed attendees and audience signals from Supabase. The scheduler uses time windows, recipient rules, and send claims to decide which letters go out and releases failed claims for retry. The tests trace Voice Class letters from Bali send times through attendance and recording readiness.",
+      "title": "Scheduled Letters and Eligibility",
+      "description": "After registration, the authenticated cron route loads confirmed attendees and audience signals from Supabase. The scheduler applies send windows, audience rules, and suppression flags, then claims each delivery and releases failed claims for retry. The same route can schedule letters for an off-site class, where approval and stop flags control eligibility.",
       "nodeIds": [
         "file:src/app/api/events/letter-schedule/route.ts",
         "file:src/lib/letter-schedule.ts",
         "file:src/lib/letter-only-events.ts",
-        "table:supabase/migrations/021_event_letter_flags.sql",
+        "table:supabase/migrations/021_event_letter_flags.sql"
+      ]
+    },
+    {
+      "order": 7,
+      "title": "Voice Class Setup Timing",
+      "description": "The Voice Class schedule in the event catalog sends the same setup letter to early and late registrants in separate Bali-time windows. The late-signup audience includes registrations made exactly at its lower bound. The schedule tests check both windows, verify that the setup and calendar links reach each group, and cover later letters gated on attendance and recording readiness.",
+      "nodeIds": [
+        "file:src/lib/events.tsx",
+        "function:src/lib/letter-schedule.ts:isLetterDue",
+        "function:src/lib/letter-schedule.ts:letterAudience",
         "file:tests/letter-schedule.test.ts"
       ]
     },
     {
+      "order": 8,
       "title": "Recover Free Class Registrations",
-      "order": 7,
       "description": "Backup alerts give operators a recovery path when a free-class registration fails to reach Supabase. The replay script reads those alerts, checks for existing registrations, and writes missing rows in live mode.",
       "nodeIds": [
         "file:scripts/replay-backup-registrations.mjs",
@@ -12595,8 +12708,8 @@
       ]
     },
     {
+      "order": 9,
       "title": "From Catalog to Giveaway",
-      "order": 8,
       "description": "The giveaway index lists individual resources, and the free AI tool catalog holds the copy and setup instructions reused on pages and in delivery emails. The FX Pack route shows how the adapter turns that catalog entry into shared PackPage content and HowTo structured data. PackPage supplies the interactive setup prompts, commands, and email capture.",
       "nodeIds": [
         "file:src/lib/giveaways.ts",
@@ -12607,8 +12720,8 @@
       ]
     },
     {
+      "order": 10,
       "title": "FX Pack Download and Metadata",
-      "order": 9,
       "description": "The FX Pack layout sets the canonical URL and sharing metadata for the page. The setup material links to a versioned ZIP, and the accompanying SHA-256 checksum lets recipients verify the archive they downloaded.",
       "nodeIds": [
         "file:src/app/giveaways/free-ai-fx-pack/layout.tsx",
@@ -12617,8 +12730,8 @@
       ]
     },
     {
+      "order": 11,
       "title": "Giveaway Delivery and Offers",
-      "order": 10,
       "description": "The lead-magnet API receives giveaway requests, checks rate limits and suppression rules, and sends the appropriate delivery email through Resend. Offer definitions select the next call to action and add campaign tags, with a dedicated override for the FX Pack. The free tool tests check the links between catalog entries, pages, emails, and offers.",
       "nodeIds": [
         "file:src/app/api/lead-magnet/route.ts",
@@ -12628,8 +12741,8 @@
       ]
     },
     {
+      "order": 12,
       "title": "Giveaway Follow-up Operations",
-      "order": 11,
       "description": "The follow-up runner turns eligible giveaway requests into planned email or Instagram steps. Suppression, human handoff, timing, and delivery claims constrain what it sends, and previews let operators inspect the plan. A shared Supabase reader retries transient failures within a bounded deadline.",
       "nodeIds": [
         "file:scripts/giveaway-followups.mjs",
@@ -12639,8 +12752,8 @@
       ]
     },
     {
+      "order": 13,
       "title": "Build and Deployment",
-      "order": 12,
       "description": "Next.js configuration controls build tracing, media exclusions, and legacy redirects, including the former Video Editor giveaway and its archive. Vercel configuration sets the deployment region, rewrites the root for specific hostnames, and calls the event automation routes on a recurring schedule.",
       "nodeIds": [
         "config:next.config.ts",
