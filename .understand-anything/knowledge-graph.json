@@ -23,8 +23,8 @@
       "Vanta"
     ],
     "description": "Masterminds Workshop Site — a Next.js application for displaying workshop information, courses, and giveaways with advanced animations and interactive components.",
-    "analyzedAt": "2026-11-29T20:05:55.887Z",
-    "gitCommitHash": "474864fc134df804b71f6219913de0c0ba846fcd"
+    "analyzedAt": "2026-11-30T20:04:51.354Z",
+    "gitCommitHash": "f2113ff9939537462cf05e2a7d3c5f5ef68fcac4"
   },
   "nodes": [
     {
@@ -1142,72 +1142,6 @@
       "complexity": "simple"
     },
     {
-      "id": "file:src/lib/free-ai-tools.ts",
-      "type": "file",
-      "name": "free-ai-tools.ts",
-      "filePath": "src/lib/free-ai-tools.ts",
-      "summary": "Stores free AI tool giveaway copy for landing pages and delivery emails, including tool links, setup steps, and optional prompts and troubleshooting. The catalog also contains the FX Pack download and its offer selection.",
-      "tags": [
-        "giveaway",
-        "content-catalog",
-        "setup-guide",
-        "lead-magnet",
-        "tested"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "function:src/lib/free-ai-tools.ts:getFreeAiTool",
-      "type": "function",
-      "name": "getFreeAiTool",
-      "filePath": "src/lib/free-ai-tools.ts",
-      "lineRange": [
-        2023,
-        2027
-      ],
-      "summary": "Returns the catalog entry for a tool slug and throws when no match exists.",
-      "tags": [
-        "catalog",
-        "slug-lookup",
-        "error-handling"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/free-ai-tools.ts:isFreeAiToolSource",
-      "type": "function",
-      "name": "isFreeAiToolSource",
-      "filePath": "src/lib/free-ai-tools.ts",
-      "lineRange": [
-        2029,
-        2031
-      ],
-      "summary": "Checks whether the provided source is an own key of the catalog’s slug index.",
-      "tags": [
-        "validation",
-        "lead-magnet",
-        "slug-lookup"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/free-ai-tools.ts:formatStars",
-      "type": "function",
-      "name": "formatStars",
-      "filePath": "src/lib/free-ai-tools.ts",
-      "lineRange": [
-        2034,
-        2036
-      ],
-      "summary": "Formats a GitHub star count for a badge, rounding counts of at least a thousand to whole thousands with a k suffix.",
-      "tags": [
-        "formatting",
-        "github",
-        "badge"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "file:src/lib/giveaway-offers.ts",
       "type": "file",
       "name": "giveaway-offers.ts",
@@ -1238,53 +1172,6 @@
         "url-construction"
       ],
       "complexity": "simple"
-    },
-    {
-      "id": "file:src/lib/giveaways.ts",
-      "type": "file",
-      "name": "giveaways.ts",
-      "filePath": "src/lib/giveaways.ts",
-      "summary": "Lists the title, description, icon and badge of each giveaway for the giveaway index and provides a slug lookup.",
-      "tags": [
-        "giveaway",
-        "registry",
-        "discovery",
-        "content-catalog",
-        "tested"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "function:src/lib/giveaways.ts:getGiveaway",
-      "type": "function",
-      "name": "getGiveaway",
-      "filePath": "src/lib/giveaways.ts",
-      "lineRange": [
-        514,
-        516
-      ],
-      "summary": "Finds a giveaway index entry by slug and returns undefined when no entry matches.",
-      "tags": [
-        "registry",
-        "slug-lookup",
-        "discovery"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "file:tests/free-ai-tools.test.ts",
-      "type": "file",
-      "name": "free-ai-tools.test.ts",
-      "filePath": "tests/free-ai-tools.test.ts",
-      "summary": "Verifies the Free AI Tools catalog, giveaway routes, sitemap inclusion, deliverable lead-magnet emails, and matching offers. Checks setup prompts, resource links, and copy rules for the tool packs.",
-      "tags": [
-        "test",
-        "giveaways",
-        "lead-magnets",
-        "email-delivery",
-        "content-validation"
-      ],
-      "complexity": "moderate"
     },
     {
       "id": "file:src/lib/email-validation.ts",
@@ -6709,6 +6596,198 @@
         "archive"
       ],
       "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/giveaways/free-ai-yogurt/page.tsx",
+      "type": "file",
+      "name": "page.tsx",
+      "filePath": "src/app/giveaways/free-ai-yogurt/page.tsx",
+      "summary": "Defines the Next.js route for the Yogurt meeting note setup giveaway. It loads the giveaway content and structured data from the shared free AI tool pack.",
+      "tags": [
+        "nextjs",
+        "giveaway",
+        "route",
+        "json-ld",
+        "tested"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/giveaways/free-ai-yogurt/page.tsx:FreeAiYogurtPage",
+      "type": "function",
+      "name": "FreeAiYogurtPage",
+      "filePath": "src/app/giveaways/free-ai-yogurt/page.tsx",
+      "lineRange": [
+        8,
+        15
+      ],
+      "summary": "Renders the shared PackPage with the Yogurt giveaway content and adds the corresponding JSON-LD script.",
+      "tags": [
+        "component",
+        "giveaway",
+        "json-ld"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/free-ai-tools.ts",
+      "type": "file",
+      "name": "free-ai-tools.ts",
+      "filePath": "src/lib/free-ai-tools.ts",
+      "summary": "Maintains the shared catalog behind individual free AI tool giveaway pages and delivery emails, including setup steps, prompts, links, and offer metadata. Exports the slug list and helpers for catalog lookup, lead-magnet source checks, and GitHub star display.",
+      "tags": [
+        "giveaway",
+        "ai-tools",
+        "content-catalog",
+        "lead-magnet",
+        "tested"
+      ],
+      "complexity": "complex",
+      "languageNotes": "A typed array provides the source for the generated slug list and the lookup record. The giveaway level and offer types are imported only at compile time."
+    },
+    {
+      "id": "function:src/lib/free-ai-tools.ts:getFreeAiTool",
+      "type": "function",
+      "name": "getFreeAiTool",
+      "filePath": "src/lib/free-ai-tools.ts",
+      "lineRange": [
+        2123,
+        2127
+      ],
+      "summary": "Looks up a tool by its slug and throws an error when the lookup finds no entry.",
+      "tags": [
+        "lookup",
+        "slug",
+        "ai-tools"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/free-ai-tools.ts:isFreeAiToolSource",
+      "type": "function",
+      "name": "isFreeAiToolSource",
+      "filePath": "src/lib/free-ai-tools.ts",
+      "lineRange": [
+        2129,
+        2131
+      ],
+      "summary": "Checks whether a source string is an own property of the tool lookup record.",
+      "tags": [
+        "validation",
+        "lead-magnet",
+        "slug"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/free-ai-tools.ts:formatStars",
+      "type": "function",
+      "name": "formatStars",
+      "filePath": "src/lib/free-ai-tools.ts",
+      "lineRange": [
+        2134,
+        2136
+      ],
+      "summary": "Returns a string for a GitHub star count and rounds counts of 1,000 or more to the nearest thousand with a k suffix.",
+      "tags": [
+        "formatting",
+        "github",
+        "display"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/giveaways.ts",
+      "type": "file",
+      "name": "giveaways.ts",
+      "filePath": "src/lib/giveaways.ts",
+      "summary": "Registers listing cards for the giveaways index with slugs, titles, descriptions, icons, and badge variants. Exports lookup by exact slug.",
+      "tags": [
+        "giveaway",
+        "index-page",
+        "content-catalog",
+        "data-model",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/lib/giveaways.ts:getGiveaway",
+      "type": "function",
+      "name": "getGiveaway",
+      "filePath": "src/lib/giveaways.ts",
+      "lineRange": [
+        522,
+        524
+      ],
+      "summary": "Returns the first giveaway listing whose slug matches the argument, or undefined when there is no match.",
+      "tags": [
+        "giveaway",
+        "lookup",
+        "slug"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/free-ai-tools.test.ts",
+      "type": "file",
+      "name": "free-ai-tools.test.ts",
+      "filePath": "tests/free-ai-tools.test.ts",
+      "summary": "Checks the Free AI Tools catalog, giveaway routes, sitemap, and setup-email delivery. Verifies tool links, setup instructions, audience levels, offer selection, and copy conventions, including the NOTETAKER entry for Yogurt.",
+      "tags": [
+        "test",
+        "free-ai-tools",
+        "giveaways",
+        "lead-magnets",
+        "email"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:next-env.d.ts",
+      "type": "file",
+      "name": "next-env.d.ts",
+      "filePath": "next-env.d.ts",
+      "summary": "Loads the Next.js and global image type declarations and imports the generated development route types for TypeScript checking.",
+      "tags": [
+        "typescript",
+        "nextjs",
+        "type-definition",
+        "generated"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/app/giveaways/free-ai-yogurt/layout.tsx",
+      "type": "file",
+      "name": "layout.tsx",
+      "filePath": "src/app/giveaways/free-ai-yogurt/layout.tsx",
+      "summary": "Defines the Yogurt giveaway's page metadata, including its canonical URL, indexing directives, and Open Graph and Twitter previews.",
+      "tags": [
+        "nextjs",
+        "layout",
+        "metadata",
+        "seo",
+        "tested"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/giveaways/free-ai-yogurt/layout.tsx:Layout",
+      "type": "function",
+      "name": "Layout",
+      "filePath": "src/app/giveaways/free-ai-yogurt/layout.tsx",
+      "lineRange": [
+        29,
+        31
+      ],
+      "summary": "Returns the nested giveaway content unchanged while Next.js applies the route metadata.",
+      "tags": [
+        "component",
+        "layout",
+        "nextjs"
+      ],
+      "complexity": "simple"
     }
   ],
   "edges": [
@@ -8065,24 +8144,10 @@
     },
     {
       "source": "file:src/lib/free-ai-tool-pack.ts",
-      "target": "file:src/lib/free-ai-tools.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/free-ai-tool-pack.ts",
       "target": "file:src/lib/pack-page.ts",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/free-ai-tool-pack.ts",
-      "target": "file:tests/free-ai-tools.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
     },
     {
       "source": "function:src/lib/free-ai-tool-pack.ts:freeAiToolPack",
@@ -8092,90 +8157,6 @@
       "weight": 0.8
     },
     {
-      "source": "function:src/lib/free-ai-tool-pack.ts:freeAiToolPack",
-      "target": "function:src/lib/free-ai-tools.ts:getFreeAiTool",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/lib/free-ai-tool-pack.ts:freeAiToolPack",
-      "target": "function:src/lib/free-ai-tools.ts:formatStars",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/lib/free-ai-tool-pack.ts:setupNotesPack",
-      "target": "function:src/lib/free-ai-tools.ts:formatStars",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/lib/free-ai-tool-pack.ts:freeAiToolJsonLd",
-      "target": "function:src/lib/free-ai-tools.ts:getFreeAiTool",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/free-ai-tools.ts",
-      "target": "function:src/lib/free-ai-tools.ts:getFreeAiTool",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/free-ai-tools.ts",
-      "target": "function:src/lib/free-ai-tools.ts:getFreeAiTool",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/free-ai-tools.ts",
-      "target": "function:src/lib/free-ai-tools.ts:isFreeAiToolSource",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/free-ai-tools.ts",
-      "target": "function:src/lib/free-ai-tools.ts:isFreeAiToolSource",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/free-ai-tools.ts",
-      "target": "function:src/lib/free-ai-tools.ts:formatStars",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/free-ai-tools.ts",
-      "target": "function:src/lib/free-ai-tools.ts:formatStars",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/free-ai-tools.ts",
-      "target": "file:src/lib/giveaway-offers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/free-ai-tools.ts",
-      "target": "file:tests/free-ai-tools.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "file:src/lib/giveaway-offers.ts",
       "target": "function:src/lib/giveaway-offers.ts:offerForLevel",
       "type": "contains",
@@ -8188,90 +8169,6 @@
       "type": "exports",
       "direction": "forward",
       "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/giveaway-offers.ts",
-      "target": "file:tests/free-ai-tools.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:src/lib/giveaways.ts",
-      "target": "function:src/lib/giveaways.ts:getGiveaway",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/giveaways.ts",
-      "target": "function:src/lib/giveaways.ts:getGiveaway",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/giveaways.ts",
-      "target": "file:tests/free-ai-tools.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:tests/free-ai-tools.test.ts",
-      "target": "file:src/lib/free-ai-tool-email.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/free-ai-tool-email.ts",
-      "target": "file:tests/free-ai-tools.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:tests/free-ai-tools.test.ts",
-      "target": "file:src/lib/free-ai-tool-pack.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:tests/free-ai-tools.test.ts",
-      "target": "file:src/lib/free-ai-tools.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:tests/free-ai-tools.test.ts",
-      "target": "file:src/lib/giveaway-offers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:tests/free-ai-tools.test.ts",
-      "target": "file:src/lib/giveaways.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:tests/free-ai-tools.test.ts",
-      "target": "file:src/lib/lead-magnets.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/lead-magnets.ts",
-      "target": "file:tests/free-ai-tools.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
     },
     {
       "source": "file:src/lib/email-validation.ts",
@@ -11887,13 +11784,6 @@
       "weight": 0.7
     },
     {
-      "source": "file:src/app/api/lead-magnet/route.ts",
-      "target": "file:src/lib/free-ai-tools.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:src/app/giveaways/free-ai-compositor/page.tsx",
       "target": "file:src/lib/free-ai-tool-pack.ts",
       "type": "imports",
@@ -11957,13 +11847,6 @@
       "weight": 0.7
     },
     {
-      "source": "file:src/app/sitemap.ts",
-      "target": "file:src/lib/free-ai-tools.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:src/components/events/EventPageView.tsx",
       "target": "file:src/components/events/EventRegistrationSection.tsx",
       "type": "imports",
@@ -11987,20 +11870,6 @@
     {
       "source": "file:src/components/giveaways/PackPage.tsx",
       "target": "file:src/lib/giveaway-offers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/free-ai-tool-email.ts",
-      "target": "file:src/lib/free-ai-tools.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/lead-magnets.ts",
-      "target": "file:src/lib/free-ai-tools.ts",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7
@@ -12036,13 +11905,6 @@
     {
       "source": "file:tests/linkedin-kit.test.ts",
       "target": "file:src/lib/giveaway-offers.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:tests/linkedin-kit.test.ts",
-      "target": "file:src/lib/giveaways.ts",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7
@@ -12121,20 +11983,6 @@
       "source": "file:public/downloads/mhq-fx-pack-v1.0.zip.sha256",
       "target": "file:public/downloads/mhq-fx-pack-v1.0.zip",
       "type": "validates",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:src/lib/free-ai-tools.ts",
-      "target": "file:public/downloads/mhq-fx-pack-v1.0.zip",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:src/lib/free-ai-tools.ts",
-      "target": "file:public/downloads/mhq-fx-pack-v1.0.zip.sha256",
-      "type": "related",
       "direction": "forward",
       "weight": 0.5
     },
@@ -12401,6 +12249,327 @@
       "direction": "forward",
       "weight": 0.7,
       "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/free-ai-tool-pack.ts",
+      "target": "file:tests/free-ai-tools.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:src/lib/free-ai-tool-pack.ts:freeAiToolPack",
+      "target": "function:src/lib/free-ai-tools.ts:getFreeAiTool",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/free-ai-tool-pack.ts:freeAiToolPack",
+      "target": "function:src/lib/free-ai-tools.ts:formatStars",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/free-ai-tool-pack.ts:setupNotesPack",
+      "target": "function:src/lib/free-ai-tools.ts:formatStars",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/free-ai-tool-pack.ts:freeAiToolJsonLd",
+      "target": "function:src/lib/free-ai-tools.ts:getFreeAiTool",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/giveaway-offers.ts",
+      "target": "file:tests/free-ai-tools.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/free-ai-tool-email.ts",
+      "target": "file:tests/free-ai-tools.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/lead-magnets.ts",
+      "target": "file:tests/free-ai-tools.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/giveaways/free-ai-yogurt/page.tsx",
+      "target": "function:src/app/giveaways/free-ai-yogurt/page.tsx:FreeAiYogurtPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/giveaways/free-ai-yogurt/page.tsx",
+      "target": "function:src/app/giveaways/free-ai-yogurt/page.tsx:FreeAiYogurtPage",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/giveaways/free-ai-yogurt/page.tsx",
+      "target": "file:src/components/giveaways/PackPage.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/giveaways/free-ai-yogurt/page.tsx",
+      "target": "file:src/lib/free-ai-tool-pack.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/app/giveaways/free-ai-yogurt/page.tsx:FreeAiYogurtPage",
+      "target": "function:src/components/giveaways/PackPage.tsx:PackPage",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/giveaways/free-ai-yogurt/page.tsx:FreeAiYogurtPage",
+      "target": "function:src/lib/free-ai-tool-pack.ts:freeAiToolJsonLd",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/giveaways/free-ai-yogurt/page.tsx:FreeAiYogurtPage",
+      "target": "function:src/lib/free-ai-tool-pack.ts:freeAiToolPack",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/giveaways/free-ai-yogurt/page.tsx",
+      "target": "file:tests/free-ai-tools.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/free-ai-tools.ts",
+      "target": "file:src/lib/giveaway-offers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/free-ai-tools.ts",
+      "target": "function:src/lib/free-ai-tools.ts:getFreeAiTool",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/free-ai-tools.ts",
+      "target": "function:src/lib/free-ai-tools.ts:getFreeAiTool",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/free-ai-tools.ts",
+      "target": "function:src/lib/free-ai-tools.ts:isFreeAiToolSource",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/free-ai-tools.ts",
+      "target": "function:src/lib/free-ai-tools.ts:isFreeAiToolSource",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/free-ai-tools.ts",
+      "target": "function:src/lib/free-ai-tools.ts:formatStars",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/free-ai-tools.ts",
+      "target": "function:src/lib/free-ai-tools.ts:formatStars",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/giveaways.ts",
+      "target": "function:src/lib/giveaways.ts:getGiveaway",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/giveaways.ts",
+      "target": "function:src/lib/giveaways.ts:getGiveaway",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/free-ai-tools.ts",
+      "target": "file:tests/free-ai-tools.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/giveaways.ts",
+      "target": "file:tests/free-ai-tools.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/giveaways.ts",
+      "target": "file:tests/linkedin-kit.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/free-ai-tools.ts",
+      "target": "file:public/downloads/mhq-fx-pack-v1.0.zip",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/free-ai-tools.ts",
+      "target": "file:public/downloads/mhq-fx-pack-v1.0.zip.sha256",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/free-ai-tools.test.ts",
+      "target": "file:src/lib/free-ai-tool-email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/free-ai-tools.test.ts",
+      "target": "file:src/lib/free-ai-tool-pack.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/free-ai-tools.test.ts",
+      "target": "file:src/lib/free-ai-tools.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/free-ai-tools.test.ts",
+      "target": "file:src/lib/giveaway-offers.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/free-ai-tools.test.ts",
+      "target": "file:src/lib/giveaways.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/free-ai-tools.test.ts",
+      "target": "file:src/lib/lead-magnets.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/giveaways/free-ai-yogurt/layout.tsx",
+      "target": "function:src/app/giveaways/free-ai-yogurt/layout.tsx:Layout",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/giveaways/free-ai-yogurt/layout.tsx",
+      "target": "function:src/app/giveaways/free-ai-yogurt/layout.tsx:Layout",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/giveaways/free-ai-yogurt/layout.tsx",
+      "target": "file:tests/free-ai-tools.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/lead-magnet/route.ts",
+      "target": "file:src/lib/free-ai-tools.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/app/sitemap.ts",
+      "target": "file:src/lib/free-ai-tools.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/free-ai-tool-email.ts",
+      "target": "file:src/lib/free-ai-tools.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/free-ai-tool-pack.ts",
+      "target": "file:src/lib/free-ai-tools.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/lead-magnets.ts",
+      "target": "file:src/lib/free-ai-tools.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/linkedin-kit.test.ts",
+      "target": "file:src/lib/giveaways.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
     }
   ],
   "layers": [
@@ -12487,13 +12656,15 @@
         "file:src/app/giveaways/video-editor/pack.ts",
         "file:src/app/giveaways/video-editor/page.tsx",
         "file:src/app/giveaways/free-ai-fx-pack/layout.tsx",
-        "file:src/app/giveaways/free-ai-fx-pack/page.tsx"
+        "file:src/app/giveaways/free-ai-fx-pack/page.tsx",
+        "file:src/app/giveaways/free-ai-yogurt/layout.tsx",
+        "file:src/app/giveaways/free-ai-yogurt/page.tsx"
       ]
     },
     {
       "id": "layer:shared-libraries",
       "name": "Shared Libraries",
-      "description": "Event catalogs, pricing, intake, registration persistence, email delivery and scheduling, giveaway adapters, and the event-letter flag schema support the application routes.",
+      "description": "Event catalogs, pricing, intake, registration persistence, email delivery and scheduling, and giveaway adapters support the application routes.",
       "nodeIds": [
         "file:src/app/sitemap.ts",
         "file:src/data/ai-levels-signup.ts",
@@ -12530,10 +12701,17 @@
         "file:src/lib/session-reminder.ts",
         "file:src/lib/event-registration-db.ts",
         "file:src/lib/letter-schedule.ts",
-        "table:supabase/migrations/021_event_letter_flags.sql",
         "file:src/lib/registration-recovery.ts",
-        "table:supabase/migrations/021_event_letter_flags.sql:event_letter_flags",
         "file:src/lib/letter-only-events.ts"
+      ]
+    },
+    {
+      "id": "layer:data",
+      "name": "Data",
+      "description": "The Supabase migration defines the event letter flags used to schedule messages for individual attendees or entire events.",
+      "nodeIds": [
+        "table:supabase/migrations/021_event_letter_flags.sql",
+        "table:supabase/migrations/021_event_letter_flags.sql:event_letter_flags"
       ]
     },
     {
@@ -12588,10 +12766,11 @@
     {
       "id": "layer:config",
       "name": "Configuration",
-      "description": "Next.js build and redirect rules and Vercel host rewrites, deployment region, and event cron schedules configure site delivery.",
+      "description": "Next.js build settings and TypeScript declarations, Vercel host rewrites, deployment region, and event cron schedules configure site delivery.",
       "nodeIds": [
         "config:next.config.ts",
-        "config:vercel.json"
+        "config:vercel.json",
+        "file:next-env.d.ts"
       ]
     },
     {
@@ -12721,6 +12900,17 @@
     },
     {
       "order": 10,
+      "title": "Yogurt Meeting Notes Setup",
+      "description": "The Yogurt route uses the same catalog adapter and PackPage to guide visitors through setting up meeting notes. The page includes a JSON-LD setup guide, and its layout sets the canonical URL, indexing directives, and social previews. The catalog tests cover the NOTETAKER entry alongside the other tools.",
+      "nodeIds": [
+        "file:src/app/giveaways/free-ai-yogurt/page.tsx",
+        "file:src/app/giveaways/free-ai-yogurt/layout.tsx",
+        "file:tests/free-ai-tools.test.ts"
+      ],
+      "languageLesson": "A Next.js layout can export metadata and render its children unchanged. The page can include a JSON-LD script alongside the visible content to describe the setup steps to search engines."
+    },
+    {
+      "order": 11,
       "title": "FX Pack Download and Metadata",
       "description": "The FX Pack layout sets the canonical URL and sharing metadata for the page. The setup material links to a versioned ZIP, and the accompanying SHA-256 checksum lets recipients verify the archive they downloaded.",
       "nodeIds": [
@@ -12730,7 +12920,7 @@
       ]
     },
     {
-      "order": 11,
+      "order": 12,
       "title": "Giveaway Delivery and Offers",
       "description": "The lead-magnet API receives giveaway requests, checks rate limits and suppression rules, and sends the appropriate delivery email through Resend. Offer definitions select the next call to action and add campaign tags, with a dedicated override for the FX Pack. The free tool tests check the links between catalog entries, pages, emails, and offers.",
       "nodeIds": [
@@ -12741,7 +12931,7 @@
       ]
     },
     {
-      "order": 12,
+      "order": 13,
       "title": "Giveaway Follow-up Operations",
       "description": "The follow-up runner turns eligible giveaway requests into planned email or Instagram steps. Suppression, human handoff, timing, and delivery claims constrain what it sends, and previews let operators inspect the plan. A shared Supabase reader retries transient failures within a bounded deadline.",
       "nodeIds": [
@@ -12752,7 +12942,7 @@
       ]
     },
     {
-      "order": 13,
+      "order": 14,
       "title": "Build and Deployment",
       "description": "Next.js configuration controls build tracing, media exclusions, and legacy redirects, including the former Video Editor giveaway and its archive. Vercel configuration sets the deployment region, rewrites the root for specific hostnames, and calls the event automation routes on a recurring schedule.",
       "nodeIds": [

@@ -1550,6 +1550,18 @@
       "fileCategory": "code"
     },
     {
+      "path": "src/app/giveaways/free-ai-yogurt/layout.tsx",
+      "language": "typescript",
+      "sizeLines": 31,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/giveaways/free-ai-yogurt/page.tsx",
+      "language": "typescript",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
       "path": "src/app/giveaways/free-ai-youtube-skills/layout.tsx",
       "language": "typescript",
       "sizeLines": 31,
@@ -2932,7 +2944,7 @@
     {
       "path": "src/lib/free-ai-tools.ts",
       "language": "typescript",
-      "sizeLines": 2036,
+      "sizeLines": 2136,
       "fileCategory": "code"
     },
     {
@@ -2962,7 +2974,7 @@
     {
       "path": "src/lib/giveaways.ts",
       "language": "typescript",
-      "sizeLines": 516,
+      "sizeLines": 524,
       "fileCategory": "code"
     },
     {
@@ -3472,7 +3484,7 @@
     {
       "path": "tests/free-ai-tools.test.ts",
       "language": "typescript",
-      "sizeLines": 129,
+      "sizeLines": 131,
       "fileCategory": "code"
     },
     {
@@ -3662,15 +3674,15 @@
       "fileCategory": "config"
     }
   ],
-  "totalFiles": 610,
+  "totalFiles": 612,
   "filteredByIgnore": 85,
   "estimatedComplexity": "very-large",
   "stats": {
-    "filesScanned": 610,
+    "filesScanned": 612,
     "byCategory": {
       "config": 22,
       "docs": 25,
-      "code": 529,
+      "code": 531,
       "markup": 12,
       "script": 1,
       "data": 21
@@ -3682,7 +3694,7 @@
       "patch": 2,
       "jsonl": 1,
       "unknown": 1,
-      "typescript": 478,
+      "typescript": 480,
       "html": 9,
       "javascript": 13,
       "txt": 3,
@@ -3727,7 +3739,7 @@
       "total": 29
     }
   },
-  "fileCount": 610,
+  "fileCount": 612,
   "importMap": {
     ".claude/settings.json": [],
     ".claude/skills/gitnexus/gitnexus-cli/SKILL.md": [],
@@ -5467,6 +5479,11 @@
       "src/lib/with-timeout.ts"
     ],
     "tsconfig.json": [],
-    "vercel.json": []
+    "vercel.json": [],
+    "src/app/giveaways/free-ai-yogurt/layout.tsx": [],
+    "src/app/giveaways/free-ai-yogurt/page.tsx": [
+      "src/components/giveaways/PackPage.tsx",
+      "src/lib/free-ai-tool-pack.ts"
+    ]
   }
 }

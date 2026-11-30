@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "474864fc134df804b71f6219913de0c0ba846fcd",
-  "generatedAt": "2026-11-29T20:01:25.863Z",
+  "gitCommitHash": "f2113ff9939537462cf05e2a7d3c5f5ef68fcac4",
+  "generatedAt": "2026-11-30T20:04:54.417Z",
   "files": {
     ".claude/settings.json": {
       "filePath": ".claude/settings.json",
@@ -295,12 +295,12 @@
     },
     "next-env.d.ts": {
       "filePath": "next-env.d.ts",
-      "contentHash": "7b550dda9686c16f36a17bf9051d5dbf31e98555b30d114ac49fc49a1e712651",
+      "contentHash": "7ad303e40d4fddf44f156129e397511953a71481c5cfd86b1862649aaaf240cc",
       "functions": [],
       "classes": [],
       "imports": [
         {
-          "source": "./.next/types/routes.d.ts",
+          "source": "./.next/dev/types/routes.d.ts",
           "specifiers": []
         }
       ],
@@ -8055,6 +8055,74 @@
       ],
       "exports": [
         "FreeAiVoicestudioPage"
+      ],
+      "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/giveaways/free-ai-yogurt/layout.tsx": {
+      "filePath": "src/app/giveaways/free-ai-yogurt/layout.tsx",
+      "contentHash": "8d625e992198e08d6ce793f27fec2f46bc31e39b5dc089b1882cf9353032aec5",
+      "functions": [
+        {
+          "name": "Layout",
+          "params": [
+            "{ children }"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "ReactNode"
+          ]
+        },
+        {
+          "source": "next",
+          "specifiers": [
+            "Metadata"
+          ]
+        }
+      ],
+      "exports": [
+        "metadata",
+        "Layout"
+      ],
+      "totalLines": 32,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/giveaways/free-ai-yogurt/page.tsx": {
+      "filePath": "src/app/giveaways/free-ai-yogurt/page.tsx",
+      "contentHash": "0d613aa4adf8ef941134f5d4a6ac1163d43e414f59dbc8b9dcd25b7e1b2493ae",
+      "functions": [
+        {
+          "name": "FreeAiYogurtPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/components/giveaways/PackPage",
+          "specifiers": [
+            "PackPage"
+          ]
+        },
+        {
+          "source": "@/lib/free-ai-tool-pack",
+          "specifiers": [
+            "freeAiToolJsonLd",
+            "freeAiToolPack"
+          ]
+        }
+      ],
+      "exports": [
+        "FreeAiYogurtPage"
       ],
       "totalLines": 16,
       "hasStructuralAnalysis": true
@@ -18588,7 +18656,7 @@
     },
     "src/lib/free-ai-tools.ts": {
       "filePath": "src/lib/free-ai-tools.ts",
-      "contentHash": "17b9d54aede558af5b0117d88dab6b65a2ef10085b8ce698059f1fbb537aacb4",
+      "contentHash": "a88e058a205c9a2219ecdec35762238853031d3241ad96697e78b2c95d149dd5",
       "functions": [
         {
           "name": "getFreeAiTool",
@@ -18635,7 +18703,7 @@
         "isFreeAiToolSource",
         "formatStars"
       ],
-      "totalLines": 2037,
+      "totalLines": 2137,
       "hasStructuralAnalysis": true
     },
     "src/lib/generic-giveaway-email.ts": {
@@ -19146,7 +19214,7 @@
     },
     "src/lib/giveaways.ts": {
       "filePath": "src/lib/giveaways.ts",
-      "contentHash": "a40c213504f59ea718ae17a790e796fbd67af521841fbb838094c4b77c212202",
+      "contentHash": "010da497c42d7697e3f73a510eb100fbf90202eeda2d3cf1239170aeff0283e6",
       "functions": [
         {
           "name": "getGiveaway",
@@ -19164,7 +19232,7 @@
         "giveaways",
         "getGiveaway"
       ],
-      "totalLines": 517,
+      "totalLines": 525,
       "hasStructuralAnalysis": true
     },
     "src/lib/google-calendar-invite.ts": {
@@ -22553,7 +22621,7 @@
     },
     "tests/free-ai-tools.test.ts": {
       "filePath": "tests/free-ai-tools.test.ts",
-      "contentHash": "f9e8a8c421319390191f0f464e22ab930e320527e2108e85e35b553d8a1a2371",
+      "contentHash": "77470c4a975f9f6b55bfa54f635a1191cdce5144c4477cead8ad89fd326a48c9",
       "functions": [],
       "classes": [],
       "imports": [
@@ -22620,7 +22688,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 130,
+      "totalLines": 132,
       "hasStructuralAnalysis": true
     },
     "tests/generic-giveaway-email.test.ts": {
