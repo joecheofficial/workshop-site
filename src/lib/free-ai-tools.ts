@@ -2029,7 +2029,7 @@ Change the banknote to my number: (your number) and (what it counts).`,
       'Open the Yogurt download page. On a Mac with an Apple chip, download Yogurt-mac-arm64.dmg and drag Yogurt into Applications. On Windows, download Yogurt-windows-x64-setup.exe and run it. On Linux, use the AppImage.',
       'Open Yogurt and let it set up. It checks your computer and downloads the right AI models once. Allow the microphone and audio permissions it asks for, so it can hear you and the other people on the call.',
       'Join your next Zoom, Teams or Meet call. Yogurt offers to record when the call starts. When the call ends you get the transcript and the summary.',
-      'Optional, the part I like most: in Settings, AI apps, turn on access and copy the helper command. Add it to Claude as a local MCP server, and Claude can read your meeting notes and transcripts.',
+      'Optional: in Settings, AI apps, turn on access and copy the helper command. Add it to Claude as a local MCP server, and Claude can read your meeting notes and transcripts.',
     ],
     howIUse: [
       'Turn it on for every client call, then ask it: "What did we agree on, and what do I owe them?"',
