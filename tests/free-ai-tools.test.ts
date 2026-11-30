@@ -35,6 +35,8 @@ const WEEK2: Record<string, { slug: string; level: 'beginner' | 'builder'; offer
   // Week 5 Sunday (preview 9 Nov, awaits Illy): Claude Code skills = builder, ends on the $27 Video Agent.
   SCRIPT: { slug: 'free-ai-youtube-skills', level: 'builder', offer: 'video-agent' },
   EDIT: { slug: 'free-ai-fx-pack', level: 'builder', offer: 'video-agent-fx' },
+  // Reel giveaway (Joe 2026-11-30): Yogurt meeting notes app download = beginner.
+  NOTETAKER: { slug: 'free-ai-yogurt', level: 'beginner' },
 }
 
 test('every Free AI Tool is present, one per keyword', () => {

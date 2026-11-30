@@ -158,6 +158,14 @@ export const giveaways: Giveaway[] = [
     badgeVariant: 'pink',
   },
   {
+    slug: 'free-ai-yogurt',
+    title: 'Free AI Tools: Yogurt setup notes',
+    description: 'Free AI meeting notes with no bot in your call. Transcripts, summaries and answers across your meetings, on your own computer.',
+    icon: '✦',
+    badge: 'Free Tool',
+    badgeVariant: 'pink',
+  },
+  {
     slug: 'free-ai-fx-pack',
     title: 'Free AI Tools: FX Pack setup notes',
     description: 'The 20 video effects from the "20 effects in 20 seconds" reel, as a free pack for your own talking video, on your Mac.',

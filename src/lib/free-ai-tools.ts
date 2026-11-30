@@ -2013,6 +2013,106 @@ Change the banknote to my number: (your number) and (what it counts).`,
         a: 'Close other big apps and run ./make.sh again. It starts from the beginning and takes a few minutes.',
       },
     ],
+  },
+  {
+    slug: 'free-ai-yogurt',
+    keyword: 'NOTETAKER',
+    name: 'Yogurt',
+    tagline: 'AI meeting notes with no bot in your call.',
+    subline:
+      'Yogurt records your call, writes the transcript and a summary, and answers questions across all your meetings. Everything runs on your own computer. Free and open source, on Mac, Windows and Linux.',
+    toolUrl: 'https://github.com/FrigadeHQ/yogurt/releases/latest',
+    primaryLabel: 'Download Yogurt',
+    intro:
+      'Yogurt is a free, open source meeting note taker, a free alternative to Granola, Otter and Fireflies. It records your microphone and the sound of your call, writes a transcript while you talk, and summarizes the meeting at the end. No bot joins the call and you do not need an account. The transcript, the summary and the AI that writes them all stay on your computer.',
+    steps: [
+      'Open the Yogurt download page. On a Mac with an Apple chip, download Yogurt-mac-arm64.dmg and drag Yogurt into Applications. On Windows, download Yogurt-windows-x64-setup.exe and run it. On Linux, use the AppImage.',
+      'Open Yogurt and let it set up. It checks your computer and downloads the right AI models once. Allow the microphone and audio permissions it asks for, so it can hear you and the other people on the call.',
+      'Join your next Zoom, Teams or Meet call. Yogurt offers to record when the call starts. When the call ends you get the transcript and the summary.',
+      'Optional, the part I like most: in Settings, AI apps, turn on access and copy the helper command. Add it to Claude as a local MCP server, and Claude can read your meeting notes and transcripts.',
+    ],
+    howIUse: [
+      'Turn it on for every client call, then ask it: "What did we agree on, and what do I owe them?"',
+      'Use Ask across all your meetings, for example "what did clients say about pricing this month?" Every answer links to the meeting it came from.',
+      'Connect it to Claude, so your AI already knows what was said on your calls when it writes the follow-up email.',
+      'Always tell people on the call that you are taking notes with AI.',
+    ],
+    goodToKnow:
+      'Free and open source (MIT), made by Frigade. No account. It only goes online to download its AI models, check for updates and read your calendar link if you add one. It is new (first released November 2026), so expect quick updates.',
+    links: [
+      { label: 'Download Yogurt (official GitHub releases)', url: 'https://github.com/FrigadeHQ/yogurt/releases/latest' },
+      { label: 'The Yogurt website', url: 'https://yogurt.so' },
+      { label: 'The code on GitHub', url: 'https://github.com/FrigadeHQ/yogurt' },
+    ],
+    githubUrl: 'https://github.com/FrigadeHQ/yogurt',
+    stars: 3925,
+    license: 'MIT',
+    why: 'Free AI meeting notes with no bot in the call: it transcribes, summarizes and answers questions across your meetings on your own computer, and can hand your notes to Claude.',
+    level: 'beginner',
+    who: 'Coaches, consultants and anyone who spends their week on client calls and is tired of paying for a note taker or uploading those calls to the cloud.',
+    needs:
+      'A Mac with an Apple chip and macOS 14.4 or newer, a Windows 10 or 11 PC, or a 64-bit Linux computer. At least 8 GB of memory, 16 GB for better notes.',
+    ticks: ['No account', 'Free and open source', 'Runs on your computer'],
+    claudePrompt: `Install Yogurt, the free open source meeting notes app, on this computer.
+
+1. Check what computer this is. On a Mac it needs an Apple chip and macOS 14.4 or newer. If it is an Intel Mac or an older macOS, stop and tell me. Tell me how much memory it has (at least 8 GB, 16 GB is better).
+2. Download only from the official releases page: https://github.com/FrigadeHQ/yogurt/releases/latest . Use Yogurt-mac-arm64.dmg on a Mac with an Apple chip, Yogurt-windows-x64-setup.exe on Windows. Install it.
+3. Open Yogurt and tell me which permissions to allow so it hears my microphone and the sound of my calls.
+4. After setup, show me how to turn on Settings, AI apps, and add Yogurt's helper command to Claude as a local MCP server, so you can read my meeting notes. Ask me before you change any Claude settings.
+
+Do not sign me up for anything and do not buy anything.`,
+    requirements: [
+      'A Mac with an Apple chip and macOS 14.4 or newer, a 64-bit PC with Windows 10 (version 2004) or newer, or a 64-bit Linux computer with Ubuntu 22.04 or newer.',
+      'At least 8 GB of memory. With 16 GB or more it can use a bigger AI that writes better notes.',
+      'Free disk space for the AI models it downloads during setup.',
+      'Optional: Claude, if you want your AI to read your meeting notes.',
+    ],
+    usePrompt: {
+      title: 'Ask Claude about your calls (after you connect Yogurt)',
+      text: 'Using my Yogurt meetings, list every client call from this week. For each one, give me what we agreed, what I promised to do and by when, and draft a short follow-up email I can send.',
+    },
+    does: [
+      'Record your mic and the sound of your call together',
+      'Write a live transcript while you talk',
+      'Summarize the meeting when it ends',
+      'Name who said what on Zoom, Teams and Meet',
+      'Answer questions across all your meetings, with links to the source',
+      'Turn an old MP3, M4A or WAV recording into notes',
+      'Transcribe 99 languages in Multi-language mode',
+      'Let Claude read your notes, if you turn that on',
+    ],
+    doesNot: [
+      'Join your calls as a bot. It records on your own computer',
+      'Upload your audio, transcripts or notes to anyone',
+      'Need an account or a monthly plan',
+      'Ask the other people for permission. That part is on you',
+    ],
+    limits: [
+      'Free and open source (MIT). No paid version to upgrade to.',
+      'It is new, first released in November 2026, and it updates often. Screens may look a little different from these notes.',
+      'Audio is saved by default. You can turn that off in Settings.',
+      'On a slower computer it writes the transcript right after the call instead of live, and the notes are simpler.',
+      'If you connect it to Claude, Claude can read your meetings, including attendee names and emails, and may send what it reads to its own online AI. You can turn access off in Yogurt at any time.',
+      'Recording rules differ by country. Tell people on the call that you are taking notes with AI.',
+    ],
+    stuck: [
+      {
+        q: 'It only hears me, not the other people',
+        a: 'Yogurt needs permission to record your computer’s sound, not just your mic. On a Mac, open System Settings, Privacy and Security, and allow Yogurt under Microphone and under Screen and System Audio Recording. Then restart Yogurt.',
+      },
+      {
+        q: 'Setup is taking a long time',
+        a: 'The first setup downloads the AI models for transcripts and notes. Use good wifi and keep your computer awake. Recording works as soon as the transcript part is in. The notes AI can finish downloading after.',
+      },
+      {
+        q: 'Names or words are spelled wrong',
+        a: 'Add them to the custom vocabulary in Yogurt’s settings, for example your clients’ names and your product names.',
+      },
+      {
+        q: 'Claude does not see my meetings',
+        a: 'Check that access is on in Yogurt under Settings, AI apps, and that Yogurt is open. Then restart Claude so it loads the new connection.',
+      },
+    ],
   }
 ]
 
