@@ -30,7 +30,7 @@ test('voice class carries the approved letters (email 5 back 18 Nov, late setup 
   assert.equal(event.calendarEvent?.disableDefaultReminders, true)
   assert.deepEqual(
     event.letterSchedule!.map((l) => l.key),
-    ['e2-setup', 'e2-setup-late', 'e3-tomorrow', 'e4-one-hour', 'e5-we-started', 'a1-came', 'a1-missed', 'a2-story'],
+    ['e2-setup', 'e2-setup-late', 'e3-tomorrow', 'e4-one-hour', 'e5-we-started', 'a1-came', 'a1-missed', 'a2-story', 'a2-letter'],
   )
   for (const l of event.letterSchedule!) {
     assert.ok(!/[—]/.test(l.body + l.subject + l.preview), `${l.key} has an em dash`)
@@ -179,4 +179,42 @@ test('run sends once per person, retries after a failed send, skips suppressed',
   // nothing due on a quiet day
   const quiet = await runLetterSchedule({ now: new Date('2026-11-25T12:00:00+08:00'), events: [event] }, deps)
   assert.equal(quiet.results.length, 0)
+})
+
+test("Joe's personal letter replaces a2-story only once joe_letter_approved exists, never both", () => {
+  const r = [person('a@x.com', '2026-11-20T00:00:00Z', { attended: true }), person('b@x.com', '2026-11-20T00:00:00Z', { attended: false })]
+  const story = letter('a2-story')
+  const personal = letter('a2-letter')
+  assert.equal(personal.sendAtIso, story.sendAtIso)
+  const f = noFlags()
+  // Before class data is ready: neither.
+  assert.equal(letterAudience(story, r, f).length + letterAudience(personal, r, f).length, 0)
+  // Class data ready, letter not approved: the Tiyana letter as before.
+  f.event.add('after_class_ready')
+  assert.equal(letterAudience(story, r, f).length, 2)
+  assert.equal(letterAudience(personal, r, f).length, 0)
+  // Approved: Joe's letter instead, the Tiyana letter skipped.
+  f.event.add('joe_letter_approved')
+  assert.equal(letterAudience(story, r, f).length, 0)
+  assert.deepEqual(letterAudience(personal, r, f).map((x) => x.attendeeEmail), ['a@x.com', 'b@x.com'])
+  // Approved but class data not ready: still nobody.
+  const g = noFlags()
+  g.event.add('joe_letter_approved')
+  assert.equal(letterAudience(personal, r, g).length, 0)
+  // Stop flag honoured.
+  f.person.set('b@x.com', new Set(['stop']))
+  assert.deepEqual(letterAudience(personal, r, f).map((x) => x.attendeeEmail), ['a@x.com'])
+})
+
+test("Joe's personal letter email is a plain letter with the reader's own link inside the sentence", () => {
+  const personal = letter('a2-letter')
+  assert.equal(personal.unsubscribeFooter, true)
+  assert.equal(personal.links!['You can open it here'], 'https://workshop.mastermindshq.business/letter/{letter_code}')
+  const out = buildLetterConfirmation(personal, 'Ann Lee', event.zoomLink, {
+    links: { 'You can open it here': 'https://workshop.mastermindshq.business/letter/abc234xyz9' },
+  })
+  assert.match(out.html, /share\. <a href="https:\/\/workshop\.mastermindshq\.business\/letter\/abc234xyz9"[^>]*>You can open it here<\/a>, it takes about three minutes\./)
+  assert.equal((out.html.match(/<a /g) ?? []).length, 1)
+  assert.doesNotMatch(out.html, /<img|\{letter_code\}/)
+  assert.ok(out.text.startsWith('Hi Ann,'))
 })
