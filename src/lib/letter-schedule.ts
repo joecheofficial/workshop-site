@@ -56,6 +56,8 @@ export function letterAudience(
 ): LetterRecipient[] {
   const a = letter.audience ?? {}
   if (a.requiresEventFlag && !flags.event.has(a.requiresEventFlag)) return []
+  if ((a.requiresEventFlags ?? []).some((flag) => !flags.event.has(flag))) return []
+  if (a.skipIfEventFlag && flags.event.has(a.skipIfEventFlag)) return []
   return recipients.filter((r) => {
     if (r.acquisitionRef === 'internal-test') return false
     if (a.signedUpBeforeIso) {

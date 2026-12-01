@@ -8,6 +8,8 @@ import { buildGoogleCalendarUrl, buildIcalString, buildOutlookCalendarUrl } from
 import { buildUnsubscribeHeaders, buildUnsubscribeUrl } from './list-unsubscribe'
 import { isSuppressed } from './email-suppressions'
 import { withUtm } from './utm'
+import { fillLetterCode, linksNeedLetterCode } from './personal-letter'
+import { ensurePersonalLetterCode } from './personal-letter-store'
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY
 const REGISTRATION_BACKUP_ALERT_TO = 'illy@mastermindshq.business'
@@ -685,11 +687,25 @@ export function buildLetterConfirmation(
   return { html, text: textParts.join('\n\n') + '\n' }
 }
 
+/** Links holding {letter_code} get this reader's own letter link (Joe's personal letter,
+ *  src/lib/personal-letter.ts). Throws rather than send a letter with a broken link. */
+export async function personalLetterLinks(
+  links: Record<string, string> | undefined,
+  slug: string | undefined,
+  email: string,
+  ensureCode: (slug: string, email: string) => Promise<string> = ensurePersonalLetterCode,
+): Promise<Record<string, string> | undefined> {
+  if (!links || !linksNeedLetterCode(links)) return links
+  if (!slug) throw new Error('personal letter link needs the event slug')
+  const code = await ensureCode(slug, email)
+  return Object.fromEntries(Object.entries(links).map(([label, url]) => [label, fillLetterCode(url, code)]))
+}
+
 /** Sends one scheduled letter (src/lib/letter-schedule.ts). Same plain-letter
  *  format as the confirmation. Sales letters (unsubscribeFooter) also get the
  *  footer line and the one-click List-Unsubscribe header. */
 export async function sendScheduledLetter(input: {
-  event: Pick<EventDefinition, 'zoomLink'>
+  event: Pick<EventDefinition, 'zoomLink'> & { slug?: string }
   letter: EventLetter
   body: string
   attendeeName: string
@@ -701,7 +717,7 @@ export async function sendScheduledLetter(input: {
     { subject: input.letter.subject, preview: input.letter.preview, body: input.body },
     input.attendeeName,
     input.event.zoomLink,
-    { links: input.letter.links, unsubscribeUrl },
+    { links: await personalLetterLinks(input.letter.links, input.event.slug, input.attendeeEmail), unsubscribeUrl },
   )
   return sendResendEmail({
     attendeeEmail: input.attendeeEmail,
