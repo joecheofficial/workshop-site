@@ -58,10 +58,10 @@ export function letterFirstName(attendeeName: string | null | undefined): string
 export type WaTarget = 'joe' | 'business' | 'illy'
 
 /**
- * Which phone the WhatsApp button opens. Illy decides (open as of 1 Dec):
- * Joe's own phone, Joe's business number (run by Illy, inbound-first warm-up),
- * or Illy's phone. The email cannot go before she picks; DEFAULT_WA_TARGET is
- * only what the preview links show until then.
+ * Which phone the WhatsApp button opens. Illy 1 Dec 2026: "keep the whatsapp
+ * button to the new us number" = Joe's business number +1 315 (run by Illy;
+ * people message it first, the safe way to warm a new number). Joe's own phone
+ * is for his close friends only. Per-reader override: personal_letters.wa_target.
  */
 export const DEFAULT_WA_TARGET: WaTarget = 'business'
 
@@ -88,7 +88,13 @@ export const FIFTY_LINE = ''
 /** Only true once Joe has read the final letter; it adds the second sentence of the P.S. */
 export const JOE_READ_FINAL = false
 
-export const BOOK_URL = 'https://a.mastermindshq.business/voice-f2-book'
+/**
+ * The class has ONE door: the application (Illy's HARD rule, 1 Dec 2026: "apply
+ * for early access", the team reads it and calls the fit ones; never a booking
+ * calendar). Tagged utm_medium=joe-letter so letter applications are told apart
+ * from the slides QR.
+ */
+export const APPLY_URL = 'https://mastermindshq.business/voice-apply?utm_source=voice-class&utm_medium=joe-letter&utm_campaign=voice-class-1dec'
 
 export const FALLBACK_LINES = {
   came: 'Thank you for spending that time with me. It means a lot.',
@@ -460,7 +466,7 @@ ${MHQ_SYMBOL}
       </div>
       <a class="wa-btn" id="waBtn" href="https://wa.me/${wa.number}" target="_blank" rel="noopener">${WA_ICON}${escapeHtml(wa.button)}</a>
       <div class="backups">
-        <span>Rather talk live? <a href="${BOOK_URL}" id="bookLink" target="_blank" rel="noopener">Book a call with me</a></span>
+        <span>Ready to join my next group? <a href="${escapeHtml(APPLY_URL)}" id="applyLink" target="_blank" rel="noopener">Apply for early access</a></span>
         <span>Or just reply to my email.</span>
       </div>
       <div class="signoff" id="signoff">
@@ -556,7 +562,7 @@ ${MHQ_SYMBOL}
     saveWords();
     track('wa_click', [pick, own].filter(Boolean).join(' | ') || null);
   });
-  document.getElementById('bookLink').addEventListener('click', function(){ track('book_click'); });
+  document.getElementById('applyLink').addEventListener('click', function(){ track('apply_click'); });
 
   var signoff = document.getElementById('signoff');
   if('IntersectionObserver' in window){
