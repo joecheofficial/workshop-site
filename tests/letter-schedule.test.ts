@@ -30,7 +30,7 @@ test('voice class carries the approved letters (email 5 back 18 Nov, late setup 
   assert.equal(event.calendarEvent?.disableDefaultReminders, true)
   assert.deepEqual(
     event.letterSchedule!.map((l) => l.key),
-    ['e2-setup', 'e2-setup-late', 'e3-tomorrow', 'e4-one-hour', 'e5-we-started', 'a1-came', 'a1-missed', 'a2-story', 'a2-letter'],
+    ['e2-setup', 'e2-setup-late', 'e3-tomorrow', 'e4-one-hour', 'e5-we-started', 'a1-came', 'a1-missed', 'a2-story', 'a2-letter', 'a3-early-access'],
   )
   for (const l of event.letterSchedule!) {
     assert.ok(!/[—]/.test(l.body + l.subject + l.preview), `${l.key} has an em dash`)
@@ -217,4 +217,29 @@ test("Joe's personal letter email is a plain letter with the reader's own link i
   assert.equal((out.html.match(/<a /g) ?? []).length, 1)
   assert.doesNotMatch(out.html, /<img|\{letter_code\}/)
   assert.ok(out.text.startsWith('Hi Ann,'))
+})
+
+test('a3 early-access letter: Sun 13 Dec, after class data, skips stop and applied, links the application', () => {
+  const a3 = letter('a3-early-access')
+  assert.equal(a3.sendAtIso, '2026-12-13T21:00:00+08:00')
+  assert.equal(a3.unsubscribeFooter, true)
+  assert.match(a3.links!['Apply for early access'], /^https:\/\/mastermindshq\.business\/voice-apply\?/)
+  assert.ok(a3.body.includes('\n\nApply for early access\n\n'))
+  assert.ok(!/\$|free call|deposit/i.test(a3.body), 'no price, deposit or free call')
+  const r = [
+    person('a@x.com', '2026-11-20T00:00:00Z', { attended: true }),
+    person('applied@x.com', '2026-11-20T00:00:00Z', { attended: true }),
+    person('stopped@x.com', '2026-11-20T00:00:00Z', { attended: false }),
+  ]
+  const f = noFlags()
+  assert.equal(letterAudience(a3, r, f).length, 0)
+  f.event.add('after_class_ready')
+  f.person.set('applied@x.com', new Set(['applied']))
+  f.person.set('stopped@x.com', new Set(['stop']))
+  assert.deepEqual(letterAudience(a3, r, f).map((x) => x.attendeeEmail), ['a@x.com'])
+  // applied is NOT a stop: applicants still get Joe's Thursday letter
+  f.event.add('joe_letter_approved')
+  assert.ok(letterAudience(letter('a2-letter'), r, f).map((x) => x.attendeeEmail).includes('applied@x.com'))
+  const out = buildLetterConfirmation(a3, 'Ann Lee', event.zoomLink, { links: a3.links })
+  assert.match(out.html, /<a href="https:\/\/mastermindshq\.business\/voice-apply\?[^"]*"[^>]*>Apply for early access<\/a>/)
 })
