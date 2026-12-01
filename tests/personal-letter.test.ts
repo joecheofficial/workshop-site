@@ -133,6 +133,15 @@ test('the team preview says nothing is saved and turns tracking off', () => {
   assert.match(html, /"preview":true/)
 })
 
+test('the only door is the application: no booking calendar, WhatsApp to the +1 315 number', () => {
+  const html = renderLetterHtml(buildLetterView(row(), { attendee_name: 'Ann', attended: true }, { preview: false }))
+  assert.equal(DEFAULT_WA_TARGET, 'business')
+  assert.match(html, /wa\.me\/13158792217/)
+  assert.match(html, /href="https:\/\/mastermindshq\.business\/voice-apply\?utm_source=voice-class&amp;utm_medium=joe-letter&amp;utm_campaign=voice-class-1dec"[^>]*>Apply for early access<\/a>/)
+  assert.doesNotMatch(html, /voice-f2-book|Book a call|Book 15|calendar/i)
+  assert.match(html, /track\('apply_click'\)/)
+})
+
 test('a bad link gets a friendly page, not an error dump', () => {
   const html = renderNotFoundHtml()
   assert.match(html, /This letter link doesn't look right/)

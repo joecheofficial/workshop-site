@@ -5,7 +5,7 @@ import { LETTER_EVENT_KINDS, getPersonalLetter, recordLetterEvent, type LetterEv
 export const runtime = 'nodejs'
 
 // What a reader did in Joe's letter: opened, read to the end, picked an answer,
-// wrote their own words, tapped WhatsApp or booking. The Lina job
+// wrote their own words, tapped WhatsApp or Apply for early access. The Lina job
 // agents/lina/src/letter-read-alert.js turns warm ones into a Telegram alert.
 
 export async function POST(request: NextRequest) {

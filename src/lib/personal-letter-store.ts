@@ -68,7 +68,7 @@ export async function ensurePersonalLetterCode(slug: string, email: string): Pro
   throw new Error('letter code insert error: could not make a unique code')
 }
 
-export const LETTER_EVENT_KINDS = ['open', 'read_end', 'pick', 'words', 'wa_click', 'book_click'] as const
+export const LETTER_EVENT_KINDS = ['open', 'read_end', 'pick', 'words', 'wa_click', 'book_click', 'apply_click'] as const
 export type LetterEventKind = (typeof LETTER_EVENT_KINDS)[number]
 const ONCE_KINDS: LetterEventKind[] = ['open', 'read_end']
 
