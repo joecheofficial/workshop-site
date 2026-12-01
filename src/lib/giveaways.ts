@@ -358,6 +358,14 @@ export const giveaways: Giveaway[] = [
     badgeVariant: 'pink',
   },
   {
+    slug: 'slop',
+    title: 'How to Make AI Sound Like You',
+    description: 'Two free prompts: one learns how you write from your own words, the other strips the AI slop out of any draft. Works in ChatGPT, Claude and Gemini.',
+    icon: '✦',
+    badge: 'Guide',
+    badgeVariant: 'pink',
+  },
+  {
     slug: 'speak-human',
     title: 'Speak Human',
     description: 'A Claude Code skill from Joe Che’s public GitHub that strips AI writing patterns, protects real passages, and rewrites copy in a human voice. One command to install.',
