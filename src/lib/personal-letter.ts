@@ -120,6 +120,19 @@ export type LetterView = {
   line: string
   waTarget: WaTarget
   preview: boolean
+  /** The public version at /letter (Illy 1 Dec 2026: "make the public version too"): no name, no personal line. */
+  isPublic?: boolean
+}
+
+/** The public letter's tracking code: a personal_letters row with no sign-up behind it. */
+export const PUBLIC_LETTER_CODE = 'public'
+export const PUBLIC_LETTER_URL = 'https://workshop.mastermindshq.business/letter'
+export const PUBLIC_APPLY_URL = 'https://mastermindshq.business/voice-apply?utm_source=voice-class&utm_medium=joe-letter-public&utm_campaign=voice-class-1dec'
+const PUBLIC_OPENER = "Here's the story behind why I teach AI at all, with some photos I don't usually share."
+
+/** One letter for everyone: share it anywhere (Instagram, WhatsApp status, class pages). */
+export function buildPublicLetterView(): LetterView {
+  return { code: PUBLIC_LETTER_CODE, first: '', came: false, line: '', waTarget: DEFAULT_WA_TARGET, preview: false, isPublic: true }
 }
 
 /**
@@ -305,9 +318,13 @@ button{font:inherit;color:inherit}
 
 /** Joe's words. Story lines come from his April + September 2026 life updates and his locked numbers. */
 export function renderLetterHtml(view: LetterView): string {
+  const pub = view.isPublic === true
   const first = escapeHtml(view.first)
+  const envelopeName = pub ? 'you' : first
+  const greeting = pub ? 'Hi there' : first
+  const applyUrl = pub ? PUBLIC_APPLY_URL : APPLY_URL
   const wa = WA_TARGETS[view.waTarget]
-  const opener = view.came
+  const opener = pub ? PUBLIC_OPENER : view.came
     ? "You stayed with me on the call, thank you. I only had a few minutes for my story, so here's the rest, with some photos I don't usually share."
     : "We missed you on the call. Life happens, and the recording is on its way. I still wanted you to have this: the story behind why I teach this at all, with some photos I don't usually share."
   const ps = JOE_READ_FINAL
@@ -323,6 +340,13 @@ export function renderLetterHtml(view: LetterView): string {
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f3ebdd">
 <title>A letter from Joe</title>
+${pub ? `<meta name="description" content="The story behind why Joe Che teaches AI, with some photos he doesn't usually share.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="A letter from Joe">
+<meta property="og:description" content="The story behind why I teach AI, with some photos I don't usually share.">
+<meta property="og:url" content="${PUBLIC_LETTER_URL}">
+<meta property="og:image" content="https://workshop.mastermindshq.business/letter/img/hearts.jpg">
+<meta name="twitter:card" content="summary_large_image">` : ''}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@500;600;700&family=Nanum+Pen+Script&display=swap">
@@ -339,13 +363,13 @@ ${MHQ_SYMBOL}
         <div class="env-face env-front">
           <div class="env-paper"></div>
           <span class="airmail-tag"><svg class="mhq"><use href="#mhq-mark"/></svg>BY AIR MAIL</span>
-          <div class="address"><span class="to">For</span><span class="name">${first}</span><span class="from">from Joe</span></div>
-          <svg class="postmark" viewBox="0 0 120 120"><defs><path id="pm" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1.5"/><text font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="10" letter-spacing="2.4" fill="currentColor"><textPath href="#pm">AFTER CLASS · AFTER CLASS · </textPath></text><text x="60" y="56" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="currentColor">1 DEC</text><text x="60" y="72" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="currentColor">2026</text></svg>
+          <div class="address"><span class="to">For</span><span class="name">${envelopeName}</span><span class="from">from Joe</span></div>
+          <svg class="postmark" viewBox="0 0 120 120"><defs><path id="pm" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs><circle cx="60" cy="60" r="52" fill="none" stroke="currentColor" stroke-width="2.5"/><circle cx="60" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="1.5"/><text font-family="Plus Jakarta Sans, sans-serif" font-weight="700" font-size="10" letter-spacing="2.4" fill="currentColor"><textPath href="#pm">${pub ? 'FROM JOE · FROM JOE · ' : 'AFTER CLASS · AFTER CLASS · '}</textPath></text><text x="60" y="56" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="currentColor">1 DEC</text><text x="60" y="72" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="700" fill="currentColor">2026</text></svg>
           <span class="stamp"><img src="/letter/img/stamp.jpg" alt=""></span>
         </div>
         <div class="env-face env-back">
           <div class="env-interior"></div>
-          <div class="env-sheet"><span>${first},</span></div>
+          <div class="env-sheet"><span>${greeting},</span></div>
           <div class="env-pocket"><i></i></div>
           <div class="env-flap"><i></i></div>
           <span class="env-seal"><svg class="mhq"><use href="#mhq-mark"/></svg></span>
@@ -362,10 +386,10 @@ ${MHQ_SYMBOL}
     <header class="letterhead"><svg class="mhq" aria-hidden="true"><use href="#mhq-mark"/></svg><span class="lh-name">Masterminds HQ</span><span class="lh-from">From the desk of Joe Che</span></header>
 
     <section class="screen">
-      <span class="note">1 Dec</span>
-      <p class="salute">${first},</p>
+      <span class="note">${pub ? 'Hello' : '1 Dec'}</span>
+      <p class="salute">${greeting},</p>
       <p>${escapeHtml(opener)}</p>
-      <p class="personal"><mark>${escapeHtml(view.line)}</mark></p>
+      ${pub ? '' : `<p class="personal"><mark>${escapeHtml(view.line)}</mark></p>`}
       <p class="small-hint">Tap the photos. There are notes on the back 💌</p>
     </section>
 
@@ -466,7 +490,7 @@ ${MHQ_SYMBOL}
       </div>
       <a class="wa-btn" id="waBtn" href="https://wa.me/${wa.number}" target="_blank" rel="noopener">${WA_ICON}${escapeHtml(wa.button)}</a>
       <div class="backups">
-        <span>Ready to join my next group? <a href="${escapeHtml(APPLY_URL)}" id="applyLink" target="_blank" rel="noopener">Apply for early access</a></span>
+        <span>Ready to join my next group? <a href="${escapeHtml(applyUrl)}" id="applyLink" target="_blank" rel="noopener">Apply for early access</a></span>
         <span>Or just reply to my email.</span>
       </div>
       <div class="signoff" id="signoff">
@@ -550,7 +574,7 @@ ${MHQ_SYMBOL}
     var lines = ['Hi Joe, I read your letter 💌'];
     if(say) lines.push("If AI took one thing off my plate, I'd use the time for " + say + '.');
     if(own) lines.push(own);
-    lines.push('(' + L.first + ')');
+    if(L.first) lines.push('(' + L.first + ')');
     return lines.join('\\n');
   }
   function refreshTalk(){

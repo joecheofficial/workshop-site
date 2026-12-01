@@ -13,6 +13,8 @@ import {
   newLetterCode,
   renderLetterHtml,
   renderNotFoundHtml,
+  buildPublicLetterView,
+  PUBLIC_LETTER_CODE,
   type PersonalLetterRow,
 } from '../src/lib/personal-letter'
 import { personalLetterLinks } from '../src/lib/event-confirmation-email'
@@ -146,4 +148,31 @@ test('a bad link gets a friendly page, not an error dump', () => {
   const html = renderNotFoundHtml()
   assert.match(html, /This letter link doesn't look right/)
   assert.match(html, /noindex/)
+})
+
+test('the public letter: no name, no personal line, share preview, own tracking code', () => {
+  const view = buildPublicLetterView()
+  assert.equal(view.code, PUBLIC_LETTER_CODE)
+  assert.match(view.code, LETTER_CODE_RE)
+  const html = renderLetterHtml(view)
+  assert.match(html, /<span class="name">you<\/span>/)
+  assert.match(html, /class="salute">Hi there,<\/p>/)
+  assert.match(html, /Here&#39;s the story behind why I teach AI at all/)
+  assert.doesNotMatch(html, /<mark>/)
+  assert.doesNotMatch(html, /stayed with me on the call|We missed you/)
+  assert.doesNotMatch(html, /AFTER CLASS/)
+  assert.match(html, /og:title" content="A letter from Joe"/)
+  assert.match(html, /og:image" content="https:\/\/workshop\.mastermindshq\.business\/letter\/img\/hearts\.jpg"/)
+  assert.match(html, /utm_medium=joe-letter-public/)
+  assert.match(html, /wa\.me\/13158792217/)
+  assert.match(html, /"code":"public"/)
+  assert.match(html, /if\(L\.first\) lines\.push/)
+  assert.doesNotMatch(html, /—/)
+})
+
+test('personal letters keep their own opener and carry no share tags', () => {
+  const html = renderLetterHtml(buildLetterView(row(), { attendee_name: 'Ann', attended: true }, { preview: false }))
+  assert.match(html, /AFTER CLASS/)
+  assert.doesNotMatch(html, /og:title/)
+  assert.match(html, /utm_medium=joe-letter&amp;/)
 })
