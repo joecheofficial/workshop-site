@@ -3,7 +3,7 @@ import { newLetterCode, type PersonalLetterRow } from '@/lib/personal-letter'
 
 /** Database side of Joe's personal letter (tables from migration 022). */
 
-const ROW_COLUMNS = 'code, event_slug, attendee_email, line_came, line_missed, line_source, line_status, wa_target'
+const ROW_COLUMNS = 'code, event_slug, attendee_email, line_came, line_missed, line_source, line_status, wa_target, display_name'
 
 export async function getPersonalLetter(code: string): Promise<PersonalLetterRow | null> {
   const { data, error } = await supabase.from('personal_letters').select(ROW_COLUMNS).eq('code', code).maybeSingle()
