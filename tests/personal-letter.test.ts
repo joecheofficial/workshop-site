@@ -64,6 +64,16 @@ test('first names read naturally', () => {
   assert.equal(letterFirstName('McKenzie Lee'), 'McKenzie')
   assert.equal(letterFirstName(''), 'Friend')
   assert.equal(letterFirstName(null), 'Friend')
+  assert.equal(letterFirstName('Dr Bobbi Aqua'), 'Bobbi')
+  assert.equal(letterFirstName('Dr. Bobbi'), 'Bobbi')
+  assert.equal(letterFirstName('AK Ahmed'), 'AK')
+  assert.equal(letterFirstName('ark.angus-0k@icloud.com'), 'Friend')
+  assert.equal(letterFirstName('Dr'), 'Dr')
+})
+
+test('a name set on the check sheet wins over the sign-up name', () => {
+  assert.equal(buildLetterView(row({ display_name: 'Angus' }), { attendee_name: 'ark.angus@x.com', attended: true }, { preview: false }).first, 'Angus')
+  assert.equal(buildLetterView(row({ display_name: '  ' }), { attendee_name: 'Ann Lee', attended: true }, { preview: false }).first, 'Ann')
 })
 
 test('approved lines show to readers, drafts only in the team preview', () => {

@@ -38,11 +38,18 @@ export function linksNeedLetterCode(links: Record<string, string> | undefined): 
   return Object.values(links ?? {}).some((url) => url.includes(LETTER_CODE_PLACEHOLDER))
 }
 
-/** First name as the reader typed it; all-lowercase or all-caps names get a capital first letter. */
+const TITLES = new Set(['dr', 'mr', 'mrs', 'ms', 'miss', 'prof', 'sir'])
+
+/**
+ * First name as the reader typed it. Skips a title (Dr Bobbi -> Bobbi); an
+ * all-lowercase or long all-caps name gets a capital first letter (keeps short
+ * initials like AK); an email address typed as a name becomes 'Friend'.
+ */
 export function letterFirstName(attendeeName: string | null | undefined): string {
-  const first = (attendeeName || '').trim().split(/\s+/)[0] || ''
-  if (!first) return 'Friend'
-  if (first === first.toLowerCase() || first === first.toUpperCase()) {
+  const words = (attendeeName || '').trim().split(/\s+/).filter(Boolean)
+  if (words.length === 0 || words.some((w) => w.includes('@'))) return 'Friend'
+  const first = words.length > 1 && TITLES.has(words[0].toLowerCase().replace(/\.$/, '')) ? words[1] : words[0]
+  if (first === first.toLowerCase() || (first === first.toUpperCase() && first.length > 3)) {
     return first.charAt(0).toUpperCase() + first.slice(1).toLowerCase()
   }
   return first
@@ -97,6 +104,7 @@ export type PersonalLetterRow = {
   line_source: string | null
   line_status: 'draft' | 'approved'
   wa_target: WaTarget | null
+  display_name?: string | null
 }
 
 export type LetterView = {
@@ -123,7 +131,7 @@ export function buildLetterView(
   const showDraft = Boolean(drafted) && (row.line_status === 'approved' || options.preview)
   return {
     code: row.code,
-    first: letterFirstName(registration?.attendee_name),
+    first: row.display_name?.trim() || letterFirstName(registration?.attendee_name),
     came,
     line: showDraft ? String(drafted) : came ? FALLBACK_LINES.came : FALLBACK_LINES.missed,
     waTarget: row.wa_target ?? DEFAULT_WA_TARGET,
