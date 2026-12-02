@@ -185,7 +185,13 @@ export type EventLetter = {
 }
 
 export type EventDefinition = {
+  // Data key: registrations, letters and flags are stored under this.
   slug: string
+  // Optional page address when it should differ from slug (Illy 2 Dec 2026: the
+  // 12 Jan class lives at the simple /events/make-ai-sound-exactly-like-you, while
+  // its data stays under its own dated slug so it never mixes with the 1 Dec class).
+  // The page route serves this event at publicPath and forwards /events/<slug> there.
+  publicPath?: string
   status: 'live' | 'draft'
   title: string
   shortTitle?: string
@@ -2002,6 +2008,9 @@ export const events: EventDefinition[] = [
     // Zoom 83332141656 (passcode VOICE112, admission PASS 2 Dec), Joe's calendar block
     // i788qgbrrjf6cq4jt6aq4vep6k renamed. Flags: agents/events-manager/voice-class-letters run.mjs --class jan12.
     slug: 'make-ai-sound-exactly-like-you-january-12',
+    // Page address = the simple one people already have (Illy 2 Dec: "can't it just be simple
+    // like the first one?"). The 1 Dec event keeps its data slug but no longer owns the page.
+    publicPath: 'make-ai-sound-exactly-like-you',
     status: 'live',
     title: 'Make AI Sound Exactly Like You',
     shortTitle: 'Make AI Sound Exactly Like You',
@@ -2695,6 +2704,17 @@ for (const event of events) {
         }
       : section,
   )
+}
+
+/** Address of an event's page: /events/<this>. */
+export function eventPagePath(event: Pick<EventDefinition, 'slug' | 'publicPath'>) {
+  return event.publicPath ?? event.slug
+}
+
+/** The event whose page is served at /events/<path>. An event that claims the path
+ *  with publicPath wins over the event whose data slug happens to equal it. */
+export function getEventForPagePath(path: string) {
+  return events.find((event) => event.publicPath === path) ?? getEventBySlug(path)
 }
 
 export function getEventBySlug(slug: string) {

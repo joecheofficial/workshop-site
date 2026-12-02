@@ -108,6 +108,7 @@ export function buildEventCalendarDescription(event: {
   title: string
   summary: string
   slug: string
+  publicPath?: string
   zoomLink?: string
   durationLabel?: string
 }) {
@@ -115,6 +116,6 @@ export function buildEventCalendarDescription(event: {
   if (event.zoomLink) lines.push(`Join on Zoom: ${event.zoomLink}`, '')
   lines.push(event.title, '', event.summary)
   if (event.durationLabel) lines.push('', event.durationLabel)
-  lines.push('', `Event page: https://workshop.mastermindshq.business/events/${event.slug}`)
+  lines.push('', `Event page: https://workshop.mastermindshq.business/events/${event.publicPath ?? event.slug}`)
   return lines.join('\n')
 }
