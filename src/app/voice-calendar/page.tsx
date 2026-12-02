@@ -13,7 +13,9 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 }
 
-const SLUG = 'make-ai-sound-exactly-like-you'
+// Default = the 1 Dec class, whose sent letters link here with no query. Later classes link with
+// ?e=<slug> (12 Jan: make-ai-sound-exactly-like-you-january-12). Only Voice Studio events are accepted.
+const DEFAULT_SLUG = 'make-ai-sound-exactly-like-you'
 const ORGANIZER_CALENDAR = 'newyork1@gmail.com'
 
 function googleInviteUrl(eventId: string): string {
@@ -21,7 +23,15 @@ function googleInviteUrl(eventId: string): string {
   return `https://calendar.google.com/calendar/event?eid=${eid}`
 }
 
-export default function VoiceCalendarPage() {
+export default async function VoiceCalendarPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ e?: string | string[] }>
+}) {
+  const requested = (await searchParams).e
+  const requestedSlug = typeof requested === 'string' ? requested : ''
+  const picked = requestedSlug ? getEventBySlug(requestedSlug) : undefined
+  const SLUG = picked?.voiceStudioLayout ? picked.slug : DEFAULT_SLUG
   const event = getEventBySlug(SLUG)
   const cal = event?.calendarEvent
   const zoom = event?.zoomLink ?? ''
@@ -41,6 +51,11 @@ export default function VoiceCalendarPage() {
       ? buildGoogleCalendarUrl(base)
       : '#'
   const googleCopyHref = base ? buildGoogleCalendarUrl(base) : '#'
+
+  // "Tuesday 12 Jan", in Singapore time like the rest of the class copy.
+  const dayLabel = cal
+    ? new Date(cal.startIso).toLocaleDateString('en-GB', { timeZone: 'Asia/Singapore', weekday: 'long', day: 'numeric', month: 'short' }).replace(',', '')
+    : ''
 
   const options = [
     { name: 'Google Calendar', note: 'Opens your invite. Tap Yes.', href: googleHref, cta: 'Open in Google Calendar' },
@@ -69,7 +84,7 @@ export default function VoiceCalendarPage() {
           color: '#8B79D4',
         }}
       >
-        Tuesday 1 Dec
+        {dayLabel}
       </p>
       <h1 style={{ margin: '0 0 14px', fontSize: 'clamp(30px, 7vw, 40px)', lineHeight: 1.15, fontWeight: 800 }}>
         Add Tuesday to your calendar
