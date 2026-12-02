@@ -1995,6 +1995,186 @@ export const events: EventDefinition[] = [
     },
   },
   {
+    // 12 Jan 2027 repeat of the 1 Dec voice class (Illy 2 Dec 2026: "Build the page for the 12th
+    // January workshop. Same style. Same email campaign format. Before and after the session.").
+    // Copy of make-ai-sound-exactly-like-you (below) with only the date, time, links and Zoom
+    // changed, plus "night"/"tonight" -> "day"/"today" because 15:30 Bali is morning in Europe.
+    // Zoom 83332141656 (passcode VOICE112, admission PASS 2 Dec), Joe's calendar block
+    // i788qgbrrjf6cq4jt6aq4vep6k renamed. Flags: agents/events-manager/voice-class-letters run.mjs --class jan12.
+    slug: 'make-ai-sound-exactly-like-you-january-12',
+    status: 'live',
+    title: 'Make AI Sound Exactly Like You',
+    shortTitle: 'Make AI Sound Exactly Like You',
+    eyebrow: 'Free live class with Joe Che',
+    summary:
+      "Most AI writing sounds like AI, and your clients can tell. You can't be in every reply, every post and every follow-up. Your voice can.",
+    description:
+      'A free live class with Joe Che. Build an AI that writes the way you actually talk, on your own laptop in Codex or Claude Code, and leave with your voice profile, your voice print and a social media post ready to send.',
+    dateLabel: 'Tuesday, January 12, 2027',
+    // Global audience: the confirmation email prints this line, so it names four
+    // cities (house rule). The page itself shows each visitor their own time.
+    // Start times only (Illy 12 Nov: do not show how long the class runs).
+    timeLabel: 'Starts 3:30 PM Singapore, 8:30 AM Berlin, 2:30 AM New York, 11:30 PM Monday Los Angeles',
+    locationLabel: 'Free online class',
+    durationLabel: 'Live on Zoom',
+    heroImage: '/images/events/make-ai-sound-exactly-like-you-january-12-hero.jpg',
+    heroAlt: 'Joe Che beside the class title Make AI Sound Exactly Like You, a free live class on Tuesday, January 12',
+    heroNoOverlay: true,
+    zoomLink: 'https://us02web.zoom.us/j/83332141656?pwd=xt2J9GTB4p7onyiVyr3RtYX97AWY8G.1',
+    ctaLabel: 'Save My Free Seat',
+    intakeFields: {
+      whatsappNumber: true,
+      businessContext: true,
+      aiLevelStep: true,
+      businessContextLabel: 'What will you write in your voice first?',
+      businessContextPlaceholder: 'Example: my weekly newsletter, replies to new enquiries, a LinkedIn post',
+      businessContextMinLength: 3,
+    },
+    successDetail:
+      'You are in. Your Zoom link and calendar invite are on their way from joe@mastermindshq.business. Before the class, put three to five things you have written into one document: an email to a client, a post, a newsletter. If nothing shows up in a couple of minutes, check spam and add that address to your contacts so the reminders reach you.',
+    audience: [
+      'People who use AI but have not built anything with it yet',
+      'Coaches, consultants and founders who write their own emails and posts',
+      'People who have never built anything with AI',
+    ],
+    outcomes: [
+      'Your own voice profile, on your computer',
+      'Your voice print, to tune and share',
+      'A social media post in your voice, ready to send',
+    ],
+    hosts: [
+      {
+        name: 'Joe Che',
+        firstName: 'Joe',
+        role: 'Founder • AI Entrepreneur • Teacher',
+        photoSrc: '/images/events/joe-che-bio-bw.jpg',
+          bio: [
+          'Joe Che is the author of How to Build Your Own AI Agent Operating System, which hit number one in three categories across business and AI. He is the founder of 26 companies across tech, education, real estate, and community building. One of those companies became the largest software and business training company in New York City, where he trained more than 90,000 people, including Fortune 5 executives, the CIA, Microsoft, and Tyra Banks.',
+          'He has spent nearly 30 years helping people turn big ideas into something real: cleaner systems, clearer offers, better decisions, and businesses that are easier to run.',
+        ],
+      },
+    ],
+    pricing: {
+      currencySymbol: '$',
+      fullPrice: 0,
+      checkoutHref: '',
+      checkoutNote: 'Free registration. The Zoom link will be emailed right after you sign up.',
+    },
+    calendarEvent: {
+      startIso: '2027-01-12T15:30:00+08:00',
+      endIso: '2027-01-12T17:30:00+08:00',
+      // Joe's own 15:30-17:30 block on newyork1 primary ("BLOCK: Free AI Class"), renamed for the class 2 Dec.
+      // Pinned in code so registrants never fall through to the shared fallback.
+      googleCalendarEventId: 'i788qgbrrjf6cq4jt6aq4vep6k',
+      silentGoogleInvite: true,
+      // Illy's own approved letters only, never the default purple 24h/2h ones.
+      disableDefaultReminders: true,
+    },
+    // Illy's approved letters (pre-class v4 12-13 Nov, after-class v1 13 Nov,
+    // re-confirmed 17 Nov: 'i approved those'). Exact text, do not edit without her yes.
+    // Email 5 'We started, jump in': dropped 17 Nov (no live Zoom attendance), BACK 18 Nov on Illy's yes:
+    // same approved text, now to EVERYONE at 20:05 Bali (no in-Zoom check needed).
+    // After-class 'Your questions about Cohort 6' DROPPED by Illy 17 Nov (not Hormozi, felt weird).
+    // Flags come from agents/events-manager/voice-class-letters (Studio).
+    // e3 P.S. (bring a friend, WhatsApp share via a.mastermindshq.business/voice-share): approved by Illy 25 Nov 2026 ('yes to all' on send pack T7 + T8).
+    // Same set and order as the 1 Dec class (make-ai-sound-exactly-like-you), word for word, with the 12 Jan times.
+    // Before: e2 Fri 8 Jan 17:00 + e2-late (sign-ups after Fri, to 2h before class), e3 Mon 11 Jan 16:00, e4 Tue 14:30, e5 Tue 15:35.
+    // After: a1 came/missed Tue 18:30 ('tonight' -> 'today'), a2-story Thu 14 Jan 21:00 (no personal-letter a2 for this class).
+    // a3-early-access: dated copy (closes Tue 26 Jan, Sun 24 Jan 21:00) is HELD behind event flag a3_jan_approved until Illy
+    // approves the new date and the two changed lines; it never sends without that flag.
+    letterSchedule: [
+      {"key": "e2-setup", "sendAtIso": "2027-01-08T17:00:00+08:00", "windowMinutes": 360, "subject": "Your 5-minute setup for Tuesday", "preview": "Two small things, then you're ready", "body": "Hi {first},\n\nHere's your 5-minute setup. Do it now and Tuesday is all building, no installing.\n\n1. Install one app and open it once, signed in: the ChatGPT desktop app (the free plan works) or the Claude desktop app (needs Claude Pro). Mac or Windows. Get the app here\n\n2. Put 3 to 5 things you've written into one document: an email to a client, a post, a newsletter. Take out anything private.\n\nReply DONE when the app opens. If it doesn't, reply with what you see and we'll get it working before Tuesday.\n\nJoe\n\nP.S. Add Tuesday to your calendar here. On Windows, open the app today. It can fail to start when your Windows username has non-English letters, and that's much easier to fix now than during class.", "links": {"Get the app here": "https://workshop.mastermindshq.business/voice-setup", "Add Tuesday to your calendar here": "https://workshop.mastermindshq.business/voice-calendar?e=make-ai-sound-exactly-like-you-january-12"}, "audience": {"signedUpBeforeIso": "2027-01-08T17:00:00+08:00"}},
+      // e2-setup-late: the same Friday letter for people who sign up after it went out; window runs to 13:30 Tue (2 h before class).
+      {"key": "e2-setup-late", "sendAtIso": "2027-01-11T10:00:00+08:00", "windowMinutes": 1650, "subject": "Your 5-minute setup for Tuesday", "preview": "Two small things, then you're ready", "body": "Hi {first},\n\nHere's your 5-minute setup. Do it now and Tuesday is all building, no installing.\n\n1. Install one app and open it once, signed in: the ChatGPT desktop app (the free plan works) or the Claude desktop app (needs Claude Pro). Mac or Windows. Get the app here\n\n2. Put 3 to 5 things you've written into one document: an email to a client, a post, a newsletter. Take out anything private.\n\nReply DONE when the app opens. If it doesn't, reply with what you see and we'll get it working before Tuesday.\n\nJoe\n\nP.S. Add Tuesday to your calendar here. On Windows, open the app today. It can fail to start when your Windows username has non-English letters, and that's much easier to fix now than during class.", "links": {"Get the app here": "https://workshop.mastermindshq.business/voice-setup", "Add Tuesday to your calendar here": "https://workshop.mastermindshq.business/voice-calendar?e=make-ai-sound-exactly-like-you-january-12"}, "audience": {"signedUpAfterIso": "2027-01-08T17:00:00+08:00"}},
+      {"key": "e3-tomorrow", "sendAtIso": "2027-01-11T16:00:00+08:00", "windowMinutes": 360, "subject": "Our class is tomorrow", "preview": "Your Zoom link is inside", "body": "Hi {first},\n\nQuick reminder, we're on tomorrow. It's in your calendar at your own time.\n\nJoin the class on Zoom\n\nHave your app open and your writing in one document, and you're ready.\n\nWhat's the first thing you want to write in your voice? Hit reply and tell me.\n\nJoe\n\nP.S. Know someone who'd love this? Send it to them on WhatsApp here. They can still sign up until we start.", "links": {"Send it to them on WhatsApp here": "https://a.mastermindshq.business/voice-share-jan"}, "variants": [{"whenPersonLacksFlag": "setup_done", "onlyIfSignedUpBeforeIso": "2027-01-08T17:00:00+08:00", "body": "Hi {first},\n\nQuick reminder, we're on tomorrow. It's in your calendar at your own time.\n\nJoin the class on Zoom\n\nHave your app open and your writing in one document, and you're ready.\n\nApp not opening yet? Reply to this email and we'll help you today.\n\nJoe\n\nP.S. Know someone who'd love this? Send it to them on WhatsApp here. They can still sign up until we start."}]},
+      {"key": "e4-one-hour", "sendAtIso": "2027-01-12T14:30:00+08:00", "windowMinutes": 45, "subject": "We start in 1 hour", "preview": "Here's your Zoom link", "body": "Hi {first},\n\nWe start in 1 hour.\n\nJoin the class on Zoom\n\nOpen your ChatGPT or Claude app and your writing document before you join. See you there.\n\nJoe"},
+      {"key": "e5-we-started", "sendAtIso": "2027-01-12T15:35:00+08:00", "windowMinutes": 15, "subject": "We started, jump in", "preview": "You haven't missed the building", "body": "Hi {first},\n\nWe just started and we're still getting everyone set up. Jump in now.\n\nJoin the class on Zoom\n\nJoe"},
+      {"key": "a1-came", "sendAtIso": "2027-01-12T18:30:00+08:00", "windowMinutes": 300, "subject": "Your recording from today", "preview": "So you can go back over any step", "body": "Hi {first},\n\nThank you for coming today. I loved building this with you.\n\nHere's the recording, so you can go back over any step:\n\nWatch the recording\n\nUse your voice profile on everything you write this week: emails, posts, replies. That's where it starts saving you time.\n\nOne question: what was the first thing you wrote in your voice? Hit reply and tell me.\n\nJoe", "links": {"Watch the recording": "https://a.mastermindshq.business/voice-recording-jan"}, "audience": {"attended": true, "requiresEventFlag": "after_class_ready"}},
+      {"key": "a1-missed", "sendAtIso": "2027-01-12T18:30:00+08:00", "windowMinutes": 300, "subject": "Here's the recording", "preview": "Watch it when it suits you", "body": "Hi {first},\n\nWe missed you today, and that's completely fine. Life happens.\n\nHere's the full recording, so you can build your voice profile at your own pace:\n\nWatch the recording\n\nHave your ChatGPT or Claude app open and 3 to 5 things you've written in one document. Then follow along step by step.\n\nWhat do you want to write in your voice first? Hit reply and tell me.\n\nJoe", "links": {"Watch the recording": "https://a.mastermindshq.business/voice-recording-jan"}, "audience": {"attended": false, "requiresEventFlag": "after_class_ready"}},
+      {"key": "a2-story", "sendAtIso": "2027-01-14T21:00:00+08:00", "windowMinutes": 360, "subject": "It thinks like me", "preview": "What happens after your voice profile", "body": "Hi {first},\n\nYour voice profile is step one. Here's what happens when you keep going.\n\nTiyana Jovic runs TI YA RA in Ubud. In my Mastermind she built AI agents that research and write for her. In her words, they're \"resonating with my voice, with my brand, with my way of thinking.\"\n\nLanding pages that used to take her three days or more now take her 30 minutes.\n\nThat's what we build together in Cohort 6, every Monday from 8 Feb. If you'd like to talk about your business, here's my calendar:\n\nBook a call with Joe\n\nOr hit reply: what's the one job you'd hand to your AI first?\n\nJoe", "links": {"Book a call with Joe": "https://a.mastermindshq.business/voice-f2-book"}, "audience": {"requiresEventFlag": "after_class_ready", "stopFlags": ["stop"]}, "unsubscribeFooter": true},
+      // HELD: needs event flag a3_jan_approved (Illy's yes on the 26 Jan close date + changed lines).
+      {"key": "a3-early-access", "sendAtIso": "2027-01-24T21:00:00+08:00", "windowMinutes": 360, "subject": "Something I made for you", "preview": "One prompt for your voice profile", "body": "Hi {first},\n\nI made you something small, to help you keep going with your voice profile.\n\nNext time a message lands that you don't feel like answering, open the chat where your voice profile lives and paste this:\n\n\"Here's a message I got. Write my reply in my voice, short and warm: [paste the message]\"\n\nI really appreciate having you in this community. You signed up because you don't wait for things to sort themselves out. That's the proactive part of you, and it's the part that gets results, as long as you keep using it.\n\nOne more thing. Early access to my next AI Mastermind group closes on Tuesday 26 January.\n\nTo join the live sessions from 8 February, you go through the foundations first. That's how I make sure you get the most out of the group. People with early access start now, use the next two weeks to get set up, and walk into the first session ready.\n\nI've stood at this kind of fork a few times in my life. Every time I took the step, my life got bigger.\n\nIf you're proactive and you want this handled, apply here:\n\nApply for early access\n\nIt's a one-minute application. Tell us a bit about your business, and if it looks like a fit, Illy reaches out to you personally and we get you on a call.\n\nAnd if now isn't the time, I'd still love to hear what you've written in your voice since the class. Just hit reply.\n\nJoe", "links": {"Apply for early access": "https://mastermindshq.business/voice-apply?utm_source=voice-class-jan12&utm_medium=email&utm_campaign=early-access-close"}, "audience": {"requiresEventFlag": "after_class_ready", "requiresEventFlags": ["a3_jan_approved"], "stopFlags": ["stop", "applied"]}, "unsubscribeFooter": true},
+    ],
+    emailConfig: {
+      // Approved v4 copy, Illy 13 Nov 2026 ("looks good" after test sends). Date swapped for 12 Jan.
+      letterConfirmation: {
+        subject: "You're in. Tuesday 12 Jan",
+        preview: 'Your seat for Make AI Sound Exactly Like You',
+        body: "Hi {first},\n\nYou're in for Tuesday 12 Jan. I'm really glad you're coming.\n\nI've sent you a Google Calendar invite with the Zoom link inside. Tap yes and it's in your calendar, at your own time.\n\nJoin the class on Zoom\n\nYou'll leave with an AI that writes the way you actually talk, your own voice print, and a social media post in your voice, ready to send.\n\nOne quick thing. Hit reply and tell me two things: what time you'll join, and what you want to write in your voice.\n\nJoe\n\nP.S. We build it together, step by step, from one setup prompt. If you get stuck, there's help right there in the room.",
+      },
+      contactName: 'Joe Che',
+      contactWhatsAppLink: 'https://wa.me/16462092333',
+      contactWhatsAppDisplay: '+1 (646) 209-2333',
+      signatureName: 'Joe Che\nMasterminds HQ',
+    },
+    voiceStudioLayout: {
+      headline: 'Make AI Sound Exactly Like You.',
+      lede: "Most AI writing sounds like AI, and your clients can tell. You can't be in every reply, every post and every follow-up. Your voice can.",
+      heroNote: "Free. Mac or Windows. Bring three to five things you've written.",
+      cutoutSrc: '/images/events/make-ai-sound-exactly-like-you-joe.webp',
+      compareTitle: ['Same message.', 'Two voices.'],
+      compareHint: 'Drag the line. That right side is what you build in the class, in your words.',
+      compareGeneric: [
+        'Dear Sarah,',
+        "I hope this message finds you well. Thank you for reaching out regarding the February cohort. I am delighted to share that it may be an excellent fit for your goals. Please don't hesitate to let me know if you have any further questions.",
+        'Best regards',
+      ],
+      compareVoice: [
+        'Hey Sarah!',
+        'So good to hear from you. The February cohort is the one. We start on the 8th. Bring the task that eats your week. Bring the messy inbox too. Want me to save you a seat?',
+        'Joe',
+      ],
+      leaveWithTitle: ['Leave with', '3 things.'],
+      leaveWith: [
+        { title: 'Your voice profile', body: 'Your AI learns how you write and keeps it. Not a prompt you copy and forget.' },
+        { title: 'Your voice print', body: 'A living picture of how you write. Tune it, save it, share it.' },
+        { title: 'A post, ready to go', body: 'A social media post for this week, in your voice, before the class ends.' },
+      ],
+      storyTitle: ['Not a prompt.', 'A voice.'],
+      story: [
+        "In this class you build an AI that writes the way you actually talk. Bring three to five things you've written, like an email to a client, a post or a newsletter. We set it up together on your own laptop in Codex or Claude Code, and it learns your voice from your own words.",
+        "This is not a prompt you copy and forget. It's a file your AI rereads every time it writes for you. Then we build with it. You'll see your voice as a living voice print you can tune and share, and you'll use it to create real content for this week. You leave with your voice profile on your computer, your voice print, and a social media post in your voice that's ready to send.",
+        "I designed this for people who use AI but haven't built anything with it yet. If that's you, or you've never touched AI at all, you're exactly who I made it for. You'll need a laptop, Mac or Windows, and ChatGPT or Claude. The free ChatGPT plan works.",
+        "I've been teaching since 1998, and most of the people in my Mastermind didn't come in as techies. That's the whole point. Bring the thing you've been putting off writing. I'd love to see what it sounds like in your voice.",
+      ],
+      urgency: [
+        { title: '100 seats', body: 'The live Zoom room holds 100 people. When it is full, the doors close.' },
+        { title: 'One day only', body: 'Tuesday, January 12. Live, with me.' },
+      ],
+      registerTitle: ['Your voice,', 'on the day.'],
+      registerIntro: 'Free. Your Zoom link and calendar invite arrive by email from joe@mastermindshq.business.',
+      bio: [
+        '#1 Amazon bestselling author of How to Build Your Own AI Agent Operating System.',
+        'Teaching since 1998. More than 90,000 people trained.',
+      ],
+      bioPhoto: '/images/events/voice-class/joe-with-book.jpg',
+      bioSeal: '/images/events/voice-class/amazon-best-seller-seal.png',
+      // Five real Mastermind members, word for word from mastermindshq.business testimonials.json,
+      // picked for this class (beginners, writing, time back). Text only (Illy 12 Nov). Left out on
+      // purpose: anyone with a personal or business tie to Joe, the never-contact list, and Craig
+      // Soles (Illy 12 Nov: he does not want his testimonial used).
+      // Kicker = people taught (90,000+, Joe's bio), not the testimonial count (Illy 12 Nov).
+      testimonialsKicker: '90,000+ people taught since 1998',
+      testimonialsTitle: ['Not techies.', 'Now they build.'],
+      // Voice-specific, word for word from members (Illy picked all five, 12 Nov). Source: quotes table in
+      // data/mastermind-participants.db (ids 1118, 1659, 2476, 204, 2031). Only Tiyana's is marked
+      // approved there; the other four were said in class / the members' WhatsApp group (consent not asked).
+      testimonials: [
+        { name: 'Sheree Murray', photo: '/images/events/voice-class/face-sheree-murray.webp', quote: "Claude even wrote all the emails, and it's even in my own voice. … Normally I get AI slop, but this was really good." },
+        { name: 'Nichole Knight', photo: '/images/events/voice-class/face-nichole-knight.webp', quote: 'She literally writes like me now.' },
+        { name: 'Veronica Kaulinis', photo: '/images/events/voice-class/face-veronica-kaulinis.webp', quote: '…got Claude Code to get very clear on my voice profile and wow it is such a game changer.' },
+        { name: 'Beata Fuller', photo: '/images/events/voice-class/face-beata-fuller.webp', quote: "Now that it's loaded with my voice, I actually trusted it to edit the books well." },
+        { name: 'Tiyana Jovic', photo: '/images/events/voice-class/face-tiyana-jovic.webp', quote: 'Things that are actually resonating with my voice, with my brand, with my way of thinking.' },
+      ],
+    },
+    sections: [],
+    metadata: {
+      title: 'Make AI Sound Exactly Like You: free live class with Joe Che',
+      description:
+        "Most AI writing sounds like AI, and your clients can tell. Build an AI that writes the way you actually talk, live with Joe Che on Tuesday, January 12. Free, Mac or Windows.",
+    },
+  },
+  {
     // Free C6 lead class, built 2026-11-12 from FREE_WORKSHOP_TEMPLATE (copied
     // from bring-the-task-you-hate) with the opt-in Voice Studio layout Illy
     // approved. Event description is the approved copy in

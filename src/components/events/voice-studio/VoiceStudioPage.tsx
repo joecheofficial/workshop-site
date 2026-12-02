@@ -406,8 +406,12 @@ export default function VoiceStudioPage({
   const endIso = event.calendarEvent?.endIso ?? ''
   const local = useLocalTime(startIso, endIso)
   // Before hydration (and without JS) show the Singapore time, never blank.
-  const dateText = local?.date ?? 'Tuesday, December 1'
-  const timeText = local?.time ?? '8:00 PM'
+  // Computed from the event's start so every class date (1 Dec, 12 Jan, ...) is right.
+  const sg = startIso ? new Date(startIso) : null
+  const dateText =
+    local?.date ?? (sg ? sg.toLocaleDateString('en-US', { timeZone: 'Asia/Singapore', weekday: 'long', month: 'long', day: 'numeric' }) : '')
+  const timeText =
+    local?.time ?? (sg ? sg.toLocaleTimeString('en-US', { timeZone: 'Asia/Singapore', hour: 'numeric', minute: '2-digit' }) : '')
   const zoneText = local?.zone ?? 'Singapore time'
   const host = event.hosts[0]
   const [tune, setTune] = useState<Tune>({ casual: 74, direct: 68, short: 62 })
