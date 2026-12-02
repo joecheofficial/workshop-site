@@ -72,3 +72,19 @@ test('confirmation says Tuesday 12 Jan and carries the 12 Jan Zoom link', () => 
   assert.match(text, /83332141656/)
   assert.ok(!/1 Dec|88020677190/.test(text))
 })
+
+test('simple address /events/make-ai-sound-exactly-like-you shows the 12 Jan class; data slugs stay apart', async () => {
+  const { getEventForPagePath, eventPagePath } = await import('../src/lib/events')
+  assert.equal(getEventForPagePath('make-ai-sound-exactly-like-you')?.slug, 'make-ai-sound-exactly-like-you-january-12')
+  assert.equal(eventPagePath(jan), 'make-ai-sound-exactly-like-you')
+  // the long address still finds the 12 Jan class (the page then forwards to the simple one)
+  assert.equal(getEventForPagePath('make-ai-sound-exactly-like-you-january-12')?.slug, jan.slug)
+  // letters, flags and registrations still key on the data slug: 1 Dec untouched
+  assert.equal(getEventBySlug('make-ai-sound-exactly-like-you')?.calendarEvent?.startIso, '2026-12-01T20:00:00+08:00')
+  assert.notEqual(jan.slug, dec.slug)
+  // only one event may claim an address
+  const { events } = await import('../src/lib/events')
+  const claimed = events.map((e) => e.publicPath).filter(Boolean)
+  assert.equal(new Set(claimed).size, claimed.length)
+  for (const p of claimed) assert.ok(!events.some((e) => e.slug === p && e.publicPath === undefined && e.status === 'live' && !e.calendarEvent?.startIso.startsWith('2026-12-01')), `${p} also a live data slug`)
+})

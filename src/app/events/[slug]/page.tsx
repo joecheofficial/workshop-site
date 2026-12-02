@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import EventPageView from '@/components/events/EventPageView'
 import { getPublicImageSize } from '@/lib/image-size'
-import { getEventBySlug, resolvePromoCode } from '@/lib/events'
+import { eventPagePath, getEventForPagePath, resolvePromoCode } from '@/lib/events'
 import { getStripePublishableKey } from '@/lib/stripe'
 
 type PageProps = {
@@ -11,6 +11,7 @@ type PageProps = {
 }
 
 type EventSearchParams = {
+  [key: string]: string | string[] | undefined
   promo?: string
   promoCode?: string
   code?: string
@@ -27,7 +28,7 @@ function getPromoParam(searchParams: EventSearchParams) {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params
-  const event = getEventBySlug(slug)
+  const event = getEventForPagePath(slug)
 
   if (!event) {
     return {
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description,
-    alternates: { canonical: `https://workshop.mastermindshq.business/events/${event.slug}` },
+    alternates: { canonical: `https://workshop.mastermindshq.business/events/${eventPagePath(event)}` },
     // Per-event favicon when an event sets one (Joechella uses Joe's face, 2026-11-11).
     ...(event.metadata?.icons ? { icons: event.metadata.icons } : {}),
     openGraph: {
@@ -64,11 +65,23 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
 export default async function EventDetailPage({ params, searchParams }: PageProps) {
   const { slug } = await params
-  const promoParam = getPromoParam(await searchParams)
-  const event = getEventBySlug(slug)
+  const query = await searchParams
+  const promoParam = getPromoParam(query)
+  const event = getEventForPagePath(slug)
 
   if (!event) {
     notFound()
+  }
+
+  // /events/<data slug> of an event with its own page address: forward there, keeping
+  // ?ref= / utm / promo so sign-up sources still count.
+  if (eventPagePath(event) !== slug) {
+    const qs = new URLSearchParams()
+    for (const [k, v] of Object.entries(query)) {
+      for (const one of Array.isArray(v) ? v : v === undefined ? [] : [v]) qs.append(k, one)
+    }
+    const tail = qs.toString()
+    redirect(`/events/${eventPagePath(event)}${tail ? `?${tail}` : ''}`)
   }
 
   const promo = resolvePromoCode(event, promoParam ?? null)

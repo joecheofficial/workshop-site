@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import Reveal from '@/components/Reveal'
-import { formatEventPrice, getUpcomingLiveEvents } from '@/lib/events'
+import { eventPagePath, formatEventPrice, getUpcomingLiveEvents } from '@/lib/events'
 
 const COHORT_4_HREF = 'https://a.mastermindshq.business/mastermind-events'
 
@@ -46,7 +46,7 @@ export default function EventsIndexPage() {
             return (
               <Link
                 key={event.slug}
-                href={`/events/${event.slug}`}
+                href={`/events/${eventPagePath(event)}`}
                 className="card-hover group flex flex-col overflow-hidden rounded-[1.8rem] border border-white/10 bg-white/[0.04] shadow-[0_22px_70px_rgba(0,0,0,0.26)] sm:flex-row"
               >
                 <div className="relative aspect-[16/9] w-full flex-shrink-0 self-center bg-black/20 sm:w-96">
