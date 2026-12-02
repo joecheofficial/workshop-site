@@ -36,7 +36,7 @@ export const FREE_AI_SWAPS: FreeAiSwap[] = [
   { slug: 'free-ai-upscayl', paid: 'Topaz Gigapixel', line: 'Drag in a blurry photo and AI makes it bigger and sharper.' },
   { slug: 'free-ai-jan', paid: 'ChatGPT Plus', line: 'A ChatGPT-style app that runs offline, for client info you would never paste online.' },
   { slug: 'free-ai-anythingllm', paid: 'ChatPDF', line: 'Ask questions about your own PDFs and notes. Answers show the source.' },
-  { slug: 'free-ai-claude-skills', paid: 'Paid prompt packs', line: "Anthropic's free skill library teaches Claude your way of working once. Needs a paid Claude plan." },
+  { slug: 'free-ai-claude-skills', paid: 'Paid prompt packs', line: '10 free Claude skills that chase invoices, check contracts and build spreadsheets. 5 work on the free Claude plan.' },
 ]
 
 export type FreeAiSwapRow = FreeAiSwap & { tool: FreeAiTool; path: string }
