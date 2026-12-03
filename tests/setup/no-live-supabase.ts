@@ -4,7 +4,8 @@
 // Stripe, Resend and Meta keys. From 12 Nov to 2 Dec 2026 un-stubbed tests wrote seat holds
 // and a registration into the production project because of it. So every test runs offline:
 //   1. Supabase env points at a local address nothing listens on, never a real project.
-//   2. Any outbound connection to a non-loopback host throws.
+//   2. The insight-to-fix collector points at a dead local port, never Mission Control.
+//   3. Any outbound connection to a non-loopback host throws.
 import http from 'node:http'
 import https from 'node:https'
 import { syncBuiltinESMExports } from 'node:module'
@@ -37,6 +38,14 @@ if (!isLoopbackUrl(process.env.SUPABASE_URL)) {
 if (process.env.NEXT_PUBLIC_SUPABASE_URL !== undefined && !isLoopbackUrl(process.env.NEXT_PUBLIC_SUPABASE_URL)) {
   process.env.NEXT_PUBLIC_SUPABASE_URL = LOCAL_SUPABASE_URL
 }
+
+// Outside production, trackInsightEvent (src/lib/insight-to-fix.ts) posts to
+// http://localhost:3000, which is Mission Control's live collector on the Studio. Loopback is
+// allowed below, so from Sep to 3 Dec 2026 every route test wrote fake checkout_failed events
+// for guest@example.com into it. Port 9 (discard) refuses the connection at once, and
+// trackInsightEvent swallows the error. A collector URL set on purpose is kept.
+export const DEAD_INSIGHT_COLLECTOR_URL = 'http://127.0.0.1:9/'
+if (!process.env.INSIGHT_TO_FIX_COLLECTOR_URL) process.env.INSIGHT_TO_FIX_COLLECTOR_URL = DEAD_INSIGHT_COLLECTOR_URL
 
 function isLoopbackHost(host: unknown): boolean {
   // No host means Node's default (localhost); a socket path is local IPC.
