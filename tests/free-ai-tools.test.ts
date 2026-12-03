@@ -174,3 +174,16 @@ test('SKILLS: the 10 tested Claude skills, in reel order, honest about plans and
   assert.ok(!/\d+(\.\d+)?x (more|faster)|guarantee/i.test(all), 'makes a results claim')
   assert.ok(!all.includes('!'), 'no exclamation marks')
 })
+
+test('skill-list email (SKILLS) opens with the gift page, then the Claude settings link', () => {
+  for (const t of FREE_AI_TOOLS.filter((x) => x.skills?.length)) {
+    const e = buildFreeAiToolEmail({ source: t.slug, unsubscribeFooter: '', unsubscribeUrl: null })
+    const firstHref = e.html.match(/href="([^"]+)"/)?.[1] || ''
+    assert.ok(firstHref.includes(`/giveaways/${t.slug}`), `${t.slug} first link should be the page, got ${firstHref}`)
+    assert.ok(e.text.split('\n')[2].includes(`/giveaways/${t.slug}`), `${t.slug} text first link should be the page`)
+    assert.ok(e.html.indexOf(t.toolUrl) > e.html.indexOf(`/giveaways/${t.slug}`), `${t.slug} Claude settings link comes after the page`)
+  }
+  const plain = FREE_AI_TOOLS.find((x) => !x.skills?.length)!
+  const e2 = buildFreeAiToolEmail({ source: plain.slug, unsubscribeFooter: '', unsubscribeUrl: null })
+  assert.ok((e2.html.match(/href="([^"]+)"/)?.[1] || '') === plain.toolUrl, 'other tools keep the tool link first')
+})
