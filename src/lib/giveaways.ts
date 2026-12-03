@@ -31,8 +31,8 @@ export const giveaways: Giveaway[] = [
   },
   {
     slug: 'free-ai-claude-skills',
-    title: 'Free AI Tools: Claude Skills',
-    description: "Anthropic's free library of Claude skills: real Word, PowerPoint and Excel files, your brand on every one.",
+    title: 'Free AI Tools: 10 Claude Skills',
+    description: 'Ten free Claude skills that chase late invoices, check contracts, answer reviews and build spreadsheets. 5 work on the free Claude plan.',
     icon: '◆',
     badge: 'Free Tool',
     badgeVariant: 'purple',
