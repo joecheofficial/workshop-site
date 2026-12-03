@@ -12,7 +12,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "npx tsx --tsconfig tsconfig.json --test tests/**/*.test.ts"
+    "test": "npx tsx --tsconfig tsconfig.json --import ./tests/setup/no-live-supabase.ts --test tests/**/*.test.ts",
+    "test:file": "npx tsx --tsconfig tsconfig.json --import ./tests/setup/no-live-supabase.ts --test"
   },
   "dependencies": {
     "@stripe/react-stripe-js": "^6.3.0",
