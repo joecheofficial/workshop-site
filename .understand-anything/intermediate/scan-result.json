@@ -190,7 +190,7 @@
     {
       "path": "package.json",
       "language": "json",
-      "sizeLines": 50,
+      "sizeLines": 51,
       "fileCategory": "config"
     },
     {
@@ -339,6 +339,12 @@
     },
     {
       "path": "public/downloads/mhq-fx-pack-v1.0.zip.sha256",
+      "language": "sha256",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "public/downloads/mhq-fx-pack-v2.0.zip.sha256",
       "language": "sha256",
       "sizeLines": 1,
       "fileCategory": "code"
@@ -656,6 +662,12 @@
       "fileCategory": "code"
     },
     {
+      "path": "scripts/voice-1hr-manual-send.ts",
+      "language": "typescript",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
       "path": "src/app/100-ai/page.tsx",
       "language": "typescript",
       "sizeLines": 319,
@@ -860,6 +872,12 @@
       "fileCategory": "code"
     },
     {
+      "path": "src/app/api/letter/track/route.ts",
+      "language": "typescript",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
       "path": "src/app/api/meta/purchase/route.ts",
       "language": "typescript",
       "sizeLines": 29,
@@ -898,7 +916,7 @@
     {
       "path": "src/app/events/[slug]/page.tsx",
       "language": "typescript",
-      "sizeLines": 92,
+      "sizeLines": 105,
       "fileCategory": "code"
     },
     {
@@ -1294,13 +1312,13 @@
     {
       "path": "src/app/giveaways/free-ai-claude-skills/layout.tsx",
       "language": "typescript",
-      "sizeLines": 31,
+      "sizeLines": 34,
       "fileCategory": "code"
     },
     {
       "path": "src/app/giveaways/free-ai-claude-skills/page.tsx",
       "language": "typescript",
-      "sizeLines": 15,
+      "sizeLines": 16,
       "fileCategory": "code"
     },
     {
@@ -1396,7 +1414,7 @@
     {
       "path": "src/app/giveaways/free-ai-fx-pack/page.tsx",
       "language": "typescript",
-      "sizeLines": 15,
+      "sizeLines": 16,
       "fileCategory": "code"
     },
     {
@@ -1874,6 +1892,30 @@
       "fileCategory": "code"
     },
     {
+      "path": "src/app/giveaways/slop/layout.tsx",
+      "language": "typescript",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/giveaways/slop/pack.ts",
+      "language": "typescript",
+      "sizeLines": 171,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/giveaways/slop/page.tsx",
+      "language": "typescript",
+      "sizeLines": 30,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/giveaways/slop/prompts.ts",
+      "language": "typescript",
+      "sizeLines": 37,
+      "fileCategory": "code"
+    },
+    {
       "path": "src/app/giveaways/speak-human/layout.tsx",
       "language": "typescript",
       "sizeLines": 36,
@@ -2111,6 +2153,18 @@
       "path": "src/app/lead-magnets/ultimate-claudemd/page.tsx",
       "language": "typescript",
       "sizeLines": 192,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/letter/[code]/route.ts",
+      "language": "typescript",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/letter/route.ts",
+      "language": "typescript",
+      "sizeLines": 17,
       "fileCategory": "code"
     },
     {
@@ -2386,7 +2440,7 @@
     {
       "path": "src/app/voice-calendar/page.tsx",
       "language": "typescript",
-      "sizeLines": 123,
+      "sizeLines": 138,
       "fileCategory": "code"
     },
     {
@@ -2494,7 +2548,7 @@
     {
       "path": "src/components/events/voice-studio/VoiceStudioPage.tsx",
       "language": "typescript",
-      "sizeLines": 793,
+      "sizeLines": 797,
       "fileCategory": "code"
     },
     {
@@ -2806,7 +2860,7 @@
     {
       "path": "src/lib/calendar.ts",
       "language": "typescript",
-      "sizeLines": 120,
+      "sizeLines": 121,
       "fileCategory": "code"
     },
     {
@@ -2860,7 +2914,7 @@
     {
       "path": "src/lib/event-confirmation-email.ts",
       "language": "typescript",
-      "sizeLines": 1085,
+      "sizeLines": 1101,
       "fileCategory": "code"
     },
     {
@@ -2914,19 +2968,19 @@
     {
       "path": "src/lib/events.tsx",
       "language": "typescript",
-      "sizeLines": 2527,
+      "sizeLines": 2743,
       "fileCategory": "code"
     },
     {
       "path": "src/lib/free-ai-tool-email.ts",
       "language": "typescript",
-      "sizeLines": 93,
+      "sizeLines": 104,
       "fileCategory": "code"
     },
     {
       "path": "src/lib/free-ai-tool-pack.ts",
       "language": "typescript",
-      "sizeLines": 146,
+      "sizeLines": 232,
       "fileCategory": "code"
     },
     {
@@ -2944,13 +2998,13 @@
     {
       "path": "src/lib/free-ai-tools.ts",
       "language": "typescript",
-      "sizeLines": 2136,
+      "sizeLines": 2451,
       "fileCategory": "code"
     },
     {
       "path": "src/lib/generic-giveaway-email.ts",
       "language": "typescript",
-      "sizeLines": 256,
+      "sizeLines": 257,
       "fileCategory": "code"
     },
     {
@@ -2974,7 +3028,7 @@
     {
       "path": "src/lib/giveaways.ts",
       "language": "typescript",
-      "sizeLines": 524,
+      "sizeLines": 532,
       "fileCategory": "code"
     },
     {
@@ -3022,7 +3076,7 @@
     {
       "path": "src/lib/letter-schedule.ts",
       "language": "typescript",
-      "sizeLines": 188,
+      "sizeLines": 190,
       "fileCategory": "code"
     },
     {
@@ -3065,6 +3119,18 @@
       "path": "src/lib/pack-page.ts",
       "language": "typescript",
       "sizeLines": 182,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/personal-letter-store.ts",
+      "language": "typescript",
+      "sizeLines": 88,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/personal-letter.ts",
+      "language": "typescript",
+      "sizeLines": 613,
       "fileCategory": "code"
     },
     {
@@ -3136,7 +3202,7 @@
     {
       "path": "src/lib/supabase.ts",
       "language": "typescript",
-      "sizeLines": 21,
+      "sizeLines": 62,
       "fileCategory": "code"
     },
     {
@@ -3314,6 +3380,24 @@
       "fileCategory": "data"
     },
     {
+      "path": "supabase/migrations/022_personal_letters.sql",
+      "language": "sql",
+      "sizeLines": 52,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/023_personal_letters_display_name.sql",
+      "language": "sql",
+      "sizeLines": 7,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/024_personal_letter_events_apply.sql",
+      "language": "sql",
+      "sizeLines": 8,
+      "fileCategory": "data"
+    },
+    {
       "path": "tailwind.config.ts",
       "language": "typescript",
       "sizeLines": 55,
@@ -3400,7 +3484,7 @@
     {
       "path": "tests/event-capacity-checkout-route.test.ts",
       "language": "typescript",
-      "sizeLines": 49,
+      "sizeLines": 52,
       "fileCategory": "code"
     },
     {
@@ -3484,7 +3568,7 @@
     {
       "path": "tests/free-ai-tools.test.ts",
       "language": "typescript",
-      "sizeLines": 131,
+      "sizeLines": 219,
       "fileCategory": "code"
     },
     {
@@ -3524,6 +3608,12 @@
       "fileCategory": "code"
     },
     {
+      "path": "tests/insight-collector-offline.test.ts",
+      "language": "typescript",
+      "sizeLines": 75,
+      "fileCategory": "code"
+    },
+    {
       "path": "tests/joechella-confirmation.test.ts",
       "language": "typescript",
       "sizeLines": 38,
@@ -3556,7 +3646,7 @@
     {
       "path": "tests/letter-schedule.test.ts",
       "language": "typescript",
-      "sizeLines": 182,
+      "sizeLines": 245,
       "fileCategory": "code"
     },
     {
@@ -3581,6 +3671,12 @@
       "path": "tests/pack-page.test.ts",
       "language": "typescript",
       "sizeLines": 233,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/personal-letter.test.ts",
+      "language": "typescript",
+      "sizeLines": 178,
       "fileCategory": "code"
     },
     {
@@ -3620,6 +3716,12 @@
       "fileCategory": "code"
     },
     {
+      "path": "tests/setup/no-live-supabase.ts",
+      "language": "typescript",
+      "sizeLines": 119,
+      "fileCategory": "code"
+    },
+    {
       "path": "tests/subscribe-lead-magnet.test.ts",
       "language": "typescript",
       "sizeLines": 169,
@@ -3632,6 +3734,12 @@
       "fileCategory": "code"
     },
     {
+      "path": "tests/supabase-test-isolation.test.ts",
+      "language": "typescript",
+      "sizeLines": 78,
+      "fileCategory": "code"
+    },
+    {
       "path": "tests/utm.test.ts",
       "language": "typescript",
       "sizeLines": 114,
@@ -3641,6 +3749,12 @@
       "path": "tests/video-editor.test.ts",
       "language": "typescript",
       "sizeLines": 47,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/voice-class-jan12.test.ts",
+      "language": "typescript",
+      "sizeLines": 90,
       "fileCategory": "code"
     },
     {
@@ -3674,18 +3788,18 @@
       "fileCategory": "config"
     }
   ],
-  "totalFiles": 612,
+  "totalFiles": 631,
   "filteredByIgnore": 85,
   "estimatedComplexity": "very-large",
   "stats": {
-    "filesScanned": 612,
+    "filesScanned": 631,
     "byCategory": {
       "config": 22,
       "docs": 25,
-      "code": 531,
+      "code": 547,
       "markup": 12,
       "script": 1,
-      "data": 21
+      "data": 24
     },
     "byLanguage": {
       "json": 21,
@@ -3694,15 +3808,15 @@
       "patch": 2,
       "jsonl": 1,
       "unknown": 1,
-      "typescript": 480,
+      "typescript": 495,
       "html": 9,
       "javascript": 13,
       "txt": 3,
-      "sha256": 4,
+      "sha256": 5,
       "shell": 1,
       "webp": 30,
       "css": 3,
-      "sql": 21
+      "sql": 24
     }
   },
   "projectName": "masterminds-workshop",
@@ -3739,7 +3853,7 @@
       "total": 29
     }
   },
-  "fileCount": 612,
+  "fileCount": 631,
   "importMap": {
     ".claude/settings.json": [],
     ".claude/skills/gitnexus/gitnexus-cli/SKILL.md": [],
@@ -3798,6 +3912,7 @@
     "public/downloads/joes-salesman-v1.0.zip.sha256": [],
     "public/downloads/maccleaner-installer.sh": [],
     "public/downloads/mhq-fx-pack-v1.0.zip.sha256": [],
+    "public/downloads/mhq-fx-pack-v2.0.zip.sha256": [],
     "public/events/joechella-big-one/bali-bloom/balibloom3_arronshoots_012.webp": [],
     "public/events/joechella-big-one/bali-bloom/balibloom3_arronshoots_018.webp": [],
     "public/events/joechella-big-one/bali-bloom/balibloom3_arronshoots_041.webp": [],
@@ -3858,6 +3973,9 @@
     "scripts/replay-backup-registrations.mjs": [],
     "scripts/send-dinner-tonight-reminder.mjs": [],
     "scripts/sync-abandoned-checkout-suppressions.mjs": [],
+    "scripts/voice-1hr-manual-send.ts": [
+      "src/lib/event-confirmation-email.ts"
+    ],
     "src/app/100-ai/page.tsx": [
       "src/lib/meta-pixel.ts"
     ],
@@ -4038,6 +4156,10 @@
       "src/lib/email-suppressions.ts",
       "src/lib/list-unsubscribe.ts",
       "src/lib/rate-limit.ts"
+    ],
+    "src/app/api/letter/track/route.ts": [
+      "src/lib/personal-letter-store.ts",
+      "src/lib/personal-letter.ts"
     ],
     "src/app/api/meta/purchase/route.ts": [
       "src/app/api/ai-agent-income/stripe.ts",
@@ -4361,6 +4483,11 @@
       "src/components/giveaways/PackPage.tsx",
       "src/lib/free-ai-tool-pack.ts"
     ],
+    "src/app/giveaways/free-ai-yogurt/layout.tsx": [],
+    "src/app/giveaways/free-ai-yogurt/page.tsx": [
+      "src/components/giveaways/PackPage.tsx",
+      "src/lib/free-ai-tool-pack.ts"
+    ],
     "src/app/giveaways/free-ai-youtube-skills/layout.tsx": [],
     "src/app/giveaways/free-ai-youtube-skills/page.tsx": [
       "src/components/giveaways/PackPage.tsx",
@@ -4496,6 +4623,16 @@
       "src/components/giveaways/PackPage.tsx"
     ],
     "src/app/giveaways/ray-dalio-council/prompts.ts": [],
+    "src/app/giveaways/slop/layout.tsx": [],
+    "src/app/giveaways/slop/pack.ts": [
+      "src/app/giveaways/slop/prompts.ts",
+      "src/lib/pack-page.ts"
+    ],
+    "src/app/giveaways/slop/page.tsx": [
+      "src/app/giveaways/slop/pack.ts",
+      "src/components/giveaways/PackPage.tsx"
+    ],
+    "src/app/giveaways/slop/prompts.ts": [],
     "src/app/giveaways/speak-human/layout.tsx": [],
     "src/app/giveaways/speak-human/pack.ts": [
       "src/app/giveaways/speak-human/prompts.ts",
@@ -4596,6 +4733,13 @@
     "src/app/lead-magnets/ultimate-claudemd/layout.tsx": [],
     "src/app/lead-magnets/ultimate-claudemd/page.tsx": [
       "src/lib/meta-pixel.ts"
+    ],
+    "src/app/letter/[code]/route.ts": [
+      "src/lib/personal-letter-store.ts",
+      "src/lib/personal-letter.ts"
+    ],
+    "src/app/letter/route.ts": [
+      "src/lib/personal-letter.ts"
     ],
     "src/app/page.tsx": [
       "src/components/Reveal.tsx",
@@ -5063,6 +5207,8 @@
       "src/lib/events.tsx",
       "src/lib/list-unsubscribe.ts",
       "src/lib/location-reminder.ts",
+      "src/lib/personal-letter-store.ts",
+      "src/lib/personal-letter.ts",
       "src/lib/session-reminder.ts",
       "src/lib/utm.ts"
     ],
@@ -5161,6 +5307,11 @@
     "src/lib/pack-page.ts": [
       "src/lib/giveaway-offers.ts"
     ],
+    "src/lib/personal-letter-store.ts": [
+      "src/lib/personal-letter.ts",
+      "src/lib/supabase.ts"
+    ],
+    "src/lib/personal-letter.ts": [],
     "src/lib/quiz-giveaway-email.ts": [
       "src/lib/utm.ts"
     ],
@@ -5226,6 +5377,9 @@
     "supabase/migrations/019_giveaway_followup_day14_day30.sql": [],
     "supabase/migrations/020_giveaway_followup_sales_track.sql": [],
     "supabase/migrations/021_event_letter_flags.sql": [],
+    "supabase/migrations/022_personal_letters.sql": [],
+    "supabase/migrations/023_personal_letters_display_name.sql": [],
+    "supabase/migrations/024_personal_letter_events_apply.sql": [],
     "tailwind.config.ts": [],
     "tests/abandoned-checkout-followups.test.ts": [
       "src/lib/abandoned-checkout-followups.ts"
@@ -5349,7 +5503,8 @@
       "src/lib/free-ai-tools.ts",
       "src/lib/giveaway-offers.ts",
       "src/lib/giveaways.ts",
-      "src/lib/lead-magnets.ts"
+      "src/lib/lead-magnets.ts",
+      "src/lib/pack-page.ts"
     ],
     "tests/generic-giveaway-email.test.ts": [
       "src/lib/generic-giveaway-email.ts"
@@ -5367,6 +5522,12 @@
       "src/lib/events.tsx",
       "src/lib/stripe-amount.ts",
       "src/lib/waitlist-notify-windows.ts"
+    ],
+    "tests/insight-collector-offline.test.ts": [
+      "src/app/api/events/checkout-session/route.ts",
+      "src/lib/insight-to-fix.ts",
+      "src/lib/supabase.ts",
+      "tests/setup/no-live-supabase.ts"
     ],
     "tests/joechella-confirmation.test.ts": [
       "src/lib/event-confirmation-email.ts",
@@ -5419,6 +5580,10 @@
       "src/lib/giveaway-offers.ts",
       "src/lib/pack-page.ts"
     ],
+    "tests/personal-letter.test.ts": [
+      "src/lib/event-confirmation-email.ts",
+      "src/lib/personal-letter.ts"
+    ],
     "tests/posture-coach.test.ts": [
       "src/app/giveaways/posture-coach/pack.ts",
       "src/app/giveaways/posture-coach/prompt.ts",
@@ -5451,6 +5616,9 @@
       "src/lib/events.tsx",
       "src/lib/supabase.ts"
     ],
+    "tests/setup/no-live-supabase.ts": [
+      "src/lib/supabase.ts"
+    ],
     "tests/subscribe-lead-magnet.test.ts": [
       "src/lib/lead-magnets.ts",
       "src/lib/resend-sender.ts",
@@ -5458,6 +5626,10 @@
     ],
     "tests/supabase-read.test.ts": [
       "scripts/lib/supabase-read.mjs"
+    ],
+    "tests/supabase-test-isolation.test.ts": [
+      "src/lib/supabase.ts",
+      "tests/setup/no-live-supabase.ts"
     ],
     "tests/utm.test.ts": [
       "src/lib/utm.ts"
@@ -5467,6 +5639,11 @@
       "src/lib/generic-giveaway-email.ts",
       "src/lib/giveaway-offers.ts",
       "src/lib/pack-page.ts"
+    ],
+    "tests/voice-class-jan12.test.ts": [
+      "src/lib/event-confirmation-email.ts",
+      "src/lib/events.tsx",
+      "src/lib/letter-schedule.ts"
     ],
     "tests/waitlist-join-validation.test.ts": [
       "src/lib/email-validation.ts"
@@ -5479,11 +5656,6 @@
       "src/lib/with-timeout.ts"
     ],
     "tsconfig.json": [],
-    "vercel.json": [],
-    "src/app/giveaways/free-ai-yogurt/layout.tsx": [],
-    "src/app/giveaways/free-ai-yogurt/page.tsx": [
-      "src/components/giveaways/PackPage.tsx",
-      "src/lib/free-ai-tool-pack.ts"
-    ]
+    "vercel.json": []
   }
 }

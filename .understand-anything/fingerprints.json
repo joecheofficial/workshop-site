@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "f2113ff9939537462cf05e2a7d3c5f5ef68fcac4",
-  "generatedAt": "2026-11-30T20:04:54.417Z",
+  "gitCommitHash": "c534e75e93926d3298ca4d9e5e8f4b0ec7a1f496",
+  "generatedAt": "2026-12-03T20:07:48.418Z",
   "files": {
     ".claude/settings.json": {
       "filePath": ".claude/settings.json",
@@ -333,12 +333,12 @@
     },
     "package.json": {
       "filePath": "package.json",
-      "contentHash": "7ff7d84f2ef9ec1c57c17a797fe915c96e5e82a9210d1833008c552bcbd54589",
+      "contentHash": "76fcc967e85dc5218ea31aeba5f420c577e7f7f01f09c4b83b6b999621938cfb",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 51,
+      "totalLines": 52,
       "hasStructuralAnalysis": true
     },
     "pdf/client-launch-checklist.html": {
@@ -617,6 +617,16 @@
     "public/downloads/mhq-fx-pack-v1.0.zip.sha256": {
       "filePath": "public/downloads/mhq-fx-pack-v1.0.zip.sha256",
       "contentHash": "3cb45a09950a4d32362305a57f852a4662231a7faf5ba2472e87236a3fa17984",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "public/downloads/mhq-fx-pack-v2.0.zip.sha256": {
+      "filePath": "public/downloads/mhq-fx-pack-v2.0.zip.sha256",
+      "contentHash": "839f238759bafeea3c5ecbfeefe86a03ee670db57a7c93354b43a1f035a71486",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -1869,6 +1879,37 @@
       ],
       "exports": [],
       "totalLines": 83,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/voice-1hr-manual-send.ts": {
+      "filePath": "scripts/voice-1hr-manual-send.ts",
+      "contentHash": "676f530e553567d001c7ae7f7db4c5ef4bf9951943782d32d6131a4fa81d4e17",
+      "functions": [
+        {
+          "name": "main",
+          "params": [],
+          "exported": false,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "readFileSync",
+            "writeFileSync"
+          ]
+        },
+        {
+          "source": "../src/lib/event-confirmation-email",
+          "specifiers": [
+            "sendScheduledLetter"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 29,
       "hasStructuralAnalysis": true
     },
     "src/app/100-ai/page.tsx": {
@@ -4203,6 +4244,51 @@
       "totalLines": 161,
       "hasStructuralAnalysis": true
     },
+    "src/app/api/letter/track/route.ts": {
+      "filePath": "src/app/api/letter/track/route.ts",
+      "contentHash": "e4eb1d9c45d75667b9c7e2656800a2a1ef4fe416692e7204c009dcda530d4dcc",
+      "functions": [
+        {
+          "name": "POST",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextResponse",
+            "NextRequest"
+          ]
+        },
+        {
+          "source": "@/lib/personal-letter",
+          "specifiers": [
+            "LETTER_CODE_RE"
+          ]
+        },
+        {
+          "source": "@/lib/personal-letter-store",
+          "specifiers": [
+            "LETTER_EVENT_KINDS",
+            "getPersonalLetter",
+            "recordLetterEvent",
+            "LetterEventKind"
+          ]
+        }
+      ],
+      "exports": [
+        "runtime",
+        "POST"
+      ],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
     "src/app/api/meta/purchase/route.ts": {
       "filePath": "src/app/api/meta/purchase/route.ts",
       "contentHash": "f9389454dd9f4bdf810e4862d74c6040b10af235648a4a5f075d30fdc9464587",
@@ -4514,7 +4600,7 @@
     },
     "src/app/events/[slug]/page.tsx": {
       "filePath": "src/app/events/[slug]/page.tsx",
-      "contentHash": "d19ae43dca9cbd314083ca2976fc5db600842344bd0d651bf320c0ab5c3ce294",
+      "contentHash": "11a342b7b57ba098bcb14d6e8adf89284cb4536f5433c141e3080b1cc119aeb6",
       "functions": [
         {
           "name": "getPromoParam",
@@ -4539,7 +4625,7 @@
             "{ params, searchParams }"
           ],
           "exported": true,
-          "lineCount": 28
+          "lineCount": 40
         }
       ],
       "classes": [],
@@ -4553,7 +4639,8 @@
         {
           "source": "next/navigation",
           "specifiers": [
-            "notFound"
+            "notFound",
+            "redirect"
           ]
         },
         {
@@ -4571,7 +4658,8 @@
         {
           "source": "@/lib/events",
           "specifiers": [
-            "getEventBySlug",
+            "eventPagePath",
+            "getEventForPagePath",
             "resolvePromoCode"
           ]
         },
@@ -4587,7 +4675,7 @@
         "generateMetadata",
         "EventDetailPage"
       ],
-      "totalLines": 93,
+      "totalLines": 106,
       "hasStructuralAnalysis": true
     },
     "src/app/events/[slug]/setup/page.tsx": {
@@ -4648,7 +4736,7 @@
     },
     "src/app/events/page.tsx": {
       "filePath": "src/app/events/page.tsx",
-      "contentHash": "8224f15423f5132e9d402d84bfd8ade16f481e911ed65f331790cfd44b765f72",
+      "contentHash": "2fff7b4fe1b5815a8acfc0ce88f1c9f614d4234b7465393c5b63b3780ed8c9f0",
       "functions": [
         {
           "name": "EventsIndexPage",
@@ -4680,6 +4768,7 @@
         {
           "source": "@/lib/events",
           "specifiers": [
+            "eventPagePath",
             "formatEventPrice",
             "getUpcomingLiveEvents"
           ]
@@ -6601,7 +6690,7 @@
     },
     "src/app/giveaways/free-ai-claude-skills/layout.tsx": {
       "filePath": "src/app/giveaways/free-ai-claude-skills/layout.tsx",
-      "contentHash": "944ec7ca4f7839e137cf01f0e7a5f113e1a3a09eeeb6a9ce4f67eb66b75f3c5b",
+      "contentHash": "f05fe6d71fdeab5083889c3b59e53c6daf0c87c4d28b3ad4716fab25c3f26d5f",
       "functions": [
         {
           "name": "Layout",
@@ -6631,12 +6720,12 @@
         "metadata",
         "Layout"
       ],
-      "totalLines": 32,
+      "totalLines": 35,
       "hasStructuralAnalysis": true
     },
     "src/app/giveaways/free-ai-claude-skills/page.tsx": {
       "filePath": "src/app/giveaways/free-ai-claude-skills/page.tsx",
-      "contentHash": "506245df7b751fabd8ef776f3aacebedccdfe40b4448b9343c66475b755919c4",
+      "contentHash": "c8c3d2de4a0e99196e77897d3b19ab823a3f7f2f9cfabe1480f36f92e01447d1",
       "functions": [
         {
           "name": "FreeAiClaudeSkillsPage",
@@ -6664,7 +6753,7 @@
       "exports": [
         "FreeAiClaudeSkillsPage"
       ],
-      "totalLines": 16,
+      "totalLines": 17,
       "hasStructuralAnalysis": true
     },
     "src/app/giveaways/free-ai-compositor/layout.tsx": {
@@ -7145,7 +7234,7 @@
     },
     "src/app/giveaways/free-ai-fx-pack/layout.tsx": {
       "filePath": "src/app/giveaways/free-ai-fx-pack/layout.tsx",
-      "contentHash": "e147debcc6210c3c607a13b1cee241795e481d9d33d59bc4fa35d09f7fdd1fa8",
+      "contentHash": "821fc7e97959eb461b8e237935b3843b3cf15a748732392aae79d9cfba936072",
       "functions": [
         {
           "name": "Layout",
@@ -7180,7 +7269,7 @@
     },
     "src/app/giveaways/free-ai-fx-pack/page.tsx": {
       "filePath": "src/app/giveaways/free-ai-fx-pack/page.tsx",
-      "contentHash": "a8efda0244c3dc8e14047769357af352c8b18d94be6d4523bf22f6f744ca494b",
+      "contentHash": "89bcfffb3da62cdfcbdd71c18599bf7940e988ee3dd3e6e67b553dce880995e0",
       "functions": [
         {
           "name": "FreeAiFxPackPage",
@@ -7208,7 +7297,7 @@
       "exports": [
         "FreeAiFxPackPage"
       ],
-      "totalLines": 16,
+      "totalLines": 17,
       "hasStructuralAnalysis": true
     },
     "src/app/giveaways/free-ai-handy/layout.tsx": {
@@ -7792,7 +7881,7 @@
     },
     "src/app/giveaways/free-ai-tools/pack.ts": {
       "filePath": "src/app/giveaways/free-ai-tools/pack.ts",
-      "contentHash": "4dcb7cd52980ff84c635c99090207e331c95b2b8e705f7ac5e50ab421069bf12",
+      "contentHash": "d85f5e9b5771bda55d65db1be4e75896ff67df8c5cce9eddee032b3b26a86654",
       "functions": [],
       "classes": [],
       "imports": [
@@ -9586,6 +9675,112 @@
       "totalLines": 3,
       "hasStructuralAnalysis": true
     },
+    "src/app/giveaways/slop/layout.tsx": {
+      "filePath": "src/app/giveaways/slop/layout.tsx",
+      "contentHash": "06b728a12712abcd734329f70481e7ded64b3493d40f78a817cf5e58f27ad743",
+      "functions": [
+        {
+          "name": "SlopLayout",
+          "params": [
+            "{ children }"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "ReactNode"
+          ]
+        },
+        {
+          "source": "next",
+          "specifiers": [
+            "Metadata"
+          ]
+        }
+      ],
+      "exports": [
+        "metadata",
+        "SlopLayout"
+      ],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/giveaways/slop/pack.ts": {
+      "filePath": "src/app/giveaways/slop/pack.ts",
+      "contentHash": "10e3161553a14787d3d241f7fc96d93ba000952fd46f62bfa77a8ad4e3fee5fd",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/lib/pack-page",
+          "specifiers": [
+            "PackPageContent"
+          ]
+        },
+        {
+          "source": "./prompts",
+          "specifiers": [
+            "SLOP_FILTER_PROMPT",
+            "VOICE_PROFILE_PROMPT"
+          ]
+        }
+      ],
+      "exports": [
+        "SLOP_PACK"
+      ],
+      "totalLines": 172,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/giveaways/slop/page.tsx": {
+      "filePath": "src/app/giveaways/slop/page.tsx",
+      "contentHash": "aa86d768801f5c7b429a94f14a72875db2f051b1facad317f5e9291ea087bac1",
+      "functions": [
+        {
+          "name": "SlopPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/components/giveaways/PackPage",
+          "specifiers": [
+            "PackPage"
+          ]
+        },
+        {
+          "source": "./pack",
+          "specifiers": [
+            "SLOP_PACK"
+          ]
+        }
+      ],
+      "exports": [
+        "SlopPage"
+      ],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/giveaways/slop/prompts.ts": {
+      "filePath": "src/app/giveaways/slop/prompts.ts",
+      "contentHash": "b3c501484c2e0f2cbd7d031111383def7c39206f0ef7c08afcd4a0e5a71399fd",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "VOICE_PROFILE_PROMPT",
+        "SLOP_FILTER_PROMPT"
+      ],
+      "totalLines": 38,
+      "hasStructuralAnalysis": true
+    },
     "src/app/giveaways/speak-human/layout.tsx": {
       "filePath": "src/app/giveaways/speak-human/layout.tsx",
       "contentHash": "c57798c21a8855d56559b1068c310bfcb91b48a5495498230c74b0ca9554ce7f",
@@ -10755,6 +10950,81 @@
         "UltimateClaudeMDPage"
       ],
       "totalLines": 193,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/letter/[code]/route.ts": {
+      "filePath": "src/app/letter/[code]/route.ts",
+      "contentHash": "2d86732ee1fdeeabc1bb356937e67415fb519f3f7092b6c6e1be5a6d54f31497",
+      "functions": [
+        {
+          "name": "GET",
+          "params": [
+            "request",
+            "{ params }"
+          ],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextRequest"
+          ]
+        },
+        {
+          "source": "@/lib/personal-letter",
+          "specifiers": [
+            "LETTER_CODE_RE",
+            "buildLetterView",
+            "renderLetterHtml",
+            "renderNotFoundHtml"
+          ]
+        },
+        {
+          "source": "@/lib/personal-letter-store",
+          "specifiers": [
+            "getLetterRegistration",
+            "getPersonalLetter"
+          ]
+        }
+      ],
+      "exports": [
+        "runtime",
+        "dynamic",
+        "GET"
+      ],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/letter/route.ts": {
+      "filePath": "src/app/letter/route.ts",
+      "contentHash": "d11891370c2e0f75d64523f3a0524408fe531b599f758b324c895750ed7baec3",
+      "functions": [
+        {
+          "name": "GET",
+          "params": [],
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/lib/personal-letter",
+          "specifiers": [
+            "buildPublicLetterView",
+            "renderLetterHtml"
+          ]
+        }
+      ],
+      "exports": [
+        "runtime",
+        "GET"
+      ],
+      "totalLines": 18,
       "hasStructuralAnalysis": true
     },
     "src/app/page.tsx": {
@@ -12926,7 +13196,7 @@
     },
     "src/app/voice-calendar/page.tsx": {
       "filePath": "src/app/voice-calendar/page.tsx",
-      "contentHash": "bd76c7a58ecded8f7d45662e6c7544eca89d029f51c5a04ccf7b145168294787",
+      "contentHash": "b2c0407d81b922ee2df0b8c9f83753beed21ad1154b708ff618c70b87fae067e",
       "functions": [
         {
           "name": "googleInviteUrl",
@@ -12939,9 +13209,11 @@
         },
         {
           "name": "VoiceCalendarPage",
-          "params": [],
+          "params": [
+            "{\n  searchParams,\n}"
+          ],
           "exported": true,
-          "lineCount": 100
+          "lineCount": 113
         }
       ],
       "classes": [],
@@ -12970,7 +13242,7 @@
         "metadata",
         "VoiceCalendarPage"
       ],
-      "totalLines": 124,
+      "totalLines": 139,
       "hasStructuralAnalysis": true
     },
     "src/app/voice-setup/page.tsx": {
@@ -13945,7 +14217,7 @@
     },
     "src/components/events/voice-studio/VoiceStudioPage.tsx": {
       "filePath": "src/components/events/voice-studio/VoiceStudioPage.tsx",
-      "contentHash": "db113058def53df045c2af18372eb5478e8d93219654d3490a9693a50095f84a",
+      "contentHash": "31158f5b67f9a21ce71e244d1c55d88b35d49498dcf5db6a4a593cfa1850034c",
       "functions": [
         {
           "name": "drawPrint",
@@ -14052,7 +14324,7 @@
             "{\n  event,\n  registrationEvent,\n  publishableKey,\n}"
           ],
           "exported": true,
-          "lineCount": 219
+          "lineCount": 223
         }
       ],
       "classes": [],
@@ -14094,7 +14366,7 @@
       "exports": [
         "VoiceStudioPage"
       ],
-      "totalLines": 794,
+      "totalLines": 798,
       "hasStructuralAnalysis": true
     },
     "src/components/events/WaitlistJoinForm.tsx": {
@@ -16960,7 +17232,7 @@
     },
     "src/lib/calendar.ts": {
       "filePath": "src/lib/calendar.ts",
-      "contentHash": "e1b69b38ae64ad41feb7fc62c45f770c563a08d18ae0fac66a3b84d7cad8ff2c",
+      "contentHash": "800bc84f075ef7b0d2e613d071133c9eb4aaf75e940bceb3cb37a0a1ac011f29",
       "functions": [
         {
           "name": "toIcalDate",
@@ -17013,7 +17285,7 @@
             "event"
           ],
           "exported": true,
-          "lineCount": 14
+          "lineCount": 15
         }
       ],
       "classes": [],
@@ -17024,7 +17296,7 @@
         "buildIcalString",
         "buildEventCalendarDescription"
       ],
-      "totalLines": 121,
+      "totalLines": 122,
       "hasStructuralAnalysis": true
     },
     "src/lib/celebrate.ts": {
@@ -17394,7 +17666,7 @@
     },
     "src/lib/event-confirmation-email.ts": {
       "filePath": "src/lib/event-confirmation-email.ts",
-      "contentHash": "aac396c090176e79a99a3befe347617a19c130f9e4f58541835b58dffc7650bc",
+      "contentHash": "65a807d1bda93754f4b6466f828829deec2c73398ef5c68d1bc748a9a4116529",
       "functions": [
         {
           "name": "getSiteUrl",
@@ -17542,6 +17814,18 @@
           "lineCount": 48
         },
         {
+          "name": "personalLetterLinks",
+          "params": [
+            "links",
+            "slug",
+            "email",
+            "ensureCode"
+          ],
+          "returnType": "Promise<Record<string, string> | undefined>",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
           "name": "sendScheduledLetter",
           "params": [
             "input"
@@ -17684,6 +17968,19 @@
           "specifiers": [
             "withUtm"
           ]
+        },
+        {
+          "source": "./personal-letter",
+          "specifiers": [
+            "fillLetterCode",
+            "linksNeedLetterCode"
+          ]
+        },
+        {
+          "source": "./personal-letter-store",
+          "specifiers": [
+            "ensurePersonalLetterCode"
+          ]
         }
       ],
       "exports": [
@@ -17695,6 +17992,7 @@
         "buildAiContentCreationSetupIdempotencyKey",
         "buildAskAnAiExpertWelcomeIdempotencyKey",
         "buildLetterConfirmation",
+        "personalLetterLinks",
         "sendScheduledLetter",
         "sendEventConfirmationEmail",
         "sendAiContentCreationSetupEmail",
@@ -17705,7 +18003,7 @@
         "sendWaitlistSpotNotificationEmail",
         "sendRegistrationBackupAlert"
       ],
-      "totalLines": 1086,
+      "totalLines": 1102,
       "hasStructuralAnalysis": true
     },
     "src/lib/event-email-ledger.ts": {
@@ -18356,7 +18654,7 @@
     },
     "src/lib/events.tsx": {
       "filePath": "src/lib/events.tsx",
-      "contentHash": "e24497f57e13bb6ba81ab8d734ac417597be95ed7abaf2432b8b7e90608b75a7",
+      "contentHash": "f1af6d9f4979a845b97a66f3ff356d865f40754bb2dfdd6280080f04ef0d4861",
       "functions": [
         {
           "name": "getDiscountedPrice",
@@ -18413,6 +18711,22 @@
           "lineCount": 18
         },
         {
+          "name": "eventPagePath",
+          "params": [
+            "event"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "getEventForPagePath",
+          "params": [
+            "path"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
           "name": "getEventBySlug",
           "params": [
             "slug"
@@ -18463,16 +18777,18 @@
         "formatDonationLabelNote",
         "toggleDonationPreset",
         "events",
+        "eventPagePath",
+        "getEventForPagePath",
         "getEventBySlug",
         "getLiveEvents",
         "getUpcomingLiveEvents"
       ],
-      "totalLines": 2528,
+      "totalLines": 2744,
       "hasStructuralAnalysis": true
     },
     "src/lib/free-ai-tool-email.ts": {
       "filePath": "src/lib/free-ai-tool-email.ts",
-      "contentHash": "ebb879689819a1dbb44195d9bc955da2cda32b8d9592f93330a1623caacea756",
+      "contentHash": "ad29436df921233d4a0e57a79247fda325a0541619d86d3b62f597425fa2988e",
       "functions": [
         {
           "name": "esc",
@@ -18489,7 +18805,7 @@
             "{\n  source,\n  unsubscribeFooter,\n  unsubscribeUrl,\n}"
           ],
           "exported": true,
-          "lineCount": 70
+          "lineCount": 81
         }
       ],
       "classes": [],
@@ -18510,12 +18826,12 @@
       "exports": [
         "buildFreeAiToolEmail"
       ],
-      "totalLines": 94,
+      "totalLines": 105,
       "hasStructuralAnalysis": true
     },
     "src/lib/free-ai-tool-pack.ts": {
       "filePath": "src/lib/free-ai-tool-pack.ts",
-      "contentHash": "d60399d288237b9263134cdeb030e170118b90c499289425edf00dd957f64a9e",
+      "contentHash": "29626b26e5ca6c5336ed54a5a732f161b0fde58ec8dbc2c4f5d4fbd0369119d3",
       "functions": [
         {
           "name": "freeAiToolPack",
@@ -18524,7 +18840,7 @@
           ],
           "returnType": "PackPageContent",
           "exported": true,
-          "lineCount": 55
+          "lineCount": 57
         },
         {
           "name": "setupNotesPack",
@@ -18534,6 +18850,15 @@
           "returnType": "PackPageContent",
           "exported": false,
           "lineCount": 62
+        },
+        {
+          "name": "skillListPack",
+          "params": [
+            "t"
+          ],
+          "returnType": "PackPageContent",
+          "exported": false,
+          "lineCount": 78
         },
         {
           "name": "freeAiToolJsonLd",
@@ -18556,6 +18881,7 @@
         {
           "source": "./free-ai-tools",
           "specifiers": [
+            "FreeAiSkill",
             "FreeAiTool"
           ]
         },
@@ -18571,7 +18897,7 @@
         "freeAiToolPack",
         "freeAiToolJsonLd"
       ],
-      "totalLines": 147,
+      "totalLines": 233,
       "hasStructuralAnalysis": true
     },
     "src/lib/free-ai-tools-hub-email.ts": {
@@ -18620,7 +18946,7 @@
     },
     "src/lib/free-ai-tools-hub.ts": {
       "filePath": "src/lib/free-ai-tools-hub.ts",
-      "contentHash": "f5c7b31dadf7680e3194e9d844b36879c8840068e3f7a4d77f742dc2775d5d70",
+      "contentHash": "f5946e8d0d47a7e89de2310c0ce3b1f1f6811a8f249bbe8390e4b67d67286c35",
       "functions": [
         {
           "name": "freeAiSwapRows",
@@ -18656,7 +18982,7 @@
     },
     "src/lib/free-ai-tools.ts": {
       "filePath": "src/lib/free-ai-tools.ts",
-      "contentHash": "a88e058a205c9a2219ecdec35762238853031d3241ad96697e78b2c95d149dd5",
+      "contentHash": "4cba958040b9e350b5c51110a79eac05c01903b4c5e77bbe2e0e26616ae0215d",
       "functions": [
         {
           "name": "getFreeAiTool",
@@ -18703,12 +19029,12 @@
         "isFreeAiToolSource",
         "formatStars"
       ],
-      "totalLines": 2137,
+      "totalLines": 2452,
       "hasStructuralAnalysis": true
     },
     "src/lib/generic-giveaway-email.ts": {
       "filePath": "src/lib/generic-giveaway-email.ts",
-      "contentHash": "c4f494248e49c1ca0206480735cf6abb3d65e2f7550029481f7c0062cbb9fa1a",
+      "contentHash": "a9fe6d1773585ccd21b5335483cf1be64d464a5a41f757c7384a43a3fe5ff690",
       "functions": [
         {
           "name": "esc",
@@ -18827,7 +19153,7 @@
         "salesKeywordPage",
         "buildSalesKeywordEmail"
       ],
-      "totalLines": 257,
+      "totalLines": 258,
       "hasStructuralAnalysis": true
     },
     "src/lib/giveaway-dm.ts": {
@@ -19185,7 +19511,7 @@
     },
     "src/lib/giveaway-offers.ts": {
       "filePath": "src/lib/giveaway-offers.ts",
-      "contentHash": "36cceb7302656ff1b2676b40d82c89e5d0046815b54bc7c73b0f6fc898e271a9",
+      "contentHash": "329d5931d1a0ecaafed51359835abf49623b1daa515e33f8f1b454823e98bda0",
       "functions": [
         {
           "name": "offerForLevel",
@@ -19214,7 +19540,7 @@
     },
     "src/lib/giveaways.ts": {
       "filePath": "src/lib/giveaways.ts",
-      "contentHash": "010da497c42d7697e3f73a510eb100fbf90202eeda2d3cf1239170aeff0283e6",
+      "contentHash": "545df8d4c93676835f3be8b7d94fbf701966b354056e3faa81e5207414a025b2",
       "functions": [
         {
           "name": "getGiveaway",
@@ -19232,7 +19558,7 @@
         "giveaways",
         "getGiveaway"
       ],
-      "totalLines": 525,
+      "totalLines": 533,
       "hasStructuralAnalysis": true
     },
     "src/lib/google-calendar-invite.ts": {
@@ -19766,7 +20092,7 @@
     },
     "src/lib/letter-schedule.ts": {
       "filePath": "src/lib/letter-schedule.ts",
-      "contentHash": "67114ba2004f9078c20af7630fa3fbd6dbb4d87af04f6c9ba9092218b80438f3",
+      "contentHash": "5509b123fed665c09fcb94792eb42cb39630e38bdc4af84ba70f457519e6756d",
       "functions": [
         {
           "name": "isLetterDue",
@@ -19798,7 +20124,7 @@
           ],
           "returnType": "LetterRecipient[]",
           "exported": true,
-          "lineCount": 26
+          "lineCount": 28
         },
         {
           "name": "letterBodyFor",
@@ -19857,7 +20183,7 @@
         "buildLetterClaimKey",
         "runLetterSchedule"
       ],
-      "totalLines": 189,
+      "totalLines": 191,
       "hasStructuralAnalysis": true
     },
     "src/lib/list-unsubscribe.ts": {
@@ -20373,6 +20699,206 @@
       "totalLines": 183,
       "hasStructuralAnalysis": true
     },
+    "src/lib/personal-letter-store.ts": {
+      "filePath": "src/lib/personal-letter-store.ts",
+      "contentHash": "6b30c5db6b1d6977d8b7f4cbace169fe2f1bc655e61b7a023805ef4ad141d485",
+      "functions": [
+        {
+          "name": "getPersonalLetter",
+          "params": [
+            "code"
+          ],
+          "returnType": "Promise<PersonalLetterRow | null>",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "getLetterRegistration",
+          "params": [
+            "slug",
+            "email"
+          ],
+          "returnType": "Promise<{ attendee_name: string | null; attended: boolean | null } | null>",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "ensurePersonalLetterCode",
+          "params": [
+            "slug",
+            "email"
+          ],
+          "returnType": "Promise<string>",
+          "exported": true,
+          "lineCount": 29
+        },
+        {
+          "name": "recordLetterEvent",
+          "params": [
+            "code",
+            "kind",
+            "detail"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/lib/supabase",
+          "specifiers": [
+            "supabase"
+          ]
+        },
+        {
+          "source": "@/lib/personal-letter",
+          "specifiers": [
+            "newLetterCode",
+            "PersonalLetterRow"
+          ]
+        }
+      ],
+      "exports": [
+        "getPersonalLetter",
+        "getLetterRegistration",
+        "ensurePersonalLetterCode",
+        "LETTER_EVENT_KINDS",
+        "recordLetterEvent"
+      ],
+      "totalLines": 89,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/personal-letter.ts": {
+      "filePath": "src/lib/personal-letter.ts",
+      "contentHash": "a623700173053f621148953b946726754ac65f2b6924ac1013480503d9ef496a",
+      "functions": [
+        {
+          "name": "newLetterCode",
+          "params": [
+            "length"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "fillLetterCode",
+          "params": [
+            "url",
+            "code"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "linksNeedLetterCode",
+          "params": [
+            "links"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "letterFirstName",
+          "params": [
+            "attendeeName"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "buildPublicLetterView",
+          "params": [],
+          "returnType": "LetterView",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "buildLetterView",
+          "params": [
+            "row",
+            "registration",
+            "options"
+          ],
+          "returnType": "LetterView",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "escapeHtml",
+          "params": [
+            "value"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "jsonForScript",
+          "params": [
+            "value"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "renderNotFoundHtml",
+          "params": [],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "renderLetterHtml",
+          "params": [
+            "view"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 294
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "crypto",
+          "specifiers": [
+            "randomBytes"
+          ]
+        }
+      ],
+      "exports": [
+        "LETTER_CODE_PLACEHOLDER",
+        "LETTER_BASE_URL",
+        "LETTER_CODE_RE",
+        "newLetterCode",
+        "fillLetterCode",
+        "linksNeedLetterCode",
+        "letterFirstName",
+        "DEFAULT_WA_TARGET",
+        "WA_TARGETS",
+        "FIFTY_LINE",
+        "JOE_READ_FINAL",
+        "APPLY_URL",
+        "FALLBACK_LINES",
+        "PUBLIC_LETTER_CODE",
+        "PUBLIC_LETTER_URL",
+        "PUBLIC_APPLY_URL",
+        "buildPublicLetterView",
+        "buildLetterView",
+        "escapeHtml",
+        "renderNotFoundHtml",
+        "renderLetterHtml"
+      ],
+      "totalLines": 614,
+      "hasStructuralAnalysis": true
+    },
     "src/lib/quiz-giveaway-email.ts": {
       "filePath": "src/lib/quiz-giveaway-email.ts",
       "contentHash": "2aed0540f593f152f01a41d76bd3774d46b54fd5aca2bf997a5750c121b6d25e",
@@ -20852,14 +21378,30 @@
     },
     "src/lib/supabase.ts": {
       "filePath": "src/lib/supabase.ts",
-      "contentHash": "71fa0a65de0543de46a51560353025210722f61a80c4ec245938ad2a48f4a733",
+      "contentHash": "fe8f111379f6cb18a4f60112cae3be0923aec592837e4aa8d34255d409f51590",
       "functions": [
+        {
+          "name": "isLoopbackUrl",
+          "params": [
+            "url"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "isTestRun",
+          "params": [],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 5
+        },
         {
           "name": "getClient",
           "params": [],
           "returnType": "SupabaseClient",
           "exported": false,
-          "lineCount": 7
+          "lineCount": 16
         }
       ],
       "classes": [],
@@ -20873,9 +21415,10 @@
         }
       ],
       "exports": [
+        "isLoopbackUrl",
         "supabase"
       ],
-      "totalLines": 22,
+      "totalLines": 63,
       "hasStructuralAnalysis": true
     },
     "src/lib/url-utils.ts": {
@@ -21340,6 +21883,36 @@
       "imports": [],
       "exports": [],
       "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "supabase/migrations/022_personal_letters.sql": {
+      "filePath": "supabase/migrations/022_personal_letters.sql",
+      "contentHash": "888a156d912ba4750a1a3170163de848d25b798a236344de513eb11d1e4a3c4d",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 53,
+      "hasStructuralAnalysis": true
+    },
+    "supabase/migrations/023_personal_letters_display_name.sql": {
+      "filePath": "supabase/migrations/023_personal_letters_display_name.sql",
+      "contentHash": "7cdef8e557dd3c4a18e12763476ddeebd2605464f5fdfba21d08db69c0cbb381",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "supabase/migrations/024_personal_letter_events_apply.sql": {
+      "filePath": "supabase/migrations/024_personal_letter_events_apply.sql",
+      "contentHash": "17729774a5b56d5c373d82917a3c1c6138ca9e3f77ac7f2f48848d5cfbf6db77",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 9,
       "hasStructuralAnalysis": true
     },
     "tailwind.config.ts": {
@@ -21948,7 +22521,7 @@
     },
     "tests/event-capacity-checkout-route.test.ts": {
       "filePath": "tests/event-capacity-checkout-route.test.ts",
-      "contentHash": "164c176958cde79bdbea14239fac6347c8e3f6d6188fa5d793a1a0bae7d73b03",
+      "contentHash": "07c51bb8fdb854bacba41efbf25e445e8f549f890161ec21cfaa8f201115a90a",
       "functions": [],
       "classes": [],
       "imports": [
@@ -21978,7 +22551,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 50,
+      "totalLines": 53,
       "hasStructuralAnalysis": true
     },
     "tests/event-capacity.test.ts": {
@@ -22621,8 +23194,15 @@
     },
     "tests/free-ai-tools.test.ts": {
       "filePath": "tests/free-ai-tools.test.ts",
-      "contentHash": "77470c4a975f9f6b55bfa54f635a1191cdce5144c4477cead8ad89fd326a48c9",
-      "functions": [],
+      "contentHash": "f3ae514e686917e5fa81d225f122ac83f106d20bbcd8c88a50d47c6754bab98f",
+      "functions": [
+        {
+          "name": "ORIGINAL_TEN",
+          "params": [],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
       "classes": [],
       "imports": [
         {
@@ -22685,10 +23265,22 @@
           "specifiers": [
             "giveaways"
           ]
+        },
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "createHash"
+          ]
+        },
+        {
+          "source": "../src/lib/pack-page",
+          "specifiers": [
+            "validatePackContent"
+          ]
         }
       ],
       "exports": [],
-      "totalLines": 132,
+      "totalLines": 220,
       "hasStructuralAnalysis": true
     },
     "tests/generic-giveaway-email.test.ts": {
@@ -23067,6 +23659,60 @@
       "totalLines": 259,
       "hasStructuralAnalysis": true
     },
+    "tests/insight-collector-offline.test.ts": {
+      "filePath": "tests/insight-collector-offline.test.ts",
+      "contentHash": "4a1ef56143fe0f0385cd02842d92844727b33c8b4e8060c6773f4ebade9e3874",
+      "functions": [
+        {
+          "name": "recordFetches",
+          "params": [],
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "../src/app/api/events/checkout-session/route",
+          "specifiers": [
+            "POST"
+          ]
+        },
+        {
+          "source": "../src/lib/insight-to-fix",
+          "specifiers": [
+            "trackInsightEvent"
+          ]
+        },
+        {
+          "source": "../src/lib/supabase",
+          "specifiers": [
+            "supabase"
+          ]
+        },
+        {
+          "source": "./setup/no-live-supabase",
+          "specifiers": [
+            "DEAD_INSIGHT_COLLECTOR_URL"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 76,
+      "hasStructuralAnalysis": true
+    },
     "tests/joechella-confirmation.test.ts": {
       "filePath": "tests/joechella-confirmation.test.ts",
       "contentHash": "b742b307e883c23e7dcc133ec06be003e3057b47a64fe16663c178c5a883ef00",
@@ -23280,7 +23926,7 @@
     },
     "tests/letter-schedule.test.ts": {
       "filePath": "tests/letter-schedule.test.ts",
-      "contentHash": "6814cf2c1e32236c1664edc3ad7e31e312e7319fe121a23556bd4656641e7ec7",
+      "contentHash": "d6f79a084a094806b69a17246f7180435cc45e2f00a3011fab587f7f05e23dd7",
       "functions": [
         {
           "name": "letter",
@@ -23350,7 +23996,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 183,
+      "totalLines": 246,
       "hasStructuralAnalysis": true
     },
     "tests/linkedin-kit.test.ts": {
@@ -23643,6 +24289,64 @@
       ],
       "exports": [],
       "totalLines": 234,
+      "hasStructuralAnalysis": true
+    },
+    "tests/personal-letter.test.ts": {
+      "filePath": "tests/personal-letter.test.ts",
+      "contentHash": "dd67a475e2e1e6ed4a716a7f0d906f9c5519d079682bddf968bbfe07cb416c0e",
+      "functions": [
+        {
+          "name": "row",
+          "params": [
+            "extra"
+          ],
+          "returnType": "PersonalLetterRow",
+          "exported": false,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "../src/lib/personal-letter",
+          "specifiers": [
+            "DEFAULT_WA_TARGET",
+            "FALLBACK_LINES",
+            "LETTER_CODE_RE",
+            "WA_TARGETS",
+            "buildLetterView",
+            "fillLetterCode",
+            "letterFirstName",
+            "linksNeedLetterCode",
+            "newLetterCode",
+            "renderLetterHtml",
+            "renderNotFoundHtml",
+            "buildPublicLetterView",
+            "PUBLIC_LETTER_CODE",
+            "PersonalLetterRow"
+          ]
+        },
+        {
+          "source": "../src/lib/event-confirmation-email",
+          "specifiers": [
+            "personalLetterLinks"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 179,
       "hasStructuralAnalysis": true
     },
     "tests/posture-coach.test.ts": {
@@ -23965,6 +24669,95 @@
       "totalLines": 85,
       "hasStructuralAnalysis": true
     },
+    "tests/setup/no-live-supabase.ts": {
+      "filePath": "tests/setup/no-live-supabase.ts",
+      "contentHash": "26c5da64617cdb9a58a6971756c97432c89041b8e828653f86c272522ef5f878",
+      "functions": [
+        {
+          "name": "isLoopbackHost",
+          "params": [
+            "host"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "refuse",
+          "params": [
+            "what",
+            "host"
+          ],
+          "returnType": "never",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "requestHost",
+          "params": [
+            "args"
+          ],
+          "returnType": "unknown",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "connectHost",
+          "params": [
+            "args"
+          ],
+          "returnType": "unknown",
+          "exported": false,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:http",
+          "specifiers": [
+            "http"
+          ]
+        },
+        {
+          "source": "node:https",
+          "specifiers": [
+            "https"
+          ]
+        },
+        {
+          "source": "node:module",
+          "specifiers": [
+            "syncBuiltinESMExports"
+          ]
+        },
+        {
+          "source": "node:net",
+          "specifiers": [
+            "net"
+          ]
+        },
+        {
+          "source": "node:tls",
+          "specifiers": [
+            "tls"
+          ]
+        },
+        {
+          "source": "../../src/lib/supabase",
+          "specifiers": [
+            "isLoopbackUrl"
+          ]
+        }
+      ],
+      "exports": [
+        "LOCAL_SUPABASE_URL",
+        "TEST_SUPABASE_KEY",
+        "DEAD_INSIGHT_COLLECTOR_URL"
+      ],
+      "totalLines": 120,
+      "hasStructuralAnalysis": true
+    },
     "tests/subscribe-lead-magnet.test.ts": {
       "filePath": "tests/subscribe-lead-magnet.test.ts",
       "contentHash": "8e2dd81282921e3e533a86050b0714a44505cb55576649e7a20aab93248de06a",
@@ -24046,6 +24839,60 @@
       ],
       "exports": [],
       "totalLines": 95,
+      "hasStructuralAnalysis": true
+    },
+    "tests/supabase-test-isolation.test.ts": {
+      "filePath": "tests/supabase-test-isolation.test.ts",
+      "contentHash": "202efd7914158a4f354e6753c2e09e284e1719f4c32cda2c3b2b778ff1821586",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:https",
+          "specifiers": [
+            "https"
+          ]
+        },
+        {
+          "source": "node:net",
+          "specifiers": [
+            "net"
+          ]
+        },
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:tls",
+          "specifiers": [
+            "tls"
+          ]
+        },
+        {
+          "source": "../src/lib/supabase",
+          "specifiers": [
+            "isLoopbackUrl",
+            "supabase"
+          ]
+        },
+        {
+          "source": "./setup/no-live-supabase",
+          "specifiers": [
+            "LOCAL_SUPABASE_URL"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 79,
       "hasStructuralAnalysis": true
     },
     "tests/utm.test.ts": {
@@ -24144,6 +24991,83 @@
       ],
       "exports": [],
       "totalLines": 48,
+      "hasStructuralAnalysis": true
+    },
+    "tests/voice-class-jan12.test.ts": {
+      "filePath": "tests/voice-class-jan12.test.ts",
+      "contentHash": "6278a70610f97292ac97743745d27ebf154880d20b7134368904b7eca6d4f846",
+      "functions": [
+        {
+          "name": "L",
+          "params": [
+            "e",
+            "key"
+          ],
+          "returnType": "EventLetter",
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "flags",
+          "params": [
+            "event",
+            "person"
+          ],
+          "returnType": "LetterFlags",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "p",
+          "params": [
+            "email",
+            "registeredAt",
+            "extra"
+          ],
+          "returnType": "LetterRecipient",
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "../src/lib/events",
+          "specifiers": [
+            "getEventBySlug",
+            "EventLetter"
+          ]
+        },
+        {
+          "source": "../src/lib/event-confirmation-email",
+          "specifiers": [
+            "buildLetterConfirmation"
+          ]
+        },
+        {
+          "source": "../src/lib/letter-schedule",
+          "specifiers": [
+            "isLetterDue",
+            "letterAudience",
+            "LetterFlags",
+            "LetterRecipient"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 91,
       "hasStructuralAnalysis": true
     },
     "tests/waitlist-join-validation.test.ts": {
