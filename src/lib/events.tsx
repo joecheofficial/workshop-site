@@ -909,7 +909,7 @@ export const events: EventDefinition[] = [
           {
             label: 'Join Weekenders Chat - Joechella',
             description: 'This group is just for ticket holders joining us for the weekend. It is our central place for schedule updates, practical details and reminders throughout the celebration.',
-            href: 'https://chat.whatsapp.com/G58cN1CwdSLELkdjOxexyA?mode=gi_t',
+            href: 'https://chat.whatsapp.com/CEsNw9aZRD748hbyeeEef0?mode=gi_t',
           },
           {
             label: 'Complete the guest intake form',
