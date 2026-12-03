@@ -8,6 +8,7 @@ import { freeAiToolPack } from '../src/lib/free-ai-tool-pack'
 import { isDeliverableLeadMagnetSource } from '../src/lib/lead-magnets'
 import { offerForLevel } from '../src/lib/giveaway-offers'
 import { giveaways } from '../src/lib/giveaways'
+import { createHash } from 'node:crypto'
 import { validatePackContent } from '../src/lib/pack-page'
 
 // SKILL became SKILLS on 2 Dec 2026: the W49-1 reel's 10 tested Claude skills replaced the old
@@ -37,6 +38,7 @@ const WEEK2: Record<string, { slug: string; level: 'beginner' | 'builder'; offer
   SHOT: { slug: 'free-ai-draw-things', level: 'beginner' },
   // Week 5 Sunday (preview 9 Nov, awaits Illy): Claude Code skills = builder, ends on the $27 Video Agent.
   SCRIPT: { slug: 'free-ai-youtube-skills', level: 'builder', offer: 'video-agent' },
+  // FX Pack: EDIT = the first reel (20 effects). The second reel (17 more, 2 Dec 2026) uses FX, same page (alsoKeywords).
   EDIT: { slug: 'free-ai-fx-pack', level: 'builder', offer: 'video-agent-fx' },
   // Reel giveaway (Joe 2026-11-30): Yogurt meeting notes app download = beginner.
   NOTETAKER: { slug: 'free-ai-yogurt', level: 'beginner' },
@@ -134,6 +136,34 @@ test('page copy has no em dashes', () => {
       assert.ok(!src.includes('—'), `${t.slug}/${f} contains an em dash`)
     }
   }
+})
+
+test('FX Pack v2.0: both keywords land on one page, the v2.0 zip is real and v1.0 stays', () => {
+  const fx = FREE_AI_TOOLS.find((t) => t.slug === 'free-ai-fx-pack')!
+  assert.equal(fx.keyword, 'EDIT', 'old EDIT posts must keep working')
+  assert.deepEqual(fx.alsoKeywords, ['FX'])
+  const owners = FREE_AI_TOOLS.filter((t) => t.keyword === 'FX' || (t.alsoKeywords || []).includes('FX'))
+  assert.deepEqual(owners.map((t) => t.slug), ['free-ai-fx-pack'], 'FX must lead to the FX Pack page only')
+  const V2 = 'https://workshop.mastermindshq.business/downloads/mhq-fx-pack-v2.0.zip'
+  assert.equal(fx.toolUrl, V2)
+  assert.ok(fx.links.some((l) => l.url === V2))
+  assert.ok(fx.claudePrompt?.includes(V2) && fx.claudePrompt.includes(`${V2}.sha256`))
+  assert.ok(fx.claudePrompt?.includes('--part 2'), 'the setup prompt runs part 2')
+  assert.ok(!JSON.stringify(fx).includes('v1.0'), 'the page points at v2.0 only')
+  const dl = join(__dirname, '..', 'public', 'downloads')
+  for (const v of ['1.0', '2.0']) {
+    const zip = join(dl, `mhq-fx-pack-v${v}.zip`)
+    assert.ok(existsSync(zip), `v${v} zip missing`)
+    const sum = readFileSync(`${zip}.sha256`, 'utf8').trim().split(/\s+/)
+    assert.equal(sum[1], `mhq-fx-pack-v${v}.zip`)
+    assert.equal(createHash('sha256').update(readFileSync(zip)).digest('hex'), sum[0], `v${v} checksum`)
+  }
+  const copy = [fx.tagline, fx.subline, fx.intro, fx.why, ...(fx.ticks || []), ...fx.steps].join(' ')
+  for (const n of ['37', '20', '17']) assert.ok(copy.includes(n), `copy should say ${n}`)
+  assert.ok(!/All 20 effects from the reel/.test(copy), 'old 20-only copy left over')
+  const layout = readFileSync(join(__dirname, '..', 'src', 'app', 'giveaways', 'free-ai-fx-pack', 'layout.tsx'), 'utf8')
+  assert.ok(layout.includes('37 free video effects'))
+  assert.ok(giveaways.find((g) => g.slug === 'free-ai-fx-pack')?.description.includes('37'))
 })
 
 // W49-1 reel (2 Dec 2026), keyword SKILLS: the 10 tested Claude skills, reel order first.

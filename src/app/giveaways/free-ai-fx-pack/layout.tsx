@@ -2,8 +2,8 @@ import type { ReactNode } from 'react'
 import type { Metadata } from 'next'
 
 const URL = 'https://workshop.mastermindshq.business/giveaways/free-ai-fx-pack'
-const TITLE = 'FX Pack setup notes: 20 free video effects built by Claude'
-const DESC = 'Free from Joe Che: the 20 effects from the "20 video effects in 20 seconds" reel, as a pack that puts them on your own talking video. Runs on your Mac, nothing uploaded.'
+const TITLE = 'FX Pack setup notes: 37 free video effects built by Claude'
+const DESC = 'Free from Joe Che: the 37 effects from his two effects reels, 20 from the first video and 17 from the second, as a pack that puts them on your own talking videos. Runs on your Mac, nothing uploaded.'
 
 export const metadata: Metadata = {
   title: TITLE,

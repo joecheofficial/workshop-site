@@ -149,7 +149,7 @@ export const PAGE_OFFERS: Record<GiveawayOfferId, GiveawayOffer> = {
     bridge:
       'You came for the words: the hook, the title, the cut list. If you film on a Mac, the next step is letting Claude do the edit as well.',
   },
-  // Same Video Agent facts, worded for the FX Pack (keyword EDIT, 20 effects reel, Wed 2 Dec 2026):
+  // Same Video Agent facts, worded for the FX Pack (keywords EDIT and FX, the 20 + 17 effects reels, Dec 2026):
   // the gift adds effects to a finished take, so the bridge is "the cutting before it still takes your time".
   'video-agent-fx': {
     id: 'video-agent-fx',
