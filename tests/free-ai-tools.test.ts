@@ -8,8 +8,12 @@ import { freeAiToolPack } from '../src/lib/free-ai-tool-pack'
 import { isDeliverableLeadMagnetSource } from '../src/lib/lead-magnets'
 import { offerForLevel } from '../src/lib/giveaway-offers'
 import { giveaways } from '../src/lib/giveaways'
+import { createHash } from 'node:crypto'
+import { validatePackContent } from '../src/lib/pack-page'
 
-const KEYWORDS = ['SKILL', 'HANDY', 'BRAIN', 'PAPER', 'CALLS', 'SHARP', 'SLOTS', 'DRAW', 'INKED', 'LOCAL']
+// SKILL became SKILLS on 2 Dec 2026: the W49-1 reel's 10 tested Claude skills replaced the old
+// Anthropic-library page at the same URL (it keeps its place, the SWAP hub links it).
+const KEYWORDS = ['SKILLS', 'HANDY', 'BRAIN', 'PAPER', 'CALLS', 'SHARP', 'SLOTS', 'DRAW', 'INKED', 'LOCAL']
 
 // Week 2 reels (Illy approved 2026-10-16): keyword, slug and the honest level
 // (terminal or Claude Code setup = builder, an app or a website = beginner).
@@ -34,10 +38,14 @@ const WEEK2: Record<string, { slug: string; level: 'beginner' | 'builder'; offer
   SHOT: { slug: 'free-ai-draw-things', level: 'beginner' },
   // Week 5 Sunday (preview 9 Nov, awaits Illy): Claude Code skills = builder, ends on the $27 Video Agent.
   SCRIPT: { slug: 'free-ai-youtube-skills', level: 'builder', offer: 'video-agent' },
+  // FX Pack: EDIT = the first reel (20 effects). The second reel (17 more, 2 Dec 2026) uses FX, same page (alsoKeywords).
   EDIT: { slug: 'free-ai-fx-pack', level: 'builder', offer: 'video-agent-fx' },
   // Reel giveaway (Joe 2026-11-30): Yogurt meeting notes app download = beginner.
   NOTETAKER: { slug: 'free-ai-yogurt', level: 'beginner' },
 }
+
+/** The first ten entries that still render the original 3-step page (SKILLS moved to the skill-list page). */
+const ORIGINAL_TEN = () => FREE_AI_TOOLS.slice(0, KEYWORDS.length).filter((t) => !t.skills)
 
 test('every Free AI Tool is present, one per keyword', () => {
   assert.deepEqual(FREE_AI_TOOLS.map((t) => t.keyword), [...KEYWORDS, ...Object.keys(WEEK2)])
@@ -49,7 +57,7 @@ test('every Free AI Tool is present, one per keyword', () => {
     assert.match(t.toolUrl, /^https:\/\//)
     for (const l of t.links) assert.match(l.url, /^https:\/\//, `${t.slug} link ${l.url}`)
   }
-  for (const t of FREE_AI_TOOLS.slice(0, KEYWORDS.length)) assert.equal(t.steps.length, 3, `${t.slug} keeps its 3 steps`)
+  for (const t of ORIGINAL_TEN()) assert.equal(t.steps.length, 3, `${t.slug} keeps its 3 steps`)
 })
 
 test('every Free AI Tool has a page, a layout and a registry entry', () => {
@@ -109,7 +117,7 @@ test('Week 2 setup notes: honest level, matched offer, Claude Code prompt and li
 })
 
 test('the first ten Free AI Tools pages are unchanged by the Week 2 extras', () => {
-  for (const t of FREE_AI_TOOLS.slice(0, KEYWORDS.length)) {
+  for (const t of ORIGINAL_TEN()) {
     assert.equal(t.claudePrompt, undefined)
     const pack = freeAiToolPack(t.slug)
     assert.equal(pack.level, 'beginner')
@@ -128,4 +136,84 @@ test('page copy has no em dashes', () => {
       assert.ok(!src.includes('—'), `${t.slug}/${f} contains an em dash`)
     }
   }
+})
+
+test('FX Pack v2.0: both keywords land on one page, the v2.0 zip is real and v1.0 stays', () => {
+  const fx = FREE_AI_TOOLS.find((t) => t.slug === 'free-ai-fx-pack')!
+  assert.equal(fx.keyword, 'EDIT', 'old EDIT posts must keep working')
+  assert.deepEqual(fx.alsoKeywords, ['FX'])
+  const owners = FREE_AI_TOOLS.filter((t) => t.keyword === 'FX' || (t.alsoKeywords || []).includes('FX'))
+  assert.deepEqual(owners.map((t) => t.slug), ['free-ai-fx-pack'], 'FX must lead to the FX Pack page only')
+  const V2 = 'https://workshop.mastermindshq.business/downloads/mhq-fx-pack-v2.0.zip'
+  assert.equal(fx.toolUrl, V2)
+  assert.ok(fx.links.some((l) => l.url === V2))
+  assert.ok(fx.claudePrompt?.includes(V2) && fx.claudePrompt.includes(`${V2}.sha256`))
+  assert.ok(fx.claudePrompt?.includes('--part 2'), 'the setup prompt runs part 2')
+  assert.ok(!JSON.stringify(fx).includes('v1.0'), 'the page points at v2.0 only')
+  const dl = join(__dirname, '..', 'public', 'downloads')
+  for (const v of ['1.0', '2.0']) {
+    const zip = join(dl, `mhq-fx-pack-v${v}.zip`)
+    assert.ok(existsSync(zip), `v${v} zip missing`)
+    const sum = readFileSync(`${zip}.sha256`, 'utf8').trim().split(/\s+/)
+    assert.equal(sum[1], `mhq-fx-pack-v${v}.zip`)
+    assert.equal(createHash('sha256').update(readFileSync(zip)).digest('hex'), sum[0], `v${v} checksum`)
+  }
+  const copy = [fx.tagline, fx.subline, fx.intro, fx.why, ...(fx.ticks || []), ...fx.steps].join(' ')
+  for (const n of ['37', '20', '17']) assert.ok(copy.includes(n), `copy should say ${n}`)
+  assert.ok(!/All 20 effects from the reel/.test(copy), 'old 20-only copy left over')
+  const layout = readFileSync(join(__dirname, '..', 'src', 'app', 'giveaways', 'free-ai-fx-pack', 'layout.tsx'), 'utf8')
+  assert.ok(layout.includes('37 free video effects'))
+  assert.ok(giveaways.find((g) => g.slug === 'free-ai-fx-pack')?.description.includes('37'))
+})
+
+// W49-1 reel (2 Dec 2026), keyword SKILLS: the 10 tested Claude skills, reel order first.
+// Facts: tasks/swarms/2026-12-02-w49-1-claude-skills/TESTS.md + Anthropic help 12512180 / 13837440.
+test('SKILLS: the 10 tested Claude skills, in reel order, honest about plans and tests', () => {
+  const t = FREE_AI_TOOLS.find((x) => x.keyword === 'SKILLS')
+  assert.ok(t && t.skills, 'SKILLS entry with a skill list')
+  assert.equal(t.slug, 'free-ai-claude-skills', 'keeps the old URL')
+  assert.deepEqual(
+    t.skills.map((s) => s.name),
+    ['Invoice Chase', 'Contract Review', 'Excel', 'Humanizer', 'Review Reputation', 'Cash Flow Snapshot', 'Proposal Builder', 'PowerPoint', 'CRO', 'Skill Creator'],
+  )
+  // Skills work on the free plan; the Small Business plugin needs a paid plan (plugins are paid only).
+  const paid = t.skills.filter((s) => s.plan === 'paid').map((s) => s.name).sort()
+  assert.deepEqual(paid, ['Cash Flow Snapshot', 'Contract Review', 'Invoice Chase', 'Proposal Builder', 'Review Reputation'])
+  for (const s of t.skills) {
+    assert.ok(s.does && s.test && s.tryIt && s.short && s.get && s.maker, `${s.name} missing copy`)
+    assert.ok(s.turnOn.length >= 1, `${s.name} needs a way to turn it on`)
+    assert.ok(s.links.length >= 1, `${s.name} needs a link`)
+    for (const l of s.links) assert.match(l.url, /^https:\/\//, `${s.name} link ${l.url}`)
+    if (s.plan === 'paid') assert.equal(s.get, 'Small Business plugin', `${s.name}: only the plugin skills are paid`)
+    // Stars go stale: only with the date they were read.
+    if (/stars/i.test(s.maker)) assert.match(s.maker, /stars on GitHub on \d{1,2} \w{3} 20\d\d/, `${s.name} stars need a date`)
+  }
+  const pack = freeAiToolPack(t.slug)
+  assert.deepEqual(validatePackContent(pack), [])
+  assert.equal(pack.level, 'beginner', 'set up in the Claude app, no Claude Code')
+  assert.equal(offerForLevel(pack.level, t.slug, pack.offerId)?.id, 'website-workshop-demo')
+  assert.equal(pack.hero.button.target, 'guide')
+  assert.equal(pack.get?.command, undefined, 'no Claude Code prompt on an app-only page')
+  const titles = pack.guide?.sections.map((s) => s.title) || []
+  t.skills.forEach((s, i) => assert.ok(titles.includes(`${i + 1}. ${s.name}`), `guide is missing ${s.name}`))
+  const all = JSON.stringify(pack)
+  // Say plainly: free skills, 5 need a paid plan, the rest run free, tests used made-up data.
+  for (const must of ['Pro or higher', 'free plan', 'made-up data', 'not yet inside the Claude app']) {
+    assert.ok(all.includes(must), `page must say "${must}"`)
+  }
+  assert.ok(!/\d+(\.\d+)?x (more|faster)|guarantee/i.test(all), 'makes a results claim')
+  assert.ok(!all.includes('!'), 'no exclamation marks')
+})
+
+test('skill-list email (SKILLS) opens with the gift page, then the Claude settings link', () => {
+  for (const t of FREE_AI_TOOLS.filter((x) => x.skills?.length)) {
+    const e = buildFreeAiToolEmail({ source: t.slug, unsubscribeFooter: '', unsubscribeUrl: null })
+    const firstHref = e.html.match(/href="([^"]+)"/)?.[1] || ''
+    assert.ok(firstHref.includes(`/giveaways/${t.slug}`), `${t.slug} first link should be the page, got ${firstHref}`)
+    assert.ok(e.text.split('\n')[2].includes(`/giveaways/${t.slug}`), `${t.slug} text first link should be the page`)
+    assert.ok(e.html.indexOf(t.toolUrl) > e.html.indexOf(`/giveaways/${t.slug}`), `${t.slug} Claude settings link comes after the page`)
+  }
+  const plain = FREE_AI_TOOLS.find((x) => !x.skills?.length)!
+  const e2 = buildFreeAiToolEmail({ source: plain.slug, unsubscribeFooter: '', unsubscribeUrl: null })
+  assert.ok((e2.html.match(/href="([^"]+)"/)?.[1] || '') === plain.toolUrl, 'other tools keep the tool link first')
 })

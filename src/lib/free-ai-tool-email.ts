@@ -39,10 +39,21 @@ export function buildFreeAiToolEmail({
 
   const subject = `Your ${tool.name} setup notes`
 
+  // A skill list (W49-1 SKILLS) has no single tool to open: the first link is the page with all
+  // of them, then the Claude screen where skills get turned on. Every other tool keeps its tool link first.
+  const isSkillList = Boolean(tool.skills?.length)
+  const firstLineHtml = isSkillList
+    ? `<p>Here&rsquo;s the page you asked for: <a href="${pageUrl}" style="${linkStyle}">${esc(tool.name)}</a>. Every skill on it has its plan, who made it, what we tested and a prompt to try.</p>
+        <p>You turn skills on in Claude here: <a href="${esc(tool.toolUrl)}" style="${linkStyle}">Claude settings</a>.</p>`
+    : `<p>Here&rsquo;s the link you asked for: <a href="${esc(tool.toolUrl)}" style="${linkStyle}">${esc(tool.name)}</a>.</p>`
+  const firstLineText = isSkillList
+    ? [`Here's the page you asked for: ${pageUrl}`, 'Every skill on it has its plan, who made it, what we tested and a prompt to try.', '', `You turn skills on in Claude here: ${tool.toolUrl}`]
+    : [`Here's the link you asked for: ${tool.toolUrl}`]
+
   const html = `
       <div style="font-family:Georgia,'Times New Roman',serif;font-size:16px;line-height:1.7;color:#2a2536;max-width:560px;">
         <p>Hi,</p>
-        <p>Here&rsquo;s the link you asked for: <a href="${esc(tool.toolUrl)}" style="${linkStyle}">${esc(tool.name)}</a>.</p>
+        ${firstLineHtml}
         <p>${esc(tool.intro)}</p>
         <p style="color:#6a6480;">Set it up in ${tool.steps.length} steps:</p>
         ${tool.steps.map((s, i) => `<p style="${itemStyle}"><span style="${labelStyle}">${i + 1}.</span> ${esc(s)}</p>`).join('\n        ')}
@@ -62,7 +73,7 @@ export function buildFreeAiToolEmail({
   const text = [
     'Hi,',
     '',
-    `Here's the link you asked for: ${tool.toolUrl}`,
+    ...firstLineText,
     '',
     tool.intro,
     '',

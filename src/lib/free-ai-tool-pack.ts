@@ -1,5 +1,5 @@
 import { formatStars, getFreeAiTool } from './free-ai-tools'
-import type { FreeAiTool } from './free-ai-tools'
+import type { FreeAiSkill, FreeAiTool } from './free-ai-tools'
 import type { PackGuideSection, PackPageContent } from './pack-page'
 
 // ---------------------------------------------------------------------------
@@ -12,6 +12,8 @@ const MASTERMIND_URL = 'https://www.mastermindshq.business'
 
 export function freeAiToolPack(slug: string): PackPageContent {
   const t: FreeAiTool = getFreeAiTool(slug)
+  // A curated skill list (W49-1 SKILLS, 2026-12-02): set up in the Claude app, no Claude Code.
+  if (t.skills?.length) return skillListPack(t)
   // Week 2 tools (2026-10-16) carry a one-prompt Claude Code setup and honest limits.
   // The first ten have none of the optional fields and render exactly as before.
   if (t.claudePrompt) return setupNotesPack(t)
@@ -127,6 +129,90 @@ function setupNotesPack(t: FreeAiTool): PackPageContent {
     ],
     bridge: `You came for a free tool. The next step is a website you own, built by you, that you can change any time.`,
     emailHeading: `Want my ${t.name} setup notes in your inbox?`,
+  }
+}
+
+/**
+ * Skill-list page (W49-1 SKILLS, 2 Dec 2026): turn skills on once, then every skill with
+ * its plan, maker, what our test showed, how to turn it on and one prompt to try.
+ * Everything is set up in the Claude app, so there is no Claude Code prompt.
+ */
+function skillListPack(t: FreeAiTool): PackPageContent {
+  const skills = t.skills as FreeAiSkill[]
+  const n = skills.length
+  const onFree = skills.filter((s) => s.plan === 'free').length
+  const planWord = (s: FreeAiSkill) => (s.plan === 'free' ? 'Free plan' : 'Pro or higher')
+  const sections: PackGuideSection[] = [
+    {
+      title: `All ${n} at a glance`,
+      table: { head: ['Skill', 'What it does', 'Claude plan', 'How you get it'], rows: skills.map((s) => [s.name, s.short, planWord(s), s.get]) },
+    },
+    { title: 'Turn them on: the short version', steps: t.steps },
+    ...skills.map(
+      (s, i): PackGuideSection => ({
+        title: `${i + 1}. ${s.name}`,
+        text: s.does,
+        bullets: [
+          s.plan === 'free' ? 'Claude plan: works on the free plan.' : 'Claude plan: needs Pro or higher, because it comes in a plugin.',
+          `Made by: ${s.maker}`,
+          `What our test showed: ${s.test}`,
+          s.turnOn.length === 1 ? `Turn it on: ${s.turnOn[0]}` : `Turn it on in ${s.turnOn.length} steps:`,
+        ],
+        ...(s.turnOn.length > 1 ? { steps: s.turnOn } : {}),
+        prompt: { label: 'Try this in a new chat', text: s.tryIt },
+        links: s.links.map((l) => ({ label: l.label, href: l.url })),
+      }),
+    ),
+    { title: "How I'd use them", bullets: t.howIUse },
+  ]
+  if (t.limits?.length) sections.push({ title: 'How we tested them, and the honest limits', bullets: t.limits })
+  sections.push({ title: 'Links', links: t.links.map((l) => ({ label: l.label, href: l.url })) })
+  sections.push({
+    title: 'Why I share them',
+    text: t.ownTool
+      ? t.ownTool.whyIShare
+      : `I don't make these skills and nobody pays me to share them. They are the ${n} I think save a business owner the most time. Try one this week and tell me which job you handed to Claude first.`,
+  })
+  return {
+    slug: t.slug,
+    level: t.level ?? 'beginner',
+    ...(t.offerId ? { offerId: t.offerId } : {}),
+    hero: {
+      title: `Here are all ${n} skills.`,
+      free: 'Every one is free.',
+      lede: t.subline,
+      button: { label: `Show me the ${n} skills`, meta: `${onFree} work on the free plan · on this page`, target: 'guide' },
+      ticks: t.ticks ?? ['No sign-up here', `${onFree} work on the free Claude plan`, `${n} skills, one page`],
+    },
+    jumps: [
+      { target: 'get', label: 'Turn skills on', text: 'One switch in Settings, once. Then what you need.' },
+      { target: 'guide', label: `The ${n} skills`, text: 'What each one does, what our test showed, how to turn it on.' },
+      { target: 'stuck', label: 'Get unstuck', text: 'The usual problems, and the fix for each.' },
+    ],
+    get: {
+      heading: 'Turn skills on first',
+      intro: t.intro,
+      ...(t.needs ? { note: { lead: 'What you need.', rest: t.needs } } : {}),
+      primary: { label: t.primaryLabel, meta: 'where your skills live', href: t.toolUrl },
+      secondary: t.links.slice(0, 2).map((l) => ({ label: l.label, href: l.url })),
+    },
+    ...(t.does?.length && t.doesNot?.length
+      ? { promise: { heading: 'What these skills do, and what they do not', does: t.does, doesNot: t.doesNot } }
+      : {}),
+    guide: {
+      eyebrow: `The ${n} skills`,
+      heading: `The ${n} skills, and how to turn each one on`,
+      intro: t.tagline,
+      sections,
+    },
+    stuck: [
+      ...(t.stuck ?? []),
+      { q: 'Is there a catch?', a: t.goodToKnow },
+      { q: 'My screen looks different from the steps', a: "Claude changes its screens from time to time. Anthropic's help pages in the links above are kept up to date." },
+      { q: 'None of these fixed it', email: 'joe@mastermindshq.business', a: 'Say which skill and which step you were on, and paste what you saw.' },
+    ],
+    bridge: 'You came for free skills. The next step is a website you own, built by you, that you can change any time.',
+    emailHeading: `Want all ${n} skills in your inbox?`,
   }
 }
 

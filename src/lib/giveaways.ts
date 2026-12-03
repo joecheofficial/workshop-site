@@ -31,8 +31,8 @@ export const giveaways: Giveaway[] = [
   },
   {
     slug: 'free-ai-claude-skills',
-    title: 'Free AI Tools: Claude Skills',
-    description: "Anthropic's free library of Claude skills: real Word, PowerPoint and Excel files, your brand on every one.",
+    title: 'Free AI Tools: 10 Claude Skills',
+    description: 'Ten free Claude skills that chase late invoices, check contracts, answer reviews and build spreadsheets. 5 work on the free Claude plan.',
     icon: '◆',
     badge: 'Free Tool',
     badgeVariant: 'purple',
@@ -168,7 +168,7 @@ export const giveaways: Giveaway[] = [
   {
     slug: 'free-ai-fx-pack',
     title: 'Free AI Tools: FX Pack setup notes',
-    description: 'The 20 video effects from the "20 effects in 20 seconds" reel, as a free pack for your own talking video, on your Mac.',
+    description: 'The 37 video effects from both effects reels, 20 from the first and 17 from the second, as a free pack for your own talking videos, on your Mac.',
     icon: '◆',
     badge: 'Free Tool',
     badgeVariant: 'purple',
