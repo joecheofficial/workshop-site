@@ -2,17 +2,20 @@ import type { ReactNode } from 'react'
 import type { Metadata } from 'next'
 
 const URL = 'https://workshop.mastermindshq.business/giveaways/free-ai-claude-skills'
+const TITLE = 'The 10 best free Claude skills for business owners'
+const DESCRIPTION =
+  'Ten free Claude skills that chase late invoices, check contracts, answer reviews and build spreadsheets. How to turn on each one, and what our test showed. 5 work on the free Claude plan.'
 
 export const metadata: Metadata = {
-  title: 'Claude Skills: Teach Claude your way of working once',
-  description: 'Anthropic\'s own library of Claude skills. A skill is a short recipe that teaches Claude how to do one job your way, every time. Free setup notes from Joe Che: 3 steps, tips and links.',
-  keywords: ['Claude Skills', 'free AI tools', 'open source', 'AI for small business', 'Joe Che', 'AI Business Mastermind'],
+  title: TITLE,
+  description: DESCRIPTION,
+  keywords: ['Claude skills', 'Claude Small Business plugin', 'free AI tools', 'AI for small business', 'Joe Che', 'AI Business Mastermind'],
   authors: [{ name: 'Joe Che', url: 'https://www.mastermindshq.business' }],
   robots: { index: true, follow: true },
   alternates: { canonical: URL },
   openGraph: {
-    title: 'Claude Skills: Teach Claude your way of working once',
-    description: 'Anthropic\'s free library of Claude skills: real Word, PowerPoint and Excel files, your brand on every one.',
+    title: TITLE,
+    description: DESCRIPTION,
     url: URL,
     siteName: 'Masterminds Workshop',
     type: 'website',
@@ -20,8 +23,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Claude Skills: Teach Claude your way of working once',
-    description: 'Anthropic\'s free library of Claude skills: real Word, PowerPoint and Excel files, your brand on every one.',
+    title: TITLE,
+    description: DESCRIPTION,
     creator: '@joecheuk',
   },
 }

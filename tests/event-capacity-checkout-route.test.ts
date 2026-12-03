@@ -4,7 +4,10 @@ import test from 'node:test'
 import { POST } from '../src/app/api/events/checkout-session/route'
 import { supabase } from '../src/lib/supabase'
 
-test('a donation below Stripe minimum never claims a capacity reservation', async () => {
+test('a donation below Stripe minimum never claims a capacity reservation', async (t) => {
+  // The fixture dinner ran on 4 Oct 2026; after that the route answers 410 "ended"
+  // before it ever reaches the donation check, so pin the clock to before it.
+  t.mock.timers.enable({ apis: ['Date'], now: new Date('2026-10-01T12:00:00+08:00') })
   const supabaseAny = supabase as any
   const originalFrom = supabaseAny.from
   const originalRpc = supabaseAny.rpc

@@ -10,6 +10,33 @@ import type { GiveawayLevel, GiveawayOfferId } from './giveaway-offers'
 
 export type FreeAiToolLink = { label: string; url: string }
 
+/**
+ * One skill in a curated, tested skill list (W49-1 reel, keyword SKILLS, 2 Dec 2026).
+ * Facts come from tasks/swarms/2026-12-02-w49-1-claude-skills/TESTS.md and the test
+ * outputs it points to. Plans come from Anthropic's help pages (skills: Free and up;
+ * plugins: paid plans only).
+ */
+export type FreeAiSkill = {
+  name: string
+  /** For the at-a-glance table: what it does, a few words. */
+  short: string
+  /** One or two plain sentences: the job it does for you. */
+  does: string
+  /** 'free' works on the free Claude plan. 'paid' needs Pro or higher (it comes in a plugin). */
+  plan: 'free' | 'paid'
+  /** For the at-a-glance table: how you get it, a few words. */
+  get: string
+  /** Who makes it and the licence. Stars only with the date they were read. */
+  maker: string
+  /** What our test showed, including what it did not do. */
+  test: string
+  /** How to turn it on. One step reads as a line, more read as numbered steps. */
+  turnOn: string[]
+  /** One request to paste into a new Claude chat. */
+  tryIt: string
+  links: FreeAiToolLink[]
+}
+
 export type FreeAiTool = {
   slug: string
   keyword: string
@@ -55,42 +82,326 @@ export type FreeAiTool = {
   ownTool?: { whyIShare: string }
   /** Newer comment keywords that lead to this same page. `keyword` stays the first one, so old posts keep working. */
   alsoKeywords?: string[]
+  /** A curated list of separate skills (W49-1 SKILLS). Renders the skill-list page: every skill with its plan, maker, our test and a prompt to try. */
+  skills?: FreeAiSkill[]
 }
 
 export const FREE_AI_TOOLS: FreeAiTool[] = [
+  // W49-1 reel "The 10 best free Claude skills for business owners", keyword SKILLS (2 Dec 2026).
+  // Supersedes the 14 Oct SKILL page (Anthropic's library only) at the same URL.
+  // Facts: tasks/swarms/2026-12-02-w49-1-claude-skills/TESTS.md (tests on made-up data, run by
+  // Claude following each SKILL.md, not yet inside the Claude app), Anthropic help pages 12512180
+  // (skills: Free and up) and 13837440 (plugins: paid plans only), read 2 Dec 2026. Stars from the
+  // GitHub API on 2 Dec 2026. Full claim list: /Users/illy/Movies/w49-1-claude-skills/gift/REPORT.md.
   {
     "slug": "free-ai-claude-skills",
-    "keyword": "SKILL",
+    "keyword": "SKILLS",
     "name": "Claude Skills",
-    "tagline": "Teach Claude your way of working once.",
-    "subline": "Anthropic's free library of Claude skills: real Word, PowerPoint and Excel files, your brand on every one.",
-    "toolUrl": "https://github.com/anthropics/skills",
-    "primaryLabel": "Open the skill library",
-    "intro": "Anthropic's own library of Claude skills. A skill is a short recipe that teaches Claude how to do one job your way, every time.",
+    "tagline": "Ten free skills that take the boring jobs off your plate.",
+    "subline": "Ten free Claude skills for business owners. They chase late invoices, check contracts, answer reviews and turn a messy list into a spreadsheet. 5 work on the free Claude plan. The other 5 come in Anthropic's Small Business plugin, which needs a paid plan.",
+    "toolUrl": "https://claude.ai/customize",
+    "primaryLabel": "Open Customize in Claude",
+    "intro": "A skill is a short set of instructions that teaches Claude one job. Then it does that job the same way every time. These 10 do real work in a small business, and every one is free. You turn them on once, then ask for the job in plain words.",
     "steps": [
-      "Open Claude (claude.ai or the desktop app) and go to Settings, then Capabilities.",
-      "Turn on Skills. Many from this library are already there, ready to switch on.",
-      "Ask Claude to use one, for example: \"Use the skill creator to make a skill for how I write client proposals.\""
+      "Open Claude on the web or in the desktop app. Go to Settings, then Capabilities, and turn on Create and edit files. Some screens call it Code execution and file creation.",
+      "Excel, PowerPoint and Skill Creator are built in. Go to Customize, then Skills, and check they are switched on.",
+      "Humanizer and CRO are uploads. Download each ZIP from the links, then in Customize, Skills click +, then Create skill, then Upload a skill. Rename the Humanizer folder first, the page shows how.",
+      "Invoice Chase, Contract Review, Review Reputation, Cash Flow Snapshot and Proposal Builder come in Anthropic's Small Business plugin. On Pro or higher, go to Customize, Plugins, Discover, find Small Business and click Add.",
+      "Now ask for the job in plain words, like \"Who owes me money?\". Claude picks the right skill."
     ],
     "howIUse": [
-      "Start with three: the brand guidelines skill, the PowerPoint skill and the skill creator.",
-      "When Claude gets something right, ask it to save that as a skill so it stays right."
+      "Start with the job you put off most. For most owners that is chasing late invoices or answering reviews.",
+      "Give it your real file: the invoice export, the bank export, the contract. The answer is only as good as what you give it.",
+      "Read everything before it goes out. These skills draft and check. You decide what gets sent."
     ],
-    "goodToKnow": "You need a paid Claude plan to use skills. The library is made by Anthropic, the company behind Claude.",
+    "goodToKnow": "The skills are free. 5 of them come in Anthropic's Small Business plugin, and plugins need a paid Claude plan (Pro or higher). The other 5 work on the free plan. We tested each one on made-up data, with Claude following the skill's own instructions, not yet inside the Claude app. So check the results on your own work. None of them give legal, tax or financial advice.",
     "links": [
-      {
-        "label": "The skill library",
-        "url": "https://github.com/anthropics/skills"
-      },
       {
         "label": "How to turn skills on (Anthropic help page)",
         "url": "https://support.claude.com/en/articles/12512180-using-skills-in-claude"
+      },
+      {
+        "label": "How to add a plugin (Anthropic help page)",
+        "url": "https://support.claude.com/en/articles/13837440-use-plugins-in-claude"
+      },
+      {
+        "label": "The Small Business plugin, by Anthropic",
+        "url": "https://claude.com/plugins/small-business"
+      },
+      {
+        "label": "Excel, PowerPoint and Skill Creator in Anthropic's skill library",
+        "url": "https://github.com/anthropics/skills"
+      },
+      {
+        "label": "Humanizer ZIP, by Siqi Chen",
+        "url": "https://github.com/blader/humanizer/archive/refs/heads/main.zip"
+      },
+      {
+        "label": "CRO ZIP, by Corey Haines",
+        "url": "https://github.com/coreyhaines31/marketingskills/releases/latest/download/cro-claude-web.zip"
       }
     ],
-    "githubUrl": "https://github.com/anthropics/skills",
-    "stars": 179983,
-    "license": "Apache-2.0 (document skills source-available)",
-    "why": "Anthropic's own skill library: teach Claude your process once, get real Word/PowerPoint/Excel files and on-brand output."
+    "githubUrl": "",
+    "stars": 0,
+    "license": "Apache-2.0 (the 8 Anthropic skills), MIT (Humanizer, CRO)",
+    "why": "Ten free Claude skills for business owners, each tested on made-up data: invoices, contracts, reviews, cash flow, quotes, spreadsheets, slides, writing, homepage fixes and your own skills.",
+    "level": "beginner",
+    "who": "Business owners, coaches and consultants who use Claude and want it to take the boring admin off their plate.",
+    "needs": "Claude on the web or the desktop app. The free plan runs Excel, PowerPoint, Skill Creator, Humanizer and CRO. The 5 Small Business skills need a paid plan, Pro or higher.",
+    "ticks": [
+      "No sign-up here",
+      "5 work on the free Claude plan",
+      "Each one tested on made-up data"
+    ],
+    "does": [
+      "Find who owes you money and write the reminder emails",
+      "Flag the risky parts of a contract before you sign",
+      "Draft replies to your reviews in your voice",
+      "Turn a messy list into a spreadsheet, and notes into slides",
+      "Rewrite stiff AI text so it sounds like a person",
+      "Tell you why your homepage is not getting bookings"
+    ],
+    "doesNot": [
+      "Send, post or pay anything on its own",
+      "Replace your lawyer, accountant or bookkeeper",
+      "See your bank, inbox or reviews unless you upload them or connect a tool",
+      "Run the 5 Small Business skills on the free plan"
+    ],
+    "limits": [
+      "Every test used made-up data. No real customer, invoice or contract went in.",
+      "Claude ran each skill by following its own instructions step by step, with the skill's own checkers where it has them. We have not repeated every test inside the Claude app yet, so your screens and results can differ.",
+      "We checked the numbers by hand: the invoice totals and days late, the spreadsheet total and the quote math.",
+      "Where a skill came up short in our test, it says so above.",
+      "The skills are free. The 5 in the Small Business plugin need a paid Claude plan (Pro or higher), because plugins do. The other 5 work on the free plan.",
+      "Anthropic says to add skills only from sources you trust, and to look inside first. We read the Humanizer and CRO files before we listed them.",
+      "None of these skills give legal, tax or financial advice. Check anything big with a professional.",
+      "Licences: the 8 Anthropic skills are Apache 2.0. Humanizer and CRO are MIT. All free to use."
+    ],
+    "stuck": [
+      {
+        "q": "I do not see Skills in Customize",
+        "a": "Turn on Create and edit files first: Settings, then Capabilities. Skills need it. Then open Customize, then Skills."
+      },
+      {
+        "q": "I cannot find Plugins or the Small Business plugin",
+        "a": "Plugins need a paid Claude plan, Pro or higher. On a paid plan, go to Customize, Plugins, Discover and look for Small Business, made by Anthropic. On the free plan, start with the other 5 skills."
+      },
+      {
+        "q": "My Humanizer upload fails",
+        "a": "Unzip it, rename the folder from humanizer-main to humanizer, zip that folder again and upload the new ZIP. Claude needs the folder name to match the skill name."
+      },
+      {
+        "q": "Claude does not use the skill",
+        "a": "Check it is switched on in Customize, Skills. Then name it in your ask, like \"Use the Humanizer skill on this\". For the Small Business skills, type / in the chat to see them."
+      },
+      {
+        "q": "Do I need to connect my bank or email?",
+        "a": "No. Anthropic says every Small Business skill works from an export, a pasted email or an uploaded file, and connecting tools is optional. Our tests used files only."
+      }
+    ],
+    "skills": [
+      {
+        "name": "Invoice Chase",
+        "short": "Finds who owes you money and writes the reminders",
+        "does": "Ask \"who owes me money?\" and it finds every late invoice and works out how late each one is. Then it writes a reminder email for each. It picks a gentle, firm or neutral tone from how each client has paid before.",
+        "plan": "paid",
+        "get": "Small Business plugin",
+        "maker": "Anthropic, in its free Small Business plugin. Apache 2.0 licence.",
+        "test": "We gave it a made-up list of 9 invoices. It found the 3 overdue ones, USD 4,850 in total, 8, 21 and 47 days late. We checked every number by hand. It wrote 3 reminders and sent nothing.",
+        "turnOn": [
+          "Add Anthropic's Small Business plugin once, on Pro or higher: go to Customize, then Plugins, then Discover. Find Small Business and click Add. It brings all 5 of the plugin skills on this page."
+        ],
+        "tryIt": "Who owes me money? My invoice list is attached. Write a reminder email for each late one. Do not send anything.\n\n(attach your invoice list as a spreadsheet, CSV or PDF)",
+        "links": [
+          {
+            "label": "See Invoice Chase on GitHub",
+            "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/invoice-chase"
+          }
+        ]
+      },
+      {
+        "name": "Contract Review",
+        "short": "Flags the risky parts of a contract in plain English",
+        "does": "Paste in a contract before you sign. It quotes the risky parts in plain English, like a long lock-in or a price rise. Then it tells you what to ask them to change.",
+        "plan": "paid",
+        "get": "Small Business plugin",
+        "maker": "Anthropic, in its free Small Business plugin. Apache 2.0 licence.",
+        "test": "We hid 4 traps in a made-up software contract, and it caught all 4. A 24-month auto-renewal. 90 days' notice to cancel. A 15% yearly price rise. The vendor owning your client list. Our traps were in plain words, so a real contract can hide things better. It is a business read, not legal advice.",
+        "turnOn": [
+          "Add Anthropic's Small Business plugin once, on Pro or higher: go to Customize, then Plugins, then Discover. Find Small Business and click Add. It brings all 5 of the plugin skills on this page."
+        ],
+        "tryIt": "Check this contract before I sign it. I am the customer. Tell me what to push back on.\n\n(paste the contract or attach the PDF)",
+        "links": [
+          {
+            "label": "See Contract Review on GitHub",
+            "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/contract-review"
+          }
+        ]
+      },
+      {
+        "name": "Excel",
+        "short": "Turns a messy list into a real spreadsheet",
+        "does": "Give it a messy list and you get back a real Excel file. It is cleaned up, with the totals done as live formulas you can check.",
+        "plan": "free",
+        "get": "Built into Claude",
+        "maker": "Anthropic. Built into Claude. Apache 2.0 licence.",
+        "test": "We gave it 30 messy bookings: mixed date formats, odd capitals, prices with and without a $ sign. It made a clean sheet and a summary with 22 live formulas and 0 errors. The total matched our hand count, USD 1,181.",
+        "turnOn": [
+          "It is built in. With Create and edit files on, Claude uses it when you ask for a spreadsheet. You can check it is switched on in Customize, then Skills."
+        ],
+        "tryIt": "Here is my messy sales list. Clean it up into an Excel file, with a summary of money per product and per month, and a chart.\n\n(attach your list as a CSV or spreadsheet)",
+        "links": [
+          {
+            "label": "See the Excel skill on GitHub",
+            "url": "https://github.com/anthropics/skills/tree/main/skills/xlsx"
+          }
+        ]
+      },
+      {
+        "name": "Humanizer",
+        "short": "Makes AI writing sound like a person wrote it",
+        "does": "It rewrites AI-sounding text so it reads like a real person wrote it. It keeps your facts and cuts the stock phrases, the filler and the dashes.",
+        "plan": "free",
+        "get": "Upload a ZIP",
+        "maker": "Siqi Chen (blader on GitHub). MIT licence. 76k stars on GitHub on 2 Dec 2026.",
+        "test": "We gave it a stiff 148-word studio email full of AI phrases. It came back at about 60 words, with every fact kept, no dashes and none of the usual AI words left.",
+        "turnOn": [
+          "Download the ZIP from the link below.",
+          "Unzip it. Rename the folder from humanizer-main to humanizer, then zip that folder again. Claude needs the folder name to match the skill name.",
+          "In Claude, go to Customize, then Skills. Click +, then Create skill, then Upload a skill, and pick your new ZIP."
+        ],
+        "tryIt": "Make this sound like a real person wrote it. Keep every fact.\n\n(paste your text)",
+        "links": [
+          {
+            "label": "Download the Humanizer ZIP",
+            "url": "https://github.com/blader/humanizer/archive/refs/heads/main.zip"
+          },
+          {
+            "label": "See Humanizer on GitHub",
+            "url": "https://github.com/blader/humanizer"
+          }
+        ]
+      },
+      {
+        "name": "Review Reputation",
+        "short": "Drafts replies to your Google reviews in your voice",
+        "does": "Paste in your Google reviews. It drafts a short reply to each one in your voice. Nothing goes out until you say yes, and without a connected tool you post each reply yourself.",
+        "plan": "paid",
+        "get": "Small Business plugin",
+        "maker": "Anthropic, in its free Small Business plugin. Apache 2.0 licence.",
+        "test": "We gave it 10 made-up reviews, from 1 star to 5. It wrote all 10 replies in the owner's voice, short and specific. It only offered what the owner had approved, like a refund. Its other job, finding quiet customers to win back, needs your sales data, so we did not test it.",
+        "turnOn": [
+          "Add Anthropic's Small Business plugin once, on Pro or higher: go to Customize, then Plugins, then Discover. Find Small Business and click Add. It brings all 5 of the plugin skills on this page."
+        ],
+        "tryIt": "Help me answer my Google reviews. Here are 3 short emails I wrote, so you know how I sound.\n\n(paste your reviews, then 3 emails you wrote)",
+        "links": [
+          {
+            "label": "See Review Reputation on GitHub",
+            "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/review-reputation"
+          }
+        ]
+      },
+      {
+        "name": "Cash Flow Snapshot",
+        "short": "Tells you if payroll is covered, from your bank export",
+        "does": "Upload your bank export and ask a money question, like \"can I make payroll on the 15th?\". It answers with the numbers and flags the tight weeks ahead.",
+        "plan": "paid",
+        "get": "Small Business plugin",
+        "maker": "Anthropic, in its free Small Business plugin. Apache 2.0 licence.",
+        "test": "We gave it 2 months of made-up bank data. It said yes to payroll on the 15th, with the numbers, and we checked them. It flagged the tight spot: payroll and rent landing a day apart at month end. It normally makes an Excel file too. Our test could not, so we have not seen that part.",
+        "turnOn": [
+          "Add Anthropic's Small Business plugin once, on Pro or higher: go to Customize, then Plugins, then Discover. Find Small Business and click Add. It brings all 5 of the plugin skills on this page."
+        ],
+        "tryIt": "Can I make payroll on the 15th? My bank export is attached. Payroll is (amount) on the 15th and on the last day of the month.\n\n(attach your bank export as a CSV)",
+        "links": [
+          {
+            "label": "See Cash Flow Snapshot on GitHub",
+            "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/cash-flow-snapshot"
+          }
+        ]
+      },
+      {
+        "name": "Proposal Builder",
+        "short": "Turns call notes into a priced quote",
+        "does": "Paste in your messy call notes and your price list. You get a priced quote back, plus private notes on the risks before you send it.",
+        "plan": "paid",
+        "get": "Small Business plugin",
+        "maker": "Anthropic, in its free Small Business plugin. Apache 2.0 licence.",
+        "test": "It worked from made-up call notes and the owner's rate card. It priced 12 weekly classes at USD 320 each, USD 3,840. We checked the math. It also flagged that the client's budget was far higher. It normally makes a Word file too. Our test could not, so we have not seen that part.",
+        "turnOn": [
+          "Add Anthropic's Small Business plugin once, on Pro or higher: go to Customize, then Plugins, then Discover. Find Small Business and click Add. It brings all 5 of the plugin skills on this page."
+        ],
+        "tryIt": "Quote this job. Here are my call notes and my price list.\n\n(paste your call notes, then your prices)",
+        "links": [
+          {
+            "label": "See Proposal Builder on GitHub",
+            "url": "https://github.com/anthropics/knowledge-work-plugins/tree/main/small-business/skills/proposal-builder"
+          }
+        ]
+      },
+      {
+        "name": "PowerPoint",
+        "short": "Turns your notes into a slide deck",
+        "does": "Give it your notes and it makes a real PowerPoint file you can open, edit and present.",
+        "plan": "free",
+        "get": "Built into Claude",
+        "maker": "Anthropic. Built into Claude. Apache 2.0 licence.",
+        "test": "We gave it short notes for a pitch to a company. It made a clean 4-slide deck with its own colors and fonts. The skill's own checker passed it.",
+        "turnOn": [
+          "It is built in. With Create and edit files on, Claude uses it when you ask for slides. You can check it is switched on in Customize, then Skills."
+        ],
+        "tryIt": "Turn these notes into a short PowerPoint deck I can show a client. Keep it clean and simple.\n\n(paste your notes)",
+        "links": [
+          {
+            "label": "See the PowerPoint skill on GitHub",
+            "url": "https://github.com/anthropics/skills/tree/main/skills/pptx"
+          }
+        ]
+      },
+      {
+        "name": "CRO",
+        "short": "Tells you why your homepage is not getting bookings",
+        "does": "CRO means getting more of your visitors to book or buy. Paste in your homepage words and it tells you, in plain English, why people are not booking and what to change first.",
+        "plan": "free",
+        "get": "Upload a ZIP",
+        "maker": "Corey Haines, from his free Marketing Skills pack. MIT licence. 64k stars on GitHub on 2 Dec 2026.",
+        "test": "We gave it a made-up yoga studio homepage. It found the real problems: a vague headline, no price, no clear booking button, and good reviews nobody could see. It gave 3 new headlines and button wording to try. It gives advice, not a finished page, and it judged the words only, not the design.",
+        "turnOn": [
+          "Download cro-claude-web.zip from the link below. It is ready to upload as it is.",
+          "In Claude, go to Customize, then Skills. Click +, then Create skill, then Upload a skill, and pick the ZIP."
+        ],
+        "tryIt": "Make my homepage get more bookings. Here is the text from my homepage. Most visitors come from Instagram, on their phones.\n\n(paste your homepage text)",
+        "links": [
+          {
+            "label": "Download the CRO ZIP",
+            "url": "https://github.com/coreyhaines31/marketingskills/releases/latest/download/cro-claude-web.zip"
+          },
+          {
+            "label": "See CRO on GitHub",
+            "url": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/cro"
+          }
+        ]
+      },
+      {
+        "name": "Skill Creator",
+        "short": "Turns how you do a job into your own skill",
+        "does": "Tell Claude how you do a job once, and it turns that into your own skill. From then on, Claude does that job your way every time.",
+        "plan": "free",
+        "get": "Built into Claude",
+        "maker": "Anthropic. One of its example skills. Apache 2.0 licence.",
+        "test": "It asked our made-up owner how she welcomes new clients, then wrote her a welcome-email skill. The test email followed all 4 of her rules. It said thanks, gave the Zoom link, asked for the intake form and signed off her way. The same session wrote and ran it, so treat this as a quick check.",
+        "turnOn": [
+          "It is one of Anthropic's example skills. In Customize, then Skills, switch it on if it is off. You can also just ask Claude to help you make a skill."
+        ],
+        "tryIt": "Help me make a skill for how I write welcome emails to new clients. Ask me questions first, one at a time.",
+        "links": [
+          {
+            "label": "See Skill Creator on GitHub",
+            "url": "https://github.com/anthropics/skills/tree/main/skills/skill-creator"
+          }
+        ]
+      }
+    ]
   },
   {
     "slug": "free-ai-handy",
