@@ -53,7 +53,7 @@ export const FREE_AI_TOOLS_HUB_PACK: PackPageContent = {
       },
       {
         title: 'Good to know',
-        text: 'Documenso is free for 5 documents a month. Cal.com is free for one person. Stirling PDF is free for individual use. Claude Skills need a paid Claude plan. Jan, Buzz and Upscayl run on your own computer, so they need a fairly new one. Every tool page lists its own catch.',
+        text: 'Documenso is free for 5 documents a month. Cal.com is free for one person. Stirling PDF is free for individual use. 5 of the 10 Claude Skills need a paid Claude plan; the other 5 work on the free plan. Jan, Buzz and Upscayl run on your own computer, so they need a fairly new one. Every tool page lists its own catch.',
       },
       {
         title: 'Why I share them',
