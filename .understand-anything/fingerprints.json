@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "c534e75e93926d3298ca4d9e5e8f4b0ec7a1f496",
-  "generatedAt": "2026-12-03T20:07:48.418Z",
+  "gitCommitHash": "2b15c78cc07fdb56aca3c65602ad3cef4c92686e",
+  "generatedAt": "2026-12-04T20:09:17.438Z",
   "files": {
     ".claude/settings.json": {
       "filePath": ".claude/settings.json",
@@ -18654,7 +18654,7 @@
     },
     "src/lib/events.tsx": {
       "filePath": "src/lib/events.tsx",
-      "contentHash": "f1af6d9f4979a845b97a66f3ff356d865f40754bb2dfdd6280080f04ef0d4861",
+      "contentHash": "ad8b8e6b94f3165cb0ab5fda707d978a0c0a4f799d42253a277785a3b89966ae",
       "functions": [
         {
           "name": "getDiscountedPrice",
@@ -18783,7 +18783,7 @@
         "getLiveEvents",
         "getUpcomingLiveEvents"
       ],
-      "totalLines": 2744,
+      "totalLines": 2748,
       "hasStructuralAnalysis": true
     },
     "src/lib/free-ai-tool-email.ts": {
@@ -20772,7 +20772,7 @@
     },
     "src/lib/personal-letter.ts": {
       "filePath": "src/lib/personal-letter.ts",
-      "contentHash": "a623700173053f621148953b946726754ac65f2b6924ac1013480503d9ef496a",
+      "contentHash": "5030af7b4316fe080bcb288a23d0458b050df5486aa142fa09659c0c3d2881b0",
       "functions": [
         {
           "name": "newLetterCode",
@@ -20855,13 +20855,22 @@
           "lineCount": 5
         },
         {
+          "name": "fiftyLineFor",
+          "params": [
+            "now"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
           "name": "renderLetterHtml",
           "params": [
             "view"
           ],
           "returnType": "string",
           "exported": true,
-          "lineCount": 294
+          "lineCount": 295
         }
       ],
       "classes": [],
@@ -20894,9 +20903,10 @@
         "buildLetterView",
         "escapeHtml",
         "renderNotFoundHtml",
+        "fiftyLineFor",
         "renderLetterHtml"
       ],
-      "totalLines": 614,
+      "totalLines": 629,
       "hasStructuralAnalysis": true
     },
     "src/lib/quiz-giveaway-email.ts": {
@@ -23926,7 +23936,7 @@
     },
     "tests/letter-schedule.test.ts": {
       "filePath": "tests/letter-schedule.test.ts",
-      "contentHash": "d6f79a084a094806b69a17246f7180435cc45e2f00a3011fab587f7f05e23dd7",
+      "contentHash": "5c83df5e7aa64c35c8f7caab7929259a504ee9af951d25b0db94ca372ea9deee",
       "functions": [
         {
           "name": "letter",
@@ -23996,7 +24006,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 246,
+      "totalLines": 258,
       "hasStructuralAnalysis": true
     },
     "tests/linkedin-kit.test.ts": {
@@ -24293,7 +24303,7 @@
     },
     "tests/personal-letter.test.ts": {
       "filePath": "tests/personal-letter.test.ts",
-      "contentHash": "dd67a475e2e1e6ed4a716a7f0d906f9c5519d079682bddf968bbfe07cb416c0e",
+      "contentHash": "2cca9f4b461a80f235ac1d40cb7831494ef2f7d291f54f198ea0caddb1f50f79",
       "functions": [
         {
           "name": "row",
@@ -24346,7 +24356,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 179,
+      "totalLines": 188,
       "hasStructuralAnalysis": true
     },
     "tests/posture-coach.test.ts": {
@@ -24995,7 +25005,7 @@
     },
     "tests/voice-class-jan12.test.ts": {
       "filePath": "tests/voice-class-jan12.test.ts",
-      "contentHash": "6278a70610f97292ac97743745d27ebf154880d20b7134368904b7eca6d4f846",
+      "contentHash": "c0b893aa30eea5a03645a090f71b73720c89ace800915a0036ac0c360d6a52fc",
       "functions": [
         {
           "name": "L",

@@ -2968,7 +2968,7 @@
     {
       "path": "src/lib/events.tsx",
       "language": "typescript",
-      "sizeLines": 2743,
+      "sizeLines": 2747,
       "fileCategory": "code"
     },
     {
@@ -3130,7 +3130,7 @@
     {
       "path": "src/lib/personal-letter.ts",
       "language": "typescript",
-      "sizeLines": 613,
+      "sizeLines": 628,
       "fileCategory": "code"
     },
     {
@@ -3646,7 +3646,7 @@
     {
       "path": "tests/letter-schedule.test.ts",
       "language": "typescript",
-      "sizeLines": 245,
+      "sizeLines": 257,
       "fileCategory": "code"
     },
     {
@@ -3676,7 +3676,7 @@
     {
       "path": "tests/personal-letter.test.ts",
       "language": "typescript",
-      "sizeLines": 178,
+      "sizeLines": 187,
       "fileCategory": "code"
     },
     {
@@ -3789,7 +3789,7 @@
     }
   ],
   "totalFiles": 631,
-  "filteredByIgnore": 85,
+  "filteredByIgnore": 86,
   "estimatedComplexity": "very-large",
   "stats": {
     "filesScanned": 631,

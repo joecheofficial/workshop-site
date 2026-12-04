@@ -1,56 +1,17 @@
 {
   "mode": "incremental",
-  "analyzedAt": "2026-12-03T20:18:16.530Z",
-  "filesAnalyzed": 44,
+  "analyzedAt": "2026-12-04T20:12:31.616Z",
+  "filesAnalyzed": 5,
   "changedFiles": [
-    "package.json",
-    "public/downloads/mhq-fx-pack-v2.0.zip.sha256",
-    "scripts/voice-1hr-manual-send.ts",
-    "src/app/api/letter/track/route.ts",
-    "src/app/events/[slug]/page.tsx",
-    "src/app/events/page.tsx",
-    "src/app/giveaways/free-ai-claude-skills/layout.tsx",
-    "src/app/giveaways/free-ai-claude-skills/page.tsx",
-    "src/app/giveaways/free-ai-fx-pack/layout.tsx",
-    "src/app/giveaways/free-ai-fx-pack/page.tsx",
-    "src/app/giveaways/free-ai-tools/pack.ts",
-    "src/app/giveaways/slop/layout.tsx",
-    "src/app/giveaways/slop/pack.ts",
-    "src/app/giveaways/slop/page.tsx",
-    "src/app/giveaways/slop/prompts.ts",
-    "src/app/letter/[code]/route.ts",
-    "src/app/letter/route.ts",
-    "src/app/voice-calendar/page.tsx",
-    "src/components/events/voice-studio/VoiceStudioPage.tsx",
-    "src/lib/calendar.ts",
-    "src/lib/event-confirmation-email.ts",
     "src/lib/events.tsx",
-    "src/lib/free-ai-tool-email.ts",
-    "src/lib/free-ai-tool-pack.ts",
-    "src/lib/free-ai-tools-hub.ts",
-    "src/lib/free-ai-tools.ts",
-    "src/lib/generic-giveaway-email.ts",
-    "src/lib/giveaway-offers.ts",
-    "src/lib/giveaways.ts",
-    "src/lib/letter-schedule.ts",
-    "src/lib/personal-letter-store.ts",
     "src/lib/personal-letter.ts",
-    "src/lib/supabase.ts",
-    "supabase/migrations/022_personal_letters.sql",
-    "supabase/migrations/023_personal_letters_display_name.sql",
-    "supabase/migrations/024_personal_letter_events_apply.sql",
-    "tests/event-capacity-checkout-route.test.ts",
-    "tests/free-ai-tools.test.ts",
-    "tests/insight-collector-offline.test.ts",
     "tests/letter-schedule.test.ts",
     "tests/personal-letter.test.ts",
-    "tests/setup/no-live-supabase.ts",
-    "tests/supabase-test-isolation.test.ts",
     "tests/voice-class-jan12.test.ts"
   ],
   "deletedFiles": [],
-  "nodes": 464,
-  "edges": 951,
+  "nodes": 465,
+  "edges": 960,
   "layers": [
     "API Routes",
     "Pages",
@@ -68,27 +29,25 @@
   "representedSourcePaths": 188,
   "unindexedInventoryPaths": 446,
   "categoriesAnalyzed": {
-    "config": 1,
-    "code": 40,
-    "data": 3
+    "code": 5
   },
   "orphanNodes": 13,
   "indexedImports": 253,
   "unmatchedImportEdges": [],
   "nodeTypes": {
     "file": 170,
-    "function": 283,
+    "function": 284,
     "document": 1,
     "config": 3,
     "table": 7
   },
   "edgeTypes": {
     "contains": 290,
-    "exports": 181,
+    "exports": 182,
     "imports": 253,
-    "calls": 142,
-    "depends_on": 18,
-    "tested_by": 44,
+    "calls": 146,
+    "depends_on": 21,
+    "tested_by": 45,
     "related": 12,
     "configures": 3,
     "migrates": 5,
@@ -99,417 +58,16 @@
   "assembleReview": {
     "fixedSectionOk": true,
     "nodesRecovered": 0,
-    "edgesRestored": 0,
+    "edgesRestored": 31,
     "crossBatchEdgesAdded": 0,
     "typesRemapped": 0,
     "complexityRemapped": 0,
     "notes": [
-      "All 44 requested files have canonical path-level nodes. The draft has 464 unique nodes and 895 unique edges, with valid node types and complexity, and no dangling edges or stale imports.",
-      "The merge recovered 134 imports. Every scan-backed import between canonical path-level nodes is now present. Some unchanged routes have existing function nodes only, so file-level imports for those routes require adding their parent nodes.",
-      "The changed offline-insight test imports unchanged src/lib/insight-to-fix.ts, which has no graph node. Consider adding a path-level node so the final graph can connect the new test to its module. The graph covers 178 file paths out of 631 scanned.",
-      "Verified 54 pruned semantic relationships, including direct method calls, JSX usage and tests. Omitted the two yogurt route-file test links because the test exercises only the registry, the bonus-workshops relationship because the page shows no direct events-page link, and the FX registry's two legacy v1.0 links because current source points to v2.0.",
-      "Added review suggestions for the v2.0 checksum registry reference, checksum verification test, and FX layout metadata test. The graph was left untouched. The addEdges array is ready for final assembly."
-    ],
-    "prunedRelationshipsVerified": 54,
-    "recommendedSemanticEdgeCounts": {
-      "calls": 36,
-      "contains": 3,
-      "tested_by": 9,
-      "related": 8
-    },
-    "addEdges": [
-      {
-        "source": "function:src/lib/events.tsx:formatEventPrice",
-        "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/lib/events.tsx:getUpcomingLiveEvents",
-        "target": "function:src/lib/events.tsx:getLiveEvents",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/lib/letter-schedule.ts:runLetterSchedule",
-        "target": "function:src/lib/letter-schedule.ts:buildLetterClaimKey",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/lib/letter-schedule.ts:runLetterSchedule",
-        "target": "function:src/lib/letter-schedule.ts:isLetterDue",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/lib/letter-schedule.ts:runLetterSchedule",
-        "target": "function:src/lib/letter-schedule.ts:letterAudience",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/lib/letter-schedule.ts:runLetterSchedule",
-        "target": "function:src/lib/letter-schedule.ts:letterBodyFor",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "file:src/lib/events.tsx",
-        "target": "function:src/components/events/DinnerPhotoCarousel.tsx:DinnerPhotoCarousel",
-        "type": "contains",
-        "direction": "forward",
-        "weight": 1
-      },
-      {
-        "source": "file:src/lib/events.tsx",
-        "target": "file:tests/event-intake.test.ts",
-        "type": "tested_by",
-        "direction": "forward",
-        "weight": 0.5
-      },
-      {
-        "source": "file:src/lib/events.tsx",
-        "target": "file:tests/event-pricing-and-data.test.ts",
-        "type": "tested_by",
-        "direction": "forward",
-        "weight": 0.5
-      },
-      {
-        "source": "file:src/lib/events.tsx",
-        "target": "file:tests/joechella-confirmation.test.ts",
-        "type": "tested_by",
-        "direction": "forward",
-        "weight": 0.5
-      },
-      {
-        "source": "file:src/lib/letter-schedule.ts",
-        "target": "file:tests/letter-only-events.test.ts",
-        "type": "tested_by",
-        "direction": "forward",
-        "weight": 0.5
-      },
-      {
-        "source": "file:tests/letter-schedule.test.ts",
-        "target": "function:src/lib/letter-schedule.ts:letterAudience",
-        "type": "related",
-        "direction": "forward",
-        "weight": 0.5
-      },
-      {
-        "source": "file:tests/letter-schedule.test.ts",
-        "target": "function:src/lib/letter-schedule.ts:isLetterDue",
-        "type": "related",
-        "direction": "forward",
-        "weight": 0.5
-      },
-      {
-        "source": "function:src/app/api/events/checkout-session/route.ts:POST",
-        "target": "function:src/lib/events.tsx:getEventBySlug",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/app/api/events/checkout-session/route.ts:POST",
-        "target": "function:src/lib/event-confirmation-email.ts:sendRegistrationBackupAlert",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/app/api/events/checkout-session/route.ts:POST",
-        "target": "function:src/lib/event-confirmation-email.ts:sendAskAnAiExpertWelcomeEmail",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/app/api/events/checkout-session/route.ts:POST",
-        "target": "function:src/lib/event-confirmation-email.ts:sendEventConfirmationEmail",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/app/api/events/checkout-session/route.ts:POST",
-        "target": "function:src/lib/event-confirmation-email.ts:sendAiContentCreationSetupEmail",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
-        "target": "function:src/lib/events.tsx:formatDonationLabelNote",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
-        "target": "function:src/lib/events.tsx:toggleDonationPreset",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "file:src/lib/event-confirmation-email.ts",
-        "target": "file:tests/event-pricing-and-data.test.ts",
-        "type": "tested_by",
-        "direction": "forward",
-        "weight": 0.5
-      },
-      {
-        "source": "file:src/lib/event-confirmation-email.ts",
-        "target": "file:tests/joechella-confirmation.test.ts",
-        "type": "tested_by",
-        "direction": "forward",
-        "weight": 0.5
-      },
-      {
-        "source": "function:src/lib/free-ai-tool-pack.ts:freeAiToolPack",
-        "target": "function:src/lib/free-ai-tool-pack.ts:setupNotesPack",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/app/api/lead-magnet/route.ts:sendViaResend",
-        "target": "function:src/lib/generic-giveaway-email.ts:salesKeywordPage",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/app/api/lead-magnet/route.ts:sendViaResend",
-        "target": "function:src/lib/generic-giveaway-email.ts:buildSalesKeywordEmail",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/app/api/lead-magnet/route.ts:sendViaResend",
-        "target": "function:src/lib/generic-giveaway-email.ts:buildGenericGiveawayEmail",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/app/api/lead-magnet/route.ts:POST",
-        "target": "function:src/lib/generic-giveaway-email.ts:isValidManychatSecret",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/app/api/lead-magnet/route.ts:POST",
-        "target": "function:src/lib/generic-giveaway-email.ts:salesKeywordPage",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/app/api/lead-magnet/route.ts:POST",
-        "target": "function:src/lib/generic-giveaway-email.ts:websiteGiveawayEmail",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/app/api/lead-magnet/route.ts:POST",
-        "target": "function:src/lib/generic-giveaway-email.ts:validateGiveawayLink",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/app/api/lead-magnet/route.ts:POST",
-        "target": "function:src/lib/generic-giveaway-email.ts:sanitizeGiveawayName",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/components/events/voice-studio/VoiceStudioPage.tsx:VoicePrint",
-        "target": "function:src/components/events/voice-studio/VoiceStudioPage.tsx:drawPrint",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/components/events/voice-studio/VoiceStudioPage.tsx:VoiceStudioPage",
-        "target": "function:src/components/events/voice-studio/VoiceStudioPage.tsx:useLocalTime",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/app/api/events/letter-schedule/route.ts:GET",
-        "target": "function:src/lib/letter-schedule.ts:runLetterSchedule",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "file:tests/calendar.test.ts",
-        "target": "function:src/lib/calendar.ts:buildGoogleCalendarUrl",
-        "type": "related",
-        "direction": "forward",
-        "weight": 0.5
-      },
-      {
-        "source": "file:tests/calendar.test.ts",
-        "target": "function:src/lib/calendar.ts:buildOutlookCalendarUrl",
-        "type": "related",
-        "direction": "forward",
-        "weight": 0.5
-      },
-      {
-        "source": "file:tests/calendar.test.ts",
-        "target": "function:src/lib/calendar.ts:buildIcalString",
-        "type": "related",
-        "direction": "forward",
-        "weight": 0.5
-      },
-      {
-        "source": "file:tests/letter-only-events.test.ts",
-        "target": "function:src/lib/letter-schedule.ts:runLetterSchedule",
-        "type": "related",
-        "direction": "forward",
-        "weight": 0.5
-      },
-      {
-        "source": "file:tests/letter-only-events.test.ts",
-        "target": "function:src/lib/letter-schedule.ts:letterAudience",
-        "type": "related",
-        "direction": "forward",
-        "weight": 0.5
-      },
-      {
-        "source": "function:src/components/events/EventPageView.tsx:EventPageView",
-        "target": "function:src/lib/calendar.ts:buildGoogleCalendarUrl",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/components/events/EventPageView.tsx:EventPageView",
-        "target": "function:src/lib/calendar.ts:buildOutlookCalendarUrl",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/components/events/EventPageView.tsx:EventPageView",
-        "target": "function:src/components/events/voice-studio/VoiceStudioPage.tsx:VoiceStudioPage",
-        "type": "contains",
-        "direction": "forward",
-        "weight": 1
-      },
-      {
-        "source": "function:src/app/giveaways/free-ai-youtube-skills/page.tsx:FreeAiYoutubeSkillsPage",
-        "target": "function:src/lib/free-ai-tool-pack.ts:freeAiToolJsonLd",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/app/giveaways/free-ai-youtube-skills/page.tsx:FreeAiYoutubeSkillsPage",
-        "target": "function:src/lib/free-ai-tool-pack.ts:freeAiToolPack",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/components/giveaways/PackPage.tsx:PackPage",
-        "target": "function:src/lib/giveaway-offers.ts:offerForLevel",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/app/api/events/letter-schedule/route.ts:GET",
-        "target": "function:src/lib/events.tsx:getEventBySlug",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/app/api/events/letter-schedule/route.ts:GET",
-        "target": "function:src/lib/events.tsx:getLiveEvents",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/components/events/EventPageView.tsx:CtaSection",
-        "target": "function:src/lib/events.tsx:formatEventPrice",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/components/events/EventPageView.tsx:EventPageView",
-        "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "file:src/app/giveaways/free-ai-fx-pack/layout.tsx",
-        "target": "file:src/app/giveaways/free-ai-fx-pack/page.tsx",
-        "type": "contains",
-        "direction": "forward",
-        "weight": 1
-      },
-      {
-        "source": "function:src/app/giveaways/free-ai-yogurt/page.tsx:FreeAiYogurtPage",
-        "target": "function:src/lib/free-ai-tool-pack.ts:freeAiToolJsonLd",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "function:src/app/giveaways/free-ai-yogurt/page.tsx:FreeAiYogurtPage",
-        "target": "function:src/lib/free-ai-tool-pack.ts:freeAiToolPack",
-        "type": "calls",
-        "direction": "forward",
-        "weight": 0.8
-      },
-      {
-        "source": "file:src/lib/giveaways.ts",
-        "target": "file:tests/linkedin-kit.test.ts",
-        "type": "tested_by",
-        "direction": "forward",
-        "weight": 0.5
-      },
-      {
-        "source": "file:src/lib/free-ai-tools.ts",
-        "target": "file:public/downloads/mhq-fx-pack-v2.0.zip.sha256",
-        "type": "related",
-        "direction": "forward",
-        "weight": 0.5
-      },
-      {
-        "source": "file:public/downloads/mhq-fx-pack-v2.0.zip.sha256",
-        "target": "file:tests/free-ai-tools.test.ts",
-        "type": "tested_by",
-        "direction": "forward",
-        "weight": 0.5
-      },
-      {
-        "source": "file:src/app/giveaways/free-ai-fx-pack/layout.tsx",
-        "target": "file:tests/free-ai-tools.test.ts",
-        "type": "tested_by",
-        "direction": "forward",
-        "weight": 0.5
-      }
+      "The two tested_by corrections removed duplicate occurrences. Both unique edges remain and are supported by assertions in their test files.",
+      "The merge recovered 34 import edges. All scan import pairs with represented roots are present; no assembled edge has a missing endpoint.",
+      "Reviewed all 32 baseline edges absent from the assembled graph. Restored 26 calls, two tested_by edges, two test-to-function related edges, and the tracking route dependency on the personal-letter code validator.",
+      "The events catalog imports and renders DinnerPhotoCarousel from its component module. The baseline contains edge incorrectly assigned ownership to the catalog; the valid imports edge is present.",
+      "Added four directly observed same-file calls using existing nodes, including letter rendering to the newly indexed fiftyLineFor helper."
     ]
   }
 }

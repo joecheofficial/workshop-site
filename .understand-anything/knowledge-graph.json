@@ -23,8 +23,8 @@
       "Vanta"
     ],
     "description": "Masterminds Workshop Site — a Next.js application for displaying workshop information, courses, and giveaways with advanced animations and interactive components.",
-    "analyzedAt": "2026-12-03T20:18:16.530Z",
-    "gitCommitHash": "c534e75e93926d3298ca4d9e5e8f4b0ec7a1f496"
+    "analyzedAt": "2026-12-04T20:12:31.616Z",
+    "gitCommitHash": "2b15c78cc07fdb56aca3c65602ad3cef4c92686e"
   },
   "nodes": [
     {
@@ -5388,7 +5388,8 @@
         "checksum",
         "download",
         "fx-pack",
-        "artifact-integrity"
+        "artifact-integrity",
+        "tested"
       ],
       "complexity": "simple"
     },
@@ -5590,7 +5591,8 @@
       "tags": [
         "video-effects",
         "seo",
-        "giveaways"
+        "giveaways",
+        "tested"
       ],
       "complexity": "simple"
     },
@@ -6490,191 +6492,6 @@
       "complexity": "simple"
     },
     {
-      "id": "file:src/lib/events.tsx",
-      "type": "file",
-      "name": "events.tsx",
-      "filePath": "src/lib/events.tsx",
-      "summary": "Defines workshop content, event schedules, registration settings, pricing, and email options. Exposes selectors for page paths, live events, and ticket offers.",
-      "tags": [
-        "events",
-        "catalog",
-        "registration",
-        "pricing",
-        "tested"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "function:src/lib/events.tsx:getEventDiscountedPrice",
-      "type": "function",
-      "name": "getEventDiscountedPrice",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        376,
-        378
-      ],
-      "summary": "Computes a workshop ticket price by applying the optional event promotion to its full price.",
-      "tags": [
-        "events",
-        "pricing",
-        "discount"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:resolvePromoCode",
-      "type": "function",
-      "name": "resolvePromoCode",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        380,
-        384
-      ],
-      "summary": "Normalizes a submitted promo code and returns its matching event promotion when present.",
-      "tags": [
-        "events",
-        "pricing",
-        "validation"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:formatEventPrice",
-      "type": "function",
-      "name": "formatEventPrice",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        386,
-        391
-      ],
-      "summary": "Formats current ticket pricing with its currency symbol, or displays the pending-price message.",
-      "tags": [
-        "events",
-        "pricing",
-        "formatting"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:formatDonationLabelNote",
-      "type": "function",
-      "name": "formatDonationLabelNote",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        393,
-        403
-      ],
-      "summary": "Formats an explicit donation note or derives the suggested and minimum amounts from event pricing.",
-      "tags": [
-        "events",
-        "donations",
-        "formatting"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:toggleDonationPreset",
-      "type": "function",
-      "name": "toggleDonationPreset",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        405,
-        422
-      ],
-      "summary": "Toggles a donation preset, adjusting the current donation while respecting the configured minimum.",
-      "tags": [
-        "events",
-        "donations",
-        "pricing"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:eventPagePath",
-      "type": "function",
-      "name": "eventPagePath",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        2710,
-        2712
-      ],
-      "summary": "Returns the event's explicit public path when configured and otherwise uses its data slug.",
-      "tags": [
-        "events",
-        "routing",
-        "url-path"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:getEventForPagePath",
-      "type": "function",
-      "name": "getEventForPagePath",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        2716,
-        2718
-      ],
-      "summary": "Resolves an event page path, prioritizing explicit public paths before matching a slug.",
-      "tags": [
-        "events",
-        "routing",
-        "lookup"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:getEventBySlug",
-      "type": "function",
-      "name": "getEventBySlug",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        2720,
-        2722
-      ],
-      "summary": "Looks up an event definition by its stable data slug.",
-      "tags": [
-        "events",
-        "catalog",
-        "lookup"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:getLiveEvents",
-      "type": "function",
-      "name": "getLiveEvents",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        2724,
-        2726
-      ],
-      "summary": "Filters the event catalog to entries marked live.",
-      "tags": [
-        "events",
-        "catalog",
-        "filtering"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:getUpcomingLiveEvents",
-      "type": "function",
-      "name": "getUpcomingLiveEvents",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        2728,
-        2743
-      ],
-      "summary": "Filters live events by whether their calendar slot has ended and sorts them by start time, with undated entries last.",
-      "tags": [
-        "events",
-        "catalog",
-        "scheduling"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "file:src/lib/free-ai-tool-email.ts",
       "type": "file",
       "name": "free-ai-tool-email.ts",
@@ -7264,175 +7081,6 @@
       "complexity": "simple"
     },
     {
-      "id": "file:src/lib/personal-letter.ts",
-      "type": "file",
-      "name": "personal-letter.ts",
-      "filePath": "src/lib/personal-letter.ts",
-      "summary": "Builds public and recipient-specific letter views and renders an interactive envelope and letter. Handles link codes, approved personalization, engagement tracking, and response actions.",
-      "tags": [
-        "personal-letters",
-        "html-rendering",
-        "personalization",
-        "tracking",
-        "tested"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "function:src/lib/personal-letter.ts:newLetterCode",
-      "type": "function",
-      "name": "newLetterCode",
-      "filePath": "src/lib/personal-letter.ts",
-      "lineRange": [
-        26,
-        31
-      ],
-      "summary": "Generates a random URL code from an alphabet that excludes easily confused characters.",
-      "tags": [
-        "personal-letters",
-        "code-generation",
-        "randomness"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/personal-letter.ts:fillLetterCode",
-      "type": "function",
-      "name": "fillLetterCode",
-      "filePath": "src/lib/personal-letter.ts",
-      "lineRange": [
-        33,
-        35
-      ],
-      "summary": "Substitutes the URL-encoded reader code for every letter-code placeholder.",
-      "tags": [
-        "personal-letters",
-        "url-builder",
-        "personalization"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/personal-letter.ts:linksNeedLetterCode",
-      "type": "function",
-      "name": "linksNeedLetterCode",
-      "filePath": "src/lib/personal-letter.ts",
-      "lineRange": [
-        37,
-        39
-      ],
-      "summary": "Checks whether any named link contains the letter-code placeholder.",
-      "tags": [
-        "personal-letters",
-        "url-builder",
-        "validation"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/personal-letter.ts:letterFirstName",
-      "type": "function",
-      "name": "letterFirstName",
-      "filePath": "src/lib/personal-letter.ts",
-      "lineRange": [
-        48,
-        56
-      ],
-      "summary": "Extracts a first name, handling honorifics and unusual capitalization and falling back to Friend for missing names or addresses.",
-      "tags": [
-        "personal-letters",
-        "personalization",
-        "formatting"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/personal-letter.ts:buildPublicLetterView",
-      "type": "function",
-      "name": "buildPublicLetterView",
-      "filePath": "src/lib/personal-letter.ts",
-      "lineRange": [
-        134,
-        136
-      ],
-      "summary": "Builds the shared letter view using the public tracking code and default WhatsApp destination.",
-      "tags": [
-        "personal-letters",
-        "public-page",
-        "view-model"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/personal-letter.ts:buildLetterView",
-      "type": "function",
-      "name": "buildLetterView",
-      "filePath": "src/lib/personal-letter.ts",
-      "lineRange": [
-        143,
-        159
-      ],
-      "summary": "Builds a personalized view from attendance and saved letter data, choosing approved or preview copy and falling back according to attendance.",
-      "tags": [
-        "personal-letters",
-        "personalization",
-        "view-model"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/personal-letter.ts:escapeHtml",
-      "type": "function",
-      "name": "escapeHtml",
-      "filePath": "src/lib/personal-letter.ts",
-      "lineRange": [
-        161,
-        168
-      ],
-      "summary": "Escapes HTML-sensitive characters before inserting text into the letter markup.",
-      "tags": [
-        "personal-letters",
-        "html-rendering",
-        "escaping"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/personal-letter.ts:renderNotFoundHtml",
-      "type": "function",
-      "name": "renderNotFoundHtml",
-      "filePath": "src/lib/personal-letter.ts",
-      "lineRange": [
-        174,
-        178
-      ],
-      "summary": "Renders a standalone noindex page for an invalid or missing letter link.",
-      "tags": [
-        "personal-letters",
-        "html-rendering",
-        "error-page"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/personal-letter.ts:renderLetterHtml",
-      "type": "function",
-      "name": "renderLetterHtml",
-      "filePath": "src/lib/personal-letter.ts",
-      "lineRange": [
-        320,
-        613
-      ],
-      "summary": "Renders the letter document, envelope interaction, photos, response controls, and application link. Embedded browser code records engagement and prepares the WhatsApp response.",
-      "tags": [
-        "personal-letters",
-        "html-rendering",
-        "tracking",
-        "whatsapp"
-      ],
-      "complexity": "complex"
-    },
-    {
       "id": "file:src/lib/supabase.ts",
       "type": "file",
       "name": "supabase.ts",
@@ -7525,53 +7173,6 @@
       "complexity": "moderate"
     },
     {
-      "id": "file:tests/letter-schedule.test.ts",
-      "type": "file",
-      "name": "letter-schedule.test.ts",
-      "filePath": "tests/letter-schedule.test.ts",
-      "summary": "Verifies voice-class letter timing, audience rules, approval gates, and personalized confirmation copy. Checks deduplication after a successful send, retry after an unsuccessful send, and suppression.",
-      "tags": [
-        "test",
-        "email",
-        "event-scheduling",
-        "attendance",
-        "delivery"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "file:tests/personal-letter.test.ts",
-      "type": "file",
-      "name": "personal-letter.test.ts",
-      "filePath": "tests/personal-letter.test.ts",
-      "summary": "Checks reader-specific letter codes and links, name and attendance variants, approval behavior, escaped HTML, and public and preview rendering. Verifies the reader's WhatsApp and application links.",
-      "tags": [
-        "test",
-        "personalization",
-        "email",
-        "html-rendering",
-        "tracking"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:tests/personal-letter.test.ts:row",
-      "type": "function",
-      "name": "row",
-      "filePath": "tests/personal-letter.test.ts",
-      "lineRange": [
-        22,
-        32
-      ],
-      "summary": "Builds a personal-letter database row with an approved attendee line and allows each test to override individual fields.",
-      "tags": [
-        "test-fixture",
-        "personalization",
-        "data-model"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "file:tests/setup/no-live-supabase.ts",
       "type": "file",
       "name": "no-live-supabase.ts",
@@ -7637,19 +7238,440 @@
       "complexity": "moderate"
     },
     {
+      "id": "file:src/lib/events.tsx",
+      "type": "file",
+      "name": "events.tsx",
+      "filePath": "src/lib/events.tsx",
+      "summary": "Defines the typed event catalog used by public event pages, checkout, and event communications. Each event can supply page sections, pricing, registration settings, calendar details, and email schedules.",
+      "tags": [
+        "event-catalog",
+        "event-pages",
+        "registration",
+        "pricing",
+        "scheduling",
+        "tested"
+      ],
+      "complexity": "complex",
+      "languageNotes": "The EventSection discriminated union supports structured sections and a custom section that renders a ReactNode."
+    },
+    {
+      "id": "function:src/lib/events.tsx:getEventDiscountedPrice",
+      "type": "function",
+      "name": "getEventDiscountedPrice",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        376,
+        378
+      ],
+      "summary": "Applies a fixed or percentage promotion to an event's full price and floors the result at zero.",
+      "tags": [
+        "pricing",
+        "discounts",
+        "checkout"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:resolvePromoCode",
+      "type": "function",
+      "name": "resolvePromoCode",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        380,
+        384
+      ],
+      "summary": "Trims and matches a submitted promotion code against the event's configured codes without regard to case.",
+      "tags": [
+        "pricing",
+        "promo-codes",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:formatEventPrice",
+      "type": "function",
+      "name": "formatEventPrice",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        386,
+        391
+      ],
+      "summary": "Formats the discounted event price with its currency symbol and appropriate decimal precision, or returns an announcement label while pricing is pending.",
+      "tags": [
+        "pricing",
+        "currency",
+        "formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:formatDonationLabelNote",
+      "type": "function",
+      "name": "formatDonationLabelNote",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        393,
+        403
+      ],
+      "summary": "Formats a parenthetical donation note using the event's custom label or its suggested and minimum amounts.",
+      "tags": [
+        "donations",
+        "pricing",
+        "formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:toggleDonationPreset",
+      "type": "function",
+      "name": "toggleDonationPreset",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        405,
+        422
+      ],
+      "summary": "Adds or removes a preset amount from the current donation, applies the minimum, and returns the new amount and selection state.",
+      "tags": [
+        "donations",
+        "pricing",
+        "selection-state"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:eventPagePath",
+      "type": "function",
+      "name": "eventPagePath",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        2714,
+        2716
+      ],
+      "summary": "Returns an event's explicit public route segment or falls back to its registration slug.",
+      "tags": [
+        "routing",
+        "event-pages",
+        "slugs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:getEventForPagePath",
+      "type": "function",
+      "name": "getEventForPagePath",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        2720,
+        2722
+      ],
+      "summary": "Looks up the event by its explicit public path first, then falls back to an exact registration slug match.",
+      "tags": [
+        "routing",
+        "event-lookup",
+        "slugs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "function",
+      "name": "getEventBySlug",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        2724,
+        2726
+      ],
+      "summary": "Finds an event in the catalog by its exact registration slug.",
+      "tags": [
+        "event-catalog",
+        "event-lookup",
+        "slugs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:getLiveEvents",
+      "type": "function",
+      "name": "getLiveEvents",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        2728,
+        2730
+      ],
+      "summary": "Returns catalog entries marked live.",
+      "tags": [
+        "event-catalog",
+        "event-status",
+        "filtering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:getUpcomingLiveEvents",
+      "type": "function",
+      "name": "getUpcomingLiveEvents",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        2732,
+        2747
+      ],
+      "summary": "Keeps live events that have yet to end, retains entries without calendar dates, and sorts by start time with undated entries last.",
+      "tags": [
+        "event-catalog",
+        "scheduling",
+        "filtering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/personal-letter.ts",
+      "type": "file",
+      "name": "personal-letter.ts",
+      "filePath": "src/lib/personal-letter.ts",
+      "summary": "Builds and renders the public and personalized after-class letters. It provides per-reader link codes, selects approved copy based on attendance, and embeds browser interactions for the envelope, photos, feedback, and WhatsApp handoff.",
+      "tags": [
+        "personalization",
+        "html-rendering",
+        "event-follow-up",
+        "engagement-tracking",
+        "whatsapp",
+        "tested"
+      ],
+      "complexity": "complex",
+      "languageNotes": "A TypeScript template literal emits a complete HTML document with inline CSS and browser JavaScript. Dynamic values use separate encoders for HTML and script contexts."
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:newLetterCode",
+      "type": "function",
+      "name": "newLetterCode",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        26,
+        31
+      ],
+      "summary": "Generates a random letter code of the requested length, defaulting to ten characters, from an alphabet that excludes easily confused characters.",
+      "tags": [
+        "randomness",
+        "letter-codes",
+        "url-tokens"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:fillLetterCode",
+      "type": "function",
+      "name": "fillLetterCode",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        33,
+        35
+      ],
+      "summary": "Replaces each letter-code placeholder in a URL with the URI-encoded reader code.",
+      "tags": [
+        "url-templating",
+        "letter-codes",
+        "encoding"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:linksNeedLetterCode",
+      "type": "function",
+      "name": "linksNeedLetterCode",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        37,
+        39
+      ],
+      "summary": "Checks whether any URL in an optional link map contains a letter-code placeholder.",
+      "tags": [
+        "link-inspection",
+        "url-templating",
+        "letter-codes"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:letterFirstName",
+      "type": "function",
+      "name": "letterFirstName",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        48,
+        56
+      ],
+      "summary": "Derives a greeting name from the attendee’s registration, skipping a recognized leading title and normalizing lowercase or longer uppercase names. Uses “Friend” for blank or email-like input.",
+      "tags": [
+        "personalization",
+        "name-normalization",
+        "greeting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:buildPublicLetterView",
+      "type": "function",
+      "name": "buildPublicLetterView",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        134,
+        136
+      ],
+      "summary": "Creates the shared public letter view with its designated tracking code, the default WhatsApp target, and blank personalization fields.",
+      "tags": [
+        "public-letter",
+        "view-model",
+        "event-follow-up"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:buildLetterView",
+      "type": "function",
+      "name": "buildLetterView",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        143,
+        159
+      ],
+      "summary": "Combines the letter row and registration into a renderable view. Selects the attended or missed version, shows stored copy when approved or in preview, and applies defaults for the greeting and WhatsApp destination.",
+      "tags": [
+        "view-model",
+        "attendance",
+        "personalization",
+        "preview"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:escapeHtml",
+      "type": "function",
+      "name": "escapeHtml",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        161,
+        168
+      ],
+      "summary": "Escapes ampersands, angle brackets, and both quotation marks for interpolation into HTML.",
+      "tags": [
+        "html-escaping",
+        "encoding",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:renderNotFoundHtml",
+      "type": "function",
+      "name": "renderNotFoundHtml",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        174,
+        178
+      ],
+      "summary": "Renders a standalone, non-indexable error page that tells readers how to reopen a missing or invalid letter link.",
+      "tags": [
+        "html-rendering",
+        "error-page",
+        "letter-links"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:fiftyLineFor",
+      "type": "function",
+      "name": "fiftyLineFor",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        183,
+        192
+      ],
+      "summary": "Chooses birthday wording by comparing the supplied date’s UTC calendar day with December 8, 2026.",
+      "tags": [
+        "date-formatting",
+        "birthday",
+        "copy-selection"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:renderLetterHtml",
+      "type": "function",
+      "name": "renderLetterHtml",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        334,
+        628
+      ],
+      "summary": "Renders the public or personalized letter as a complete HTML document with an interactive envelope and photos. The client collects responses, prefills the WhatsApp message, and records engagement events outside preview mode.",
+      "tags": [
+        "html-rendering",
+        "browser-interaction",
+        "engagement-tracking",
+        "whatsapp",
+        "personalization"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/letter-schedule.test.ts",
+      "type": "file",
+      "name": "letter-schedule.test.ts",
+      "filePath": "tests/letter-schedule.test.ts",
+      "summary": "Exercises the voice class email schedule, including Bali send windows, registration cutoffs, setup and attendance flags, and approval gates for follow-up letters. Checks email rendering and verifies the scheduler deduplicates recipients, retries failed sends, and skips suppressed addresses.",
+      "tags": [
+        "test",
+        "letter-schedule",
+        "email-delivery",
+        "audience-selection"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/personal-letter.test.ts",
+      "type": "file",
+      "name": "personal-letter.test.ts",
+      "filePath": "tests/personal-letter.test.ts",
+      "summary": "Checks how personal letter URLs receive per-reader codes and how letter pages render reader data, attendance-specific copy, approval states, and contact links. Covers escaped HTML, invalid links, public sharing and tracking, and the date-sensitive birthday line.",
+      "tags": [
+        "test",
+        "personalization",
+        "link-generation",
+        "html-rendering"
+      ],
+      "complexity": "moderate"
+    },
+    {
       "id": "file:tests/voice-class-jan12.test.ts",
       "type": "file",
       "name": "voice-class-jan12.test.ts",
       "filePath": "tests/voice-class-jan12.test.ts",
-      "summary": "Verifies the January 12 voice class, including its public URL, class and Zoom details, approved letter copy, local send times, and early-access approval.",
+      "summary": "Verifies the January 12 voice class configuration, confirmation email and Zoom link, Bali send windows, and the early-access approval flag. Checks that the January class owns the short public event URL while the December class remains identifiable by its data slug.",
       "tags": [
         "test",
-        "voice-class",
-        "event-routing",
-        "email",
-        "event-scheduling"
+        "event-configuration",
+        "letter-schedule",
+        "event-routing"
       ],
       "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/personal-letter.test.ts:row",
+      "type": "function",
+      "name": "row",
+      "filePath": "tests/personal-letter.test.ts",
+      "lineRange": [
+        22,
+        32
+      ],
+      "summary": "Creates an approved personal-letter test fixture with default attendee, event, and attendance-specific copy. Optional overrides let tests exercise other approval states and recipient settings.",
+      "tags": [
+        "test-fixture",
+        "personalization",
+        "data-model"
+      ],
+      "complexity": "simple"
     }
   ],
   "edges": [
@@ -11302,62 +11324,6 @@
       "weight": 0.8
     },
     {
-      "source": "function:src/app/events/[slug]/page.tsx:generateMetadata",
-      "target": "function:src/lib/events.tsx:getEventForPagePath",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/app/events/[slug]/page.tsx:generateMetadata",
-      "target": "function:src/lib/events.tsx:eventPagePath",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/app/events/[slug]/page.tsx:EventDetailPage",
-      "target": "function:src/lib/events.tsx:getEventForPagePath",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/app/events/[slug]/page.tsx:EventDetailPage",
-      "target": "function:src/lib/events.tsx:eventPagePath",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/app/events/[slug]/page.tsx:EventDetailPage",
-      "target": "function:src/lib/events.tsx:resolvePromoCode",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/app/events/page.tsx:EventsIndexPage",
-      "target": "function:src/lib/events.tsx:getUpcomingLiveEvents",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/app/events/page.tsx:EventsIndexPage",
-      "target": "function:src/lib/events.tsx:formatEventPrice",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/app/events/page.tsx:EventsIndexPage",
-      "target": "function:src/lib/events.tsx:eventPagePath",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
       "source": "function:src/app/events/[slug]/page.tsx:EventDetailPage",
       "target": "function:src/components/events/EventPageView.tsx:EventPageView",
       "type": "contains",
@@ -11381,13 +11347,6 @@
     {
       "source": "file:src/app/events/page.tsx",
       "target": "file:src/components/Reveal.tsx",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "file:src/app/api/letter/track/route.ts",
-      "target": "file:src/lib/personal-letter.ts",
       "type": "depends_on",
       "direction": "forward",
       "weight": 0.6
@@ -11513,13 +11472,6 @@
     },
     {
       "source": "function:src/app/letter/[code]/route.ts:GET",
-      "target": "function:src/lib/personal-letter.ts:renderNotFoundHtml",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/app/letter/[code]/route.ts:GET",
       "target": "function:src/lib/personal-letter-store.ts:getPersonalLetter",
       "type": "calls",
       "direction": "forward",
@@ -11533,20 +11485,6 @@
       "weight": 0.8
     },
     {
-      "source": "function:src/app/letter/[code]/route.ts:GET",
-      "target": "function:src/lib/personal-letter.ts:buildLetterView",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/app/letter/[code]/route.ts:GET",
-      "target": "function:src/lib/personal-letter.ts:renderLetterHtml",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
       "source": "file:src/app/letter/route.ts",
       "target": "function:src/app/letter/route.ts:GET",
       "type": "contains",
@@ -11561,20 +11499,6 @@
       "weight": 0.8
     },
     {
-      "source": "function:src/app/letter/route.ts:GET",
-      "target": "function:src/lib/personal-letter.ts:renderLetterHtml",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/app/letter/route.ts:GET",
-      "target": "function:src/lib/personal-letter.ts:buildPublicLetterView",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
       "source": "file:src/app/voice-calendar/page.tsx",
       "target": "function:src/app/voice-calendar/page.tsx:VoiceCalendarPage",
       "type": "contains",
@@ -11585,13 +11509,6 @@
       "source": "file:src/app/voice-calendar/page.tsx",
       "target": "function:src/app/voice-calendar/page.tsx:VoiceCalendarPage",
       "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/app/voice-calendar/page.tsx:VoiceCalendarPage",
-      "target": "function:src/lib/events.tsx:getEventBySlug",
-      "type": "calls",
       "direction": "forward",
       "weight": 0.8
     },
@@ -12108,21 +12025,7 @@
     },
     {
       "source": "function:src/lib/event-confirmation-email.ts:personalLetterLinks",
-      "target": "function:src/lib/personal-letter.ts:linksNeedLetterCode",
-      "type": "calls",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "function:src/lib/event-confirmation-email.ts:personalLetterLinks",
       "target": "function:src/lib/personal-letter-store.ts:ensurePersonalLetterCode",
-      "type": "calls",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "function:src/lib/event-confirmation-email.ts:personalLetterLinks",
-      "target": "function:src/lib/personal-letter.ts:fillLetterCode",
       "type": "calls",
       "weight": 0.8,
       "direction": "forward"
@@ -12152,146 +12055,6 @@
       "source": "function:src/lib/event-confirmation-email.ts:sendSessionReminderEmail",
       "target": "function:src/lib/session-reminder.ts:buildSessionReminderIdempotencyKey",
       "type": "calls",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:resolvePromoCode",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:resolvePromoCode",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:formatEventPrice",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:formatEventPrice",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:formatDonationLabelNote",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:formatDonationLabelNote",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:toggleDonationPreset",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:toggleDonationPreset",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:eventPagePath",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:eventPagePath",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getEventForPagePath",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getEventForPagePath",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getEventBySlug",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getEventBySlug",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getLiveEvents",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getLiveEvents",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getUpcomingLiveEvents",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getUpcomingLiveEvents",
-      "type": "exports",
       "weight": 0.8,
       "direction": "forward"
     },
@@ -12702,132 +12465,6 @@
       "direction": "forward"
     },
     {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:newLetterCode",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:newLetterCode",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:fillLetterCode",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:fillLetterCode",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:linksNeedLetterCode",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:linksNeedLetterCode",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:letterFirstName",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:letterFirstName",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:buildPublicLetterView",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:buildPublicLetterView",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:buildLetterView",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:buildLetterView",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:escapeHtml",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:escapeHtml",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:renderNotFoundHtml",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:renderNotFoundHtml",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:renderLetterHtml",
-      "type": "contains",
-      "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "function:src/lib/personal-letter.ts:renderLetterHtml",
-      "type": "exports",
-      "weight": 0.8,
-      "direction": "forward"
-    },
-    {
       "source": "file:src/lib/supabase.ts",
       "target": "function:src/lib/supabase.ts:isLoopbackUrl",
       "type": "contains",
@@ -12846,13 +12483,6 @@
       "target": "function:src/lib/supabase.ts:getClient",
       "type": "contains",
       "weight": 1,
-      "direction": "forward"
-    },
-    {
-      "source": "function:src/lib/personal-letter-store.ts:ensurePersonalLetterCode",
-      "target": "function:src/lib/personal-letter.ts:newLetterCode",
-      "type": "calls",
-      "weight": 0.8,
       "direction": "forward"
     },
     {
@@ -12933,48 +12563,6 @@
       "weight": 0.6
     },
     {
-      "source": "file:src/lib/events.tsx",
-      "target": "file:tests/letter-schedule.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:src/lib/event-confirmation-email.ts",
-      "target": "file:tests/letter-schedule.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:src/lib/letter-schedule.ts",
-      "target": "file:tests/letter-schedule.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:src/lib/personal-letter.ts",
-      "target": "file:tests/personal-letter.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:src/lib/event-confirmation-email.ts",
-      "target": "file:tests/personal-letter.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:tests/personal-letter.test.ts",
-      "target": "function:tests/personal-letter.test.ts:row",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
       "source": "file:tests/setup/no-live-supabase.ts",
       "target": "function:tests/setup/no-live-supabase.ts:requestHost",
       "type": "contains",
@@ -13017,27 +12605,6 @@
       "weight": 0.6
     },
     {
-      "source": "file:src/lib/events.tsx",
-      "target": "file:tests/voice-class-jan12.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:src/lib/event-confirmation-email.ts",
-      "target": "file:tests/voice-class-jan12.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:src/lib/letter-schedule.ts",
-      "target": "file:tests/voice-class-jan12.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "file:scripts/voice-1hr-manual-send.ts",
       "target": "file:src/lib/event-confirmation-email.ts",
       "type": "imports",
@@ -13054,24 +12621,8 @@
       "recoveredFromImportMap": true
     },
     {
-      "source": "file:src/app/api/events/checkout-session/route.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
       "source": "file:src/app/api/events/letter-schedule/route.ts",
       "target": "file:src/lib/event-confirmation-email.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/app/api/events/letter-schedule/route.ts",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7,
@@ -13126,24 +12677,8 @@
       "recoveredFromImportMap": true
     },
     {
-      "source": "file:src/app/api/letter/track/route.ts",
-      "target": "file:src/lib/personal-letter.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
       "source": "file:src/app/events/[slug]/page.tsx",
       "target": "file:src/components/events/EventPageView.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/app/events/[slug]/page.tsx",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7,
@@ -13166,24 +12701,8 @@
       "recoveredFromImportMap": true
     },
     {
-      "source": "file:src/app/events/[slug]/setup/page.tsx",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
       "source": "file:src/app/events/page.tsx",
       "target": "file:src/components/Reveal.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/app/events/page.tsx",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7,
@@ -13358,22 +12877,6 @@
       "recoveredFromImportMap": true
     },
     {
-      "source": "file:src/app/letter/[code]/route.ts",
-      "target": "file:src/lib/personal-letter.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/app/letter/route.ts",
-      "target": "file:src/lib/personal-letter.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
       "source": "file:src/app/sitemap.ts",
       "target": "file:src/lib/free-ai-tools.ts",
       "type": "imports",
@@ -13384,14 +12887,6 @@
     {
       "source": "file:src/app/voice-calendar/page.tsx",
       "target": "file:src/lib/calendar.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/app/voice-calendar/page.tsx",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7,
@@ -13414,56 +12909,8 @@
       "recoveredFromImportMap": true
     },
     {
-      "source": "file:src/components/events/EventPageView.tsx",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/components/events/EventRegistrationSection.tsx",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/components/events/joechella/FestivalHero.tsx",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/components/events/joechella/ProgramTimeline.tsx",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/components/events/joechella/VenueGallery.tsx",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
       "source": "file:src/components/events/voice-studio/VoiceStudioPage.tsx",
       "target": "file:src/components/events/EventRegistrationSection.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/components/events/voice-studio/VoiceStudioPage.tsx",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7,
@@ -13486,14 +12933,6 @@
       "recoveredFromImportMap": true
     },
     {
-      "source": "file:src/lib/event-checkout.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
       "source": "file:src/lib/event-confirmation-email.ts",
       "target": "file:src/lib/calendar.ts",
       "type": "imports",
@@ -13504,14 +12943,6 @@
     {
       "source": "file:src/lib/event-confirmation-email.ts",
       "target": "file:src/lib/email-suppressions.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/lib/event-confirmation-email.ts",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7,
@@ -13543,14 +12974,6 @@
     },
     {
       "source": "file:src/lib/event-confirmation-email.ts",
-      "target": "file:src/lib/personal-letter.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/lib/event-confirmation-email.ts",
       "target": "file:src/lib/session-reminder.ts",
       "type": "imports",
       "direction": "forward",
@@ -13567,31 +12990,7 @@
     },
     {
       "source": "file:src/lib/event-registration-db.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
       "target": "file:src/lib/supabase.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/lib/event-status.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "file:src/components/events/DinnerPhotoCarousel.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7,
@@ -13662,14 +13061,6 @@
       "recoveredFromImportMap": true
     },
     {
-      "source": "file:src/lib/google-calendar-invite.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
       "source": "file:src/lib/lead-magnets.ts",
       "target": "file:src/lib/free-ai-tools.ts",
       "type": "imports",
@@ -13687,23 +13078,7 @@
     },
     {
       "source": "file:src/lib/letter-schedule.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/lib/letter-schedule.ts",
       "target": "file:src/lib/location-reminder.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/lib/location-reminder.ts",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7,
@@ -13719,23 +13094,7 @@
     },
     {
       "source": "file:src/lib/personal-letter-store.ts",
-      "target": "file:src/lib/personal-letter.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/lib/personal-letter-store.ts",
       "target": "file:src/lib/supabase.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/lib/session-reminder.ts",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7,
@@ -13782,14 +13141,6 @@
       "recoveredFromImportMap": true
     },
     {
-      "source": "file:tests/event-checkout.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
       "source": "file:tests/event-confirmation-location-privacy.test.ts",
       "target": "file:src/lib/event-confirmation-email.ts",
       "type": "imports",
@@ -13798,40 +13149,8 @@
       "recoveredFromImportMap": true
     },
     {
-      "source": "file:tests/event-confirmation-location-privacy.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:tests/event-intake.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
       "source": "file:tests/event-pricing-and-data.test.ts",
       "target": "file:src/lib/event-confirmation-email.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:tests/event-pricing-and-data.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:tests/event-status.test.ts",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7,
@@ -13926,14 +13245,6 @@
       "recoveredFromImportMap": true
     },
     {
-      "source": "file:tests/joechella-confirmation.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
       "source": "file:tests/letter-confirmation.test.ts",
       "target": "file:src/lib/event-confirmation-email.ts",
       "type": "imports",
@@ -13942,47 +13253,7 @@
       "recoveredFromImportMap": true
     },
     {
-      "source": "file:tests/letter-confirmation.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
       "source": "file:tests/letter-only-events.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:tests/letter-only-events.test.ts",
-      "target": "file:src/lib/letter-schedule.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:tests/letter-schedule.test.ts",
-      "target": "file:src/lib/event-confirmation-email.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:tests/letter-schedule.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:tests/letter-schedule.test.ts",
       "target": "file:src/lib/letter-schedule.ts",
       "type": "imports",
       "direction": "forward",
@@ -14014,32 +13285,8 @@
       "recoveredFromImportMap": true
     },
     {
-      "source": "file:tests/personal-letter.test.ts",
-      "target": "file:src/lib/event-confirmation-email.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:tests/personal-letter.test.ts",
-      "target": "file:src/lib/personal-letter.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
       "source": "file:tests/session-reminder.test.ts",
       "target": "file:src/lib/event-confirmation-email.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:tests/session-reminder.test.ts",
-      "target": "file:src/lib/events.tsx",
       "type": "imports",
       "direction": "forward",
       "weight": 0.7,
@@ -14086,44 +13333,6 @@
       "recoveredFromImportMap": true
     },
     {
-      "source": "file:tests/voice-class-jan12.test.ts",
-      "target": "file:src/lib/event-confirmation-email.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:tests/voice-class-jan12.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:tests/voice-class-jan12.test.ts",
-      "target": "file:src/lib/letter-schedule.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "function:src/lib/events.tsx:formatEventPrice",
-      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/lib/events.tsx:getUpcomingLiveEvents",
-      "target": "function:src/lib/events.tsx:getLiveEvents",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
       "source": "function:src/lib/letter-schedule.ts:runLetterSchedule",
       "target": "function:src/lib/letter-schedule.ts:buildLetterClaimKey",
       "type": "calls",
@@ -14152,60 +13361,11 @@
       "weight": 0.8
     },
     {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/components/events/DinnerPhotoCarousel.tsx:DinnerPhotoCarousel",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "file:tests/event-intake.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "file:tests/event-pricing-and-data.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "file:tests/joechella-confirmation.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "file:src/lib/letter-schedule.ts",
       "target": "file:tests/letter-only-events.test.ts",
       "type": "tested_by",
       "direction": "forward",
       "weight": 0.5
-    },
-    {
-      "source": "file:tests/letter-schedule.test.ts",
-      "target": "function:src/lib/letter-schedule.ts:letterAudience",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:tests/letter-schedule.test.ts",
-      "target": "function:src/lib/letter-schedule.ts:isLetterDue",
-      "type": "related",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "function:src/app/api/events/checkout-session/route.ts:POST",
-      "target": "function:src/lib/events.tsx:getEventBySlug",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
     },
     {
       "source": "function:src/app/api/events/checkout-session/route.ts:POST",
@@ -14231,20 +13391,6 @@
     {
       "source": "function:src/app/api/events/checkout-session/route.ts:POST",
       "target": "function:src/lib/event-confirmation-email.ts:sendAiContentCreationSetupEmail",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
-      "target": "function:src/lib/events.tsx:formatDonationLabelNote",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
-      "target": "function:src/lib/events.tsx:toggleDonationPreset",
       "type": "calls",
       "direction": "forward",
       "weight": 0.8
@@ -14425,34 +13571,6 @@
       "weight": 0.8
     },
     {
-      "source": "function:src/app/api/events/letter-schedule/route.ts:GET",
-      "target": "function:src/lib/events.tsx:getEventBySlug",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/app/api/events/letter-schedule/route.ts:GET",
-      "target": "function:src/lib/events.tsx:getLiveEvents",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/components/events/EventPageView.tsx:CtaSection",
-      "target": "function:src/lib/events.tsx:formatEventPrice",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/components/events/EventPageView.tsx:EventPageView",
-      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
       "source": "file:src/app/giveaways/free-ai-fx-pack/layout.tsx",
       "target": "file:src/app/giveaways/free-ai-fx-pack/page.tsx",
       "type": "contains",
@@ -14500,6 +13618,964 @@
       "type": "tested_by",
       "direction": "forward",
       "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:resolvePromoCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:resolvePromoCode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:formatEventPrice",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:formatEventPrice",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:formatDonationLabelNote",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:formatDonationLabelNote",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:toggleDonationPreset",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:toggleDonationPreset",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:eventPagePath",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:eventPagePath",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getEventForPagePath",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getEventForPagePath",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getLiveEvents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getLiveEvents",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getUpcomingLiveEvents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getUpcomingLiveEvents",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:src/components/events/DinnerPhotoCarousel.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:tests/event-pricing-and-data.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:tests/event-status.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:tests/voice-class-jan12.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:newLetterCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:newLetterCode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:fillLetterCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:fillLetterCode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:linksNeedLetterCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:linksNeedLetterCode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:letterFirstName",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:letterFirstName",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:buildPublicLetterView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:buildPublicLetterView",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:buildLetterView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:buildLetterView",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:escapeHtml",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:escapeHtml",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:renderNotFoundHtml",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:renderNotFoundHtml",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:fiftyLineFor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:fiftyLineFor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:renderLetterHtml",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:renderLetterHtml",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "file:src/app/api/letter/track/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "file:tests/personal-letter.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/letter-schedule.test.ts",
+      "target": "file:src/lib/event-confirmation-email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/event-confirmation-email.ts",
+      "target": "file:tests/letter-schedule.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/letter-schedule.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:tests/letter-schedule.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/letter-schedule.test.ts",
+      "target": "file:src/lib/letter-schedule.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "file:tests/letter-schedule.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/personal-letter.test.ts",
+      "target": "file:src/lib/event-confirmation-email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/event-confirmation-email.ts",
+      "target": "file:tests/personal-letter.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/personal-letter.test.ts",
+      "target": "file:src/lib/personal-letter.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/voice-class-jan12.test.ts",
+      "target": "file:src/lib/event-confirmation-email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/event-confirmation-email.ts",
+      "target": "file:tests/voice-class-jan12.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/voice-class-jan12.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/voice-class-jan12.test.ts",
+      "target": "file:src/lib/letter-schedule.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "file:tests/voice-class-jan12.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/personal-letter.test.ts",
+      "target": "function:tests/personal-letter.test.ts:row",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/personal-letter.test.ts",
+      "target": "file:src/lib/personal-letter.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:tests/voice-class-jan12.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/app/api/events/checkout-session/route.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/app/api/events/letter-schedule/route.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/app/api/letter/track/route.ts",
+      "target": "file:src/lib/personal-letter.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/app/events/[slug]/page.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/app/events/[slug]/setup/page.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/app/events/page.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/app/letter/[code]/route.ts",
+      "target": "file:src/lib/personal-letter.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/app/letter/route.ts",
+      "target": "file:src/lib/personal-letter.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/app/voice-calendar/page.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/components/events/EventPageView.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/components/events/EventRegistrationSection.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/components/events/joechella/FestivalHero.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/components/events/joechella/ProgramTimeline.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/components/events/joechella/VenueGallery.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/components/events/voice-studio/VoiceStudioPage.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/event-checkout.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/event-confirmation-email.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/event-confirmation-email.ts",
+      "target": "file:src/lib/personal-letter.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/event-status.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/google-calendar-invite.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/location-reminder.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/personal-letter-store.ts",
+      "target": "file:src/lib/personal-letter.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:src/lib/session-reminder.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/event-checkout.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/event-confirmation-location-privacy.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/event-intake.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/event-pricing-and-data.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/event-status.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/joechella-confirmation.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/letter-confirmation.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/letter-only-events.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "file:tests/session-reminder.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7,
+      "recoveredFromImportMap": true
+    },
+    {
+      "source": "function:src/app/events/[slug]/page.tsx:generateMetadata",
+      "target": "function:src/lib/events.tsx:getEventForPagePath",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/events/[slug]/page.tsx:generateMetadata",
+      "target": "function:src/lib/events.tsx:eventPagePath",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/events/[slug]/page.tsx:EventDetailPage",
+      "target": "function:src/lib/events.tsx:getEventForPagePath",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/events/[slug]/page.tsx:EventDetailPage",
+      "target": "function:src/lib/events.tsx:eventPagePath",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/events/[slug]/page.tsx:EventDetailPage",
+      "target": "function:src/lib/events.tsx:resolvePromoCode",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/events/page.tsx:EventsIndexPage",
+      "target": "function:src/lib/events.tsx:getUpcomingLiveEvents",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/events/page.tsx:EventsIndexPage",
+      "target": "function:src/lib/events.tsx:formatEventPrice",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/events/page.tsx:EventsIndexPage",
+      "target": "function:src/lib/events.tsx:eventPagePath",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/letter/track/route.ts",
+      "target": "file:src/lib/personal-letter.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "function:src/app/letter/[code]/route.ts:GET",
+      "target": "function:src/lib/personal-letter.ts:renderNotFoundHtml",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/letter/[code]/route.ts:GET",
+      "target": "function:src/lib/personal-letter.ts:buildLetterView",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/letter/[code]/route.ts:GET",
+      "target": "function:src/lib/personal-letter.ts:renderLetterHtml",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/letter/route.ts:GET",
+      "target": "function:src/lib/personal-letter.ts:renderLetterHtml",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/letter/route.ts:GET",
+      "target": "function:src/lib/personal-letter.ts:buildPublicLetterView",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/voice-calendar/page.tsx:VoiceCalendarPage",
+      "target": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/event-confirmation-email.ts:personalLetterLinks",
+      "target": "function:src/lib/personal-letter.ts:linksNeedLetterCode",
+      "type": "calls",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "function:src/lib/event-confirmation-email.ts:personalLetterLinks",
+      "target": "function:src/lib/personal-letter.ts:fillLetterCode",
+      "type": "calls",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "function:src/lib/personal-letter-store.ts:ensurePersonalLetterCode",
+      "target": "function:src/lib/personal-letter.ts:newLetterCode",
+      "type": "calls",
+      "weight": 0.8,
+      "direction": "forward"
+    },
+    {
+      "source": "function:src/lib/events.tsx:formatEventPrice",
+      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/events.tsx:getUpcomingLiveEvents",
+      "target": "function:src/lib/events.tsx:getLiveEvents",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:tests/event-intake.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:tests/joechella-confirmation.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/letter-schedule.test.ts",
+      "target": "function:src/lib/letter-schedule.ts:letterAudience",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/letter-schedule.test.ts",
+      "target": "function:src/lib/letter-schedule.ts:isLetterDue",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:src/app/api/events/checkout-session/route.ts:POST",
+      "target": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
+      "target": "function:src/lib/events.tsx:formatDonationLabelNote",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
+      "target": "function:src/lib/events.tsx:toggleDonationPreset",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/api/events/letter-schedule/route.ts:GET",
+      "target": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/api/events/letter-schedule/route.ts:GET",
+      "target": "function:src/lib/events.tsx:getLiveEvents",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/events/EventPageView.tsx:CtaSection",
+      "target": "function:src/lib/events.tsx:formatEventPrice",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/events/EventPageView.tsx:EventPageView",
+      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/events.tsx:getEventForPagePath",
+      "target": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/personal-letter.ts:buildLetterView",
+      "target": "function:src/lib/personal-letter.ts:letterFirstName",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/personal-letter.ts:renderLetterHtml",
+      "target": "function:src/lib/personal-letter.ts:escapeHtml",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/personal-letter.ts:renderLetterHtml",
+      "target": "function:src/lib/personal-letter.ts:fiftyLineFor",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
     }
   ],
   "layers": [
@@ -14759,7 +14835,7 @@
     {
       "order": 1,
       "title": "Explore the Workshop Portal",
-      "description": "Start at the event listing to see how the Masterminds Workshop Site presents classes, formats, and prices. Open the dynamic event page next to see how it resolves the selected workshop and redirects legacy URLs while preserving the query string. The second half of the tour follows the site's downloadable tools.",
+      "description": "Start at the event listing to see the workshops, formats, and ticket options available through the Masterminds Workshop Site. Open the dynamic event page next to see how it resolves the selected workshop and redirects legacy URLs while preserving the query string. The tour follows an attendee from registration to after-class letters, then follows a separate path through the site’s downloadable tools.",
       "nodeIds": [
         "file:src/app/events/page.tsx",
         "file:src/app/events/[slug]/page.tsx"
@@ -14814,7 +14890,7 @@
     {
       "order": 6,
       "title": "Scheduled Letters and Eligibility",
-      "description": "The authenticated cron route loads confirmed attendees and event signals from Supabase. The scheduler applies send windows, attendance, and suppression flags, then claims eligible deliveries and releases claims for failed attempts so they can be retried. The event letter flags migration shows how signals are stored per recipient or for the entire event.",
+      "description": "The authenticated cron route loads confirmed attendees and scheduling flags from Supabase. The scheduler applies send windows, attendance, approval, and suppression rules, then claims eligible deliveries and releases failed claims for retry. The event flags migration shows how approvals can apply to a whole class while signals such as completion and suppression can apply to individual recipients.",
       "nodeIds": [
         "file:src/app/api/events/letter-schedule/route.ts",
         "file:src/lib/letter-schedule.ts",
@@ -14825,7 +14901,7 @@
     {
       "order": 7,
       "title": "Voice Class Timing",
-      "description": "Use the December and January Voice Studio classes to see how the catalog separates registration and letter records from the URL visitors use. The scheduling tests cover Bali-time send windows, early and late signup eligibility, and follow-up approval. January coverage also checks the Zoom link and that the one-hour reminder is due before class starts.",
+      "description": "The December and January Voice Studio classes use distinct data slugs for registrations and letter flags, while the short public URL opens the January class. The January tests check the class-specific Zoom link and Bali send windows, including the cutoff for the one-hour reminder. The scheduling tests also check that the January personal letter reuses the December copy and replaces the story email once the event’s approval flag is set. Early-access email has a separate January approval and skips applicants who have already applied.",
       "nodeIds": [
         "file:src/lib/events.tsx",
         "file:src/components/events/voice-studio/VoiceStudioPage.tsx",
@@ -14837,7 +14913,7 @@
     {
       "order": 8,
       "title": "Open a Personal Letter",
-      "description": "A scheduled message can include a link with a code tied to one attendee's letter. The code route loads the registration and renders approved personalization using the recipient's name and attendance. The public route shares the renderer with general copy, and a team preview disables tracking.",
+      "description": "A scheduled message can include a link with a code tied to one attendee’s letter. The code route loads the registration and renders approved personalization using the recipient’s name and attendance. The public route shares the renderer with general copy, and the team preview turns off tracking. Rendering tests check that the birthday wording follows the date, including when readers open the letter after the January class.",
       "nodeIds": [
         "file:src/app/letter/[code]/route.ts",
         "file:src/app/letter/route.ts",
