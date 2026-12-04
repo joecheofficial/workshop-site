@@ -176,3 +176,12 @@ test('personal letters keep their own opener and carry no share tags', () => {
   assert.doesNotMatch(html, /og:title/)
   assert.match(html, /utm_medium=joe-letter&amp;/)
 })
+
+test('the 50 line follows the date, so the letter still reads right after the 12 Jan class', async () => {
+  const { fiftyLineFor } = await import('../src/lib/personal-letter')
+  assert.equal(fiftyLineFor(new Date('2026-12-01T12:00:00Z')), 'In 7 days I turn 50')
+  assert.equal(fiftyLineFor(new Date('2026-12-07T12:00:00Z')), 'Tomorrow I turn 50')
+  assert.equal(fiftyLineFor(new Date('2026-12-08T12:00:00Z')), 'Today I turn 50')
+  assert.equal(fiftyLineFor(new Date('2026-12-20T12:00:00Z')), 'This month I turned 50')
+  assert.equal(fiftyLineFor(new Date('2027-01-14T13:00:00Z')), 'In December I turned 50')
+})
