@@ -28,12 +28,12 @@ test('12 Jan class exists with its own Zoom, calendar block and Voice Studio pag
   assert.ok(!/December|1 Dec/.test(JSON.stringify({ ...jan, letterSchedule: undefined })), 'page still says December')
 })
 
-test('same letter set as 1 Dec (minus the 1 Dec-only personal letter), same words except date/today', () => {
+test('same letter set as 1 Dec (personal letter added for 12 Jan, Illy 4 Dec), same words except date/today', () => {
   assert.deepEqual(
     jan.letterSchedule!.map((l) => l.key),
-    ['e2-setup', 'e2-setup-late', 'e3-tomorrow', 'e4-one-hour', 'e5-we-started', 'a1-came', 'a1-missed', 'a2-story', 'a3-early-access'],
+    ['e2-setup', 'e2-setup-late', 'e3-tomorrow', 'e4-one-hour', 'e5-we-started', 'a1-came', 'a1-missed', 'a2-story', 'a2-letter', 'a3-early-access'],
   )
-  for (const key of ['e2-setup', 'e2-setup-late', 'e3-tomorrow', 'e4-one-hour', 'e5-we-started', 'a2-story']) {
+  for (const key of ['e2-setup', 'e2-setup-late', 'e3-tomorrow', 'e4-one-hour', 'e5-we-started', 'a2-story', 'a2-letter']) {
     assert.equal(L(jan, key).body, L(dec, key).body, `${key} body changed`)
     assert.equal(L(jan, key).subject, L(dec, key).subject, `${key} subject changed`)
   }
