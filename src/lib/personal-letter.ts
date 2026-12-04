@@ -177,6 +177,20 @@ export function renderNotFoundHtml(): string {
 <div><p style="font-size:22px;margin:0 0 10px">This letter link doesn't look right.</p><p style="font-size:17px;margin:0;color:#4f566a">Open it again from Joe's email, or just reply to that email.</p></div></body></html>`
 }
 
+/** Joe turns 50 on 8 Dec 2026. The letter is reused after later classes (12 Jan 2027),
+ *  so the line follows the date: before, on, and after the birthday. The page script
+ *  repeats this with the reader's own clock. */
+export function fiftyLineFor(now: Date): string {
+  const bday = Date.UTC(2026, 11, 8)
+  const today = Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate())
+  const days = Math.round((bday - today) / 86400000)
+  if (days > 1) return `In ${days} days I turn 50`
+  if (days === 1) return 'Tomorrow I turn 50'
+  if (days === 0) return 'Today I turn 50'
+  if (now.getUTCFullYear() === 2026 && now.getUTCMonth() === 11) return 'This month I turned 50'
+  return 'In December I turned 50'
+}
+
 const MHQ_SYMBOL = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mhq-mark" viewBox="0 0 855.644186 867.580077"><g transform="translate(-197.260592,1075.692967) scale(0.100000,-0.100000)" fill="currentColor" stroke="none"><path d="M6165 10750 c-122 -25 -238 -99 -300 -194 -102 -152 -112 -325 -28 -490 38 -76 135 -166 215 -201 l67 -30 1 -1948 0 -1948 60 -80 c34 -43 64 -79 68 -78 4 0 35 36 70 79 l62 79 0 1951 0 1950 27 11 c93 35 193 117 238 193 80 136 89 301 26 441 -37 80 -132 180 -210 219 -91 47 -205 64 -296 46z m170 -269 c134 -60 165 -231 62 -335 -71 -70 -158 -84 -248 -38 -161 81 -148 313 21 381 40 16 122 12 165 -8z"/><path d="M4920 9664 c-172 -46 -304 -180 -340 -345 -7 -32 -11 -93 -8 -140 3 -71 10 -96 41 -160 47 -97 134 -183 231 -224 l66 -29 0 -386 c0 -247 4 -399 11 -425 9 -33 63 -92 330 -360 l319 -321 0 -364 0 -365 132 -132 c72 -73 133 -133 135 -133 2 0 3 240 1 533 -3 492 -4 535 -21 572 -13 26 -127 148 -333 355 l-315 315 2 357 1 356 63 31 c76 38 160 117 199 190 103 191 63 435 -93 572 -116 103 -275 142 -421 103z m211 -267 c148 -78 145 -293 -5 -363 -212 -99 -408 157 -248 322 46 47 84 63 153 64 40 0 69 -7 100 -23z"/><path d="M7343 9665 c-292 -82 -430 -391 -297 -664 37 -74 127 -161 208 -201 l66 -33 0 -361 0 -361 -306 -305 c-234 -233 -312 -317 -330 -355 l-24 -50 0 -530 0 -530 130 130 130 130 0 358 c0 292 3 363 14 385 8 15 152 164 321 332 277 277 307 310 320 354 12 40 15 123 15 425 l0 376 75 38 c170 88 266 257 252 447 -13 183 -125 335 -297 401 -72 28 -205 34 -277 14z m200 -259 c73 -30 121 -104 121 -186 0 -118 -89 -210 -204 -210 -111 0 -210 97 -210 205 0 76 55 160 125 191 39 17 127 18 168 0z"/><path d="M3660 7824 c0 -10 0 -2857 0 -3742 l0 -532 283 2 282 3 5 1470 5 1470 615 -610 c338 -335 788 -782 1000 -992 212 -211 388 -384 392 -385 3 -2 395 382 870 852 474 471 931 921 1013 1000 l150 145 3 -667 c1 -368 4 -668 7 -668 3 0 74 35 158 79 83 43 207 106 275 140 l122 63 0 1184 c0 766 -3 1184 -10 1184 -11 0 -161 -139 -720 -669 -456 -434 -624 -597 -1363 -1329 l-498 -493 -678 668 c-739 729 -916 899 -1878 1806 -18 17 -33 27 -33 21z"/><path d="M9985 6904 c-291 -146 -531 -267 -533 -269 -2 -2 80 -46 182 -99 l185 -96 -108 -168 c-466 -725 -578 -860 -861 -1034 -330 -204 -601 -348 -905 -483 -536 -239 -736 -352 -1394 -788 -319 -212 -505 -349 -802 -593 -453 -371 -552 -445 -749 -564 -579 -347 -1229 -393 -1765 -125 -407 204 -685 558 -776 987 -32 149 -32 401 0 543 59 259 173 474 339 639 134 133 282 222 437 261 116 30 105 3 105 267 l0 231 -48 -7 c-214 -28 -527 -188 -736 -374 -407 -364 -626 -908 -576 -1427 42 -434 210 -807 500 -1109 539 -560 1396 -756 2238 -511 326 94 658 269 939 493 54 43 170 141 258 218 353 307 426 363 721 557 644 423 990 617 1607 901 428 197 491 231 767 415 296 198 431 283 444 278 28 -11 182 -133 236 -187 337 -337 454 -886 291 -1361 -41 -118 -81 -201 -143 -296 -215 -329 -552 -561 -938 -646 -416 -92 -811 -43 -1199 149 -241 119 -471 290 -752 562 -53 50 -103 92 -111 92 -16 0 -351 -219 -383 -251 -20 -20 -20 -20 55 -92 421 -409 571 -524 870 -671 248 -122 496 -200 770 -243 179 -28 542 -25 715 6 459 81 819 263 1120 565 313 313 480 684 516 1144 33 413 -89 857 -329 1191 -84 118 -242 279 -347 356 -44 32 -82 60 -84 61 -2 2 66 114 151 251 85 136 192 310 238 385 l83 138 66 -47 c36 -26 102 -73 145 -105 44 -32 83 -58 88 -58 4 0 8 30 8 68 0 37 3 302 7 590 4 313 3 522 -3 521 -5 0 -247 -119 -539 -265z"/></g></symbol></svg>`
 
 const WA_ICON = `<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.4-.3Z"/></svg>`
@@ -454,7 +468,7 @@ ${MHQ_SYMBOL}
 
     <section class="screen">
       <span class="note">8 Dec</span>
-      <p><span id="fiftyLine">Next week I turn 50</span> 🎉</p>
+      <p><span id="fiftyLine">${fiftyLineFor(new Date())}</span> 🎉</p>
       ${FIFTY_LINE ? `<p class="fifty">${escapeHtml(FIFTY_LINE)}</p>` : ''}
       <div class="photos">
         <button class="polaroid" type="button" aria-pressed="false" style="--tilt:2.5deg;--ratio:3/4" aria-label="Photo: Joe and Alla. Tap to read the note on the back.">
@@ -603,7 +617,8 @@ ${MHQ_SYMBOL}
     if(days > 1) line.textContent = 'In ' + days + ' days I turn 50';
     else if(days === 1) line.textContent = 'Tomorrow I turn 50';
     else if(days === 0) line.textContent = 'Today I turn 50';
-    else line.textContent = 'This month I turned 50';
+    else if(now.getFullYear() === 2026 && now.getMonth() === 11) line.textContent = 'This month I turned 50';
+    else line.textContent = 'In December I turned 50';
   })();
   refreshTalk();
 })();

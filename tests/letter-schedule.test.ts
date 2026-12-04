@@ -243,3 +243,15 @@ test('a3 early-access letter: Sun 13 Dec, after class data, skips stop and appli
   const out = buildLetterConfirmation(a3, 'Ann Lee', event.zoomLink, { links: a3.links })
   assert.match(out.html, /<a href="https:\/\/mastermindshq\.business\/voice-apply\?[^"]*"[^>]*>Apply for early access<\/a>/)
 })
+
+test('12 Jan class: Joe personal letter Thu 14 Jan 21:00, same text as 1 Dec, and the story steps aside', () => {
+  const jan = getEventBySlug('make-ai-sound-exactly-like-you-january-12')!
+  const dec = getEventBySlug('make-ai-sound-exactly-like-you')!
+  const janLetter = jan.letterSchedule!.find((l) => l.key === 'a2-letter')!
+  const decLetter = dec.letterSchedule!.find((l) => l.key === 'a2-letter')!
+  assert.equal(janLetter.sendAtIso, '2027-01-14T21:00:00+08:00')
+  assert.equal(janLetter.body, decLetter.body)
+  assert.equal(janLetter.subject, decLetter.subject)
+  assert.deepEqual(janLetter.audience?.requiresEventFlags, ['joe_letter_approved'])
+  assert.equal(jan.letterSchedule!.find((l) => l.key === 'a2-story')!.audience?.skipIfEventFlag, 'joe_letter_approved')
+})
