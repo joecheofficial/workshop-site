@@ -1,0 +1,349 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/lib/personal-letter.ts",
+      "type": "file",
+      "name": "personal-letter.ts",
+      "filePath": "src/lib/personal-letter.ts",
+      "summary": "Builds and renders the public and personalized after-class letters. It provides per-reader link codes, selects approved copy based on attendance, and embeds browser interactions for the envelope, photos, feedback, and WhatsApp handoff.",
+      "tags": [
+        "personalization",
+        "html-rendering",
+        "event-follow-up",
+        "engagement-tracking",
+        "whatsapp"
+      ],
+      "complexity": "complex",
+      "languageNotes": "A TypeScript template literal emits a complete HTML document with inline CSS and browser JavaScript. Dynamic values use separate encoders for HTML and script contexts."
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:newLetterCode",
+      "type": "function",
+      "name": "newLetterCode",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        26,
+        31
+      ],
+      "summary": "Generates a random letter code of the requested length, defaulting to ten characters, from an alphabet that excludes easily confused characters.",
+      "tags": [
+        "randomness",
+        "letter-codes",
+        "url-tokens"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:fillLetterCode",
+      "type": "function",
+      "name": "fillLetterCode",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        33,
+        35
+      ],
+      "summary": "Replaces each letter-code placeholder in a URL with the URI-encoded reader code.",
+      "tags": [
+        "url-templating",
+        "letter-codes",
+        "encoding"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:linksNeedLetterCode",
+      "type": "function",
+      "name": "linksNeedLetterCode",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        37,
+        39
+      ],
+      "summary": "Checks whether any URL in an optional link map contains a letter-code placeholder.",
+      "tags": [
+        "link-inspection",
+        "url-templating",
+        "letter-codes"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:letterFirstName",
+      "type": "function",
+      "name": "letterFirstName",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        48,
+        56
+      ],
+      "summary": "Derives a greeting name from the attendee’s registration, skipping a recognized leading title and normalizing lowercase or longer uppercase names. Uses “Friend” for blank or email-like input.",
+      "tags": [
+        "personalization",
+        "name-normalization",
+        "greeting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:buildPublicLetterView",
+      "type": "function",
+      "name": "buildPublicLetterView",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        134,
+        136
+      ],
+      "summary": "Creates the shared public letter view with its designated tracking code, the default WhatsApp target, and blank personalization fields.",
+      "tags": [
+        "public-letter",
+        "view-model",
+        "event-follow-up"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:buildLetterView",
+      "type": "function",
+      "name": "buildLetterView",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        143,
+        159
+      ],
+      "summary": "Combines the letter row and registration into a renderable view. Selects the attended or missed version, shows stored copy when approved or in preview, and applies defaults for the greeting and WhatsApp destination.",
+      "tags": [
+        "view-model",
+        "attendance",
+        "personalization",
+        "preview"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:escapeHtml",
+      "type": "function",
+      "name": "escapeHtml",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        161,
+        168
+      ],
+      "summary": "Escapes ampersands, angle brackets, and both quotation marks for interpolation into HTML.",
+      "tags": [
+        "html-escaping",
+        "encoding",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:renderNotFoundHtml",
+      "type": "function",
+      "name": "renderNotFoundHtml",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        174,
+        178
+      ],
+      "summary": "Renders a standalone, non-indexable error page that tells readers how to reopen a missing or invalid letter link.",
+      "tags": [
+        "html-rendering",
+        "error-page",
+        "letter-links"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:fiftyLineFor",
+      "type": "function",
+      "name": "fiftyLineFor",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        183,
+        192
+      ],
+      "summary": "Chooses birthday wording by comparing the supplied date’s UTC calendar day with December 8, 2026.",
+      "tags": [
+        "date-formatting",
+        "birthday",
+        "copy-selection"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/personal-letter.ts:renderLetterHtml",
+      "type": "function",
+      "name": "renderLetterHtml",
+      "filePath": "src/lib/personal-letter.ts",
+      "lineRange": [
+        334,
+        628
+      ],
+      "summary": "Renders the public or personalized letter as a complete HTML document with an interactive envelope and photos. The client collects responses, prefills the WhatsApp message, and records engagement events outside preview mode.",
+      "tags": [
+        "html-rendering",
+        "browser-interaction",
+        "engagement-tracking",
+        "whatsapp",
+        "personalization"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:newLetterCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:newLetterCode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:fillLetterCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:fillLetterCode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:linksNeedLetterCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:linksNeedLetterCode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:letterFirstName",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:letterFirstName",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:buildPublicLetterView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:buildPublicLetterView",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:buildLetterView",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:buildLetterView",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:escapeHtml",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:escapeHtml",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:renderNotFoundHtml",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:renderNotFoundHtml",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:fiftyLineFor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:fiftyLineFor",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:renderLetterHtml",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "function:src/lib/personal-letter.ts:renderLetterHtml",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "file:src/app/api/letter/track/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "file:tests/personal-letter.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

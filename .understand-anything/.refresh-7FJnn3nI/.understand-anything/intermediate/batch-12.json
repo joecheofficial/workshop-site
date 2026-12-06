@@ -1,0 +1,198 @@
+{
+  "nodes": [
+    {
+      "id": "file:tests/letter-schedule.test.ts",
+      "type": "file",
+      "name": "letter-schedule.test.ts",
+      "filePath": "tests/letter-schedule.test.ts",
+      "summary": "Exercises the voice class email schedule, including Bali send windows, registration cutoffs, setup and attendance flags, and approval gates for follow-up letters. Checks email rendering and verifies the scheduler deduplicates recipients, retries failed sends, and skips suppressed addresses.",
+      "tags": [
+        "test",
+        "letter-schedule",
+        "email-delivery",
+        "audience-selection"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:tests/personal-letter.test.ts",
+      "type": "file",
+      "name": "personal-letter.test.ts",
+      "filePath": "tests/personal-letter.test.ts",
+      "summary": "Checks how personal letter URLs receive per-reader codes and how letter pages render reader data, attendance-specific copy, approval states, and contact links. Covers escaped HTML, invalid links, public sharing and tracking, and the date-sensitive birthday line.",
+      "tags": [
+        "test",
+        "personalization",
+        "link-generation",
+        "html-rendering"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/voice-class-jan12.test.ts",
+      "type": "file",
+      "name": "voice-class-jan12.test.ts",
+      "filePath": "tests/voice-class-jan12.test.ts",
+      "summary": "Verifies the January 12 voice class configuration, confirmation email and Zoom link, Bali send windows, and the early-access approval flag. Checks that the January class owns the short public event URL while the December class remains identifiable by its data slug.",
+      "tags": [
+        "test",
+        "event-configuration",
+        "letter-schedule",
+        "event-routing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/personal-letter.test.ts:row",
+      "type": "function",
+      "name": "row",
+      "filePath": "tests/personal-letter.test.ts",
+      "lineRange": [
+        22,
+        32
+      ],
+      "summary": "Creates an approved personal-letter test fixture with default attendee, event, and attendance-specific copy. Optional overrides let tests exercise other approval states and recipient settings.",
+      "tags": [
+        "test-fixture",
+        "personalization",
+        "data-model"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:tests/letter-schedule.test.ts",
+      "target": "file:src/lib/event-confirmation-email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/event-confirmation-email.ts",
+      "target": "file:tests/letter-schedule.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/letter-schedule.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:tests/letter-schedule.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/letter-schedule.test.ts",
+      "target": "file:src/lib/letter-schedule.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "file:tests/letter-schedule.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/personal-letter.test.ts",
+      "target": "file:src/lib/event-confirmation-email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/event-confirmation-email.ts",
+      "target": "file:tests/personal-letter.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/personal-letter.test.ts",
+      "target": "file:src/lib/personal-letter.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/personal-letter.ts",
+      "target": "file:tests/personal-letter.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/voice-class-jan12.test.ts",
+      "target": "file:src/lib/event-confirmation-email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/event-confirmation-email.ts",
+      "target": "file:tests/voice-class-jan12.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/voice-class-jan12.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:tests/voice-class-jan12.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/voice-class-jan12.test.ts",
+      "target": "file:src/lib/letter-schedule.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "file:tests/voice-class-jan12.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/personal-letter.test.ts",
+      "target": "function:tests/personal-letter.test.ts:row",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/personal-letter.test.ts",
+      "target": "file:src/lib/personal-letter.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:tests/voice-class-jan12.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    }
+  ]
+}

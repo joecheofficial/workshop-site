@@ -1,0 +1,72 @@
+{
+  "projectRoot": "/Users/myos/.myos/workspace/projects/mastermind/workshop-site",
+  "batchFiles": [
+    {
+      "path": "src/lib/personal-letter.ts",
+      "language": "typescript",
+      "sizeLines": 628,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/lib/personal-letter.ts": []
+  },
+  "neighborMap": {
+    "src/lib/personal-letter.ts": [
+      {
+        "path": "src/app/api/letter/track/route.ts",
+        "batchIndex": 6,
+        "symbols": [
+          "runtime",
+          "POST"
+        ]
+      },
+      {
+        "path": "src/app/letter/[code]/route.ts",
+        "batchIndex": 6,
+        "symbols": [
+          "runtime",
+          "dynamic",
+          "GET"
+        ]
+      },
+      {
+        "path": "src/app/letter/route.ts",
+        "batchIndex": 6,
+        "symbols": [
+          "runtime",
+          "GET"
+        ]
+      },
+      {
+        "path": "src/lib/event-confirmation-email.ts",
+        "batchIndex": 8,
+        "symbols": [
+          "buildAskAnAiExpertWelcomeEmailHtml",
+          "buildConfirmationEmailHtml",
+          "buildLocationReminderEmailHtml",
+          "buildConfirmationIdempotencyKey",
+          "buildWaitlistJoinIdempotencyKey",
+          "buildAiContentCreationSetupIdempotencyKey",
+          "buildAskAnAiExpertWelcomeIdempotencyKey",
+          "buildLetterConfirmation",
+          "personalLetterLinks",
+          "sendScheduledLetter",
+          "sendEventConfirmationEmail",
+          "sendAiContentCreationSetupEmail",
+          "sendAskAnAiExpertWelcomeEmail",
+          "sendEventLocationReminderEmail",
+          "sendSessionReminderEmail",
+          "sendWaitlistConfirmationEmail",
+          "sendWaitlistSpotNotificationEmail",
+          "sendRegistrationBackupAlert"
+        ]
+      },
+      {
+        "path": "tests/personal-letter.test.ts",
+        "batchIndex": 12,
+        "symbols": []
+      }
+    ]
+  }
+}

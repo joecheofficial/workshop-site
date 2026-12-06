@@ -1,0 +1,6008 @@
+{
+  "schemaVersion": 1,
+  "algorithm": "louvain",
+  "totalFiles": 631,
+  "totalBatches": 3,
+  "exportsByPath": {
+    ".myos-writer-patches/writer-1787555349515-03409f.patch": [],
+    ".myos-writer-patches/writer-1787555351568-5c26e3.patch": [],
+    ".pagespeed/history.jsonl": [],
+    ".understandignore": [],
+    "next-env.d.ts": [],
+    "next.config.ts": [],
+    "pdf/render-client-launch-checklist.js": [],
+    "pdf/render-cross-cli-compatibility-routing-guide.js": [],
+    "postcss.config.mjs": [],
+    "public/downloads/allsorted-crm-module-v1.5.zip.sha256": [],
+    "public/downloads/joes-linkedin-kit-v1.0.zip.sha256": [],
+    "public/downloads/joes-salesman-v1.0.zip.sha256": [],
+    "public/downloads/mhq-fx-pack-v1.0.zip.sha256": [],
+    "public/downloads/mhq-fx-pack-v2.0.zip.sha256": [],
+    "public/events/joechella-big-one/bali-bloom/balibloom3_arronshoots_012.webp": [],
+    "public/events/joechella-big-one/bali-bloom/balibloom3_arronshoots_018.webp": [],
+    "public/events/joechella-big-one/bali-bloom/balibloom3_arronshoots_041.webp": [],
+    "public/events/joechella-big-one/bali-bloom/balibloom3_arronshoots_061.webp": [],
+    "public/events/joechella-big-one/bali-bloom/balibloom3_arronshoots_088.webp": [],
+    "public/events/joechella-big-one/bali-bloom/balibloom3_arronshoots_150.webp": [],
+    "public/events/joechella-big-one/bali-bloom/BALIBLOOM3_LIGHTSART_-59.webp": [],
+    "public/events/joechella-big-one/bali-bloom/BALIBLOOM3_slavicakostovski_-6780.webp": [],
+    "public/events/joechella-big-one/bali-bloom/BALIBLOOM3_yurygoryanoy_IMG_3876.webp": [],
+    "public/events/joechella-big-one/bali-bloom/BALIBLOOM3_yurygoryanoy_IMG_4552.webp": [],
+    "public/events/joechella-big-one/bali-bloom/BALIBLOOM3_yurygoryanoy_IMG_5784.webp": [],
+    "public/events/joechella-big-one/hot-air-balloon-card.webp": [],
+    "public/events/joechella-big-one/jazzy-o.webp": [],
+    "public/events/joechella-big-one/pool-sunny-card.webp": [],
+    "public/images/events/make-ai-sound-exactly-like-you-joe.webp": [],
+    "public/images/events/voice-class/face-beata-fuller.webp": [],
+    "public/images/events/voice-class/face-nichole-knight.webp": [],
+    "public/images/events/voice-class/face-sheree-murray.webp": [],
+    "public/images/events/voice-class/face-tiyana-jovic.webp": [],
+    "public/images/events/voice-class/face-veronica-kaulinis.webp": [],
+    "public/images/participants/beata-fuller.webp": [],
+    "public/images/participants/david-cook.webp": [],
+    "public/images/participants/gianluca-balducci.webp": [],
+    "public/images/participants/jessica-saunders.webp": [],
+    "public/images/participants/jonathan-marshall.webp": [],
+    "public/images/participants/naomi-galinski.webp": [],
+    "public/images/participants/racheli-avruch.webp": [],
+    "public/images/participants/sofia-konstantinidou.webp": [],
+    "public/images/participants/vonetta-taylor.webp": [],
+    "public/images/participants/wesley-jones.webp": [],
+    "public/mhq-consent.js": [],
+    "scripts/abandoned-checkout-control.mjs": [],
+    "scripts/abandoned-checkout-run.ts": [],
+    "scripts/backfill-event-registrations.mjs": [],
+    "scripts/estimate-ai-levels.mjs": [
+      "runEstimateAiLevels"
+    ],
+    "scripts/giveaway-followups.mjs": [
+      "checkoutStartedSince",
+      "bookedCall",
+      "crmFirstSource",
+      "slugForKeyword",
+      "stripeBuyer",
+      "bonusLink"
+    ],
+    "scripts/lib/estimate-ai-level.mjs": [
+      "estimateAiLevel"
+    ],
+    "scripts/lib/supabase-read.mjs": [
+      "readSupabaseJson"
+    ],
+    "scripts/replay-backup-registrations.mjs": [
+      "parseBackupHtml"
+    ],
+    "scripts/send-dinner-tonight-reminder.mjs": [],
+    "scripts/sync-abandoned-checkout-suppressions.mjs": [],
+    "scripts/voice-1hr-manual-send.ts": [],
+    "src/app/100-ai/page.tsx": [
+      "PassiveIncome100Page"
+    ],
+    "src/app/ai-agent-income/AiAgentIncomeCheckoutForm.tsx": [
+      "AiAgentIncomeCheckoutForm"
+    ],
+    "src/app/ai-agent-income/page.tsx": [
+      "metadata",
+      "AiAgentIncomePage"
+    ],
+    "src/app/ai-agent-income/PromptPackRequestForm.tsx": [
+      "PromptPackRequestForm"
+    ],
+    "src/app/ai-agent-income/PurchaseTracker.tsx": [
+      "PurchaseTracker"
+    ],
+    "src/app/ai-os-architecture/page.tsx": [
+      "metadata",
+      "AIArchitecturePage"
+    ],
+    "src/app/api/ai-agent-income/checkout/route.ts": [
+      "runtime",
+      "POST"
+    ],
+    "src/app/api/ai-agent-income/prompt-pack/request/route.ts": [
+      "runtime",
+      "POST"
+    ],
+    "src/app/api/ai-agent-income/prompt-pack/route.ts": [
+      "runtime",
+      "GET"
+    ],
+    "src/app/api/ai-agent-income/stripe.ts": [
+      "AI_AGENT_INCOME_STRIPE_API_VERSION",
+      "createAiAgentIncomeStripeClient"
+    ],
+    "src/app/api/ai-agent-income/webhook/route.ts": [
+      "runtime",
+      "maxDuration",
+      "POST"
+    ],
+    "src/app/api/consent/region/route.ts": [
+      "runtime",
+      "dynamic",
+      "GET"
+    ],
+    "src/app/api/events/[slug]/calendar/route.ts": [
+      "runtime",
+      "GET"
+    ],
+    "src/app/api/events/abandoned-checkout-followups-t12h/route.ts": [
+      "runtime",
+      "GET"
+    ],
+    "src/app/api/events/abandoned-checkout-followups/route.ts": [
+      "runtime",
+      "GET"
+    ],
+    "src/app/api/events/cancel/route.ts": [
+      "runtime",
+      "GET",
+      "POST"
+    ],
+    "src/app/api/events/checkout-session/route.ts": [
+      "runtime",
+      "POST"
+    ],
+    "src/app/api/events/finalize-registration/route.ts": [
+      "runtime",
+      "POST"
+    ],
+    "src/app/api/events/followups/route.ts": [
+      "runtime",
+      "GET"
+    ],
+    "src/app/api/events/letter-schedule/route.ts": [
+      "runtime",
+      "GET"
+    ],
+    "src/app/api/events/location-reminders/route.ts": [
+      "runtime",
+      "GET"
+    ],
+    "src/app/api/events/reconcile-registrations/route.ts": [
+      "runtime",
+      "maxDuration",
+      "GET"
+    ],
+    "src/app/api/events/registration-profile/route.ts": [
+      "runtime",
+      "POST"
+    ],
+    "src/app/api/events/session-reminders/route.ts": [
+      "runtime",
+      "GET"
+    ],
+    "src/app/api/events/validate-promo/route.ts": [
+      "POST"
+    ],
+    "src/app/api/events/waitlist/join/route.ts": [
+      "runtime",
+      "POST"
+    ],
+    "src/app/api/events/waitlist/notify/route.ts": [
+      "runtime",
+      "GET"
+    ],
+    "src/app/api/events/waitlist/remove/route.ts": [
+      "runtime",
+      "GET"
+    ],
+    "src/app/api/illy-auth/route.ts": [
+      "POST",
+      "GET"
+    ],
+    "src/app/api/jill-auth/route.ts": [
+      "POST",
+      "GET"
+    ],
+    "src/app/api/lead-magnet/route.ts": [
+      "POST"
+    ],
+    "src/app/api/lead-magnets/claudemd/route 2.ts": [
+      "POST"
+    ],
+    "src/app/api/lead-magnets/claudemd/route.ts": [
+      "POST"
+    ],
+    "src/app/api/lead-magnets/passive-income-100/route.ts": [
+      "POST"
+    ],
+    "src/app/api/letter/track/route.ts": [
+      "runtime",
+      "POST"
+    ],
+    "src/app/api/meta/purchase/route.ts": [
+      "runtime",
+      "dynamic",
+      "GET"
+    ],
+    "src/app/api/stripe/webhook/route.ts": [
+      "runtime",
+      "maxDuration",
+      "POST"
+    ],
+    "src/app/api/subscribe/route.ts": [
+      "POST"
+    ],
+    "src/app/api/unsubscribe/route.ts": [
+      "runtime",
+      "POST",
+      "GET"
+    ],
+    "src/app/bonus-workshops/page.tsx": [
+      "metadata",
+      "BonusWorkshopsPage"
+    ],
+    "src/app/bonus/auto-lead-magnet/page.tsx": [
+      "AutoLeadMagnetPage"
+    ],
+    "src/app/events/[slug]/page.tsx": [
+      "dynamic",
+      "generateMetadata",
+      "EventDetailPage"
+    ],
+    "src/app/events/[slug]/setup/page.tsx": [
+      "generateMetadata",
+      "EventSetupPage"
+    ],
+    "src/app/events/page.tsx": [
+      "metadata",
+      "EventsIndexPage"
+    ],
+    "src/app/giveaways/agent-infrastructure/layout.tsx": [
+      "metadata",
+      "AgentInfrastructureLayout"
+    ],
+    "src/app/giveaways/agent-infrastructure/pack.ts": [
+      "AGENT_INFRASTRUCTURE_PACK"
+    ],
+    "src/app/giveaways/agent-infrastructure/page.tsx": [
+      "AgentInfrastructurePage"
+    ],
+    "src/app/giveaways/ai-behavior-quiz/pack.ts": [
+      "QUIZ_URL",
+      "AI_BEHAVIOR_QUIZ_PACK"
+    ],
+    "src/app/giveaways/ai-behavior-quiz/page.tsx": [
+      "AiBehaviorQuizPage"
+    ],
+    "src/app/giveaways/ai-levels-quiz/pack.ts": [
+      "QUIZ_URL",
+      "AI_LEVELS_QUIZ_PACK"
+    ],
+    "src/app/giveaways/ai-levels-quiz/page.tsx": [
+      "AiLevelsQuizPage"
+    ],
+    "src/app/giveaways/all-sorted-overview/layout.tsx": [
+      "metadata",
+      "AllSortedOverviewLayout"
+    ],
+    "src/app/giveaways/all-sorted-overview/page.tsx": [
+      "AllSortedOverviewPage"
+    ],
+    "src/app/giveaways/anthropic-safety-checklist/layout.tsx": [
+      "metadata",
+      "AnthropicSafetyLayout"
+    ],
+    "src/app/giveaways/anthropic-safety-checklist/pack.ts": [
+      "SAFETY_PACK"
+    ],
+    "src/app/giveaways/anthropic-safety-checklist/page.tsx": [
+      "AnthropicSafetyChecklistPage"
+    ],
+    "src/app/giveaways/anthropic-safety-checklist/prompts.ts": [
+      "SAFETY_AUDIT_PROMPT"
+    ],
+    "src/app/giveaways/benchmark/layout.tsx": [
+      "metadata",
+      "BenchmarkLayout"
+    ],
+    "src/app/giveaways/benchmark/pack.ts": [
+      "BENCHMARK_PACK"
+    ],
+    "src/app/giveaways/benchmark/page.tsx": [
+      "BenchmarkPage"
+    ],
+    "src/app/giveaways/business-builder-quiz/BusinessBuilderQuiz.tsx": [
+      "BusinessBuilderQuiz"
+    ],
+    "src/app/giveaways/business-builder-quiz/layout.tsx": [
+      "metadata",
+      "BusinessBuilderQuizLayout"
+    ],
+    "src/app/giveaways/business-builder-quiz/pack.ts": [
+      "BUSINESS_BUILDER_QUIZ_PACK"
+    ],
+    "src/app/giveaways/business-builder-quiz/page.tsx": [
+      "BusinessBuilderQuizPage"
+    ],
+    "src/app/giveaways/chat-to-flowchart/layout.tsx": [
+      "metadata",
+      "ChatToFlowchartLayout"
+    ],
+    "src/app/giveaways/chat-to-flowchart/pack.ts": [
+      "DEMO_URL",
+      "GITHUB_URL",
+      "CHAT_TO_FLOWCHART_CONTENT"
+    ],
+    "src/app/giveaways/chat-to-flowchart/page.tsx": [
+      "ChatToFlowchartPage"
+    ],
+    "src/app/giveaways/claude-md/layout.tsx": [
+      "metadata",
+      "ClaudeMdLayout"
+    ],
+    "src/app/giveaways/claude-md/pack.ts": [
+      "FILE_URL",
+      "CLAUDE_MD_PACK"
+    ],
+    "src/app/giveaways/claude-md/page.tsx": [
+      "ClaudeMdPage"
+    ],
+    "src/app/giveaways/claude-md/prompts.ts": [
+      "CLAUDE_MD_FILE"
+    ],
+    "src/app/giveaways/client-launch-checklist/layout.tsx": [
+      "metadata",
+      "ClientLaunchChecklistLayout"
+    ],
+    "src/app/giveaways/client-launch-checklist/pack.ts": [
+      "CHECKLIST_PDF_PATH",
+      "CLIENT_LAUNCH_CHECKLIST_PACK"
+    ],
+    "src/app/giveaways/client-launch-checklist/page.tsx": [
+      "metadata",
+      "ClientLaunchChecklistPage"
+    ],
+    "src/app/giveaways/compare/layout.tsx": [
+      "metadata",
+      "CompareLayout"
+    ],
+    "src/app/giveaways/compare/pack.ts": [
+      "COMPARE_PACK"
+    ],
+    "src/app/giveaways/compare/page.tsx": [
+      "ComparePage"
+    ],
+    "src/app/giveaways/cost-stack/CostStackCalculator.tsx": [
+      "CostStackCalculator"
+    ],
+    "src/app/giveaways/cost-stack/layout.tsx": [
+      "metadata",
+      "CostStackLayout"
+    ],
+    "src/app/giveaways/cost-stack/pack.ts": [
+      "COST_STACK_PACK"
+    ],
+    "src/app/giveaways/cost-stack/page.tsx": [
+      "CostStackPage"
+    ],
+    "src/app/giveaways/cross-cli-compatibility-routing/content.ts": [
+      "ROUTING_TITLE",
+      "ROUTING_SUMMARY",
+      "PROBLEM_POINTS",
+      "FLOW_STEPS",
+      "LANE_CARDS",
+      "RULE_SECTIONS",
+      "WHY_IT_SCALES",
+      "MIGRATION_PROMPT"
+    ],
+    "src/app/giveaways/cross-cli-compatibility-routing/layout.tsx": [
+      "metadata",
+      "CrossCliCompatibilityRoutingLayout"
+    ],
+    "src/app/giveaways/cross-cli-compatibility-routing/pack.ts": [
+      "PDF_URL",
+      "PROMPT_FILE_URL",
+      "ROUTING_PACK"
+    ],
+    "src/app/giveaways/cross-cli-compatibility-routing/page.tsx": [
+      "CrossCliCompatibilityRoutingPage"
+    ],
+    "src/app/giveaways/cult-brand-playbook/pack.ts": [
+      "CULT_BRAND_PLAYBOOK_PACK"
+    ],
+    "src/app/giveaways/cult-brand-playbook/page.tsx": [
+      "metadata",
+      "CultBrandPlaybookPage"
+    ],
+    "src/app/giveaways/desk-pet/layout.tsx": [
+      "metadata",
+      "DeskPetLayout"
+    ],
+    "src/app/giveaways/desk-pet/pack.ts": [
+      "ZIP_PATH",
+      "PROMPT_PATH",
+      "EXAMPLE_PATH",
+      "ONE_LINE_COMMAND",
+      "DESK_PET_CONTENT"
+    ],
+    "src/app/giveaways/desk-pet/page.tsx": [
+      "DeskPetPage"
+    ],
+    "src/app/giveaways/desk-pet/prompt.ts": [
+      "DESK_PET_PROMPT"
+    ],
+    "src/app/giveaways/fable-worth-it-audit/layout.tsx": [
+      "metadata",
+      "FableWorthItAuditLayout"
+    ],
+    "src/app/giveaways/fable-worth-it-audit/pack.ts": [
+      "FABLE_PACK"
+    ],
+    "src/app/giveaways/fable-worth-it-audit/page.tsx": [
+      "FableWorthItAuditPage"
+    ],
+    "src/app/giveaways/fable-worth-it-audit/prompts.ts": [
+      "FABLE_AUDIT_PROMPT"
+    ],
+    "src/app/giveaways/film/layout.tsx": [
+      "metadata",
+      "FilmLayout"
+    ],
+    "src/app/giveaways/film/pack.ts": [
+      "GALLERY",
+      "REPO",
+      "FILM_CONTENT"
+    ],
+    "src/app/giveaways/film/page.tsx": [
+      "FilmPage"
+    ],
+    "src/app/giveaways/film/prompt.ts": [
+      "FILM_PROMPT"
+    ],
+    "src/app/giveaways/free-ai-anythingllm/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-anythingllm/page.tsx": [
+      "FreeAiAnythingllmPage"
+    ],
+    "src/app/giveaways/free-ai-browser-use/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-browser-use/page.tsx": [
+      "FreeAiBrowserUsePage"
+    ],
+    "src/app/giveaways/free-ai-buzz/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-buzz/page.tsx": [
+      "FreeAiBuzzPage"
+    ],
+    "src/app/giveaways/free-ai-cal-com/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-cal-com/page.tsx": [
+      "FreeAiCalComPage"
+    ],
+    "src/app/giveaways/free-ai-claude-skills/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-claude-skills/page.tsx": [
+      "FreeAiClaudeSkillsPage"
+    ],
+    "src/app/giveaways/free-ai-compositor/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-compositor/page.tsx": [
+      "FreeAiCompositorPage"
+    ],
+    "src/app/giveaways/free-ai-concat/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-concat/page.tsx": [
+      "FreeAiConcatPage"
+    ],
+    "src/app/giveaways/free-ai-documenso/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-documenso/page.tsx": [
+      "FreeAiDocumensoPage"
+    ],
+    "src/app/giveaways/free-ai-draw-things/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-draw-things/page.tsx": [
+      "FreeAiDrawThingsPage"
+    ],
+    "src/app/giveaways/free-ai-draw-your-font/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-draw-your-font/page.tsx": [
+      "FreeAiDrawYourFontPage"
+    ],
+    "src/app/giveaways/free-ai-excalidraw/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-excalidraw/page.tsx": [
+      "FreeAiExcalidrawPage"
+    ],
+    "src/app/giveaways/free-ai-firecrawl/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-firecrawl/page.tsx": [
+      "FreeAiFirecrawlPage"
+    ],
+    "src/app/giveaways/free-ai-fx-pack/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-fx-pack/page.tsx": [
+      "FreeAiFxPackPage"
+    ],
+    "src/app/giveaways/free-ai-handy/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-handy/page.tsx": [
+      "FreeAiHandyPage"
+    ],
+    "src/app/giveaways/free-ai-jan/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-jan/page.tsx": [
+      "FreeAiJanPage"
+    ],
+    "src/app/giveaways/free-ai-meetily/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-meetily/page.tsx": [
+      "FreeAiMeetilyPage"
+    ],
+    "src/app/giveaways/free-ai-mempalace/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-mempalace/page.tsx": [
+      "FreeAiMempalacePage"
+    ],
+    "src/app/giveaways/free-ai-open-design/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-open-design/page.tsx": [
+      "FreeAiOpenDesignPage"
+    ],
+    "src/app/giveaways/free-ai-openscreen/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-openscreen/page.tsx": [
+      "FreeAiOpenscreenPage"
+    ],
+    "src/app/giveaways/free-ai-salesman/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-salesman/page.tsx": [
+      "FreeAiSalesmanPage"
+    ],
+    "src/app/giveaways/free-ai-stirling-pdf/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-stirling-pdf/page.tsx": [
+      "FreeAiStirlingPdfPage"
+    ],
+    "src/app/giveaways/free-ai-tools/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-tools/pack.ts": [
+      "FREE_AI_TOOLS_HUB_PACK"
+    ],
+    "src/app/giveaways/free-ai-tools/page.tsx": [
+      "FreeAiToolsHubPage"
+    ],
+    "src/app/giveaways/free-ai-ui-ux-pro-max/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-ui-ux-pro-max/page.tsx": [
+      "FreeAiUiUxProMaxPage"
+    ],
+    "src/app/giveaways/free-ai-upscayl/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-upscayl/page.tsx": [
+      "FreeAiUpscaylPage"
+    ],
+    "src/app/giveaways/free-ai-voicestudio/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-voicestudio/page.tsx": [
+      "FreeAiVoicestudioPage"
+    ],
+    "src/app/giveaways/free-ai-yogurt/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-yogurt/page.tsx": [
+      "FreeAiYogurtPage"
+    ],
+    "src/app/giveaways/free-ai-youtube-skills/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-youtube-skills/page.tsx": [
+      "FreeAiYoutubeSkillsPage"
+    ],
+    "src/app/giveaways/free-ai-yovoice/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/free-ai-yovoice/page.tsx": [
+      "FreeAiYovoicePage"
+    ],
+    "src/app/giveaways/geometry-dash-fun-build/game.ts": [
+      "GAME_CODE"
+    ],
+    "src/app/giveaways/geometry-dash-fun-build/layout.tsx": [
+      "metadata",
+      "GeometryDashLayout"
+    ],
+    "src/app/giveaways/geometry-dash-fun-build/pack.ts": [
+      "P5_EDITOR_URL",
+      "AI_FEATURES_PROMPT",
+      "GEOMETRY_DASH_PACK"
+    ],
+    "src/app/giveaways/geometry-dash-fun-build/page.tsx": [
+      "GeometryDashPage"
+    ],
+    "src/app/giveaways/guardog/layout.tsx": [
+      "metadata",
+      "GuardogLayout"
+    ],
+    "src/app/giveaways/guardog/pack.ts": [
+      "GITHUB_URL",
+      "GUARDOG_PACK"
+    ],
+    "src/app/giveaways/guardog/page.tsx": [
+      "GuardogPage"
+    ],
+    "src/app/giveaways/guardog/prompts.ts": [
+      "GUARDOG_VERSION",
+      "GUARDOG_REPO",
+      "GUARDOG_SETUP_PROMPT"
+    ],
+    "src/app/giveaways/hated-task-prompts/layout.tsx": [
+      "metadata",
+      "HatedTaskPromptsLayout"
+    ],
+    "src/app/giveaways/hated-task-prompts/pack.ts": [
+      "HATED_TASK_PROMPTS_PACK"
+    ],
+    "src/app/giveaways/hated-task-prompts/page.tsx": [
+      "HatedTaskPromptsPage"
+    ],
+    "src/app/giveaways/hated-task-prompts/prompts.ts": [
+      "HATED_TASK_CARDS"
+    ],
+    "src/app/giveaways/hooklab/content.ts": [
+      "INSTALL_PROMPT"
+    ],
+    "src/app/giveaways/hooklab/layout.tsx": [
+      "metadata",
+      "HookLabLayout"
+    ],
+    "src/app/giveaways/hooklab/pack.ts": [
+      "HOOKLAB_PACK"
+    ],
+    "src/app/giveaways/hooklab/page.tsx": [
+      "HookLabPage"
+    ],
+    "src/app/giveaways/human/layout.tsx": [
+      "metadata",
+      "HumanGiveawayLayout"
+    ],
+    "src/app/giveaways/human/page.tsx": [
+      "default"
+    ],
+    "src/app/giveaways/ig-settings/layout.tsx": [
+      "metadata",
+      "IgSettingsLayout"
+    ],
+    "src/app/giveaways/ig-settings/pack.ts": [
+      "IG_SETTINGS_PACK"
+    ],
+    "src/app/giveaways/ig-settings/page.tsx": [
+      "IgSettingsPage"
+    ],
+    "src/app/giveaways/layout.tsx": [
+      "metadata",
+      "GiveawaysLayout"
+    ],
+    "src/app/giveaways/lead-machine/layout.tsx": [
+      "metadata",
+      "LeadMachineLayout"
+    ],
+    "src/app/giveaways/lead-machine/pack.ts": [
+      "ZIP_URL",
+      "PDF_URL",
+      "LEAD_MACHINE_CONTENT"
+    ],
+    "src/app/giveaways/lead-machine/page.tsx": [
+      "LeadMachinePage"
+    ],
+    "src/app/giveaways/lead-machine/prompt.ts": [
+      "LEAD_MACHINE_PROMPT"
+    ],
+    "src/app/giveaways/lead-magnet/layout.tsx": [
+      "metadata",
+      "LeadMagnetLayout"
+    ],
+    "src/app/giveaways/lead-magnet/pack.ts": [
+      "PDF_URL",
+      "LEAD_MAGNET_PACK"
+    ],
+    "src/app/giveaways/lead-magnet/page.tsx": [
+      "LeadMagnetPage"
+    ],
+    "src/app/giveaways/linkedin-kit/layout.tsx": [
+      "metadata",
+      "LinkedinKitLayout"
+    ],
+    "src/app/giveaways/linkedin-kit/pack.ts": [
+      "ZIP_PATH",
+      "LINKEDIN_KIT_CONTENT"
+    ],
+    "src/app/giveaways/linkedin-kit/page.tsx": [
+      "LinkedinKitPage"
+    ],
+    "src/app/giveaways/linkedin-kit/prompt.ts": [
+      "LINKEDIN_KIT_PROMPT"
+    ],
+    "src/app/giveaways/logo-maker-guide/layout.tsx": [
+      "metadata",
+      "LogoMakerGuideLayout"
+    ],
+    "src/app/giveaways/logo-maker-guide/pack.ts": [
+      "FIVERR_LOGO_URL",
+      "LOGO_MAKER_GUIDE_PACK"
+    ],
+    "src/app/giveaways/logo-maker-guide/page.tsx": [
+      "LogoMakerGuidePage"
+    ],
+    "src/app/giveaways/maccleaner/layout.tsx": [
+      "metadata",
+      "MacCleanerLayout"
+    ],
+    "src/app/giveaways/maccleaner/pack.ts": [
+      "INSTALLER_URL",
+      "MACCLEANER_PACK"
+    ],
+    "src/app/giveaways/maccleaner/page.tsx": [
+      "MacCleanerPage"
+    ],
+    "src/app/giveaways/page.tsx": [
+      "metadata",
+      "GiveawaysIndexPage"
+    ],
+    "src/app/giveaways/posture-coach/layout.tsx": [
+      "metadata",
+      "PostureCoachLayout"
+    ],
+    "src/app/giveaways/posture-coach/pack.ts": [
+      "ZIP_PATH",
+      "PROMPT_PATH",
+      "EXAMPLE_PATH",
+      "ONE_LINE_COMMAND",
+      "POSTURE_COACH_CONTENT"
+    ],
+    "src/app/giveaways/posture-coach/page.tsx": [
+      "PostureCoachPage"
+    ],
+    "src/app/giveaways/posture-coach/prompt.ts": [
+      "POSTURE_COACH_PROMPT"
+    ],
+    "src/app/giveaways/ray-dalio-council/layout.tsx": [
+      "metadata",
+      "RayDalioCouncilLayout"
+    ],
+    "src/app/giveaways/ray-dalio-council/pack.ts": [
+      "GITHUB_URL",
+      "DALIO_PACK"
+    ],
+    "src/app/giveaways/ray-dalio-council/page.tsx": [
+      "RayDalioCouncilPage"
+    ],
+    "src/app/giveaways/ray-dalio-council/prompts.ts": [
+      "DALIO_INSTALL_COMMAND"
+    ],
+    "src/app/giveaways/slop/layout.tsx": [
+      "metadata",
+      "SlopLayout"
+    ],
+    "src/app/giveaways/slop/pack.ts": [
+      "SLOP_PACK"
+    ],
+    "src/app/giveaways/slop/page.tsx": [
+      "SlopPage"
+    ],
+    "src/app/giveaways/slop/prompts.ts": [
+      "VOICE_PROFILE_PROMPT",
+      "SLOP_FILTER_PROMPT"
+    ],
+    "src/app/giveaways/speak-human/layout.tsx": [
+      "metadata",
+      "SpeakHumanLayout"
+    ],
+    "src/app/giveaways/speak-human/pack.ts": [
+      "GITHUB_URL",
+      "INSTALL_URL",
+      "SPEAK_HUMAN_PACK"
+    ],
+    "src/app/giveaways/speak-human/page.tsx": [
+      "SpeakHumanPage"
+    ],
+    "src/app/giveaways/speak-human/prompts.ts": [
+      "SPEAK_HUMAN_INSTALL"
+    ],
+    "src/app/giveaways/squarespace-escape/pack.ts": [
+      "SQUARESPACE_ESCAPE_PACK"
+    ],
+    "src/app/giveaways/squarespace-escape/page.tsx": [
+      "SquarespaceEscapePage"
+    ],
+    "src/app/giveaways/squarespace-escape/prompts.ts": [
+      "SQUARESPACE_PROMPT"
+    ],
+    "src/app/giveaways/stop-paying/layout.tsx": [
+      "metadata",
+      "Layout"
+    ],
+    "src/app/giveaways/stop-paying/pack.ts": [
+      "STOP_PAYING_PACK"
+    ],
+    "src/app/giveaways/stop-paying/page.tsx": [
+      "StopPayingPage"
+    ],
+    "src/app/giveaways/terminal-to-claude-desktop/layout.tsx": [
+      "metadata",
+      "TerminalToClaudeDesktopLayout"
+    ],
+    "src/app/giveaways/terminal-to-claude-desktop/pack.ts": [
+      "TERMINAL_TO_CLAUDE_DESKTOP_PACK"
+    ],
+    "src/app/giveaways/terminal-to-claude-desktop/page.tsx": [
+      "TerminalToClaudeDesktopPage"
+    ],
+    "src/app/giveaways/tokens/layout.tsx": [
+      "metadata",
+      "TokensLayout"
+    ],
+    "src/app/giveaways/tokens/pack.ts": [
+      "RTK_URL",
+      "TYPESAFE_URL",
+      "DISPATCH_URL",
+      "TOKENS_PACK"
+    ],
+    "src/app/giveaways/tokens/page.tsx": [
+      "TokensPage"
+    ],
+    "src/app/giveaways/tokens/prompts.ts": [
+      "RTK_COMMANDS",
+      "STARTUP_TEMPLATE"
+    ],
+    "src/app/giveaways/video-editor/layout.tsx": [
+      "metadata",
+      "VideoEditorLayout"
+    ],
+    "src/app/giveaways/video-editor/pack.ts": [
+      "ZIP_PATH",
+      "EXAMPLE_PATH",
+      "TERMINAL_LINE",
+      "VIDEO_EDITOR_CONTENT"
+    ],
+    "src/app/giveaways/video-editor/page.tsx": [
+      "VideoEditorPage"
+    ],
+    "src/app/giveaways/viral-hooks/layout.tsx": [
+      "metadata",
+      "ViralHooksLayout"
+    ],
+    "src/app/giveaways/viral-hooks/pack.ts": [
+      "VIRAL_HOOKS_PACK"
+    ],
+    "src/app/giveaways/viral-hooks/page.tsx": [
+      "ViralHooksPage"
+    ],
+    "src/app/giveaways/web-design-arsenal/layout.tsx": [
+      "metadata",
+      "WebDesignArsenalLayout"
+    ],
+    "src/app/giveaways/web-design-arsenal/pack.ts": [
+      "WEB_DESIGN_ARSENAL_PACK"
+    ],
+    "src/app/giveaways/web-design-arsenal/page.tsx": [
+      "WebDesignArsenalPage"
+    ],
+    "src/app/giveaways/web-design-arsenal/prompts.ts": [
+      "WEB_DESIGNER_PROMPT"
+    ],
+    "src/app/giveaways/whatsapp-agent/layout.tsx": [
+      "metadata",
+      "WhatsAppAgentLayout"
+    ],
+    "src/app/giveaways/whatsapp-agent/pack.ts": [
+      "ZIP_PATH",
+      "GUIDE_PDF_PATH",
+      "WHATSAPP_AGENT_CONTENT"
+    ],
+    "src/app/giveaways/whatsapp-agent/page.tsx": [
+      "WhatsAppAgentPage"
+    ],
+    "src/app/giveaways/whatsapp-agent/prompt.ts": [
+      "WHATSAPP_AGENT_PROMPT"
+    ],
+    "src/app/illy/content.ts": [
+      "GUIDE_HTML"
+    ],
+    "src/app/illy/page.tsx": [
+      "metadata",
+      "IllyPage"
+    ],
+    "src/app/jill/content.ts": [
+      "GUIDE_HTML"
+    ],
+    "src/app/jill/page.tsx": [
+      "metadata",
+      "JillPage"
+    ],
+    "src/app/layout.tsx": [
+      "metadata",
+      "RootLayout"
+    ],
+    "src/app/lead-magnets/layout.tsx": [
+      "metadata",
+      "LeadMagnetsLayout"
+    ],
+    "src/app/lead-magnets/ultimate-claudemd/layout.tsx": [
+      "metadata",
+      "UltimeClaudeMDLayout"
+    ],
+    "src/app/lead-magnets/ultimate-claudemd/page.tsx": [
+      "UltimateClaudeMDPage"
+    ],
+    "src/app/letter/[code]/route.ts": [
+      "runtime",
+      "dynamic",
+      "GET"
+    ],
+    "src/app/letter/route.ts": [
+      "runtime",
+      "GET"
+    ],
+    "src/app/page.tsx": [
+      "metadata",
+      "HomePage"
+    ],
+    "src/app/resource-vault/automated-ghost-computer-use/page.tsx": [
+      "metadata",
+      "AutomatedGhostComputerUsePage"
+    ],
+    "src/app/resource-vault/connecting-to-google-sheets/page.tsx": [
+      "metadata",
+      "ConnectingToGoogleSheetsPage"
+    ],
+    "src/app/resource-vault/connecting-to-xero/page.tsx": [
+      "metadata",
+      "ConnectingToXeroPage"
+    ],
+    "src/app/resource-vault/eric-investor-pipeline/page.tsx": [
+      "metadata",
+      "EricInvestorPipelinePage"
+    ],
+    "src/app/resource-vault/how-to-stand-out-in-the-age-of-ai/page.tsx": [
+      "metadata",
+      "HowToStandOutDraftPage"
+    ],
+    "src/app/resource-vault/page.tsx": [
+      "metadata",
+      "ResourceVaultPage"
+    ],
+    "src/app/resource-vault/reza-website-control/page.tsx": [
+      "metadata",
+      "RezaWebsiteControlPage"
+    ],
+    "src/app/resource-vault/wordpress-api/page.tsx": [
+      "metadata",
+      "WordPressAPIPage"
+    ],
+    "src/app/robots.ts": [
+      "robots"
+    ],
+    "src/app/session/[slug]/bonus/page 2.tsx": [
+      "generateStaticParams",
+      "generateMetadata",
+      "SessionBonusPage"
+    ],
+    "src/app/session/[slug]/bonus/page.tsx": [
+      "generateStaticParams",
+      "generateMetadata",
+      "SessionBonusPage"
+    ],
+    "src/app/session/[slug]/guide-brain/page.tsx": [
+      "generateStaticParams",
+      "generateMetadata",
+      "SessionGuideBrainPage"
+    ],
+    "src/app/session/[slug]/guide/page.tsx": [
+      "generateStaticParams",
+      "generateMetadata",
+      "SessionGuidePage"
+    ],
+    "src/app/session/[slug]/page.tsx": [
+      "generateStaticParams",
+      "generateMetadata",
+      "SessionIndexPage"
+    ],
+    "src/app/session/[slug]/prep/page.tsx": [
+      "generateStaticParams",
+      "generateMetadata",
+      "SessionPrepPage"
+    ],
+    "src/app/session/1/prep-codex/page 2.tsx": [
+      "metadata",
+      "Session1PrepCodexPage"
+    ],
+    "src/app/session/1/prep-codex/page.tsx": [
+      "metadata",
+      "Session1PrepCodexPage"
+    ],
+    "src/app/session/10/instagram/page.tsx": [
+      "metadata",
+      "Session10InstagramPage"
+    ],
+    "src/app/session/2/auto-lead-magnet/page 2.tsx": [
+      "AutoLeadMagnetPage"
+    ],
+    "src/app/session/2/auto-lead-magnet/page.tsx": [
+      "AutoLeadMagnetPage"
+    ],
+    "src/app/session/2/guide-codex/page.tsx": [
+      "metadata",
+      "Session2GuideCodexPage"
+    ],
+    "src/app/session/3/custom-domain/page.tsx": [
+      "metadata",
+      "CustomDomainPage"
+    ],
+    "src/app/session/3/homework/page.tsx": [
+      "metadata",
+      "Session3Homework"
+    ],
+    "src/app/session/4/custom-domain/page.tsx": [
+      "metadata",
+      "CustomDomainPage"
+    ],
+    "src/app/session/4/guide/page.tsx": [
+      "metadata",
+      "Session4GuidePage"
+    ],
+    "src/app/session/4/homework/page.tsx": [
+      "metadata",
+      "Session3Homework"
+    ],
+    "src/app/session/4/wrapup/page 2.tsx": [
+      "metadata",
+      "Session4WrapUp"
+    ],
+    "src/app/session/4/wrapup/page.tsx": [
+      "metadata",
+      "Session4WrapUp"
+    ],
+    "src/app/session/5/hook-writer/page 2.tsx": [
+      "HookWriterPage"
+    ],
+    "src/app/session/5/hook-writer/page.tsx": [
+      "HookWriterPage"
+    ],
+    "src/app/session/5/prep-hooks/page 2.tsx": [
+      "metadata",
+      "Session5HookPrepPage"
+    ],
+    "src/app/session/5/prep-hooks/page.tsx": [
+      "metadata",
+      "Session5HookPrepPage"
+    ],
+    "src/app/session/5/wrapup/page.tsx": [
+      "metadata",
+      "Session5WrapUp"
+    ],
+    "src/app/session/6/hook-writer/page.tsx": [
+      "HookWriterPage"
+    ],
+    "src/app/session/6/prep-hooks/page.tsx": [
+      "metadata",
+      "Session6HookPrepPage"
+    ],
+    "src/app/session/7/descript/page 2.tsx": [
+      "metadata",
+      "Session7DescriptPage"
+    ],
+    "src/app/session/7/descript/page.tsx": [
+      "metadata",
+      "Session7DescriptPage"
+    ],
+    "src/app/session/7/guide/page.tsx": [
+      "metadata",
+      "Session7GuidePage"
+    ],
+    "src/app/session/7/prep/page 2.tsx": [
+      "metadata",
+      "Session7PrepPage"
+    ],
+    "src/app/session/7/prep/page.tsx": [
+      "metadata",
+      "Session7PrepPage"
+    ],
+    "src/app/session/8/guide/page.tsx": [
+      "metadata",
+      "Session8GuidePage"
+    ],
+    "src/app/session/8/prep/page.tsx": [
+      "metadata",
+      "Session8PrepPage"
+    ],
+    "src/app/session/9/guide/page.tsx": [
+      "metadata",
+      "Session9GuidePage"
+    ],
+    "src/app/sitemap.ts": [
+      "sitemap"
+    ],
+    "src/app/voice-calendar/page.tsx": [
+      "metadata",
+      "VoiceCalendarPage"
+    ],
+    "src/app/voice-setup/page.tsx": [
+      "metadata",
+      "VoiceSetupPage"
+    ],
+    "src/components/CodeBlock.tsx": [
+      "CodeBlock"
+    ],
+    "src/components/consent/MetaPixelConsent.tsx": [
+      "MetaPixelConsent",
+      "CookieSettingsLink"
+    ],
+    "src/components/events/ask-an-ai-expert-quotes.ts": [
+      "askAnAiExpertQuotes"
+    ],
+    "src/components/events/AskAnAiExpertQuoteStrip.tsx": [
+      "AskAnAiExpertQuoteStrip"
+    ],
+    "src/components/events/DinnerPhotoCarousel.tsx": [
+      "DinnerPhotoCarousel"
+    ],
+    "src/components/events/EventMediaVideo.tsx": [],
+    "src/components/events/EventPageView.tsx": [
+      "EventPageView"
+    ],
+    "src/components/events/EventRegistrationSection.tsx": [
+      "EventRegistrationSection"
+    ],
+    "src/components/events/HeroVideo.tsx": [
+      "HeroVideo"
+    ],
+    "src/components/events/joechella/AmbientHeroVideo.tsx": [
+      "AmbientHeroVideo"
+    ],
+    "src/components/events/joechella/FestivalHero.tsx": [
+      "FestivalHero"
+    ],
+    "src/components/events/joechella/FestivalMotion.tsx": [
+      "FestivalMotion"
+    ],
+    "src/components/events/joechella/ProgramTimeline.tsx": [
+      "ProgramTimeline"
+    ],
+    "src/components/events/joechella/VenueGallery.tsx": [
+      "VenueGallery"
+    ],
+    "src/components/events/ScrollToRegisterButton.tsx": [
+      "ScrollToRegisterButton"
+    ],
+    "src/components/events/voice-studio/VoiceStudioPage.tsx": [
+      "VoiceStudioPage"
+    ],
+    "src/components/events/WaitlistJoinForm.tsx": [
+      "WaitlistJoinForm"
+    ],
+    "src/components/giveaways/GiveawayAutoModal.tsx": [
+      "GiveawayAutoModal"
+    ],
+    "src/components/giveaways/GiveawayCopyEmailGate.tsx": [
+      "GiveawayCopyEmailGate"
+    ],
+    "src/components/giveaways/GiveawayEmailModal.tsx": [
+      "GiveawayEmailModal"
+    ],
+    "src/components/giveaways/PackPage.tsx": [
+      "usePackAsk",
+      "PackPage"
+    ],
+    "src/components/PageParticles.tsx": [
+      "PageParticles"
+    ],
+    "src/components/ParticipantCarousel.tsx": [
+      "ParticipantCarousel"
+    ],
+    "src/components/PrepChecklistItem.tsx": [
+      "PrepChecklistItem"
+    ],
+    "src/components/ProTip.tsx": [
+      "ProTip"
+    ],
+    "src/components/Reveal.tsx": [
+      "Reveal"
+    ],
+    "src/components/ScreenshotCard.tsx": [
+      "ScreenshotCard"
+    ],
+    "src/components/sections/MastermindReactionsSection.tsx": [
+      "MastermindReactionsSection"
+    ],
+    "src/components/SessionCard.tsx": [
+      "SessionCard"
+    ],
+    "src/components/SiteChrome.tsx": [
+      "SiteChrome"
+    ],
+    "src/components/SiteFooter.tsx": [
+      "SiteFooter"
+    ],
+    "src/components/SiteHeader.tsx": [
+      "SiteHeader"
+    ],
+    "src/components/StaggerList.tsx": [
+      "StaggerList",
+      "StaggerItem"
+    ],
+    "src/components/StepCard.tsx": [
+      "StepCard"
+    ],
+    "src/components/StickyVideoPlayer.tsx": [
+      "StickyVideoPlayer"
+    ],
+    "src/components/TabNav.tsx": [
+      "TabNav"
+    ],
+    "src/components/TianaSessionFooter.tsx": [
+      "TianaSessionFooter"
+    ],
+    "src/components/VantaHero.tsx": [
+      "VantaHero"
+    ],
+    "src/content/session-1-bonus.tsx": [
+      "Session1Bonus"
+    ],
+    "src/content/session-1-guide.tsx": [
+      "Session1Guide"
+    ],
+    "src/content/session-1-prep-codex.tsx": [
+      "Session1PrepCodex"
+    ],
+    "src/content/session-1-prep.tsx": [
+      "Session1Prep"
+    ],
+    "src/content/session-10-guide-part1.tsx": [
+      "Session10GuidePart1"
+    ],
+    "src/content/session-10-instagram-agent.tsx": [
+      "Session10InstagramAgent"
+    ],
+    "src/content/session-10-positioning-builder.tsx": [
+      "Session10PositioningBuilder"
+    ],
+    "src/content/session-10-prep.tsx": [
+      "Session10Prep"
+    ],
+    "src/content/session-2-guide-codex.tsx": [
+      "Session2GuideCodex"
+    ],
+    "src/content/session-2-guide.tsx": [
+      "Session2Guide"
+    ],
+    "src/content/session-2-prep.tsx": [
+      "Session2Prep"
+    ],
+    "src/content/session-3-guide.tsx": [
+      "Session3Guide"
+    ],
+    "src/content/session-3-prep.tsx": [
+      "Session3Prep"
+    ],
+    "src/content/session-4-guide.tsx": [
+      "Session4Guide"
+    ],
+    "src/content/session-4-prep.tsx": [
+      "Session4Prep"
+    ],
+    "src/content/session-5-prep.tsx": [
+      "Session5Prep"
+    ],
+    "src/content/session-6-guide.tsx": [
+      "Session6Guide"
+    ],
+    "src/content/session-6-prep.tsx": [
+      "Session6Prep"
+    ],
+    "src/content/session-7-descript-guide.tsx": [
+      "Session7DescriptGuide"
+    ],
+    "src/content/session-7-guide.tsx": [
+      "Session7Guide"
+    ],
+    "src/content/session-7-prep.tsx": [
+      "Session7Prep"
+    ],
+    "src/content/session-8-guide.tsx": [
+      "Session8Guide"
+    ],
+    "src/content/session-8-prep.tsx": [
+      "Session8Prep"
+    ],
+    "src/content/session-9-guide.tsx": [
+      "Session9Guide"
+    ],
+    "src/content/tiana-ai-positioning-workshop.tsx": [
+      "TianaAiPositioningWorkshop"
+    ],
+    "src/data/ai-levels-signup.ts": [
+      "AI_LEVELS_SIGNUP"
+    ],
+    "src/lib/abandoned-checkout-followups.ts": [
+      "ABANDONED_CHECKOUT_DAY1_AUTOMATION_KEY",
+      "ABANDONED_CHECKOUT_T12H_AUTOMATION_KEY",
+      "DEFAULT_TEST_RECIPIENTS",
+      "getCheckoutFollowupDefinition",
+      "shouldIncludeFinanceLine",
+      "buildAbandonedCheckoutIdempotencyKey",
+      "buildAbandonedCheckoutT12hIdempotencyKey",
+      "buildAbandonedCheckoutTestIdempotencyKey",
+      "buildAbandonedCheckoutT12hTestIdempotencyKey",
+      "buildAbandonedCheckoutSubject",
+      "buildAbandonedCheckoutT12hSubject",
+      "buildAbandonedCheckoutTestSubject",
+      "buildAbandonedCheckoutT12hTestSubject",
+      "buildAbandonedCheckoutEmailHtml",
+      "buildAbandonedCheckoutT12hEmailHtml",
+      "buildAbandonedCheckoutTestEmailHtml",
+      "sendAbandonedCheckoutFollowupEmail",
+      "sendAbandonedCheckoutT12hEmail",
+      "sendAbandonedCheckoutFollowupTestEmail",
+      "getAbandonedCheckoutAutomationControl",
+      "isEventInLeadWindow",
+      "getAbandonedCheckoutEligibleEvents",
+      "isObviousTestCheckoutAttempt",
+      "sendLiveCandidateOnce",
+      "shouldSendTestPreview",
+      "runAbandonedCheckoutFollowups",
+      "resolveEventFromSlug"
+    ],
+    "src/lib/ai-agent-income-prompt-pack.ts": [
+      "emailLookupPattern",
+      "createPackToken",
+      "verifyPackToken",
+      "packDownloadUrl",
+      "buildPackEmail",
+      "sendPackEmail"
+    ],
+    "src/lib/calendar.ts": [
+      "buildGoogleCalendarUrl",
+      "buildOutlookCalendarUrl",
+      "buildIcalString",
+      "buildEventCalendarDescription"
+    ],
+    "src/lib/celebrate.ts": [
+      "celebrate"
+    ],
+    "src/lib/claude-links.ts": [
+      "CLAUDE_REFERRAL_URL"
+    ],
+    "src/lib/copyWithConfetti.ts": [
+      "COPY_WITH_CONFETTI_SUCCESS_EVENT",
+      "copyWithConfetti"
+    ],
+    "src/lib/email-logo.ts": [
+      "EMAIL_LOGO_URL",
+      "EMAIL_LOGO_HTML",
+      "withEmailLogo"
+    ],
+    "src/lib/email-suppressions.ts": [
+      "isSuppressed",
+      "recordSuppression"
+    ],
+    "src/lib/email-validation.ts": [
+      "EMAIL_RE",
+      "normaliseEmail",
+      "suggestEmailFix",
+      "isValidEmail",
+      "emailProblem"
+    ],
+    "src/lib/event-capacity.ts": [
+      "claimEventSeat",
+      "confirmEventSeat",
+      "attachCheckoutToEventSeat",
+      "releaseEventSeat",
+      "releaseEventSeatByCheckout",
+      "settleAttachedCheckout"
+    ],
+    "src/lib/event-checkout.ts": [
+      "resolveCheckoutMode",
+      "resolveEventCheckoutAmount",
+      "buildEventCheckoutSessionParams"
+    ],
+    "src/lib/event-confirmation-email.ts": [
+      "buildAskAnAiExpertWelcomeEmailHtml",
+      "buildConfirmationEmailHtml",
+      "buildLocationReminderEmailHtml",
+      "buildConfirmationIdempotencyKey",
+      "buildWaitlistJoinIdempotencyKey",
+      "buildAiContentCreationSetupIdempotencyKey",
+      "buildAskAnAiExpertWelcomeIdempotencyKey",
+      "buildLetterConfirmation",
+      "personalLetterLinks",
+      "sendScheduledLetter",
+      "sendEventConfirmationEmail",
+      "sendAiContentCreationSetupEmail",
+      "sendAskAnAiExpertWelcomeEmail",
+      "sendEventLocationReminderEmail",
+      "sendSessionReminderEmail",
+      "sendWaitlistConfirmationEmail",
+      "sendWaitlistSpotNotificationEmail",
+      "sendRegistrationBackupAlert"
+    ],
+    "src/lib/event-email-ledger.ts": [
+      "LEDGER_STATUS_CLAIMED",
+      "LEDGER_STATUS_SENT",
+      "LEDGER_STATUS_FAILED",
+      "normalizeLedgerEmail",
+      "createSupabaseEventEmailLedger",
+      "sendOneDeduped"
+    ],
+    "src/lib/event-followup.ts": [
+      "DEFAULT_FOLLOWUP_LEAD_HOURS",
+      "buildEventFollowupIdempotencyKey",
+      "buildEventFollowupLockKey",
+      "isEventFollowupDue",
+      "hasEventEnded",
+      "getEventFollowupCopy",
+      "buildEventFollowupSubject",
+      "buildEventFollowupEmailHtml",
+      "sendEventFollowupEmail",
+      "runEventFollowups"
+    ],
+    "src/lib/event-intake.ts": [
+      "BUSINESS_CONTEXT_MIN_LENGTH",
+      "BUSINESS_CONTEXT_MAX_LENGTH",
+      "WHATSAPP_MIN_DIGITS",
+      "WHATSAPP_MAX_DIGITS",
+      "WHATSAPP_MAX_LENGTH",
+      "countPhoneDigits",
+      "stripInvisiblePhoneChars",
+      "toE164",
+      "normalizeWhatsappNumber",
+      "validateWhatsappNumber",
+      "validateBusinessContext",
+      "validateIntakeFields",
+      "hasIntakeErrors",
+      "isValidAiLevel"
+    ],
+    "src/lib/event-registration-db.ts": [
+      "saveRegistrationProfile",
+      "saveRegistrationIntake",
+      "getRegistrationIntake",
+      "saveRegistration",
+      "getConfirmedCancelToken",
+      "isAlreadyRegistered",
+      "isAlreadyOnWaitlist",
+      "cancelRegistration",
+      "getConfirmedCount",
+      "getConfirmedRegistrationsForEvent",
+      "addToWaitlist",
+      "removeFromWaitlist",
+      "getActiveWaitlist",
+      "hasOpenSpots"
+    ],
+    "src/lib/event-registration-flow.ts": [
+      "UNTAGGED_ACQUISITION_REF",
+      "resolveAcquisitionRef",
+      "buildEventCheckoutRequestBody"
+    ],
+    "src/lib/event-status.ts": [
+      "isEventEnded",
+      "isEventRegistrationClosed",
+      "isRegistrationWindowPassed"
+    ],
+    "src/lib/event-templates.ts": [
+      "EVENT_TEMPLATE_VERSION",
+      "FREE_WORKSHOP_TEMPLATE",
+      "PAID_WORKSHOP_TEMPLATE",
+      "MUST_CUSTOMISE"
+    ],
+    "src/lib/event-tokens.ts": [
+      "generateToken",
+      "verifyToken"
+    ],
+    "src/lib/events.tsx": [
+      "getEventDiscountedPrice",
+      "resolvePromoCode",
+      "formatEventPrice",
+      "formatDonationLabelNote",
+      "toggleDonationPreset",
+      "events",
+      "eventPagePath",
+      "getEventForPagePath",
+      "getEventBySlug",
+      "getLiveEvents",
+      "getUpcomingLiveEvents"
+    ],
+    "src/lib/free-ai-tool-email.ts": [
+      "buildFreeAiToolEmail"
+    ],
+    "src/lib/free-ai-tool-pack.ts": [
+      "freeAiToolPack",
+      "freeAiToolJsonLd"
+    ],
+    "src/lib/free-ai-tools-hub-email.ts": [
+      "buildFreeAiToolsHubEmail"
+    ],
+    "src/lib/free-ai-tools-hub.ts": [
+      "FREE_AI_TOOLS_HUB_SLUG",
+      "FREE_AI_TOOLS_HUB_URL",
+      "FREE_AI_SWAPS",
+      "freeAiSwapRows"
+    ],
+    "src/lib/free-ai-tools.ts": [
+      "FREE_AI_TOOLS",
+      "FREE_AI_TOOL_SLUGS",
+      "getFreeAiTool",
+      "isFreeAiToolSource",
+      "formatStars"
+    ],
+    "src/lib/generic-giveaway-email.ts": [
+      "validateGiveawayLink",
+      "sanitizeGiveawayName",
+      "isValidManychatSecret",
+      "buildGenericGiveawayEmail",
+      "WEBSITE_GENERIC_GIVEAWAYS",
+      "websiteGiveawayEmail",
+      "SALES_KEYWORD_PAGES",
+      "salesKeywordPage",
+      "buildSalesKeywordEmail"
+    ],
+    "src/lib/giveaway-dm.ts": [
+      "DM_MARKER_PARAM",
+      "DM_MARKER_VALUE",
+      "DM_SESSION_KEY",
+      "hasDmMarker",
+      "isFromDmVisit"
+    ],
+    "src/lib/giveaway-followups.ts": [
+      "STEPS",
+      "DM_AFTER_HOURS",
+      "DM_WINDOW_CLOSES_HOURS",
+      "QUICKWIN_AFTER_HOURS",
+      "QUICKWIN_TOO_LATE_HOURS",
+      "LAST_AFTER_DAYS",
+      "LAST_MIN_GAP_HOURS",
+      "LAST_TOO_LATE_DAYS",
+      "GIFT2_AFTER_DAYS",
+      "GIFT2_TOO_LATE_DAYS",
+      "LIVE_AFTER_DAYS",
+      "LIVE_TOO_LATE_DAYS",
+      "LIVE_MIN_LEAD_DAYS",
+      "LIVE_MAX_LEAD_DAYS",
+      "GIFTS",
+      "GIFT_ORDER",
+      "pickGift",
+      "LIVE_EVENTS",
+      "pickLiveEvent",
+      "LINKS",
+      "BUILDER_SOURCES",
+      "NO_PS_SOURCES",
+      "isSalesKeywordSource",
+      "isTestEmail",
+      "WW_FUNNEL_SOURCES",
+      "levelFromSource",
+      "levelFromQuizScore",
+      "parseLevelReply",
+      "META_FINAL_REVIEW_START",
+      "META_RECORDED_FROM",
+      "META_DEADLINE_EMAIL_UNTIL",
+      "META_DEADLINE_EMAIL_FROM",
+      "lastVariant",
+      "DAY_ZERO_PS",
+      "DM_LEVEL_BUBBLES",
+      "DM_ACK_BUBBLES",
+      "QUICKWIN",
+      "LAST",
+      "SALES_SOURCES",
+      "salesOfferFor",
+      "SALES_LEVEL",
+      "BOOK_LINK",
+      "ILLY_REPLY_TO",
+      "SALES_DAY2",
+      "SALES_LAST",
+      "salesLastVariant",
+      "GIFT2_NEXT_STEP",
+      "GIFT2_TEMPLATE",
+      "LIVE_TEMPLATE",
+      "STEP_CODE_LABELS",
+      "stepLink",
+      "BONUS_TTL_HOURS",
+      "renderTemplate",
+      "renderQuickwin",
+      "renderLast",
+      "renderSalesDay2",
+      "renderSalesDay5",
+      "renderGift2",
+      "renderLive",
+      "renderDmLevel",
+      "dayZeroPs",
+      "withDayZeroPs",
+      "toHtml",
+      "planFollowups"
+    ],
+    "src/lib/giveaway-offers.ts": [
+      "WORKSHOP_DEMO_URL",
+      "GET_FOUND_CHECKOUT_URL",
+      "VIDEO_AGENT_URL",
+      "GIVEAWAY_OFFERS",
+      "offerForLevel",
+      "PAGE_OFFERS"
+    ],
+    "src/lib/giveaways.ts": [
+      "giveaways",
+      "getGiveaway"
+    ],
+    "src/lib/google-calendar-invite.ts": [
+      "resolveCalendarEventId",
+      "inviteAttendeeToEvent"
+    ],
+    "src/lib/html-to-text.ts": [
+      "htmlToText"
+    ],
+    "src/lib/image-size.ts": [
+      "getPublicImageSize"
+    ],
+    "src/lib/insight-to-fix.ts": [
+      "trackInsightEvent"
+    ],
+    "src/lib/lead-magnets.ts": [
+      "SITE_URL",
+      "LEAD_MAGNETS",
+      "getLeadMagnet",
+      "DELIVERABLE_LEAD_MAGNET_SOURCES",
+      "isDeliverableLeadMagnetSource",
+      "UnknownLeadMagnetSourceError",
+      "downloadUrlFor",
+      "buildWelcomeEmail"
+    ],
+    "src/lib/legacy-event-schedule.ts": [
+      "inviteAttendeeBestEffort",
+      "syncLegacyRegistration",
+      "finalizeLegacyCheckoutSession",
+      "getLegacyEventBySlug",
+      "listLegacyPaidAttendeesForEvent"
+    ],
+    "src/lib/letter-only-events.ts": [
+      "MAVEN_VOICE_LESSON_SLUG",
+      "letterOnlyEvents",
+      "getLetterOnlyEvent"
+    ],
+    "src/lib/letter-schedule.ts": [
+      "EVENT_FLAG_EMAIL",
+      "isLetterDue",
+      "letterAudience",
+      "letterBodyFor",
+      "buildLetterClaimKey",
+      "runLetterSchedule"
+    ],
+    "src/lib/list-unsubscribe.ts": [
+      "buildUnsubscribeToken",
+      "verifyUnsubscribeToken",
+      "buildUnsubscribeUrl",
+      "buildUnsubscribeHeaders"
+    ],
+    "src/lib/location-reminder.ts": [
+      "buildLocationReminderIdempotencyKey",
+      "buildLocationReminderLockKey",
+      "buildLocationReminderLedgerSlug",
+      "isLocationReminderDue",
+      "hasLocationRevealWindowClosed",
+      "dedupeAttendeesByEmail",
+      "runLocationReminders"
+    ],
+    "src/lib/locks.ts": [
+      "LOCKS"
+    ],
+    "src/lib/masterminds-checkout-branding.ts": [
+      "MASTERMINDS_LOGO_ABSOLUTE_PNG",
+      "CHECKOUT_BRANDING"
+    ],
+    "src/lib/meta-consent.ts": [
+      "META_PIXEL_IDS",
+      "FBEVENTS_SRC",
+      "CONSENT_REQUIRED_COUNTRIES",
+      "CONSENT_REQUIRED_COOKIE",
+      "META_CONSENT_COOKIE",
+      "isLocalHost",
+      "isConsentRequiredCountry",
+      "cookieDomainFor",
+      "serializeCookie",
+      "parseCookieHeader",
+      "pickConsentValue",
+      "resolveServerConsentState",
+      "extractFbclid",
+      "buildMetaCheckoutMetadata",
+      "stripeAmountToMajor"
+    ],
+    "src/lib/meta-pixel.ts": [
+      "ensureFbqStub",
+      "initPixelsOnce",
+      "loadFbeventsOnce",
+      "trackMeta",
+      "trackPurchaseOnce",
+      "fetchAndTrackPurchase"
+    ],
+    "src/lib/pack-page.ts": [
+      "fillPrompt",
+      "packSections",
+      "packHasAction",
+      "validatePackContent"
+    ],
+    "src/lib/personal-letter-store.ts": [
+      "getPersonalLetter",
+      "getLetterRegistration",
+      "ensurePersonalLetterCode",
+      "LETTER_EVENT_KINDS",
+      "recordLetterEvent"
+    ],
+    "src/lib/personal-letter.ts": [
+      "LETTER_CODE_PLACEHOLDER",
+      "LETTER_BASE_URL",
+      "LETTER_CODE_RE",
+      "newLetterCode",
+      "fillLetterCode",
+      "linksNeedLetterCode",
+      "letterFirstName",
+      "DEFAULT_WA_TARGET",
+      "WA_TARGETS",
+      "FIFTY_LINE",
+      "JOE_READ_FINAL",
+      "APPLY_URL",
+      "FALLBACK_LINES",
+      "PUBLIC_LETTER_CODE",
+      "PUBLIC_LETTER_URL",
+      "PUBLIC_APPLY_URL",
+      "buildPublicLetterView",
+      "buildLetterView",
+      "escapeHtml",
+      "renderNotFoundHtml",
+      "fiftyLineFor",
+      "renderLetterHtml"
+    ],
+    "src/lib/quiz-giveaway-email.ts": [
+      "QUIZ_GIVEAWAY_SLUGS",
+      "isQuizGiveawaySource",
+      "LEVELS_QUIZ_URL",
+      "BEHAVIOR_QUIZ_URL",
+      "buildQuizGiveawayEmail"
+    ],
+    "src/lib/rate-limit.ts": [
+      "getClientIp",
+      "checkRateLimit"
+    ],
+    "src/lib/registration-profile-token.ts": [
+      "createRegistrationProfileToken",
+      "verifyRegistrationProfileToken"
+    ],
+    "src/lib/registration-recovery.ts": [
+      "recoverRegistration"
+    ],
+    "src/lib/resend-sender.ts": [
+      "isTestRun",
+      "sendViaResend"
+    ],
+    "src/lib/session-reminder.ts": [
+      "buildSessionReminderIdempotencyKey",
+      "buildSessionReminderLockKey",
+      "isSessionReminderDue",
+      "getDueSessionReminderWindows",
+      "runSessionReminders"
+    ],
+    "src/lib/sessions.ts": [
+      "sessions",
+      "getSession"
+    ],
+    "src/lib/speak-human-email.ts": [
+      "buildSpeakHumanEmail"
+    ],
+    "src/lib/stripe-amount.ts": [
+      "MIN_STRIPE_USD_CHARGE_CENTS",
+      "toStripeUnitAmount"
+    ],
+    "src/lib/stripe.ts": [
+      "getStripeSecretKey",
+      "getStripePublishableKey",
+      "createStripeClient"
+    ],
+    "src/lib/subscribe.ts": [
+      "FROM_ADDRESS",
+      "SubscribeError",
+      "handleSubscribe"
+    ],
+    "src/lib/supabase.ts": [
+      "isLoopbackUrl",
+      "supabase"
+    ],
+    "src/lib/url-utils.ts": [
+      "toOrigin"
+    ],
+    "src/lib/utm.ts": [
+      "withUtm"
+    ],
+    "src/lib/waitlist-notify-windows.ts": [
+      "hoursUntilEvent",
+      "resolveNotifyWindow"
+    ],
+    "src/lib/whatsapp-agent-email.ts": [
+      "buildWhatsAppAgentEmail"
+    ],
+    "src/lib/with-timeout.ts": [
+      "TimeoutError",
+      "withTimeout"
+    ],
+    "src/proxy.ts": [
+      "proxy",
+      "config"
+    ],
+    "src/templates/session-guide-template.tsx": [
+      "Session_FILL_IN_Guide"
+    ],
+    "src/templates/tool-page-template.tsx": [
+      "ToolPageTemplate"
+    ],
+    "tailwind.config.ts": [],
+    "tests/abandoned-checkout-followups.test.ts": [],
+    "tests/ai-agent-income-prompt-pack.test.ts": [],
+    "tests/calendar.test.ts": [],
+    "tests/checkout-branding.test.ts": [],
+    "tests/claude-referral-link.test.ts": [],
+    "tests/desk-pet.test.ts": [],
+    "tests/email-content.test.ts": [],
+    "tests/email-idempotency.test.ts": [],
+    "tests/email-logo.test.ts": [],
+    "tests/email-typo-guard.test.ts": [],
+    "tests/estimate-ai-level.test.ts": [],
+    "tests/estimate-ai-levels-run.test.ts": [],
+    "tests/event-cancellation.test.ts": [],
+    "tests/event-capacity-checkout-route.test.ts": [],
+    "tests/event-capacity.test.ts": [],
+    "tests/event-checkout.test.ts": [],
+    "tests/event-confirmation-location-privacy.test.ts": [],
+    "tests/event-followup.test.ts": [],
+    "tests/event-intake.test.ts": [],
+    "tests/event-location-reminder-dedupe.test.ts": [],
+    "tests/event-location-reminder.test.ts": [],
+    "tests/event-pricing-and-data.test.ts": [],
+    "tests/event-registration-flow.test.ts": [],
+    "tests/event-registration-intake-rls.test.ts": [],
+    "tests/event-status.test.ts": [],
+    "tests/event-tokens.test.ts": [],
+    "tests/free-ai-tools-hub.test.ts": [],
+    "tests/free-ai-tools.test.ts": [],
+    "tests/generic-giveaway-email.test.ts": [],
+    "tests/giveaway-email-collection.test.ts": [],
+    "tests/giveaway-followups.test.ts": [],
+    "tests/giveaway-template-structure.test.ts": [],
+    "tests/google-calendar-invite.test.ts": [],
+    "tests/hardening.test.ts": [],
+    "tests/insight-collector-offline.test.ts": [],
+    "tests/joechella-confirmation.test.ts": [],
+    "tests/lead-magnet-day-zero-ps.test.ts": [],
+    "tests/lead-magnet-speak-human-email.test.ts": [],
+    "tests/letter-confirmation.test.ts": [],
+    "tests/letter-only-events.test.ts": [],
+    "tests/letter-schedule.test.ts": [],
+    "tests/linkedin-kit.test.ts": [],
+    "tests/list-unsubscribe.test.ts": [],
+    "tests/meta-consent.test.ts": [],
+    "tests/pack-page.test.ts": [],
+    "tests/personal-letter.test.ts": [],
+    "tests/posture-coach.test.ts": [],
+    "tests/quiz-giveaway-email.test.ts": [],
+    "tests/registration-invite-and-lead-magnet-fail-closed.test.ts": [],
+    "tests/registration-profile.test.ts": [],
+    "tests/session-reminder.test.ts": [],
+    "tests/settle-attached-checkout.test.ts": [],
+    "tests/setup/no-live-supabase.ts": [
+      "LOCAL_SUPABASE_URL",
+      "TEST_SUPABASE_KEY",
+      "DEAD_INSIGHT_COLLECTOR_URL"
+    ],
+    "tests/subscribe-lead-magnet.test.ts": [],
+    "tests/supabase-read.test.ts": [],
+    "tests/supabase-test-isolation.test.ts": [],
+    "tests/utm.test.ts": [],
+    "tests/video-editor.test.ts": [],
+    "tests/voice-class-jan12.test.ts": [],
+    "tests/waitlist-join-validation.test.ts": [],
+    "tests/whatsapp-agent-email.test.ts": [],
+    "tests/with-timeout.test.ts": []
+  },
+  "batches": [
+    {
+      "batchIndex": 8,
+      "files": [
+        {
+          "path": "src/components/events/EventRegistrationSection.tsx",
+          "language": "typescript",
+          "sizeLines": 1124,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/events/HeroVideo.tsx",
+          "language": "typescript",
+          "sizeLines": 54,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/events/ScrollToRegisterButton.tsx",
+          "language": "typescript",
+          "sizeLines": 27,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/events/WaitlistJoinForm.tsx",
+          "language": "typescript",
+          "sizeLines": 146,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/events/ask-an-ai-expert-quotes.ts",
+          "language": "typescript",
+          "sizeLines": 310,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/events/joechella/AmbientHeroVideo.tsx",
+          "language": "typescript",
+          "sizeLines": 120,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/events/joechella/FestivalHero.tsx",
+          "language": "typescript",
+          "sizeLines": 154,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/events/joechella/FestivalMotion.tsx",
+          "language": "typescript",
+          "sizeLines": 46,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/events/joechella/ProgramTimeline.tsx",
+          "language": "typescript",
+          "sizeLines": 271,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/events/joechella/VenueGallery.tsx",
+          "language": "typescript",
+          "sizeLines": 94,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/components/events/voice-studio/VoiceStudioPage.tsx",
+          "language": "typescript",
+          "sizeLines": 797,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/data/ai-levels-signup.ts",
+          "language": "typescript",
+          "sizeLines": 17,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/abandoned-checkout-followups.ts",
+          "language": "typescript",
+          "sizeLines": 1087,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/calendar.ts",
+          "language": "typescript",
+          "sizeLines": 121,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/email-validation.ts",
+          "language": "typescript",
+          "sizeLines": 85,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/event-capacity.ts",
+          "language": "typescript",
+          "sizeLines": 148,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/event-checkout.ts",
+          "language": "typescript",
+          "sizeLines": 125,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/event-confirmation-email.ts",
+          "language": "typescript",
+          "sizeLines": 1101,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/event-email-ledger.ts",
+          "language": "typescript",
+          "sizeLines": 207,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/event-intake.ts",
+          "language": "typescript",
+          "sizeLines": 137,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/event-registration-db.ts",
+          "language": "typescript",
+          "sizeLines": 450,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/event-registration-flow.ts",
+          "language": "typescript",
+          "sizeLines": 49,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/event-status.ts",
+          "language": "typescript",
+          "sizeLines": 31,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/event-templates.ts",
+          "language": "typescript",
+          "sizeLines": 146,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/event-tokens.ts",
+          "language": "typescript",
+          "sizeLines": 15,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/events.tsx",
+          "language": "typescript",
+          "sizeLines": 2747,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/google-calendar-invite.ts",
+          "language": "typescript",
+          "sizeLines": 122,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "src/components/events/EventRegistrationSection.tsx": [
+          "src/components/events/WaitlistJoinForm.tsx",
+          "src/data/ai-levels-signup.ts",
+          "src/lib/celebrate.ts",
+          "src/lib/email-validation.ts",
+          "src/lib/event-intake.ts",
+          "src/lib/event-registration-flow.ts",
+          "src/lib/events.tsx",
+          "src/lib/meta-pixel.ts"
+        ],
+        "src/components/events/HeroVideo.tsx": [
+          "src/components/events/EventMediaVideo.tsx"
+        ],
+        "src/components/events/ScrollToRegisterButton.tsx": [],
+        "src/components/events/WaitlistJoinForm.tsx": [
+          "src/lib/email-validation.ts",
+          "src/lib/meta-pixel.ts"
+        ],
+        "src/components/events/ask-an-ai-expert-quotes.ts": [],
+        "src/components/events/joechella/AmbientHeroVideo.tsx": [],
+        "src/components/events/joechella/FestivalHero.tsx": [
+          "src/components/events/joechella/AmbientHeroVideo.tsx",
+          "src/components/events/joechella/festival.css",
+          "src/components/events/ScrollToRegisterButton.tsx",
+          "src/lib/events.tsx"
+        ],
+        "src/components/events/joechella/FestivalMotion.tsx": [],
+        "src/components/events/joechella/ProgramTimeline.tsx": [
+          "src/components/events/joechella/festival.css",
+          "src/lib/events.tsx"
+        ],
+        "src/components/events/joechella/VenueGallery.tsx": [
+          "src/components/events/EventMediaVideo.tsx",
+          "src/components/events/joechella/festival.css",
+          "src/lib/events.tsx"
+        ],
+        "src/components/events/voice-studio/VoiceStudioPage.tsx": [
+          "src/components/events/EventRegistrationSection.tsx",
+          "src/lib/events.tsx"
+        ],
+        "src/data/ai-levels-signup.ts": [],
+        "src/lib/abandoned-checkout-followups.ts": [
+          "src/lib/email-suppressions.ts",
+          "src/lib/events.tsx",
+          "src/lib/list-unsubscribe.ts",
+          "src/lib/stripe.ts",
+          "src/lib/url-utils.ts",
+          "src/lib/utm.ts"
+        ],
+        "src/lib/calendar.ts": [],
+        "src/lib/email-validation.ts": [],
+        "src/lib/event-capacity.ts": [
+          "src/lib/events.tsx",
+          "src/lib/supabase.ts"
+        ],
+        "src/lib/event-checkout.ts": [
+          "src/lib/events.tsx",
+          "src/lib/masterminds-checkout-branding.ts",
+          "src/lib/stripe-amount.ts"
+        ],
+        "src/lib/event-confirmation-email.ts": [
+          "src/lib/calendar.ts",
+          "src/lib/email-suppressions.ts",
+          "src/lib/events.tsx",
+          "src/lib/list-unsubscribe.ts",
+          "src/lib/location-reminder.ts",
+          "src/lib/personal-letter-store.ts",
+          "src/lib/personal-letter.ts",
+          "src/lib/session-reminder.ts",
+          "src/lib/utm.ts"
+        ],
+        "src/lib/event-email-ledger.ts": [],
+        "src/lib/event-intake.ts": [],
+        "src/lib/event-registration-db.ts": [
+          "src/lib/event-capacity.ts",
+          "src/lib/event-registration-flow.ts",
+          "src/lib/event-tokens.ts",
+          "src/lib/events.tsx",
+          "src/lib/supabase.ts"
+        ],
+        "src/lib/event-registration-flow.ts": [],
+        "src/lib/event-status.ts": [
+          "src/lib/events.tsx"
+        ],
+        "src/lib/event-templates.ts": [
+          "src/lib/events.tsx"
+        ],
+        "src/lib/event-tokens.ts": [],
+        "src/lib/events.tsx": [
+          "src/components/events/DinnerPhotoCarousel.tsx"
+        ],
+        "src/lib/google-calendar-invite.ts": [
+          "src/lib/calendar.ts",
+          "src/lib/events.tsx"
+        ]
+      },
+      "neighborMap": {
+        "src/components/events/EventRegistrationSection.tsx": [
+          {
+            "path": "src/lib/celebrate.ts",
+            "batchIndex": 13,
+            "symbols": [
+              "celebrate"
+            ]
+          },
+          {
+            "path": "src/lib/meta-pixel.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "ensureFbqStub",
+              "initPixelsOnce",
+              "loadFbeventsOnce",
+              "trackMeta",
+              "trackPurchaseOnce",
+              "fetchAndTrackPurchase"
+            ]
+          },
+          {
+            "path": "src/components/events/EventPageView.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "EventPageView"
+            ]
+          }
+        ],
+        "src/components/events/HeroVideo.tsx": [
+          {
+            "path": "src/components/events/EventMediaVideo.tsx",
+            "batchIndex": 6,
+            "symbols": []
+          },
+          {
+            "path": "src/components/events/EventPageView.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "EventPageView"
+            ]
+          }
+        ],
+        "src/components/events/ScrollToRegisterButton.tsx": [
+          {
+            "path": "src/components/events/EventPageView.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "EventPageView"
+            ]
+          }
+        ],
+        "src/components/events/WaitlistJoinForm.tsx": [
+          {
+            "path": "src/lib/meta-pixel.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "ensureFbqStub",
+              "initPixelsOnce",
+              "loadFbeventsOnce",
+              "trackMeta",
+              "trackPurchaseOnce",
+              "fetchAndTrackPurchase"
+            ]
+          }
+        ],
+        "src/components/events/ask-an-ai-expert-quotes.ts": [
+          {
+            "path": "src/components/events/AskAnAiExpertQuoteStrip.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "AskAnAiExpertQuoteStrip"
+            ]
+          }
+        ],
+        "src/components/events/joechella/FestivalHero.tsx": [
+          {
+            "path": "src/components/events/joechella/festival.css",
+            "batchIndex": 31,
+            "symbols": []
+          },
+          {
+            "path": "src/components/events/EventPageView.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "EventPageView"
+            ]
+          }
+        ],
+        "src/components/events/joechella/FestivalMotion.tsx": [
+          {
+            "path": "src/components/events/EventPageView.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "EventPageView"
+            ]
+          }
+        ],
+        "src/components/events/joechella/ProgramTimeline.tsx": [
+          {
+            "path": "src/components/events/joechella/festival.css",
+            "batchIndex": 31,
+            "symbols": []
+          },
+          {
+            "path": "src/components/events/EventPageView.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "EventPageView"
+            ]
+          }
+        ],
+        "src/components/events/joechella/VenueGallery.tsx": [
+          {
+            "path": "src/components/events/EventMediaVideo.tsx",
+            "batchIndex": 6,
+            "symbols": []
+          },
+          {
+            "path": "src/components/events/joechella/festival.css",
+            "batchIndex": 31,
+            "symbols": []
+          },
+          {
+            "path": "src/components/events/EventPageView.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "EventPageView"
+            ]
+          }
+        ],
+        "src/components/events/voice-studio/VoiceStudioPage.tsx": [
+          {
+            "path": "src/components/events/EventPageView.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "EventPageView"
+            ]
+          }
+        ],
+        "src/data/ai-levels-signup.ts": [
+          {
+            "path": "tests/registration-profile.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/abandoned-checkout-followups.ts": [
+          {
+            "path": "src/lib/email-suppressions.ts",
+            "batchIndex": 14,
+            "symbols": [
+              "isSuppressed",
+              "recordSuppression"
+            ]
+          },
+          {
+            "path": "src/lib/list-unsubscribe.ts",
+            "batchIndex": 14,
+            "symbols": [
+              "buildUnsubscribeToken",
+              "verifyUnsubscribeToken",
+              "buildUnsubscribeUrl",
+              "buildUnsubscribeHeaders"
+            ]
+          },
+          {
+            "path": "src/lib/stripe.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "getStripeSecretKey",
+              "getStripePublishableKey",
+              "createStripeClient"
+            ]
+          },
+          {
+            "path": "src/lib/url-utils.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "toOrigin"
+            ]
+          },
+          {
+            "path": "src/lib/utm.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "withUtm"
+            ]
+          },
+          {
+            "path": "scripts/abandoned-checkout-run.ts",
+            "batchIndex": 6,
+            "symbols": []
+          },
+          {
+            "path": "src/app/api/events/abandoned-checkout-followups-t12h/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/abandoned-checkout-followups/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "tests/abandoned-checkout-followups.test.ts",
+            "batchIndex": 9,
+            "symbols": []
+          }
+        ],
+        "src/lib/calendar.ts": [
+          {
+            "path": "src/app/api/events/[slug]/calendar/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/voice-calendar/page.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "metadata",
+              "VoiceCalendarPage"
+            ]
+          },
+          {
+            "path": "src/components/events/EventPageView.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "EventPageView"
+            ]
+          },
+          {
+            "path": "tests/calendar.test.ts",
+            "batchIndex": 9,
+            "symbols": []
+          }
+        ],
+        "src/lib/email-validation.ts": [
+          {
+            "path": "src/app/api/ai-agent-income/checkout/route.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/ai-agent-income/prompt-pack/request/route.ts",
+            "batchIndex": 14,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/registration-profile/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/waitlist/join/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/lib/ai-agent-income-prompt-pack.ts",
+            "batchIndex": 14,
+            "symbols": [
+              "emailLookupPattern",
+              "createPackToken",
+              "verifyPackToken",
+              "packDownloadUrl",
+              "buildPackEmail",
+              "sendPackEmail"
+            ]
+          },
+          {
+            "path": "tests/email-typo-guard.test.ts",
+            "batchIndex": 9,
+            "symbols": []
+          },
+          {
+            "path": "tests/waitlist-join-validation.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/event-capacity.ts": [
+          {
+            "path": "src/lib/supabase.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "isLoopbackUrl",
+              "supabase"
+            ]
+          },
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/stripe/webhook/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "maxDuration",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/lib/legacy-event-schedule.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "inviteAttendeeBestEffort",
+              "syncLegacyRegistration",
+              "finalizeLegacyCheckoutSession",
+              "getLegacyEventBySlug",
+              "listLegacyPaidAttendeesForEvent"
+            ]
+          },
+          {
+            "path": "tests/event-capacity.test.ts",
+            "batchIndex": 9,
+            "symbols": []
+          },
+          {
+            "path": "tests/settle-attached-checkout.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/event-checkout.ts": [
+          {
+            "path": "src/lib/masterminds-checkout-branding.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "MASTERMINDS_LOGO_ABSOLUTE_PNG",
+              "CHECKOUT_BRANDING"
+            ]
+          },
+          {
+            "path": "src/lib/stripe-amount.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "MIN_STRIPE_USD_CHARGE_CENTS",
+              "toStripeUnitAmount"
+            ]
+          },
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "tests/checkout-branding.test.ts",
+            "batchIndex": 9,
+            "symbols": []
+          },
+          {
+            "path": "tests/event-checkout.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/event-intake.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/meta-consent.test.ts",
+            "batchIndex": 7,
+            "symbols": []
+          }
+        ],
+        "src/lib/event-confirmation-email.ts": [
+          {
+            "path": "src/lib/email-suppressions.ts",
+            "batchIndex": 14,
+            "symbols": [
+              "isSuppressed",
+              "recordSuppression"
+            ]
+          },
+          {
+            "path": "src/lib/list-unsubscribe.ts",
+            "batchIndex": 14,
+            "symbols": [
+              "buildUnsubscribeToken",
+              "verifyUnsubscribeToken",
+              "buildUnsubscribeUrl",
+              "buildUnsubscribeHeaders"
+            ]
+          },
+          {
+            "path": "src/lib/location-reminder.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "buildLocationReminderIdempotencyKey",
+              "buildLocationReminderLockKey",
+              "buildLocationReminderLedgerSlug",
+              "isLocationReminderDue",
+              "hasLocationRevealWindowClosed",
+              "dedupeAttendeesByEmail",
+              "runLocationReminders"
+            ]
+          },
+          {
+            "path": "src/lib/personal-letter-store.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "getPersonalLetter",
+              "getLetterRegistration",
+              "ensurePersonalLetterCode",
+              "LETTER_EVENT_KINDS",
+              "recordLetterEvent"
+            ]
+          },
+          {
+            "path": "src/lib/personal-letter.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "LETTER_CODE_PLACEHOLDER",
+              "LETTER_BASE_URL",
+              "LETTER_CODE_RE",
+              "newLetterCode",
+              "fillLetterCode",
+              "linksNeedLetterCode",
+              "letterFirstName",
+              "DEFAULT_WA_TARGET",
+              "WA_TARGETS",
+              "FIFTY_LINE",
+              "JOE_READ_FINAL",
+              "APPLY_URL",
+              "FALLBACK_LINES",
+              "PUBLIC_LETTER_CODE",
+              "PUBLIC_LETTER_URL",
+              "PUBLIC_APPLY_URL",
+              "buildPublicLetterView",
+              "buildLetterView",
+              "escapeHtml",
+              "renderNotFoundHtml",
+              "fiftyLineFor",
+              "renderLetterHtml"
+            ]
+          },
+          {
+            "path": "src/lib/session-reminder.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "buildSessionReminderIdempotencyKey",
+              "buildSessionReminderLockKey",
+              "isSessionReminderDue",
+              "getDueSessionReminderWindows",
+              "runSessionReminders"
+            ]
+          },
+          {
+            "path": "src/lib/utm.ts",
+            "batchIndex": 2,
+            "symbols": [
+              "withUtm"
+            ]
+          },
+          {
+            "path": "scripts/voice-1hr-manual-send.ts",
+            "batchIndex": 6,
+            "symbols": []
+          },
+          {
+            "path": "src/app/api/events/cancel/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/letter-schedule/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/location-reminders/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/session-reminders/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/waitlist/join/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/waitlist/notify/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/lib/legacy-event-schedule.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "inviteAttendeeBestEffort",
+              "syncLegacyRegistration",
+              "finalizeLegacyCheckoutSession",
+              "getLegacyEventBySlug",
+              "listLegacyPaidAttendeesForEvent"
+            ]
+          },
+          {
+            "path": "tests/email-content.test.ts",
+            "batchIndex": 9,
+            "symbols": []
+          },
+          {
+            "path": "tests/email-idempotency.test.ts",
+            "batchIndex": 9,
+            "symbols": []
+          },
+          {
+            "path": "tests/event-confirmation-location-privacy.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/event-location-reminder.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/event-pricing-and-data.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/joechella-confirmation.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/letter-confirmation.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/letter-schedule.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/personal-letter.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/session-reminder.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/voice-class-jan12.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/event-email-ledger.ts": [
+          {
+            "path": "src/app/api/events/location-reminders/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/lib/location-reminder.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "buildLocationReminderIdempotencyKey",
+              "buildLocationReminderLockKey",
+              "buildLocationReminderLedgerSlug",
+              "isLocationReminderDue",
+              "hasLocationRevealWindowClosed",
+              "dedupeAttendeesByEmail",
+              "runLocationReminders"
+            ]
+          },
+          {
+            "path": "tests/event-location-reminder-dedupe.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/event-intake.ts": [
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/registration-profile/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "tests/event-intake.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/registration-profile.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/event-registration-db.ts": [
+          {
+            "path": "src/lib/supabase.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "isLoopbackUrl",
+              "supabase"
+            ]
+          },
+          {
+            "path": "src/app/api/events/cancel/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/followups/route.ts",
+            "batchIndex": 14,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/location-reminders/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/registration-profile/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/session-reminders/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/waitlist/join/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/waitlist/notify/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/waitlist/remove/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/lib/legacy-event-schedule.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "inviteAttendeeBestEffort",
+              "syncLegacyRegistration",
+              "finalizeLegacyCheckoutSession",
+              "getLegacyEventBySlug",
+              "listLegacyPaidAttendeesForEvent"
+            ]
+          },
+          {
+            "path": "src/lib/registration-recovery.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "recoverRegistration"
+            ]
+          },
+          {
+            "path": "tests/event-cancellation.test.ts",
+            "batchIndex": 9,
+            "symbols": []
+          },
+          {
+            "path": "tests/event-registration-flow.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/event-registration-flow.ts": [
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "tests/event-registration-flow.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/event-status.ts": [
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/waitlist/join/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/components/events/EventPageView.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "EventPageView"
+            ]
+          },
+          {
+            "path": "tests/event-pricing-and-data.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/event-status.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/event-tokens.ts": [
+          {
+            "path": "src/app/api/events/reconcile-registrations/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "maxDuration",
+              "GET"
+            ]
+          },
+          {
+            "path": "tests/event-tokens.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/events.tsx": [
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/components/events/EventPageView.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "EventPageView"
+            ]
+          },
+          {
+            "path": "src/lib/legacy-event-schedule.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "inviteAttendeeBestEffort",
+              "syncLegacyRegistration",
+              "finalizeLegacyCheckoutSession",
+              "getLegacyEventBySlug",
+              "listLegacyPaidAttendeesForEvent"
+            ]
+          },
+          {
+            "path": "src/lib/location-reminder.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "buildLocationReminderIdempotencyKey",
+              "buildLocationReminderLockKey",
+              "buildLocationReminderLedgerSlug",
+              "isLocationReminderDue",
+              "hasLocationRevealWindowClosed",
+              "dedupeAttendeesByEmail",
+              "runLocationReminders"
+            ]
+          },
+          {
+            "path": "src/app/api/events/location-reminders/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/lib/letter-schedule.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "EVENT_FLAG_EMAIL",
+              "isLetterDue",
+              "letterAudience",
+              "letterBodyFor",
+              "buildLetterClaimKey",
+              "runLetterSchedule"
+            ]
+          },
+          {
+            "path": "src/app/api/events/letter-schedule/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/waitlist/join/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/lib/event-followup.ts",
+            "batchIndex": 14,
+            "symbols": [
+              "DEFAULT_FOLLOWUP_LEAD_HOURS",
+              "buildEventFollowupIdempotencyKey",
+              "buildEventFollowupLockKey",
+              "isEventFollowupDue",
+              "hasEventEnded",
+              "getEventFollowupCopy",
+              "buildEventFollowupSubject",
+              "buildEventFollowupEmailHtml",
+              "sendEventFollowupEmail",
+              "runEventFollowups"
+            ]
+          },
+          {
+            "path": "tests/event-pricing-and-data.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "src/app/api/events/followups/route.ts",
+            "batchIndex": 14,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/registration-profile/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/session-reminders/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/waitlist/notify/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/stripe/webhook/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "maxDuration",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/lib/session-reminder.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "buildSessionReminderIdempotencyKey",
+              "buildSessionReminderLockKey",
+              "isSessionReminderDue",
+              "getDueSessionReminderWindows",
+              "runSessionReminders"
+            ]
+          },
+          {
+            "path": "tests/meta-consent.test.ts",
+            "batchIndex": 7,
+            "symbols": []
+          },
+          {
+            "path": "src/app/events/[slug]/page.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "dynamic",
+              "generateMetadata",
+              "EventDetailPage"
+            ]
+          },
+          {
+            "path": "tests/event-intake.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "src/app/api/events/cancel/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/finalize-registration/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "tests/checkout-branding.test.ts",
+            "batchIndex": 9,
+            "symbols": []
+          },
+          {
+            "path": "tests/event-capacity.test.ts",
+            "batchIndex": 9,
+            "symbols": []
+          },
+          {
+            "path": "tests/event-location-reminder-dedupe.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/event-location-reminder.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/hardening.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/letter-only-events.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/letter-schedule.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/session-reminder.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/settle-attached-checkout.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/voice-class-jan12.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "src/app/api/events/[slug]/calendar/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/validate-promo/route.ts",
+            "batchIndex": 14,
+            "symbols": [
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/events/page.tsx",
+            "batchIndex": 15,
+            "symbols": [
+              "metadata",
+              "EventsIndexPage"
+            ]
+          },
+          {
+            "path": "src/app/voice-calendar/page.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "metadata",
+              "VoiceCalendarPage"
+            ]
+          },
+          {
+            "path": "tests/email-content.test.ts",
+            "batchIndex": 9,
+            "symbols": []
+          },
+          {
+            "path": "tests/email-idempotency.test.ts",
+            "batchIndex": 9,
+            "symbols": []
+          },
+          {
+            "path": "tests/event-checkout.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/event-confirmation-location-privacy.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/event-followup.test.ts",
+            "batchIndex": 14,
+            "symbols": []
+          },
+          {
+            "path": "tests/event-status.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/google-calendar-invite.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/joechella-confirmation.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/letter-confirmation.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "src/app/events/[slug]/setup/page.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "generateMetadata",
+              "EventSetupPage"
+            ]
+          },
+          {
+            "path": "src/components/events/DinnerPhotoCarousel.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "DinnerPhotoCarousel"
+            ]
+          }
+        ],
+        "src/lib/google-calendar-invite.ts": [
+          {
+            "path": "src/lib/legacy-event-schedule.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "inviteAttendeeBestEffort",
+              "syncLegacyRegistration",
+              "finalizeLegacyCheckoutSession",
+              "getLegacyEventBySlug",
+              "listLegacyPaidAttendeesForEvent"
+            ]
+          },
+          {
+            "path": "tests/google-calendar-invite.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 9,
+      "files": [
+        {
+          "path": "src/lib/image-size.ts",
+          "language": "typescript",
+          "sizeLines": 65,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/insight-to-fix.ts",
+          "language": "typescript",
+          "sizeLines": 37,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/legacy-event-schedule.ts",
+          "language": "typescript",
+          "sizeLines": 760,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/letter-only-events.ts",
+          "language": "typescript",
+          "sizeLines": 69,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/letter-schedule.ts",
+          "language": "typescript",
+          "sizeLines": 190,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/location-reminder.ts",
+          "language": "typescript",
+          "sizeLines": 222,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/masterminds-checkout-branding.ts",
+          "language": "typescript",
+          "sizeLines": 36,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/personal-letter-store.ts",
+          "language": "typescript",
+          "sizeLines": 88,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/personal-letter.ts",
+          "language": "typescript",
+          "sizeLines": 628,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/registration-profile-token.ts",
+          "language": "typescript",
+          "sizeLines": 17,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/registration-recovery.ts",
+          "language": "typescript",
+          "sizeLines": 50,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/session-reminder.ts",
+          "language": "typescript",
+          "sizeLines": 168,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/stripe-amount.ts",
+          "language": "typescript",
+          "sizeLines": 11,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/stripe.ts",
+          "language": "typescript",
+          "sizeLines": 18,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/supabase.ts",
+          "language": "typescript",
+          "sizeLines": 62,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/url-utils.ts",
+          "language": "typescript",
+          "sizeLines": 13,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/waitlist-notify-windows.ts",
+          "language": "typescript",
+          "sizeLines": 16,
+          "fileCategory": "code"
+        },
+        {
+          "path": "src/lib/with-timeout.ts",
+          "language": "typescript",
+          "sizeLines": 17,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/abandoned-checkout-followups.test.ts",
+          "language": "typescript",
+          "sizeLines": 223,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/calendar.test.ts",
+          "language": "typescript",
+          "sizeLines": 169,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/checkout-branding.test.ts",
+          "language": "typescript",
+          "sizeLines": 47,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/email-content.test.ts",
+          "language": "typescript",
+          "sizeLines": 319,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/email-idempotency.test.ts",
+          "language": "typescript",
+          "sizeLines": 193,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/email-typo-guard.test.ts",
+          "language": "typescript",
+          "sizeLines": 33,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/event-cancellation.test.ts",
+          "language": "typescript",
+          "sizeLines": 53,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/event-capacity-checkout-route.test.ts",
+          "language": "typescript",
+          "sizeLines": 52,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/event-capacity.test.ts",
+          "language": "typescript",
+          "sizeLines": 149,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "src/lib/image-size.ts": [],
+        "src/lib/insight-to-fix.ts": [],
+        "src/lib/legacy-event-schedule.ts": [
+          "src/lib/event-capacity.ts",
+          "src/lib/event-confirmation-email.ts",
+          "src/lib/event-registration-db.ts",
+          "src/lib/events.tsx",
+          "src/lib/google-calendar-invite.ts",
+          "src/lib/insight-to-fix.ts",
+          "src/lib/location-reminder.ts",
+          "src/lib/stripe.ts"
+        ],
+        "src/lib/letter-only-events.ts": [
+          "src/lib/letter-schedule.ts"
+        ],
+        "src/lib/letter-schedule.ts": [
+          "src/lib/events.tsx",
+          "src/lib/location-reminder.ts"
+        ],
+        "src/lib/location-reminder.ts": [
+          "src/lib/event-email-ledger.ts",
+          "src/lib/events.tsx"
+        ],
+        "src/lib/masterminds-checkout-branding.ts": [],
+        "src/lib/personal-letter-store.ts": [
+          "src/lib/personal-letter.ts",
+          "src/lib/supabase.ts"
+        ],
+        "src/lib/personal-letter.ts": [],
+        "src/lib/registration-profile-token.ts": [],
+        "src/lib/registration-recovery.ts": [
+          "src/lib/event-registration-db.ts",
+          "src/lib/with-timeout.ts"
+        ],
+        "src/lib/session-reminder.ts": [
+          "src/lib/events.tsx",
+          "src/lib/location-reminder.ts"
+        ],
+        "src/lib/stripe-amount.ts": [],
+        "src/lib/stripe.ts": [],
+        "src/lib/supabase.ts": [],
+        "src/lib/url-utils.ts": [],
+        "src/lib/waitlist-notify-windows.ts": [],
+        "src/lib/with-timeout.ts": [],
+        "tests/abandoned-checkout-followups.test.ts": [
+          "src/lib/abandoned-checkout-followups.ts"
+        ],
+        "tests/calendar.test.ts": [
+          "src/lib/calendar.ts"
+        ],
+        "tests/checkout-branding.test.ts": [
+          "src/lib/event-checkout.ts",
+          "src/lib/events.tsx",
+          "src/lib/masterminds-checkout-branding.ts"
+        ],
+        "tests/email-content.test.ts": [
+          "src/lib/event-confirmation-email.ts",
+          "src/lib/events.tsx"
+        ],
+        "tests/email-idempotency.test.ts": [
+          "src/lib/event-confirmation-email.ts",
+          "src/lib/events.tsx"
+        ],
+        "tests/email-typo-guard.test.ts": [
+          "src/lib/email-validation.ts"
+        ],
+        "tests/event-cancellation.test.ts": [
+          "src/lib/event-registration-db.ts",
+          "src/lib/supabase.ts"
+        ],
+        "tests/event-capacity-checkout-route.test.ts": [
+          "src/app/api/events/checkout-session/route.ts",
+          "src/lib/supabase.ts"
+        ],
+        "tests/event-capacity.test.ts": [
+          "src/lib/event-capacity.ts",
+          "src/lib/events.tsx",
+          "src/lib/supabase.ts"
+        ]
+      },
+      "neighborMap": {
+        "src/lib/image-size.ts": [
+          {
+            "path": "src/app/events/[slug]/page.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "dynamic",
+              "generateMetadata",
+              "EventDetailPage"
+            ]
+          }
+        ],
+        "src/lib/insight-to-fix.ts": [
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/finalize-registration/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/lead-magnet/route.ts",
+            "batchIndex": 1,
+            "symbols": [
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/stripe/webhook/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "maxDuration",
+              "POST"
+            ]
+          },
+          {
+            "path": "tests/insight-collector-offline.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/legacy-event-schedule.ts": [
+          {
+            "path": "src/lib/event-capacity.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "claimEventSeat",
+              "confirmEventSeat",
+              "attachCheckoutToEventSeat",
+              "releaseEventSeat",
+              "releaseEventSeatByCheckout",
+              "settleAttachedCheckout"
+            ]
+          },
+          {
+            "path": "src/lib/event-confirmation-email.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "buildAskAnAiExpertWelcomeEmailHtml",
+              "buildConfirmationEmailHtml",
+              "buildLocationReminderEmailHtml",
+              "buildConfirmationIdempotencyKey",
+              "buildWaitlistJoinIdempotencyKey",
+              "buildAiContentCreationSetupIdempotencyKey",
+              "buildAskAnAiExpertWelcomeIdempotencyKey",
+              "buildLetterConfirmation",
+              "personalLetterLinks",
+              "sendScheduledLetter",
+              "sendEventConfirmationEmail",
+              "sendAiContentCreationSetupEmail",
+              "sendAskAnAiExpertWelcomeEmail",
+              "sendEventLocationReminderEmail",
+              "sendSessionReminderEmail",
+              "sendWaitlistConfirmationEmail",
+              "sendWaitlistSpotNotificationEmail",
+              "sendRegistrationBackupAlert"
+            ]
+          },
+          {
+            "path": "src/lib/event-registration-db.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "saveRegistrationProfile",
+              "saveRegistrationIntake",
+              "getRegistrationIntake",
+              "saveRegistration",
+              "getConfirmedCancelToken",
+              "isAlreadyRegistered",
+              "isAlreadyOnWaitlist",
+              "cancelRegistration",
+              "getConfirmedCount",
+              "getConfirmedRegistrationsForEvent",
+              "addToWaitlist",
+              "removeFromWaitlist",
+              "getActiveWaitlist",
+              "hasOpenSpots"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          },
+          {
+            "path": "src/lib/google-calendar-invite.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "resolveCalendarEventId",
+              "inviteAttendeeToEvent"
+            ]
+          },
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/finalize-registration/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/location-reminders/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/stripe/webhook/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "maxDuration",
+              "POST"
+            ]
+          }
+        ],
+        "src/lib/letter-only-events.ts": [
+          {
+            "path": "src/app/api/events/letter-schedule/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "tests/letter-only-events.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/letter-schedule.ts": [
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          },
+          {
+            "path": "src/app/api/events/letter-schedule/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "tests/letter-only-events.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/letter-schedule.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/voice-class-jan12.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/location-reminder.ts": [
+          {
+            "path": "src/lib/event-email-ledger.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "LEDGER_STATUS_CLAIMED",
+              "LEDGER_STATUS_SENT",
+              "LEDGER_STATUS_FAILED",
+              "normalizeLedgerEmail",
+              "createSupabaseEventEmailLedger",
+              "sendOneDeduped"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          },
+          {
+            "path": "src/app/api/events/location-reminders/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/lib/event-confirmation-email.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "buildAskAnAiExpertWelcomeEmailHtml",
+              "buildConfirmationEmailHtml",
+              "buildLocationReminderEmailHtml",
+              "buildConfirmationIdempotencyKey",
+              "buildWaitlistJoinIdempotencyKey",
+              "buildAiContentCreationSetupIdempotencyKey",
+              "buildAskAnAiExpertWelcomeIdempotencyKey",
+              "buildLetterConfirmation",
+              "personalLetterLinks",
+              "sendScheduledLetter",
+              "sendEventConfirmationEmail",
+              "sendAiContentCreationSetupEmail",
+              "sendAskAnAiExpertWelcomeEmail",
+              "sendEventLocationReminderEmail",
+              "sendSessionReminderEmail",
+              "sendWaitlistConfirmationEmail",
+              "sendWaitlistSpotNotificationEmail",
+              "sendRegistrationBackupAlert"
+            ]
+          },
+          {
+            "path": "src/lib/event-followup.ts",
+            "batchIndex": 14,
+            "symbols": [
+              "DEFAULT_FOLLOWUP_LEAD_HOURS",
+              "buildEventFollowupIdempotencyKey",
+              "buildEventFollowupLockKey",
+              "isEventFollowupDue",
+              "hasEventEnded",
+              "getEventFollowupCopy",
+              "buildEventFollowupSubject",
+              "buildEventFollowupEmailHtml",
+              "sendEventFollowupEmail",
+              "runEventFollowups"
+            ]
+          },
+          {
+            "path": "tests/event-location-reminder-dedupe.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/event-location-reminder.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/masterminds-checkout-branding.ts": [
+          {
+            "path": "src/lib/event-checkout.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "resolveCheckoutMode",
+              "resolveEventCheckoutAmount",
+              "buildEventCheckoutSessionParams"
+            ]
+          }
+        ],
+        "src/lib/personal-letter-store.ts": [
+          {
+            "path": "src/app/api/letter/track/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/letter/[code]/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "dynamic",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/lib/event-confirmation-email.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "buildAskAnAiExpertWelcomeEmailHtml",
+              "buildConfirmationEmailHtml",
+              "buildLocationReminderEmailHtml",
+              "buildConfirmationIdempotencyKey",
+              "buildWaitlistJoinIdempotencyKey",
+              "buildAiContentCreationSetupIdempotencyKey",
+              "buildAskAnAiExpertWelcomeIdempotencyKey",
+              "buildLetterConfirmation",
+              "personalLetterLinks",
+              "sendScheduledLetter",
+              "sendEventConfirmationEmail",
+              "sendAiContentCreationSetupEmail",
+              "sendAskAnAiExpertWelcomeEmail",
+              "sendEventLocationReminderEmail",
+              "sendSessionReminderEmail",
+              "sendWaitlistConfirmationEmail",
+              "sendWaitlistSpotNotificationEmail",
+              "sendRegistrationBackupAlert"
+            ]
+          }
+        ],
+        "src/lib/personal-letter.ts": [
+          {
+            "path": "src/app/api/letter/track/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/letter/[code]/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "dynamic",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/letter/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/lib/event-confirmation-email.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "buildAskAnAiExpertWelcomeEmailHtml",
+              "buildConfirmationEmailHtml",
+              "buildLocationReminderEmailHtml",
+              "buildConfirmationIdempotencyKey",
+              "buildWaitlistJoinIdempotencyKey",
+              "buildAiContentCreationSetupIdempotencyKey",
+              "buildAskAnAiExpertWelcomeIdempotencyKey",
+              "buildLetterConfirmation",
+              "personalLetterLinks",
+              "sendScheduledLetter",
+              "sendEventConfirmationEmail",
+              "sendAiContentCreationSetupEmail",
+              "sendAskAnAiExpertWelcomeEmail",
+              "sendEventLocationReminderEmail",
+              "sendSessionReminderEmail",
+              "sendWaitlistConfirmationEmail",
+              "sendWaitlistSpotNotificationEmail",
+              "sendRegistrationBackupAlert"
+            ]
+          },
+          {
+            "path": "tests/personal-letter.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/registration-profile-token.ts": [
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/registration-profile/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "tests/registration-profile.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/registration-recovery.ts": [
+          {
+            "path": "src/lib/event-registration-db.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "saveRegistrationProfile",
+              "saveRegistrationIntake",
+              "getRegistrationIntake",
+              "saveRegistration",
+              "getConfirmedCancelToken",
+              "isAlreadyRegistered",
+              "isAlreadyOnWaitlist",
+              "cancelRegistration",
+              "getConfirmedCount",
+              "getConfirmedRegistrationsForEvent",
+              "addToWaitlist",
+              "removeFromWaitlist",
+              "getActiveWaitlist",
+              "hasOpenSpots"
+            ]
+          },
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          }
+        ],
+        "src/lib/session-reminder.ts": [
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          },
+          {
+            "path": "src/app/api/events/session-reminders/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/lib/event-confirmation-email.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "buildAskAnAiExpertWelcomeEmailHtml",
+              "buildConfirmationEmailHtml",
+              "buildLocationReminderEmailHtml",
+              "buildConfirmationIdempotencyKey",
+              "buildWaitlistJoinIdempotencyKey",
+              "buildAiContentCreationSetupIdempotencyKey",
+              "buildAskAnAiExpertWelcomeIdempotencyKey",
+              "buildLetterConfirmation",
+              "personalLetterLinks",
+              "sendScheduledLetter",
+              "sendEventConfirmationEmail",
+              "sendAiContentCreationSetupEmail",
+              "sendAskAnAiExpertWelcomeEmail",
+              "sendEventLocationReminderEmail",
+              "sendSessionReminderEmail",
+              "sendWaitlistConfirmationEmail",
+              "sendWaitlistSpotNotificationEmail",
+              "sendRegistrationBackupAlert"
+            ]
+          },
+          {
+            "path": "tests/session-reminder.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/stripe-amount.ts": [
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/lib/event-checkout.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "resolveCheckoutMode",
+              "resolveEventCheckoutAmount",
+              "buildEventCheckoutSessionParams"
+            ]
+          },
+          {
+            "path": "tests/event-intake.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/hardening.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/stripe.ts": [
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/reconcile-registrations/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "maxDuration",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/meta/purchase/route.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "runtime",
+              "dynamic",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/stripe/webhook/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "maxDuration",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/events/[slug]/page.tsx",
+            "batchIndex": 6,
+            "symbols": [
+              "dynamic",
+              "generateMetadata",
+              "EventDetailPage"
+            ]
+          },
+          {
+            "path": "src/lib/abandoned-checkout-followups.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "ABANDONED_CHECKOUT_DAY1_AUTOMATION_KEY",
+              "ABANDONED_CHECKOUT_T12H_AUTOMATION_KEY",
+              "DEFAULT_TEST_RECIPIENTS",
+              "getCheckoutFollowupDefinition",
+              "shouldIncludeFinanceLine",
+              "buildAbandonedCheckoutIdempotencyKey",
+              "buildAbandonedCheckoutT12hIdempotencyKey",
+              "buildAbandonedCheckoutTestIdempotencyKey",
+              "buildAbandonedCheckoutT12hTestIdempotencyKey",
+              "buildAbandonedCheckoutSubject",
+              "buildAbandonedCheckoutT12hSubject",
+              "buildAbandonedCheckoutTestSubject",
+              "buildAbandonedCheckoutT12hTestSubject",
+              "buildAbandonedCheckoutEmailHtml",
+              "buildAbandonedCheckoutT12hEmailHtml",
+              "buildAbandonedCheckoutTestEmailHtml",
+              "sendAbandonedCheckoutFollowupEmail",
+              "sendAbandonedCheckoutT12hEmail",
+              "sendAbandonedCheckoutFollowupTestEmail",
+              "getAbandonedCheckoutAutomationControl",
+              "isEventInLeadWindow",
+              "getAbandonedCheckoutEligibleEvents",
+              "isObviousTestCheckoutAttempt",
+              "sendLiveCandidateOnce",
+              "shouldSendTestPreview",
+              "runAbandonedCheckoutFollowups",
+              "resolveEventFromSlug"
+            ]
+          }
+        ],
+        "src/lib/supabase.ts": [
+          {
+            "path": "src/app/api/ai-agent-income/prompt-pack/request/route.ts",
+            "batchIndex": 14,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/ai-agent-income/prompt-pack/route.ts",
+            "batchIndex": 14,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/ai-agent-income/webhook/route.ts",
+            "batchIndex": 7,
+            "symbols": [
+              "runtime",
+              "maxDuration",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/app/api/events/abandoned-checkout-followups-t12h/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/abandoned-checkout-followups/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/followups/route.ts",
+            "batchIndex": 14,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/letter-schedule/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/location-reminders/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/reconcile-registrations/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "maxDuration",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/session-reminders/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/app/api/events/waitlist/notify/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "src/lib/email-suppressions.ts",
+            "batchIndex": 14,
+            "symbols": [
+              "isSuppressed",
+              "recordSuppression"
+            ]
+          },
+          {
+            "path": "src/lib/event-capacity.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "claimEventSeat",
+              "confirmEventSeat",
+              "attachCheckoutToEventSeat",
+              "releaseEventSeat",
+              "releaseEventSeatByCheckout",
+              "settleAttachedCheckout"
+            ]
+          },
+          {
+            "path": "src/lib/event-registration-db.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "saveRegistrationProfile",
+              "saveRegistrationIntake",
+              "getRegistrationIntake",
+              "saveRegistration",
+              "getConfirmedCancelToken",
+              "isAlreadyRegistered",
+              "isAlreadyOnWaitlist",
+              "cancelRegistration",
+              "getConfirmedCount",
+              "getConfirmedRegistrationsForEvent",
+              "addToWaitlist",
+              "removeFromWaitlist",
+              "getActiveWaitlist",
+              "hasOpenSpots"
+            ]
+          },
+          {
+            "path": "src/lib/rate-limit.ts",
+            "batchIndex": 14,
+            "symbols": [
+              "getClientIp",
+              "checkRateLimit"
+            ]
+          },
+          {
+            "path": "tests/event-registration-flow.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/insight-collector-offline.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/settle-attached-checkout.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/setup/no-live-supabase.ts",
+            "batchIndex": 12,
+            "symbols": [
+              "LOCAL_SUPABASE_URL",
+              "TEST_SUPABASE_KEY",
+              "DEAD_INSIGHT_COLLECTOR_URL"
+            ]
+          },
+          {
+            "path": "tests/supabase-test-isolation.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/url-utils.ts": [
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/lib/abandoned-checkout-followups.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "ABANDONED_CHECKOUT_DAY1_AUTOMATION_KEY",
+              "ABANDONED_CHECKOUT_T12H_AUTOMATION_KEY",
+              "DEFAULT_TEST_RECIPIENTS",
+              "getCheckoutFollowupDefinition",
+              "shouldIncludeFinanceLine",
+              "buildAbandonedCheckoutIdempotencyKey",
+              "buildAbandonedCheckoutT12hIdempotencyKey",
+              "buildAbandonedCheckoutTestIdempotencyKey",
+              "buildAbandonedCheckoutT12hTestIdempotencyKey",
+              "buildAbandonedCheckoutSubject",
+              "buildAbandonedCheckoutT12hSubject",
+              "buildAbandonedCheckoutTestSubject",
+              "buildAbandonedCheckoutT12hTestSubject",
+              "buildAbandonedCheckoutEmailHtml",
+              "buildAbandonedCheckoutT12hEmailHtml",
+              "buildAbandonedCheckoutTestEmailHtml",
+              "sendAbandonedCheckoutFollowupEmail",
+              "sendAbandonedCheckoutT12hEmail",
+              "sendAbandonedCheckoutFollowupTestEmail",
+              "getAbandonedCheckoutAutomationControl",
+              "isEventInLeadWindow",
+              "getAbandonedCheckoutEligibleEvents",
+              "isObviousTestCheckoutAttempt",
+              "sendLiveCandidateOnce",
+              "shouldSendTestPreview",
+              "runAbandonedCheckoutFollowups",
+              "resolveEventFromSlug"
+            ]
+          },
+          {
+            "path": "tests/event-pricing-and-data.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/waitlist-notify-windows.ts": [
+          {
+            "path": "src/app/api/events/waitlist/notify/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "GET"
+            ]
+          },
+          {
+            "path": "tests/event-pricing-and-data.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          },
+          {
+            "path": "tests/hardening.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "src/lib/with-timeout.ts": [
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/lib/rate-limit.ts",
+            "batchIndex": 14,
+            "symbols": [
+              "getClientIp",
+              "checkRateLimit"
+            ]
+          },
+          {
+            "path": "tests/with-timeout.test.ts",
+            "batchIndex": 12,
+            "symbols": []
+          }
+        ],
+        "tests/abandoned-checkout-followups.test.ts": [
+          {
+            "path": "src/lib/abandoned-checkout-followups.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "ABANDONED_CHECKOUT_DAY1_AUTOMATION_KEY",
+              "ABANDONED_CHECKOUT_T12H_AUTOMATION_KEY",
+              "DEFAULT_TEST_RECIPIENTS",
+              "getCheckoutFollowupDefinition",
+              "shouldIncludeFinanceLine",
+              "buildAbandonedCheckoutIdempotencyKey",
+              "buildAbandonedCheckoutT12hIdempotencyKey",
+              "buildAbandonedCheckoutTestIdempotencyKey",
+              "buildAbandonedCheckoutT12hTestIdempotencyKey",
+              "buildAbandonedCheckoutSubject",
+              "buildAbandonedCheckoutT12hSubject",
+              "buildAbandonedCheckoutTestSubject",
+              "buildAbandonedCheckoutT12hTestSubject",
+              "buildAbandonedCheckoutEmailHtml",
+              "buildAbandonedCheckoutT12hEmailHtml",
+              "buildAbandonedCheckoutTestEmailHtml",
+              "sendAbandonedCheckoutFollowupEmail",
+              "sendAbandonedCheckoutT12hEmail",
+              "sendAbandonedCheckoutFollowupTestEmail",
+              "getAbandonedCheckoutAutomationControl",
+              "isEventInLeadWindow",
+              "getAbandonedCheckoutEligibleEvents",
+              "isObviousTestCheckoutAttempt",
+              "sendLiveCandidateOnce",
+              "shouldSendTestPreview",
+              "runAbandonedCheckoutFollowups",
+              "resolveEventFromSlug"
+            ]
+          }
+        ],
+        "tests/calendar.test.ts": [
+          {
+            "path": "src/lib/calendar.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "buildGoogleCalendarUrl",
+              "buildOutlookCalendarUrl",
+              "buildIcalString",
+              "buildEventCalendarDescription"
+            ]
+          }
+        ],
+        "tests/checkout-branding.test.ts": [
+          {
+            "path": "src/lib/event-checkout.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "resolveCheckoutMode",
+              "resolveEventCheckoutAmount",
+              "buildEventCheckoutSessionParams"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          }
+        ],
+        "tests/email-content.test.ts": [
+          {
+            "path": "src/lib/event-confirmation-email.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "buildAskAnAiExpertWelcomeEmailHtml",
+              "buildConfirmationEmailHtml",
+              "buildLocationReminderEmailHtml",
+              "buildConfirmationIdempotencyKey",
+              "buildWaitlistJoinIdempotencyKey",
+              "buildAiContentCreationSetupIdempotencyKey",
+              "buildAskAnAiExpertWelcomeIdempotencyKey",
+              "buildLetterConfirmation",
+              "personalLetterLinks",
+              "sendScheduledLetter",
+              "sendEventConfirmationEmail",
+              "sendAiContentCreationSetupEmail",
+              "sendAskAnAiExpertWelcomeEmail",
+              "sendEventLocationReminderEmail",
+              "sendSessionReminderEmail",
+              "sendWaitlistConfirmationEmail",
+              "sendWaitlistSpotNotificationEmail",
+              "sendRegistrationBackupAlert"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          }
+        ],
+        "tests/email-idempotency.test.ts": [
+          {
+            "path": "src/lib/event-confirmation-email.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "buildAskAnAiExpertWelcomeEmailHtml",
+              "buildConfirmationEmailHtml",
+              "buildLocationReminderEmailHtml",
+              "buildConfirmationIdempotencyKey",
+              "buildWaitlistJoinIdempotencyKey",
+              "buildAiContentCreationSetupIdempotencyKey",
+              "buildAskAnAiExpertWelcomeIdempotencyKey",
+              "buildLetterConfirmation",
+              "personalLetterLinks",
+              "sendScheduledLetter",
+              "sendEventConfirmationEmail",
+              "sendAiContentCreationSetupEmail",
+              "sendAskAnAiExpertWelcomeEmail",
+              "sendEventLocationReminderEmail",
+              "sendSessionReminderEmail",
+              "sendWaitlistConfirmationEmail",
+              "sendWaitlistSpotNotificationEmail",
+              "sendRegistrationBackupAlert"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          }
+        ],
+        "tests/email-typo-guard.test.ts": [
+          {
+            "path": "src/lib/email-validation.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "EMAIL_RE",
+              "normaliseEmail",
+              "suggestEmailFix",
+              "isValidEmail",
+              "emailProblem"
+            ]
+          }
+        ],
+        "tests/event-cancellation.test.ts": [
+          {
+            "path": "src/lib/event-registration-db.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "saveRegistrationProfile",
+              "saveRegistrationIntake",
+              "getRegistrationIntake",
+              "saveRegistration",
+              "getConfirmedCancelToken",
+              "isAlreadyRegistered",
+              "isAlreadyOnWaitlist",
+              "cancelRegistration",
+              "getConfirmedCount",
+              "getConfirmedRegistrationsForEvent",
+              "addToWaitlist",
+              "removeFromWaitlist",
+              "getActiveWaitlist",
+              "hasOpenSpots"
+            ]
+          }
+        ],
+        "tests/event-capacity-checkout-route.test.ts": [
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          }
+        ],
+        "tests/event-capacity.test.ts": [
+          {
+            "path": "src/lib/event-capacity.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "claimEventSeat",
+              "confirmEventSeat",
+              "attachCheckoutToEventSeat",
+              "releaseEventSeat",
+              "releaseEventSeatByCheckout",
+              "settleAttachedCheckout"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "batchIndex": 12,
+      "files": [
+        {
+          "path": "tests/event-checkout.test.ts",
+          "language": "typescript",
+          "sizeLines": 150,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/event-confirmation-location-privacy.test.ts",
+          "language": "typescript",
+          "sizeLines": 41,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/event-intake.test.ts",
+          "language": "typescript",
+          "sizeLines": 205,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/event-location-reminder-dedupe.test.ts",
+          "language": "typescript",
+          "sizeLines": 660,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/event-location-reminder.test.ts",
+          "language": "typescript",
+          "sizeLines": 194,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/event-pricing-and-data.test.ts",
+          "language": "typescript",
+          "sizeLines": 415,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/event-registration-flow.test.ts",
+          "language": "typescript",
+          "sizeLines": 68,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/event-status.test.ts",
+          "language": "typescript",
+          "sizeLines": 46,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/event-tokens.test.ts",
+          "language": "typescript",
+          "sizeLines": 58,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/google-calendar-invite.test.ts",
+          "language": "typescript",
+          "sizeLines": 29,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/hardening.test.ts",
+          "language": "typescript",
+          "sizeLines": 258,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/insight-collector-offline.test.ts",
+          "language": "typescript",
+          "sizeLines": 75,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/joechella-confirmation.test.ts",
+          "language": "typescript",
+          "sizeLines": 38,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/letter-confirmation.test.ts",
+          "language": "typescript",
+          "sizeLines": 33,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/letter-only-events.test.ts",
+          "language": "typescript",
+          "sizeLines": 77,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/letter-schedule.test.ts",
+          "language": "typescript",
+          "sizeLines": 257,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/personal-letter.test.ts",
+          "language": "typescript",
+          "sizeLines": 187,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/registration-profile.test.ts",
+          "language": "typescript",
+          "sizeLines": 32,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/session-reminder.test.ts",
+          "language": "typescript",
+          "sizeLines": 192,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/settle-attached-checkout.test.ts",
+          "language": "typescript",
+          "sizeLines": 84,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/setup/no-live-supabase.ts",
+          "language": "typescript",
+          "sizeLines": 119,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/supabase-test-isolation.test.ts",
+          "language": "typescript",
+          "sizeLines": 78,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/voice-class-jan12.test.ts",
+          "language": "typescript",
+          "sizeLines": 90,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/waitlist-join-validation.test.ts",
+          "language": "typescript",
+          "sizeLines": 92,
+          "fileCategory": "code"
+        },
+        {
+          "path": "tests/with-timeout.test.ts",
+          "language": "typescript",
+          "sizeLines": 8,
+          "fileCategory": "code"
+        }
+      ],
+      "batchImportData": {
+        "tests/event-checkout.test.ts": [
+          "src/lib/event-checkout.ts",
+          "src/lib/events.tsx"
+        ],
+        "tests/event-confirmation-location-privacy.test.ts": [
+          "src/lib/event-confirmation-email.ts",
+          "src/lib/events.tsx"
+        ],
+        "tests/event-intake.test.ts": [
+          "src/lib/event-checkout.ts",
+          "src/lib/event-intake.ts",
+          "src/lib/events.tsx",
+          "src/lib/stripe-amount.ts"
+        ],
+        "tests/event-location-reminder-dedupe.test.ts": [
+          "src/lib/event-email-ledger.ts",
+          "src/lib/events.tsx",
+          "src/lib/location-reminder.ts"
+        ],
+        "tests/event-location-reminder.test.ts": [
+          "src/lib/event-confirmation-email.ts",
+          "src/lib/events.tsx",
+          "src/lib/location-reminder.ts"
+        ],
+        "tests/event-pricing-and-data.test.ts": [
+          "src/app/api/events/checkout-session/route.ts",
+          "src/lib/event-confirmation-email.ts",
+          "src/lib/event-status.ts",
+          "src/lib/events.tsx",
+          "src/lib/url-utils.ts",
+          "src/lib/waitlist-notify-windows.ts"
+        ],
+        "tests/event-registration-flow.test.ts": [
+          "src/lib/event-registration-db.ts",
+          "src/lib/event-registration-flow.ts",
+          "src/lib/supabase.ts"
+        ],
+        "tests/event-status.test.ts": [
+          "src/lib/event-status.ts",
+          "src/lib/events.tsx"
+        ],
+        "tests/event-tokens.test.ts": [
+          "src/lib/event-tokens.ts"
+        ],
+        "tests/google-calendar-invite.test.ts": [
+          "src/lib/events.tsx",
+          "src/lib/google-calendar-invite.ts"
+        ],
+        "tests/hardening.test.ts": [
+          "src/lib/events.tsx",
+          "src/lib/stripe-amount.ts",
+          "src/lib/waitlist-notify-windows.ts"
+        ],
+        "tests/insight-collector-offline.test.ts": [
+          "src/app/api/events/checkout-session/route.ts",
+          "src/lib/insight-to-fix.ts",
+          "src/lib/supabase.ts",
+          "tests/setup/no-live-supabase.ts"
+        ],
+        "tests/joechella-confirmation.test.ts": [
+          "src/lib/event-confirmation-email.ts",
+          "src/lib/events.tsx"
+        ],
+        "tests/letter-confirmation.test.ts": [
+          "src/lib/event-confirmation-email.ts",
+          "src/lib/events.tsx"
+        ],
+        "tests/letter-only-events.test.ts": [
+          "src/lib/events.tsx",
+          "src/lib/letter-only-events.ts",
+          "src/lib/letter-schedule.ts"
+        ],
+        "tests/letter-schedule.test.ts": [
+          "src/lib/event-confirmation-email.ts",
+          "src/lib/events.tsx",
+          "src/lib/letter-schedule.ts"
+        ],
+        "tests/personal-letter.test.ts": [
+          "src/lib/event-confirmation-email.ts",
+          "src/lib/personal-letter.ts"
+        ],
+        "tests/registration-profile.test.ts": [
+          "src/data/ai-levels-signup.ts",
+          "src/lib/event-intake.ts",
+          "src/lib/registration-profile-token.ts"
+        ],
+        "tests/session-reminder.test.ts": [
+          "src/lib/event-confirmation-email.ts",
+          "src/lib/events.tsx",
+          "src/lib/session-reminder.ts"
+        ],
+        "tests/settle-attached-checkout.test.ts": [
+          "src/lib/event-capacity.ts",
+          "src/lib/events.tsx",
+          "src/lib/supabase.ts"
+        ],
+        "tests/setup/no-live-supabase.ts": [
+          "src/lib/supabase.ts"
+        ],
+        "tests/supabase-test-isolation.test.ts": [
+          "src/lib/supabase.ts",
+          "tests/setup/no-live-supabase.ts"
+        ],
+        "tests/voice-class-jan12.test.ts": [
+          "src/lib/event-confirmation-email.ts",
+          "src/lib/events.tsx",
+          "src/lib/letter-schedule.ts"
+        ],
+        "tests/waitlist-join-validation.test.ts": [
+          "src/lib/email-validation.ts"
+        ],
+        "tests/with-timeout.test.ts": [
+          "src/lib/with-timeout.ts"
+        ]
+      },
+      "neighborMap": {
+        "tests/event-checkout.test.ts": [
+          {
+            "path": "src/lib/event-checkout.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "resolveCheckoutMode",
+              "resolveEventCheckoutAmount",
+              "buildEventCheckoutSessionParams"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          }
+        ],
+        "tests/event-confirmation-location-privacy.test.ts": [
+          {
+            "path": "src/lib/event-confirmation-email.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "buildAskAnAiExpertWelcomeEmailHtml",
+              "buildConfirmationEmailHtml",
+              "buildLocationReminderEmailHtml",
+              "buildConfirmationIdempotencyKey",
+              "buildWaitlistJoinIdempotencyKey",
+              "buildAiContentCreationSetupIdempotencyKey",
+              "buildAskAnAiExpertWelcomeIdempotencyKey",
+              "buildLetterConfirmation",
+              "personalLetterLinks",
+              "sendScheduledLetter",
+              "sendEventConfirmationEmail",
+              "sendAiContentCreationSetupEmail",
+              "sendAskAnAiExpertWelcomeEmail",
+              "sendEventLocationReminderEmail",
+              "sendSessionReminderEmail",
+              "sendWaitlistConfirmationEmail",
+              "sendWaitlistSpotNotificationEmail",
+              "sendRegistrationBackupAlert"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          }
+        ],
+        "tests/event-intake.test.ts": [
+          {
+            "path": "src/lib/event-checkout.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "resolveCheckoutMode",
+              "resolveEventCheckoutAmount",
+              "buildEventCheckoutSessionParams"
+            ]
+          },
+          {
+            "path": "src/lib/event-intake.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "BUSINESS_CONTEXT_MIN_LENGTH",
+              "BUSINESS_CONTEXT_MAX_LENGTH",
+              "WHATSAPP_MIN_DIGITS",
+              "WHATSAPP_MAX_DIGITS",
+              "WHATSAPP_MAX_LENGTH",
+              "countPhoneDigits",
+              "stripInvisiblePhoneChars",
+              "toE164",
+              "normalizeWhatsappNumber",
+              "validateWhatsappNumber",
+              "validateBusinessContext",
+              "validateIntakeFields",
+              "hasIntakeErrors",
+              "isValidAiLevel"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          },
+          {
+            "path": "src/lib/stripe-amount.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "MIN_STRIPE_USD_CHARGE_CENTS",
+              "toStripeUnitAmount"
+            ]
+          }
+        ],
+        "tests/event-location-reminder-dedupe.test.ts": [
+          {
+            "path": "src/lib/event-email-ledger.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "LEDGER_STATUS_CLAIMED",
+              "LEDGER_STATUS_SENT",
+              "LEDGER_STATUS_FAILED",
+              "normalizeLedgerEmail",
+              "createSupabaseEventEmailLedger",
+              "sendOneDeduped"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          },
+          {
+            "path": "src/lib/location-reminder.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "buildLocationReminderIdempotencyKey",
+              "buildLocationReminderLockKey",
+              "buildLocationReminderLedgerSlug",
+              "isLocationReminderDue",
+              "hasLocationRevealWindowClosed",
+              "dedupeAttendeesByEmail",
+              "runLocationReminders"
+            ]
+          }
+        ],
+        "tests/event-location-reminder.test.ts": [
+          {
+            "path": "src/lib/event-confirmation-email.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "buildAskAnAiExpertWelcomeEmailHtml",
+              "buildConfirmationEmailHtml",
+              "buildLocationReminderEmailHtml",
+              "buildConfirmationIdempotencyKey",
+              "buildWaitlistJoinIdempotencyKey",
+              "buildAiContentCreationSetupIdempotencyKey",
+              "buildAskAnAiExpertWelcomeIdempotencyKey",
+              "buildLetterConfirmation",
+              "personalLetterLinks",
+              "sendScheduledLetter",
+              "sendEventConfirmationEmail",
+              "sendAiContentCreationSetupEmail",
+              "sendAskAnAiExpertWelcomeEmail",
+              "sendEventLocationReminderEmail",
+              "sendSessionReminderEmail",
+              "sendWaitlistConfirmationEmail",
+              "sendWaitlistSpotNotificationEmail",
+              "sendRegistrationBackupAlert"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          },
+          {
+            "path": "src/lib/location-reminder.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "buildLocationReminderIdempotencyKey",
+              "buildLocationReminderLockKey",
+              "buildLocationReminderLedgerSlug",
+              "isLocationReminderDue",
+              "hasLocationRevealWindowClosed",
+              "dedupeAttendeesByEmail",
+              "runLocationReminders"
+            ]
+          }
+        ],
+        "tests/event-pricing-and-data.test.ts": [
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/lib/event-confirmation-email.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "buildAskAnAiExpertWelcomeEmailHtml",
+              "buildConfirmationEmailHtml",
+              "buildLocationReminderEmailHtml",
+              "buildConfirmationIdempotencyKey",
+              "buildWaitlistJoinIdempotencyKey",
+              "buildAiContentCreationSetupIdempotencyKey",
+              "buildAskAnAiExpertWelcomeIdempotencyKey",
+              "buildLetterConfirmation",
+              "personalLetterLinks",
+              "sendScheduledLetter",
+              "sendEventConfirmationEmail",
+              "sendAiContentCreationSetupEmail",
+              "sendAskAnAiExpertWelcomeEmail",
+              "sendEventLocationReminderEmail",
+              "sendSessionReminderEmail",
+              "sendWaitlistConfirmationEmail",
+              "sendWaitlistSpotNotificationEmail",
+              "sendRegistrationBackupAlert"
+            ]
+          },
+          {
+            "path": "src/lib/event-status.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "isEventEnded",
+              "isEventRegistrationClosed",
+              "isRegistrationWindowPassed"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          },
+          {
+            "path": "src/lib/url-utils.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "toOrigin"
+            ]
+          },
+          {
+            "path": "src/lib/waitlist-notify-windows.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "hoursUntilEvent",
+              "resolveNotifyWindow"
+            ]
+          }
+        ],
+        "tests/event-registration-flow.test.ts": [
+          {
+            "path": "src/lib/event-registration-db.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "saveRegistrationProfile",
+              "saveRegistrationIntake",
+              "getRegistrationIntake",
+              "saveRegistration",
+              "getConfirmedCancelToken",
+              "isAlreadyRegistered",
+              "isAlreadyOnWaitlist",
+              "cancelRegistration",
+              "getConfirmedCount",
+              "getConfirmedRegistrationsForEvent",
+              "addToWaitlist",
+              "removeFromWaitlist",
+              "getActiveWaitlist",
+              "hasOpenSpots"
+            ]
+          },
+          {
+            "path": "src/lib/event-registration-flow.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "UNTAGGED_ACQUISITION_REF",
+              "resolveAcquisitionRef",
+              "buildEventCheckoutRequestBody"
+            ]
+          },
+          {
+            "path": "src/lib/supabase.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "isLoopbackUrl",
+              "supabase"
+            ]
+          }
+        ],
+        "tests/event-status.test.ts": [
+          {
+            "path": "src/lib/event-status.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "isEventEnded",
+              "isEventRegistrationClosed",
+              "isRegistrationWindowPassed"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          }
+        ],
+        "tests/event-tokens.test.ts": [
+          {
+            "path": "src/lib/event-tokens.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "generateToken",
+              "verifyToken"
+            ]
+          }
+        ],
+        "tests/google-calendar-invite.test.ts": [
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          },
+          {
+            "path": "src/lib/google-calendar-invite.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "resolveCalendarEventId",
+              "inviteAttendeeToEvent"
+            ]
+          }
+        ],
+        "tests/hardening.test.ts": [
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          },
+          {
+            "path": "src/lib/stripe-amount.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "MIN_STRIPE_USD_CHARGE_CENTS",
+              "toStripeUnitAmount"
+            ]
+          },
+          {
+            "path": "src/lib/waitlist-notify-windows.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "hoursUntilEvent",
+              "resolveNotifyWindow"
+            ]
+          }
+        ],
+        "tests/insight-collector-offline.test.ts": [
+          {
+            "path": "src/app/api/events/checkout-session/route.ts",
+            "batchIndex": 6,
+            "symbols": [
+              "runtime",
+              "POST"
+            ]
+          },
+          {
+            "path": "src/lib/insight-to-fix.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "trackInsightEvent"
+            ]
+          },
+          {
+            "path": "src/lib/supabase.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "isLoopbackUrl",
+              "supabase"
+            ]
+          }
+        ],
+        "tests/joechella-confirmation.test.ts": [
+          {
+            "path": "src/lib/event-confirmation-email.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "buildAskAnAiExpertWelcomeEmailHtml",
+              "buildConfirmationEmailHtml",
+              "buildLocationReminderEmailHtml",
+              "buildConfirmationIdempotencyKey",
+              "buildWaitlistJoinIdempotencyKey",
+              "buildAiContentCreationSetupIdempotencyKey",
+              "buildAskAnAiExpertWelcomeIdempotencyKey",
+              "buildLetterConfirmation",
+              "personalLetterLinks",
+              "sendScheduledLetter",
+              "sendEventConfirmationEmail",
+              "sendAiContentCreationSetupEmail",
+              "sendAskAnAiExpertWelcomeEmail",
+              "sendEventLocationReminderEmail",
+              "sendSessionReminderEmail",
+              "sendWaitlistConfirmationEmail",
+              "sendWaitlistSpotNotificationEmail",
+              "sendRegistrationBackupAlert"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          }
+        ],
+        "tests/letter-confirmation.test.ts": [
+          {
+            "path": "src/lib/event-confirmation-email.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "buildAskAnAiExpertWelcomeEmailHtml",
+              "buildConfirmationEmailHtml",
+              "buildLocationReminderEmailHtml",
+              "buildConfirmationIdempotencyKey",
+              "buildWaitlistJoinIdempotencyKey",
+              "buildAiContentCreationSetupIdempotencyKey",
+              "buildAskAnAiExpertWelcomeIdempotencyKey",
+              "buildLetterConfirmation",
+              "personalLetterLinks",
+              "sendScheduledLetter",
+              "sendEventConfirmationEmail",
+              "sendAiContentCreationSetupEmail",
+              "sendAskAnAiExpertWelcomeEmail",
+              "sendEventLocationReminderEmail",
+              "sendSessionReminderEmail",
+              "sendWaitlistConfirmationEmail",
+              "sendWaitlistSpotNotificationEmail",
+              "sendRegistrationBackupAlert"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          }
+        ],
+        "tests/letter-only-events.test.ts": [
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          },
+          {
+            "path": "src/lib/letter-only-events.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "MAVEN_VOICE_LESSON_SLUG",
+              "letterOnlyEvents",
+              "getLetterOnlyEvent"
+            ]
+          },
+          {
+            "path": "src/lib/letter-schedule.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "EVENT_FLAG_EMAIL",
+              "isLetterDue",
+              "letterAudience",
+              "letterBodyFor",
+              "buildLetterClaimKey",
+              "runLetterSchedule"
+            ]
+          }
+        ],
+        "tests/letter-schedule.test.ts": [
+          {
+            "path": "src/lib/event-confirmation-email.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "buildAskAnAiExpertWelcomeEmailHtml",
+              "buildConfirmationEmailHtml",
+              "buildLocationReminderEmailHtml",
+              "buildConfirmationIdempotencyKey",
+              "buildWaitlistJoinIdempotencyKey",
+              "buildAiContentCreationSetupIdempotencyKey",
+              "buildAskAnAiExpertWelcomeIdempotencyKey",
+              "buildLetterConfirmation",
+              "personalLetterLinks",
+              "sendScheduledLetter",
+              "sendEventConfirmationEmail",
+              "sendAiContentCreationSetupEmail",
+              "sendAskAnAiExpertWelcomeEmail",
+              "sendEventLocationReminderEmail",
+              "sendSessionReminderEmail",
+              "sendWaitlistConfirmationEmail",
+              "sendWaitlistSpotNotificationEmail",
+              "sendRegistrationBackupAlert"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          },
+          {
+            "path": "src/lib/letter-schedule.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "EVENT_FLAG_EMAIL",
+              "isLetterDue",
+              "letterAudience",
+              "letterBodyFor",
+              "buildLetterClaimKey",
+              "runLetterSchedule"
+            ]
+          }
+        ],
+        "tests/personal-letter.test.ts": [
+          {
+            "path": "src/lib/event-confirmation-email.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "buildAskAnAiExpertWelcomeEmailHtml",
+              "buildConfirmationEmailHtml",
+              "buildLocationReminderEmailHtml",
+              "buildConfirmationIdempotencyKey",
+              "buildWaitlistJoinIdempotencyKey",
+              "buildAiContentCreationSetupIdempotencyKey",
+              "buildAskAnAiExpertWelcomeIdempotencyKey",
+              "buildLetterConfirmation",
+              "personalLetterLinks",
+              "sendScheduledLetter",
+              "sendEventConfirmationEmail",
+              "sendAiContentCreationSetupEmail",
+              "sendAskAnAiExpertWelcomeEmail",
+              "sendEventLocationReminderEmail",
+              "sendSessionReminderEmail",
+              "sendWaitlistConfirmationEmail",
+              "sendWaitlistSpotNotificationEmail",
+              "sendRegistrationBackupAlert"
+            ]
+          },
+          {
+            "path": "src/lib/personal-letter.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "LETTER_CODE_PLACEHOLDER",
+              "LETTER_BASE_URL",
+              "LETTER_CODE_RE",
+              "newLetterCode",
+              "fillLetterCode",
+              "linksNeedLetterCode",
+              "letterFirstName",
+              "DEFAULT_WA_TARGET",
+              "WA_TARGETS",
+              "FIFTY_LINE",
+              "JOE_READ_FINAL",
+              "APPLY_URL",
+              "FALLBACK_LINES",
+              "PUBLIC_LETTER_CODE",
+              "PUBLIC_LETTER_URL",
+              "PUBLIC_APPLY_URL",
+              "buildPublicLetterView",
+              "buildLetterView",
+              "escapeHtml",
+              "renderNotFoundHtml",
+              "fiftyLineFor",
+              "renderLetterHtml"
+            ]
+          }
+        ],
+        "tests/registration-profile.test.ts": [
+          {
+            "path": "src/data/ai-levels-signup.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "AI_LEVELS_SIGNUP"
+            ]
+          },
+          {
+            "path": "src/lib/event-intake.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "BUSINESS_CONTEXT_MIN_LENGTH",
+              "BUSINESS_CONTEXT_MAX_LENGTH",
+              "WHATSAPP_MIN_DIGITS",
+              "WHATSAPP_MAX_DIGITS",
+              "WHATSAPP_MAX_LENGTH",
+              "countPhoneDigits",
+              "stripInvisiblePhoneChars",
+              "toE164",
+              "normalizeWhatsappNumber",
+              "validateWhatsappNumber",
+              "validateBusinessContext",
+              "validateIntakeFields",
+              "hasIntakeErrors",
+              "isValidAiLevel"
+            ]
+          },
+          {
+            "path": "src/lib/registration-profile-token.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "createRegistrationProfileToken",
+              "verifyRegistrationProfileToken"
+            ]
+          }
+        ],
+        "tests/session-reminder.test.ts": [
+          {
+            "path": "src/lib/event-confirmation-email.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "buildAskAnAiExpertWelcomeEmailHtml",
+              "buildConfirmationEmailHtml",
+              "buildLocationReminderEmailHtml",
+              "buildConfirmationIdempotencyKey",
+              "buildWaitlistJoinIdempotencyKey",
+              "buildAiContentCreationSetupIdempotencyKey",
+              "buildAskAnAiExpertWelcomeIdempotencyKey",
+              "buildLetterConfirmation",
+              "personalLetterLinks",
+              "sendScheduledLetter",
+              "sendEventConfirmationEmail",
+              "sendAiContentCreationSetupEmail",
+              "sendAskAnAiExpertWelcomeEmail",
+              "sendEventLocationReminderEmail",
+              "sendSessionReminderEmail",
+              "sendWaitlistConfirmationEmail",
+              "sendWaitlistSpotNotificationEmail",
+              "sendRegistrationBackupAlert"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          },
+          {
+            "path": "src/lib/session-reminder.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "buildSessionReminderIdempotencyKey",
+              "buildSessionReminderLockKey",
+              "isSessionReminderDue",
+              "getDueSessionReminderWindows",
+              "runSessionReminders"
+            ]
+          }
+        ],
+        "tests/settle-attached-checkout.test.ts": [
+          {
+            "path": "src/lib/event-capacity.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "claimEventSeat",
+              "confirmEventSeat",
+              "attachCheckoutToEventSeat",
+              "releaseEventSeat",
+              "releaseEventSeatByCheckout",
+              "settleAttachedCheckout"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          },
+          {
+            "path": "src/lib/supabase.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "isLoopbackUrl",
+              "supabase"
+            ]
+          }
+        ],
+        "tests/setup/no-live-supabase.ts": [
+          {
+            "path": "src/lib/supabase.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "isLoopbackUrl",
+              "supabase"
+            ]
+          }
+        ],
+        "tests/supabase-test-isolation.test.ts": [
+          {
+            "path": "src/lib/supabase.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "isLoopbackUrl",
+              "supabase"
+            ]
+          }
+        ],
+        "tests/voice-class-jan12.test.ts": [
+          {
+            "path": "src/lib/event-confirmation-email.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "buildAskAnAiExpertWelcomeEmailHtml",
+              "buildConfirmationEmailHtml",
+              "buildLocationReminderEmailHtml",
+              "buildConfirmationIdempotencyKey",
+              "buildWaitlistJoinIdempotencyKey",
+              "buildAiContentCreationSetupIdempotencyKey",
+              "buildAskAnAiExpertWelcomeIdempotencyKey",
+              "buildLetterConfirmation",
+              "personalLetterLinks",
+              "sendScheduledLetter",
+              "sendEventConfirmationEmail",
+              "sendAiContentCreationSetupEmail",
+              "sendAskAnAiExpertWelcomeEmail",
+              "sendEventLocationReminderEmail",
+              "sendSessionReminderEmail",
+              "sendWaitlistConfirmationEmail",
+              "sendWaitlistSpotNotificationEmail",
+              "sendRegistrationBackupAlert"
+            ]
+          },
+          {
+            "path": "src/lib/events.tsx",
+            "batchIndex": 8,
+            "symbols": [
+              "getEventDiscountedPrice",
+              "resolvePromoCode",
+              "formatEventPrice",
+              "formatDonationLabelNote",
+              "toggleDonationPreset",
+              "events",
+              "eventPagePath",
+              "getEventForPagePath",
+              "getEventBySlug",
+              "getLiveEvents",
+              "getUpcomingLiveEvents"
+            ]
+          },
+          {
+            "path": "src/lib/letter-schedule.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "EVENT_FLAG_EMAIL",
+              "isLetterDue",
+              "letterAudience",
+              "letterBodyFor",
+              "buildLetterClaimKey",
+              "runLetterSchedule"
+            ]
+          }
+        ],
+        "tests/waitlist-join-validation.test.ts": [
+          {
+            "path": "src/lib/email-validation.ts",
+            "batchIndex": 8,
+            "symbols": [
+              "EMAIL_RE",
+              "normaliseEmail",
+              "suggestEmailFix",
+              "isValidEmail",
+              "emailProblem"
+            ]
+          }
+        ],
+        "tests/with-timeout.test.ts": [
+          {
+            "path": "src/lib/with-timeout.ts",
+            "batchIndex": 9,
+            "symbols": [
+              "TimeoutError",
+              "withTimeout"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

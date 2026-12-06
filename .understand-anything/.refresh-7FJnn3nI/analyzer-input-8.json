@@ -1,0 +1,345 @@
+{
+  "projectRoot": "/Users/myos/.myos/workspace/projects/mastermind/workshop-site",
+  "batchFiles": [
+    {
+      "path": "src/lib/events.tsx",
+      "language": "typescript",
+      "sizeLines": 2747,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/lib/events.tsx": [
+      "src/components/events/DinnerPhotoCarousel.tsx"
+    ]
+  },
+  "neighborMap": {
+    "src/lib/events.tsx": [
+      {
+        "path": "src/app/api/events/checkout-session/route.ts",
+        "batchIndex": 6,
+        "symbols": [
+          "runtime",
+          "POST"
+        ]
+      },
+      {
+        "path": "src/components/events/EventPageView.tsx",
+        "batchIndex": 6,
+        "symbols": [
+          "EventPageView"
+        ]
+      },
+      {
+        "path": "src/lib/legacy-event-schedule.ts",
+        "batchIndex": 9,
+        "symbols": [
+          "inviteAttendeeBestEffort",
+          "syncLegacyRegistration",
+          "finalizeLegacyCheckoutSession",
+          "getLegacyEventBySlug",
+          "listLegacyPaidAttendeesForEvent"
+        ]
+      },
+      {
+        "path": "src/lib/location-reminder.ts",
+        "batchIndex": 9,
+        "symbols": [
+          "buildLocationReminderIdempotencyKey",
+          "buildLocationReminderLockKey",
+          "buildLocationReminderLedgerSlug",
+          "isLocationReminderDue",
+          "hasLocationRevealWindowClosed",
+          "dedupeAttendeesByEmail",
+          "runLocationReminders"
+        ]
+      },
+      {
+        "path": "src/app/api/events/location-reminders/route.ts",
+        "batchIndex": 6,
+        "symbols": [
+          "runtime",
+          "GET"
+        ]
+      },
+      {
+        "path": "src/lib/letter-schedule.ts",
+        "batchIndex": 9,
+        "symbols": [
+          "EVENT_FLAG_EMAIL",
+          "isLetterDue",
+          "letterAudience",
+          "letterBodyFor",
+          "buildLetterClaimKey",
+          "runLetterSchedule"
+        ]
+      },
+      {
+        "path": "src/app/api/events/letter-schedule/route.ts",
+        "batchIndex": 6,
+        "symbols": [
+          "runtime",
+          "GET"
+        ]
+      },
+      {
+        "path": "src/app/api/events/waitlist/join/route.ts",
+        "batchIndex": 6,
+        "symbols": [
+          "runtime",
+          "POST"
+        ]
+      },
+      {
+        "path": "src/lib/event-followup.ts",
+        "batchIndex": 14,
+        "symbols": [
+          "DEFAULT_FOLLOWUP_LEAD_HOURS",
+          "buildEventFollowupIdempotencyKey",
+          "buildEventFollowupLockKey",
+          "isEventFollowupDue",
+          "hasEventEnded",
+          "getEventFollowupCopy",
+          "buildEventFollowupSubject",
+          "buildEventFollowupEmailHtml",
+          "sendEventFollowupEmail",
+          "runEventFollowups"
+        ]
+      },
+      {
+        "path": "tests/event-pricing-and-data.test.ts",
+        "batchIndex": 12,
+        "symbols": []
+      },
+      {
+        "path": "src/app/api/events/followups/route.ts",
+        "batchIndex": 14,
+        "symbols": [
+          "runtime",
+          "GET"
+        ]
+      },
+      {
+        "path": "src/app/api/events/registration-profile/route.ts",
+        "batchIndex": 6,
+        "symbols": [
+          "runtime",
+          "POST"
+        ]
+      },
+      {
+        "path": "src/app/api/events/session-reminders/route.ts",
+        "batchIndex": 6,
+        "symbols": [
+          "runtime",
+          "GET"
+        ]
+      },
+      {
+        "path": "src/app/api/events/waitlist/notify/route.ts",
+        "batchIndex": 6,
+        "symbols": [
+          "runtime",
+          "GET"
+        ]
+      },
+      {
+        "path": "src/app/api/stripe/webhook/route.ts",
+        "batchIndex": 6,
+        "symbols": [
+          "runtime",
+          "maxDuration",
+          "POST"
+        ]
+      },
+      {
+        "path": "src/lib/session-reminder.ts",
+        "batchIndex": 9,
+        "symbols": [
+          "buildSessionReminderIdempotencyKey",
+          "buildSessionReminderLockKey",
+          "isSessionReminderDue",
+          "getDueSessionReminderWindows",
+          "runSessionReminders"
+        ]
+      },
+      {
+        "path": "tests/meta-consent.test.ts",
+        "batchIndex": 7,
+        "symbols": []
+      },
+      {
+        "path": "src/app/events/[slug]/page.tsx",
+        "batchIndex": 6,
+        "symbols": [
+          "dynamic",
+          "generateMetadata",
+          "EventDetailPage"
+        ]
+      },
+      {
+        "path": "tests/event-intake.test.ts",
+        "batchIndex": 12,
+        "symbols": []
+      },
+      {
+        "path": "src/app/api/events/cancel/route.ts",
+        "batchIndex": 6,
+        "symbols": [
+          "runtime",
+          "GET",
+          "POST"
+        ]
+      },
+      {
+        "path": "src/app/api/events/finalize-registration/route.ts",
+        "batchIndex": 6,
+        "symbols": [
+          "runtime",
+          "POST"
+        ]
+      },
+      {
+        "path": "tests/checkout-branding.test.ts",
+        "batchIndex": 9,
+        "symbols": []
+      },
+      {
+        "path": "tests/event-capacity.test.ts",
+        "batchIndex": 9,
+        "symbols": []
+      },
+      {
+        "path": "tests/event-location-reminder-dedupe.test.ts",
+        "batchIndex": 12,
+        "symbols": []
+      },
+      {
+        "path": "tests/event-location-reminder.test.ts",
+        "batchIndex": 12,
+        "symbols": []
+      },
+      {
+        "path": "tests/hardening.test.ts",
+        "batchIndex": 12,
+        "symbols": []
+      },
+      {
+        "path": "tests/letter-only-events.test.ts",
+        "batchIndex": 12,
+        "symbols": []
+      },
+      {
+        "path": "tests/letter-schedule.test.ts",
+        "batchIndex": 12,
+        "symbols": []
+      },
+      {
+        "path": "tests/session-reminder.test.ts",
+        "batchIndex": 12,
+        "symbols": []
+      },
+      {
+        "path": "tests/settle-attached-checkout.test.ts",
+        "batchIndex": 12,
+        "symbols": []
+      },
+      {
+        "path": "tests/voice-class-jan12.test.ts",
+        "batchIndex": 12,
+        "symbols": []
+      },
+      {
+        "path": "src/app/api/events/[slug]/calendar/route.ts",
+        "batchIndex": 6,
+        "symbols": [
+          "runtime",
+          "GET"
+        ]
+      },
+      {
+        "path": "src/app/api/events/validate-promo/route.ts",
+        "batchIndex": 14,
+        "symbols": [
+          "POST"
+        ]
+      },
+      {
+        "path": "src/app/events/page.tsx",
+        "batchIndex": 15,
+        "symbols": [
+          "metadata",
+          "EventsIndexPage"
+        ]
+      },
+      {
+        "path": "src/app/voice-calendar/page.tsx",
+        "batchIndex": 6,
+        "symbols": [
+          "metadata",
+          "VoiceCalendarPage"
+        ]
+      },
+      {
+        "path": "tests/email-content.test.ts",
+        "batchIndex": 9,
+        "symbols": []
+      },
+      {
+        "path": "tests/email-idempotency.test.ts",
+        "batchIndex": 9,
+        "symbols": []
+      },
+      {
+        "path": "tests/event-checkout.test.ts",
+        "batchIndex": 12,
+        "symbols": []
+      },
+      {
+        "path": "tests/event-confirmation-location-privacy.test.ts",
+        "batchIndex": 12,
+        "symbols": []
+      },
+      {
+        "path": "tests/event-followup.test.ts",
+        "batchIndex": 14,
+        "symbols": []
+      },
+      {
+        "path": "tests/event-status.test.ts",
+        "batchIndex": 12,
+        "symbols": []
+      },
+      {
+        "path": "tests/google-calendar-invite.test.ts",
+        "batchIndex": 12,
+        "symbols": []
+      },
+      {
+        "path": "tests/joechella-confirmation.test.ts",
+        "batchIndex": 12,
+        "symbols": []
+      },
+      {
+        "path": "tests/letter-confirmation.test.ts",
+        "batchIndex": 12,
+        "symbols": []
+      },
+      {
+        "path": "src/app/events/[slug]/setup/page.tsx",
+        "batchIndex": 6,
+        "symbols": [
+          "generateMetadata",
+          "EventSetupPage"
+        ]
+      },
+      {
+        "path": "src/components/events/DinnerPhotoCarousel.tsx",
+        "batchIndex": 6,
+        "symbols": [
+          "DinnerPhotoCarousel"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,483 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 1,
+  "filesSkipped": [],
+  "results": [
+    {
+      "path": "src/lib/personal-letter.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 628,
+      "nonEmptyLines": 585,
+      "functions": [
+        {
+          "name": "newLetterCode",
+          "startLine": 26,
+          "endLine": 31,
+          "params": [
+            "length"
+          ]
+        },
+        {
+          "name": "fillLetterCode",
+          "startLine": 33,
+          "endLine": 35,
+          "params": [
+            "url",
+            "code"
+          ]
+        },
+        {
+          "name": "linksNeedLetterCode",
+          "startLine": 37,
+          "endLine": 39,
+          "params": [
+            "links"
+          ]
+        },
+        {
+          "name": "letterFirstName",
+          "startLine": 48,
+          "endLine": 56,
+          "params": [
+            "attendeeName"
+          ]
+        },
+        {
+          "name": "buildPublicLetterView",
+          "startLine": 134,
+          "endLine": 136,
+          "params": []
+        },
+        {
+          "name": "buildLetterView",
+          "startLine": 143,
+          "endLine": 159,
+          "params": [
+            "row",
+            "registration",
+            "options"
+          ]
+        },
+        {
+          "name": "escapeHtml",
+          "startLine": 161,
+          "endLine": 168,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "jsonForScript",
+          "startLine": 170,
+          "endLine": 172,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "renderNotFoundHtml",
+          "startLine": 174,
+          "endLine": 178,
+          "params": []
+        },
+        {
+          "name": "fiftyLineFor",
+          "startLine": 183,
+          "endLine": 192,
+          "params": [
+            "now"
+          ]
+        },
+        {
+          "name": "renderLetterHtml",
+          "startLine": 334,
+          "endLine": 628,
+          "params": [
+            "view"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "LETTER_CODE_PLACEHOLDER",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "LETTER_BASE_URL",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "LETTER_CODE_RE",
+          "line": 24,
+          "isDefault": false
+        },
+        {
+          "name": "newLetterCode",
+          "line": 26,
+          "isDefault": false
+        },
+        {
+          "name": "fillLetterCode",
+          "line": 33,
+          "isDefault": false
+        },
+        {
+          "name": "linksNeedLetterCode",
+          "line": 37,
+          "isDefault": false
+        },
+        {
+          "name": "letterFirstName",
+          "line": 48,
+          "isDefault": false
+        },
+        {
+          "name": "DEFAULT_WA_TARGET",
+          "line": 66,
+          "isDefault": false
+        },
+        {
+          "name": "WA_TARGETS",
+          "line": 68,
+          "isDefault": false
+        },
+        {
+          "name": "FIFTY_LINE",
+          "line": 87,
+          "isDefault": false
+        },
+        {
+          "name": "JOE_READ_FINAL",
+          "line": 89,
+          "isDefault": false
+        },
+        {
+          "name": "APPLY_URL",
+          "line": 97,
+          "isDefault": false
+        },
+        {
+          "name": "FALLBACK_LINES",
+          "line": 99,
+          "isDefault": false
+        },
+        {
+          "name": "PUBLIC_LETTER_CODE",
+          "line": 128,
+          "isDefault": false
+        },
+        {
+          "name": "PUBLIC_LETTER_URL",
+          "line": 129,
+          "isDefault": false
+        },
+        {
+          "name": "PUBLIC_APPLY_URL",
+          "line": 130,
+          "isDefault": false
+        },
+        {
+          "name": "buildPublicLetterView",
+          "line": 134,
+          "isDefault": false
+        },
+        {
+          "name": "buildLetterView",
+          "line": 143,
+          "isDefault": false
+        },
+        {
+          "name": "escapeHtml",
+          "line": 161,
+          "isDefault": false
+        },
+        {
+          "name": "renderNotFoundHtml",
+          "line": 174,
+          "isDefault": false
+        },
+        {
+          "name": "fiftyLineFor",
+          "line": 183,
+          "isDefault": false
+        },
+        {
+          "name": "renderLetterHtml",
+          "line": 334,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "newLetterCode",
+          "callee": "randomBytes",
+          "lineNumber": 27
+        },
+        {
+          "caller": "fillLetterCode",
+          "callee": "url.split(LETTER_CODE_PLACEHOLDER).join",
+          "lineNumber": 34
+        },
+        {
+          "caller": "fillLetterCode",
+          "callee": "url.split",
+          "lineNumber": 34
+        },
+        {
+          "caller": "fillLetterCode",
+          "callee": "encodeURIComponent",
+          "lineNumber": 34
+        },
+        {
+          "caller": "linksNeedLetterCode",
+          "callee": "Object.values(links ?? {}).some",
+          "lineNumber": 38
+        },
+        {
+          "caller": "linksNeedLetterCode",
+          "callee": "Object.values",
+          "lineNumber": 38
+        },
+        {
+          "caller": "linksNeedLetterCode",
+          "callee": "url.includes",
+          "lineNumber": 38
+        },
+        {
+          "caller": "letterFirstName",
+          "callee": "(attendeeName || '').trim().split(/\\s+/).filter",
+          "lineNumber": 49
+        },
+        {
+          "caller": "letterFirstName",
+          "callee": "(attendeeName || '').trim().split",
+          "lineNumber": 49
+        },
+        {
+          "caller": "letterFirstName",
+          "callee": "(attendeeName || '').trim",
+          "lineNumber": 49
+        },
+        {
+          "caller": "letterFirstName",
+          "callee": "words.some",
+          "lineNumber": 50
+        },
+        {
+          "caller": "letterFirstName",
+          "callee": "w.includes",
+          "lineNumber": 50
+        },
+        {
+          "caller": "letterFirstName",
+          "callee": "TITLES.has",
+          "lineNumber": 51
+        },
+        {
+          "caller": "letterFirstName",
+          "callee": "words[0].toLowerCase().replace",
+          "lineNumber": 51
+        },
+        {
+          "caller": "letterFirstName",
+          "callee": "words[0].toLowerCase",
+          "lineNumber": 51
+        },
+        {
+          "caller": "letterFirstName",
+          "callee": "first.toLowerCase",
+          "lineNumber": 52
+        },
+        {
+          "caller": "letterFirstName",
+          "callee": "first.toUpperCase",
+          "lineNumber": 52
+        },
+        {
+          "caller": "letterFirstName",
+          "callee": "first.charAt(0).toUpperCase",
+          "lineNumber": 53
+        },
+        {
+          "caller": "letterFirstName",
+          "callee": "first.charAt",
+          "lineNumber": 53
+        },
+        {
+          "caller": "letterFirstName",
+          "callee": "first.slice(1).toLowerCase",
+          "lineNumber": 53
+        },
+        {
+          "caller": "letterFirstName",
+          "callee": "first.slice",
+          "lineNumber": 53
+        },
+        {
+          "caller": "buildLetterView",
+          "callee": "Boolean",
+          "lineNumber": 150
+        },
+        {
+          "caller": "buildLetterView",
+          "callee": "row.display_name?.trim",
+          "lineNumber": 153
+        },
+        {
+          "caller": "buildLetterView",
+          "callee": "letterFirstName",
+          "lineNumber": 153
+        },
+        {
+          "caller": "buildLetterView",
+          "callee": "String",
+          "lineNumber": 155
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;')\n    .replace(/\"/g, '&quot;')\n    .replace",
+          "lineNumber": 162
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;')\n    .replace",
+          "lineNumber": 162
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace",
+          "lineNumber": 162
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n    .replace(/&/g, '&amp;')\n    .replace",
+          "lineNumber": 162
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n    .replace",
+          "lineNumber": 162
+        },
+        {
+          "caller": "jsonForScript",
+          "callee": "JSON.stringify(value).replace(/</g, '\\\\u003c').replace(/>/g, '\\\\u003e').replace",
+          "lineNumber": 171
+        },
+        {
+          "caller": "jsonForScript",
+          "callee": "JSON.stringify(value).replace(/</g, '\\\\u003c').replace",
+          "lineNumber": 171
+        },
+        {
+          "caller": "jsonForScript",
+          "callee": "JSON.stringify(value).replace",
+          "lineNumber": 171
+        },
+        {
+          "caller": "jsonForScript",
+          "callee": "JSON.stringify",
+          "lineNumber": 171
+        },
+        {
+          "caller": "fiftyLineFor",
+          "callee": "Date.UTC",
+          "lineNumber": 184
+        },
+        {
+          "caller": "fiftyLineFor",
+          "callee": "Date.UTC",
+          "lineNumber": 185
+        },
+        {
+          "caller": "fiftyLineFor",
+          "callee": "now.getUTCFullYear",
+          "lineNumber": 185
+        },
+        {
+          "caller": "fiftyLineFor",
+          "callee": "now.getUTCMonth",
+          "lineNumber": 185
+        },
+        {
+          "caller": "fiftyLineFor",
+          "callee": "now.getUTCDate",
+          "lineNumber": 185
+        },
+        {
+          "caller": "fiftyLineFor",
+          "callee": "Math.round",
+          "lineNumber": 186
+        },
+        {
+          "caller": "fiftyLineFor",
+          "callee": "now.getUTCFullYear",
+          "lineNumber": 190
+        },
+        {
+          "caller": "fiftyLineFor",
+          "callee": "now.getUTCMonth",
+          "lineNumber": 190
+        },
+        {
+          "caller": "renderLetterHtml",
+          "callee": "escapeHtml",
+          "lineNumber": 336
+        },
+        {
+          "caller": "renderLetterHtml",
+          "callee": "jsonForScript",
+          "lineNumber": 347
+        },
+        {
+          "caller": "renderLetterHtml",
+          "callee": "escapeHtml",
+          "lineNumber": 405
+        },
+        {
+          "caller": "renderLetterHtml",
+          "callee": "escapeHtml",
+          "lineNumber": 406
+        },
+        {
+          "caller": "renderLetterHtml",
+          "callee": "fiftyLineFor",
+          "lineNumber": 471
+        },
+        {
+          "caller": "renderLetterHtml",
+          "callee": "escapeHtml",
+          "lineNumber": 472
+        },
+        {
+          "caller": "renderLetterHtml",
+          "callee": "escapeHtml",
+          "lineNumber": 500
+        },
+        {
+          "caller": "renderLetterHtml",
+          "callee": "escapeHtml",
+          "lineNumber": 505
+        },
+        {
+          "caller": "renderLetterHtml",
+          "callee": "escapeHtml",
+          "lineNumber": 507
+        },
+        {
+          "caller": "renderLetterHtml",
+          "callee": "escapeHtml",
+          "lineNumber": 520
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 22,
+        "functionCount": 11,
+        "classCount": 0
+      }
+    }
+  ]
+}
