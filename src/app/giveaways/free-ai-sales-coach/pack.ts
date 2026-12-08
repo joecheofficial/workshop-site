@@ -127,6 +127,7 @@ export function salesCoachPack(base: PackPageContent): PackPageContent {
       ],
       openLinks: [{ label: 'Open Claude', href: 'https://claude.ai/new' }],
     },
+    bridge: 'You came for the words to send. The next step is a website you built yourself, so you have a good link to send too.',
     emailHeading: 'Want the Sales Coach in your inbox?',
   }
 }
