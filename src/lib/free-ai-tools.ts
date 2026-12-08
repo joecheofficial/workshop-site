@@ -2428,7 +2428,108 @@ Do not sign me up for anything and do not buy anything.`,
         a: 'Check that access is on in Yogurt under Settings, AI apps, and that Yogurt is open. Then restart Claude so it loads the new connection.',
       },
     ],
-  }
+  },
+  // Our own Sales Coach skill (keyword CLOSE, built 8 Dec 2026). Kit: workspace agents/sales-coach/giveaway.
+  // The page adds the strong points and the no-install prompt in app/giveaways/free-ai-sales-coach/pack.ts.
+  {
+    slug: 'free-ai-sales-coach',
+    keyword: 'CLOSE',
+    name: 'Sales Coach', // email subject becomes "Your Sales Coach setup notes"
+    tagline: 'Paste the chat. Get your next message.',
+    subline:
+      'For the moment someone writes "let me think about it" and you do not know what to say. Paste the chat into Claude. Two coaches read it and write your next message.',
+    toolUrl: 'https://workshop.mastermindshq.business/downloads/sales-coach.zip',
+    primaryLabel: 'Download the Sales Coach',
+    intro:
+      'You paste a chat with a customer. One coach works out what is really going on. The other writes what to say. You get one short message to send, plus the words for each answer that might come back. It also tells you when to wait, and when to let someone go.',
+    steps: [
+      'On a computer, download sales-coach.zip. Do not unzip it. Then open claude.ai, go to Settings, then Capabilities, and switch on "Code execution and file creation". It may be called "Create and edit files".',
+      'Open Customize, then Skills. Click +, then Create skill, then Upload a skill. Pick sales-coach.zip and check it is switched on.',
+      'Start a new chat, type "Use my sales coach. Here is the whole chat:" and paste a real chat. On your phone, use the no-install prompt on the page instead.',
+    ],
+    howIUse: [
+      'Start with the customer you are thinking about right now.',
+      'Paste the whole chat, from the first hello. The answer is often hiding near the top.',
+      'Say what you would love to happen next, like "I want her to book the Thursday class".',
+      'Come back and say what happened. It notes what worked and uses it next time. If Claude cannot save it, you get a short note to paste in.',
+    ],
+    goodToKnow:
+      'It writes the message and you send it. It can make a yes more likely, but it cannot promise one. It works on a free Claude account, and each chat uses some of your free messages. Take out phone numbers, addresses and last names before you paste.',
+    links: [
+      { label: 'Download the Sales Coach', url: 'https://workshop.mastermindshq.business/downloads/sales-coach.zip' },
+      {
+        label: 'How to turn skills on (Anthropic help page)',
+        url: 'https://support.claude.com/en/articles/12512180-using-skills-in-claude',
+      },
+    ],
+    githubUrl: '',
+    stars: 0,
+    license: 'Free to use for your own business',
+    why: 'A free Claude skill that reads a chat with your customer and writes your next message, for "too expensive", "let me think about it" and gone quiet.',
+    level: 'beginner',
+    ownTool: {
+      whyIShare:
+        'My team uses a sales coach like this for our own replies. This is the version for you. Try it on one real chat this week and tell me what you sent.',
+    },
+    who: 'Coaches, freelancers and small business owners who sell in DMs, WhatsApp or email and get stuck on what to write back.',
+    needs: 'A Claude account. The free one works. Use a computer for the download, or your phone for the no-install prompt.',
+    ticks: ['No sign-up here', 'Works on a free Claude account', 'You send every message'],
+    claudePrompt: `Install the Sales Coach skill on this computer and check that it works.
+
+My rules:
+1. Only download from https://workshop.mastermindshq.business/downloads/sales-coach.zip and its checksum at https://workshop.mastermindshq.business/downloads/sales-coach.zip.sha256
+2. Download both into a new empty folder. Check that the zip matches the checksum. If it does not, stop and tell me.
+3. If ~/.claude/skills/sales-coach is already there, stop and ask me first.
+4. Unzip it into ~/.claude/skills/ so the skill sits at ~/.claude/skills/sales-coach/SKILL.md. Read SKILL.md and tell me in one line what it does.
+5. Save "which part are you unsure about?" in a text file in your download folder. Run "python3 ~/.claude/skills/sales-coach/scripts/reply_check.py --stage interested" on that file. Tell me what it said.
+6. Do not change anything else on my computer. When it is done, tell me to restart Claude Code and type /sales-coach.`,
+    requirements: [
+      'A Claude account. The free one works.',
+      'A computer for the upload. On a phone, use the no-install prompt.',
+      'A real chat with a customer. 2 or 3 messages you wrote yourself help it sound like you.',
+    ],
+    does: [
+      'Write one short message you can copy and send',
+      'Tell you how warm the person is, in their own words',
+      'Give you the words for the answers that might come back',
+      'Check a message you wrote, get you ready for a call, or show where a lost chat went wrong',
+      'Tell you when to wait or let someone go',
+    ],
+    doesNot: [
+      'Find customers. You bring the chat',
+      'Send anything for you',
+      'Lie, rush or scare people',
+      'Promise you a yes',
+    ],
+    limits: [
+      'We tested it on made-up chats, not yet on every kind of business. Read each message before you send it. You know this person, the coach does not.',
+      'In the Claude app it may not remember you between chats. It gives you a short note about your business. Save it and paste it in next time.',
+      'The no-install prompt is the short version. The download knows 14 stuck replies, has worked examples and checks every message.',
+      'It is free to use for your own business. Claude has a free plan with a message limit.',
+    ],
+    stuck: [
+      {
+        q: 'I only see a folder, not a zip',
+        a: 'Safari on a Mac may open the zip for you. Right-click the sales-coach folder, pick Compress, and upload the new zip.',
+      },
+      {
+        q: 'I do not see Skills in Claude',
+        a: 'First switch on "Code execution and file creation" in Settings, then Capabilities. It may be called "Create and edit files". Then open Customize, then Skills. Still not there? Use the no-install prompt on this page.',
+      },
+      {
+        q: 'Claude answers, but not like the coach',
+        a: 'Check that Sales Coach is switched on in Customize, then Skills. Then start your message with "Use my sales coach".',
+      },
+      {
+        q: 'It does not sound like me',
+        a: 'Paste 2 or 3 messages you really wrote and say "this is how I write". It matches your length and your words.',
+      },
+      {
+        q: 'There is a gap like [your link] in the message',
+        a: 'That is something only you know. Fill it in before you send. The coach does not make things up.',
+      },
+    ],
+  },
 ]
 
 const BY_SLUG: Record<string, FreeAiTool> = Object.fromEntries(FREE_AI_TOOLS.map((t) => [t.slug, t]))
