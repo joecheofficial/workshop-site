@@ -27,6 +27,7 @@ export function buildEventCheckoutRequestBody(input: {
   ticketNames?: string[]
   donationAmount?: number
   whatsappNumber?: string
+  smsConsent?: boolean
   businessContext?: string
 }) {
   const acquisitionRef =
@@ -46,6 +47,7 @@ export function buildEventCheckoutRequestBody(input: {
     checkoutMode: input.checkoutMode,
     ...(input.donationAmount !== undefined ? { donationAmount: input.donationAmount } : {}),
     ...(input.whatsappNumber !== undefined ? { whatsappNumber: input.whatsappNumber } : {}),
+    ...(input.smsConsent !== undefined ? { smsConsent: input.smsConsent } : {}),
     ...(input.businessContext !== undefined ? { businessContext: input.businessContext } : {}),
   }
 }

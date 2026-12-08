@@ -1,0 +1,38 @@
+{
+  "_note": "Twilio A2P 10DLC campaign application. Not submitted until the box is live on the sign-up page. Keep in step with src/lib/sms-consent.ts.",
+  "MessagingServiceSid": "MGdd17c0f642566b05a918e6bc15b2422f",
+  "BrandRegistrationSid": "BN30a4248914ae952b90e61c20f185de04",
+  "UsAppToPersonUsecase": "LOW_VOLUME",
+  "Description": "IRON AMETHYST HOLDINGS LLC, operating as Masterminds HQ, texts people who signed up for one of our live online classes and ticked an optional box asking for texts. We send a sign-up confirmation, reminders before the class, notice if the time changes, and replies to questions they text us. We do not send promotions or cold outreach. Recipients can reply STOP at any time to opt out and HELP for help.",
+  "MessageFlow": "End users opt in on the public class sign-up page: https://workshop.mastermindshq.business/events/make-ai-sound-exactly-like-you#register . They enter their name, email and mobile number. Below the number is a separate, optional checkbox that is not ticked in advance: \"US number? Text me about this class: confirmation, reminders and time changes.\" Next to it: \"Optional. Texts come from Masterminds HQ (Iron Amethyst Holdings, LLC). Message frequency varies. Message and data rates may apply. Reply STOP to opt out, HELP for help.\" with links to the Terms ( https://mastermindshq.business/terms ) and Privacy Policy ( https://mastermindshq.business/privacy ). People can sign up without ticking it, and then get no texts. When ticked, we store the number, date and time, page and exact wording. We do not sell or share SMS opt-in data with third parties for marketing. Screenshot of the form: https://workshop.mastermindshq.business/a2p/sms-opt-in-class.png",
+  "MessageSamples": [
+    "Masterminds HQ: Hi [Name], you are signed up for [Class] on [Date] at [Time]. Your Zoom link is in your email. Reply STOP to opt out, HELP for help.",
+    "Masterminds HQ: Reminder, [Class] starts tomorrow at [Time]. Details: https://workshop.mastermindshq.business/events/[class]. Reply STOP to opt out.",
+    "Masterminds HQ: [Class] on [Date] now starts at [Time]. Your Zoom link stays the same. Reply HELP for help, STOP to opt out.",
+    "Masterminds HQ: Hi [Name], here is the answer to your question about [Class]: [Answer]. Reply STOP to opt out."
+  ],
+  "HasEmbeddedLinks": true,
+  "HasEmbeddedPhone": false,
+  "SubscriberOptIn": true,
+  "AgeGated": false,
+  "DirectLending": false,
+  "PrivacyPolicyUrl": "https://mastermindshq.business/privacy",
+  "TermsAndConditionsUrl": "https://mastermindshq.business/terms",
+  "OptInMessage": "Masterminds HQ: You will get texts about the class you signed up for. Message frequency varies. Message and data rates may apply. Reply HELP for help, STOP to opt out.",
+  "OptInKeywords": [
+    "START"
+  ],
+  "OptOutMessage": "Masterminds HQ: You are unsubscribed and will get no more texts from us. Reply START to join again.",
+  "OptOutKeywords": [
+    "STOP",
+    "UNSUBSCRIBE",
+    "END",
+    "QUIT",
+    "CANCEL"
+  ],
+  "HelpMessage": "Masterminds HQ: For help, email joe@mastermindshq.business or visit https://mastermindshq.business/contact. Message and data rates may apply. Reply STOP to opt out.",
+  "HelpKeywords": [
+    "HELP",
+    "INFO"
+  ]
+}
