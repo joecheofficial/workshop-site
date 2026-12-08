@@ -5,7 +5,10 @@ import { SALES_COACH_PROMPT } from './prompt'
 // Adds what makes this gift worth using to the standard setup-notes page: the 3 things it does best
 // (each with a line to copy), how to ask well, one example, and the no-install prompt for phones.
 // Every example is made up and comes from the kit (GUIDE.html), so the page and the download agree.
-const VERSUS = ['They write', 'Easy to send', 'Your coach writes']
+// Lines, not tables: most visitors are on a phone, where a 3-column table hides the coach's answer.
+const versus = (they: string, easy: string, coach: string) => [`They write: ${they}`, `Easy to send: ${easy}`, `Your coach writes: ${coach}`]
+// Same file as toolUrl, but on this site, so the button also works on a preview.
+const ZIP = '/downloads/sales-coach.zip'
 
 export function salesCoachPack(base: PackPageContent): PackPageContent {
   return {
@@ -24,11 +27,10 @@ export function salesCoachPack(base: PackPageContent): PackPageContent {
     get: {
       ...base.get!,
       note: {
-        lead: 'On your phone, or in a hurry?',
-        link: { label: 'Use the no-install version', target: 'use' },
-        rest: 'The download is for a computer. A free Claude account is fine for both.',
+        lead: 'The download is for a computer. A free Claude account is fine. On your phone, or in a hurry?',
+        link: { label: 'Use the no-install version.', target: 'use' },
       },
-      primary: { ...base.get!.primary!, meta: 'zip · for a computer' },
+      primary: { label: base.get!.primary!.label, meta: 'zip · for a computer', href: ZIP, download: 'sales-coach.zip' },
     },
     guide: {
       eyebrow: 'How to use it',
@@ -38,33 +40,30 @@ export function salesCoachPack(base: PackPageContent): PackPageContent {
         {
           title: '1. The stuck reply',
           text: "Too expensive. Not now. I'll do it myself. I have to ask my partner. Or they just went quiet. You get the words to send, and what to say back to each answer.",
-          table: { head: VERSUS, rows: [['"can you do it cheaper?"', '"sure, I can do 20% off"', '"the full day stays at that price. I can do a half day for less. would that cover it?"']] },
+          bullets: versus('"can you do it cheaper?"', '"sure, I can do 20% off"', '"the full day stays at that price. I can do a half day for less. would that cover it?"'),
           prompt: { label: 'Copy this, then add your chat', text: "Use my sales coach. I sell ___ and I'd love this person to ___. Here is the whole chat:" },
         },
         {
           title: '2. Telling you not to sell yet',
           text: '"Cool, maybe one day" is a polite person. It is not a buyer. The coach sees that and gives you one good question. The link can wait.',
-          table: { head: VERSUS, rows: [['"thanks, I do the books myself haha, all good"', '"Here\'s my link to book a free call"', '"is it still an evening thing or did it push into your weekends?"']] },
+          bullets: versus('"thanks, I do the books myself haha, all good"', '"Here\'s my link to book a free call"', '"is it still an evening thing or did it push into your weekends?"'),
           prompt: { label: 'Copy this, then add your chat', text: 'Use my sales coach. Is this person ready, or just being polite? What do I send? Here is the whole chat:' },
         },
         {
           title: '3. Telling you to stop talking',
           text: 'When someone says yes, more words can lose them. The coach gives you one next step. Then you put the phone down.',
-          table: { head: VERSUS, rows: [['"we need to sort this. how do we start"', '"So let me explain the 3 packages..."', '"pick a first day here: [your link]"']] },
+          bullets: versus('"we need to sort this. how do we start"', '"So let me explain the 3 packages..."', '"pick a first day here: [your link]"'),
           prompt: { label: 'Copy this, then add your chat', text: 'Use my sales coach. I think they are ready. What is the one thing to send? Here is the whole chat:' },
         },
         {
           title: 'Ask like this and it gets much better',
           text: 'Same coach. The difference is what you give it.',
-          table: {
-            head: ['You get an okay answer', 'You get a great answer'],
-            rows: [
-              ['You paste the last message', 'You paste the whole chat, from the first hello'],
-              ['"What do I say?"', '"I\'d love her to book the Thursday class. What do I say?"'],
-              ['It does not know how you write', 'You give it 2 or 3 messages you wrote yourself'],
-              ['You never come back', 'You tell it "she booked" or "she said no"'],
-            ],
-          },
+          bullets: [
+            'Paste the whole chat, from the first hello. Not only the last message.',
+            'Say what you want next: "I\'d love her to book the Thursday class." Not only "What do I say?"',
+            'Give it 2 or 3 messages you wrote yourself, so it knows how you write.',
+            'Come back and tell it "she booked" or "she said no". It learns what works for you.',
+          ],
         },
         {
           title: 'Three more jobs it can do',
@@ -74,7 +73,7 @@ export function salesCoachPack(base: PackPageContent): PackPageContent {
             'Learn from a lost one: "Use my sales coach. I lost this one. Show me the exact message where it went wrong:"',
           ],
         },
-        ...base.guide!.sections,
+        ...base.guide!.sections.map((s) => (s.links ? { ...s, links: s.links.map((l) => (l.href.endsWith(ZIP) ? { ...l, href: ZIP, download: 'sales-coach.zip' } : l)) } : s)),
       ],
     },
     inside: {

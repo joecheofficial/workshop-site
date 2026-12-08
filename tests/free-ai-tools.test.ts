@@ -228,7 +228,7 @@ test('Sales Coach: the download is real, the copy card is the shipped prompt, st
   const pack = SALES_COACH_PACK
   assert.deepEqual(validatePackContent(pack), [])
   assert.equal(pack.hero.button.target, 'get')
-  assert.equal(pack.get?.primary?.href, t.toolUrl)
+  assert.equal(`https://workshop.mastermindshq.business${pack.get?.primary?.href}`, t.toolUrl)
   assert.equal(offerForLevel(pack.level, t.slug, pack.offerId)?.id, 'website-workshop-demo')
   const zip = join(__dirname, '..', 'public', 'downloads', 'sales-coach.zip')
   const sum = readFileSync(`${zip}.sha256`, 'utf8').trim().split(/\s+/)
