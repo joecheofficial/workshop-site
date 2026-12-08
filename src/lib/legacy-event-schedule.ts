@@ -1,3 +1,5 @@
+import { ticketNamesFromMetadata } from '@/lib/joechella-tickets'
+import { saveJoechellaTicketHolders } from '@/lib/joechella-ticket-db'
 import { getEventBySlug, type EventDefinition } from '@/lib/events'
 import { sendAiContentCreationSetupEmail, sendEventConfirmationEmail } from '@/lib/event-confirmation-email'
 import { inviteAttendeeToEvent } from '@/lib/google-calendar-invite'
@@ -539,6 +541,28 @@ export async function finalizeLegacyCheckoutSession(
 
   if (!attendeeName || !attendeeEmail) {
     throw new Error('Checkout session is missing attendee details.')
+  }
+
+  const ticketNames = ticketNamesFromMetadata(input.event.slug, session.metadata)
+  if (ticketNames) {
+    if (input.event.capacityReservation) throw new Error('Group tickets are not supported for reserved-seat events.')
+    await saveJoechellaTicketHolders({
+      names: ticketNames, email: attendeeEmail, sessionId: session.id,
+      totalCents: session.amount_total ?? 0, registeredAt: new Date(session.created * 1000).toISOString(),
+    })
+    // Both webhook and return-page finalization can run. Database insert and
+    // confirmation delivery each have a booking-specific idempotency key.
+    if (!confirmationEmailAlreadySent) {
+      await sendEventConfirmationEmail({
+        event: input.event, attendeeName, attendeeEmail, ticketNames, bookingId: session.id,
+      })
+    }
+    if (paymentIntent?.id) {
+      await stripe.paymentIntents.update(paymentIntent.id, {
+        metadata: { ...paymentIntent.metadata, legacy_sync_status: 'complete', confirmation_email_sent: 'complete' },
+      })
+    }
+    return { status: 'imported', message: 'All named tickets recorded.', calendarInvite: await inviteAttendeeBestEffort(input.event, attendeeEmail, attendeeName) }
   }
 
   const capacityReservationId = input.event.capacityReservation

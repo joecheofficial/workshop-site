@@ -1,3 +1,4 @@
+import { validateTicketNames } from '@/lib/joechella-tickets'
 import { buildMetaCheckoutMetadata } from '@/lib/meta-consent'
 import { NextResponse, after } from 'next/server'
 import { createRegistrationProfileToken } from '@/lib/registration-profile-token'
@@ -64,6 +65,10 @@ export async function POST(request: Request) {
 
     const body = await request.json()
     const slug = typeof body.slug === 'string' ? body.slug : ''
+    let ticketNames: string[] | undefined
+    try { ticketNames = validateTicketNames(slug, body.ticketNames) } catch (error) {
+      return NextResponse.json({ error: error instanceof Error ? error.message : 'Invalid guest names.' }, { status: 400 })
+    }
     const attendeeName = typeof body.attendeeName === 'string' ? body.attendeeName.trim() : ''
     const attendeeEmail = typeof body.attendeeEmail === 'string' ? body.attendeeEmail.trim().toLowerCase() : ''
     const promoCode = typeof body.promoCode === 'string' ? body.promoCode.trim() : ''
@@ -288,6 +293,10 @@ export async function POST(request: Request) {
         },
       })
 
+    if (ticketNames && unitAmount === 0) {
+      return NextResponse.json({ error: 'Named group bookings require a paid ticket.' }, { status: 400 })
+    }
+
     if (unitAmount === 0) {
       const profileToken = event.intakeFields?.aiLevelStep && event.pricing.fullPrice === 0 && !event.pricing.donationMode
         ? createRegistrationProfileToken(slug, attendeeEmail)
@@ -499,6 +508,7 @@ export async function POST(request: Request) {
         mode: checkoutMode,
         seatReservation,
         metaMetadata,
+        ticketNames,
       }),
     )
 
@@ -531,7 +541,8 @@ export async function POST(request: Request) {
       sessionId: session.id,
       completed: false,
       appliedPromoCode: promo?.code ?? null,
-      amount,
+      amount: amount * (ticketNames?.length ?? 1),
+      unitAmount: amount,
       checkoutMode,
     })
   } catch (error) {
