@@ -8,7 +8,7 @@ const event = getEventBySlug('joechella-big-one-december-11-2026')!
 test('weekend buyers receive the weekend chat and intake links with clear food planning guidance', () => {
   const html = buildConfirmationEmailHtml(event, 'Casey Lee')
   assert.match(html, /Hey Casey,/)
-  assert.ok(html.includes('https://chat.whatsapp.com/G58cN1CwdSLELkdjOxexyA?mode=gi_t'))
+  assert.ok(html.includes('https://chat.whatsapp.com/CEsNw9aZRD748hbyeeEef0?mode=gi_t'))
   assert.ok(html.includes('https://forms.gle/LRhp7sehzzpMPVtbA'))
   assert.match(html, /just for ticket holders joining us for the weekend/)
   assert.match(html, /guest numbers and prepare food for the weekend/)
@@ -34,5 +34,5 @@ test('other event confirmations keep their existing content and exclude weekend-
   const other = getEventBySlug('connection-dinner-canggu')!
   const html = buildConfirmationEmailHtml(other, 'Casey')
   assert.match(html, /Your seat is reserved/)
-  assert.doesNotMatch(html, /G58cN1CwdSLELkdjOxexyA|LRhp7sehzzpMPVtbA|Bring your swimmers/)
+  assert.doesNotMatch(html, /CEsNw9aZRD748hbyeeEef0|LRhp7sehzzpMPVtbA|Bring your swimmers/)
 })

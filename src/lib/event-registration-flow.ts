@@ -24,6 +24,7 @@ export function buildEventCheckoutRequestBody(input: {
   search?: string | URLSearchParams | null
   referrer?: string
   checkoutMode?: string
+  ticketNames?: string[]
   donationAmount?: number
   whatsappNumber?: string
   businessContext?: string
@@ -33,6 +34,7 @@ export function buildEventCheckoutRequestBody(input: {
 
   return {
     slug: input.slug,
+    ...(input.ticketNames ? { ticketNames: input.ticketNames } : {}),
     attendeeName: input.attendeeName,
     attendeeEmail: input.attendeeEmail,
     promoCode: input.promoCode ?? '',
