@@ -26,7 +26,9 @@ import {
   settleAttachedCheckout,
 } from '@/lib/event-capacity'
 import { UNTAGGED_ACQUISITION_REF } from '@/lib/event-registration-flow'
-import { normalizeWhatsappNumber, validateIntakeFields } from '@/lib/event-intake'
+import { normalizeWhatsappNumber, toE164, validateIntakeFields } from '@/lib/event-intake'
+import { isSmsConsent } from '@/lib/sms-consent'
+import { saveSmsConsent } from '@/lib/sms-consent-db'
 import { toOrigin } from '@/lib/url-utils'
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit'
 import { trackInsightEvent } from '@/lib/insight-to-fix'
@@ -215,6 +217,16 @@ export async function POST(request: Request) {
       } catch (intakeError) {
         intakeSaveError = intakeError
         console.error('registration intake save failed', intakeError)
+      }
+
+      // Only a ticked box leaves a record, and no record means no texts. Runs
+      // after the response so it can never slow down or block a sign-up.
+      const smsPhone = isSmsConsent(body.smsConsent) ? toE164(whatsappNumber) : null
+      if (smsPhone) {
+        after(() =>
+          saveSmsConsent({ eventSlug: slug, attendeeEmail, phone: smsPhone, pagePath: acquisitionRoute })
+            .catch((smsError) => console.error('sms consent save failed', smsError)),
+        )
       }
     }
 

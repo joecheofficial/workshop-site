@@ -158,6 +158,7 @@ export function buildGenericGiveawayEmail({
 export const WEBSITE_GENERIC_GIVEAWAYS: Readonly<Record<string, string>> = {
   'agent-infrastructure': 'The Agent Infrastructure Guide',
   'anthropic-safety-checklist': 'The Anthropic Ban Risk Audit',
+  'all-sorted-walkthrough': 'The All Sorted Walkthrough',
   benchmark: 'The AI Model Benchmark Comparison',
   'claude-md': 'The Ultimate CLAUDE.md file',
   compare: 'The 5 Versions of Claude',
