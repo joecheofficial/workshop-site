@@ -443,6 +443,7 @@ export default function VoiceStudioPage({
       boxNote: 'Only 100 seats in the live room.',
       phoneLabel: 'WhatsApp or phone number',
       phoneHelp: "WhatsApp if you have it, any mobile number works. Include your country code so I can send you a reminder.",
+      smsOptIn: true,
     },
   }
 

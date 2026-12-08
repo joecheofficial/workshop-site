@@ -1,5 +1,6 @@
 'use client'
 
+import { SMS_CONSENT_FINE_PRINT, SMS_CONSENT_LABEL, SMS_PRIVACY_URL, SMS_TERMS_URL } from '@/lib/sms-consent'
 import { JOECHELLA_SLUG, MAX_JOECHELLA_TICKETS } from '@/lib/joechella-tickets'
 
 import { fetchAndTrackPurchase, trackMeta } from '@/lib/meta-pixel'
@@ -95,6 +96,8 @@ export type EventRegistrationData = {
     hideAside?: boolean
     phoneLabel?: string
     phoneHelp?: string
+    // Optional, unticked text-message choice under the phone field (sms-consent.ts).
+    smsOptIn?: boolean
     boxNote?: string
   }
   intakeFields?: {
@@ -186,6 +189,7 @@ export default function EventRegistrationSection({
   const isFreeRegistration = event.pricing.fullPrice === 0 && !event.pricing.donationMode
   const aiLevelStep = isFreeRegistration && Boolean(event.intakeFields?.aiLevelStep)
   const collectsWhatsapp = Boolean(event.intakeFields?.whatsappNumber)
+  const offersSms = collectsWhatsapp && Boolean(event.appearance?.smsOptIn)
   const collectsBusinessContext = Boolean(event.intakeFields?.businessContext)
   const businessContextMinLength =
     event.intakeFields?.businessContextMinLength ?? BUSINESS_CONTEXT_MIN_LENGTH
@@ -204,6 +208,7 @@ export default function EventRegistrationSection({
   const [attendeeName, setAttendeeName] = useState('')
   const [attendeeEmail, setAttendeeEmail] = useState('')
   const [whatsappNumber, setWhatsappNumber] = useState('')
+  const [smsConsent, setSmsConsent] = useState(false)
   const [businessContext, setBusinessContext] = useState('')
   const [profileStep, setProfileStep] = useState<{ token: string; email: string; detail: string } | null>(null)
   const [aiLevel, setAiLevel] = useState<number | undefined>(undefined)
@@ -392,6 +397,7 @@ export default function EventRegistrationSection({
       checkoutMode,
       ...(event.pricing.donationMode ? { donationAmount } : {}),
       ...(collectsWhatsapp ? { whatsappNumber: whatsappNumber.trim() } : {}),
+      ...(offersSms ? { smsConsent } : {}),
       ...(collectsBusinessContext && !aiLevelStep ? { businessContext: businessContext.trim() } : {}),
     })
     // Without a bound, a stalled API leaves the button on "Preparing..." forever.
@@ -890,6 +896,31 @@ export default function EventRegistrationSection({
                   </p>
                 )}
               </label>
+            ) : null}
+
+            {offersSms ? (
+              <div className="flex items-start gap-3">
+                <input
+                  id="sms-consent"
+                  type="checkbox"
+                  name="smsConsent"
+                  checked={smsConsent}
+                  onChange={(inputEvent) => setSmsConsent(inputEvent.target.checked)}
+                  aria-describedby="sms-consent-details"
+                  className="mt-0.5 h-5 w-5 flex-shrink-0 cursor-pointer accent-[#8B79D4]"
+                />
+                <div className="grid gap-1">
+                  <label htmlFor="sms-consent" className="cursor-pointer text-sm leading-snug text-[#FCF4EB]">
+                    {SMS_CONSENT_LABEL}
+                  </label>
+                  <p id="sms-consent-details" className="text-xs leading-relaxed text-[#FCF4EB]/55">
+                    {SMS_CONSENT_FINE_PRINT}{' '}
+                    <a href={SMS_TERMS_URL} target="_blank" rel="noopener" className="underline underline-offset-2">Terms</a>
+                    {' · '}
+                    <a href={SMS_PRIVACY_URL} target="_blank" rel="noopener" className="underline underline-offset-2">Privacy</a>
+                  </p>
+                </div>
+              </div>
             ) : null}
 
             {collectsBusinessContext && !aiLevelStep ? (
