@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "2b15c78cc07fdb56aca3c65602ad3cef4c92686e",
-  "generatedAt": "2026-12-04T20:09:17.438Z",
+  "gitCommitHash": "2f5b030f90ffea4f0e524e6a530512a1e6b51fe9",
+  "generatedAt": "2026-12-08T20:04:59.128Z",
   "files": {
     ".claude/settings.json": {
       "filePath": ".claude/settings.json",
@@ -271,6 +271,36 @@
       "imports": [],
       "exports": [],
       "totalLines": 49,
+      "hasStructuralAnalysis": true
+    },
+    "docs/joechella-named-tickets.md": {
+      "filePath": "docs/joechella-named-tickets.md",
+      "contentHash": "c4a7563d13dec82077db4a0afd85501241189e04e315177eae59f348d70fa2c8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 12,
+      "hasStructuralAnalysis": true
+    },
+    "docs/joechella-weekend-schedule.md": {
+      "filePath": "docs/joechella-weekend-schedule.md",
+      "contentHash": "a9e3934f6415e684c90d47349c826e5d4998ddb5c0bf779c863c44bf94faa9a4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 10,
+      "hasStructuralAnalysis": true
+    },
+    "docs/sms-campaign.json": {
+      "filePath": "docs/sms-campaign.json",
+      "contentHash": "aff48f03e63dfbbb7d78b95751e4047ad14055276263201793f2a28dde1f0222",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 38,
       "hasStructuralAnalysis": true
     },
     "docs/STRIPE-TRIAL-MECHANICS.md": {
@@ -627,6 +657,16 @@
     "public/downloads/mhq-fx-pack-v2.0.zip.sha256": {
       "filePath": "public/downloads/mhq-fx-pack-v2.0.zip.sha256",
       "contentHash": "839f238759bafeea3c5ecbfeefe86a03ee670db57a7c93354b43a1f035a71486",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "public/downloads/sales-coach.zip.sha256": {
+      "filePath": "public/downloads/sales-coach.zip.sha256",
+      "contentHash": "af258620aa8cd0ee15e1121b0c6e75402bf530bf4600b16040d05ef99c5a4b75",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -2772,7 +2812,7 @@
     },
     "src/app/api/events/checkout-session/route.ts": {
       "filePath": "src/app/api/events/checkout-session/route.ts",
-      "contentHash": "0c5217077903e6b161fd10fe5824ffab01d07e4e51b0b44a55bef842fbb781cd",
+      "contentHash": "311cd6529322e12c468a4c7152df9cc8c1ffce3819ffb727a57efa7cc603970e",
       "functions": [
         {
           "name": "getBaseUrl",
@@ -2788,11 +2828,17 @@
             "request"
           ],
           "exported": true,
-          "lineCount": 498
+          "lineCount": 518
         }
       ],
       "classes": [],
       "imports": [
+        {
+          "source": "@/lib/joechella-tickets",
+          "specifiers": [
+            "validateTicketNames"
+          ]
+        },
         {
           "source": "@/lib/meta-consent",
           "specifiers": [
@@ -2881,7 +2927,20 @@
           "source": "@/lib/event-intake",
           "specifiers": [
             "normalizeWhatsappNumber",
+            "toE164",
             "validateIntakeFields"
+          ]
+        },
+        {
+          "source": "@/lib/sms-consent",
+          "specifiers": [
+            "isSmsConsent"
+          ]
+        },
+        {
+          "source": "@/lib/sms-consent-db",
+          "specifiers": [
+            "saveSmsConsent"
           ]
         },
         {
@@ -2935,7 +2994,7 @@
         "runtime",
         "POST"
       ],
-      "totalLines": 551,
+      "totalLines": 574,
       "hasStructuralAnalysis": true
     },
     "src/app/api/events/finalize-registration/route.ts": {
@@ -3287,7 +3346,7 @@
     },
     "src/app/api/events/reconcile-registrations/route.ts": {
       "filePath": "src/app/api/events/reconcile-registrations/route.ts",
-      "contentHash": "94512f88cb0ec410541858f83116297c9dd35203043e5f4b7cda918ea2fa9990",
+      "contentHash": "0f1cc623f851172afb820dd9eb69c4f74e4ba276991c54fed1fdb8948462ecfa",
       "functions": [
         {
           "name": "isAuthorized",
@@ -3312,11 +3371,29 @@
             "request"
           ],
           "exported": true,
-          "lineCount": 101
+          "lineCount": 109
         }
       ],
       "classes": [],
       "imports": [
+        {
+          "source": "@/lib/legacy-event-schedule",
+          "specifiers": [
+            "finalizeLegacyCheckoutSession"
+          ]
+        },
+        {
+          "source": "@/lib/events",
+          "specifiers": [
+            "getEventBySlug"
+          ]
+        },
+        {
+          "source": "@/lib/joechella-tickets",
+          "specifiers": [
+            "JOECHELLA_SLUG"
+          ]
+        },
         {
           "source": "next/server",
           "specifiers": [
@@ -3361,7 +3438,7 @@
         "maxDuration",
         "GET"
       ],
-      "totalLines": 135,
+      "totalLines": 146,
       "hasStructuralAnalysis": true
     },
     "src/app/api/events/registration-profile/route.ts": {
@@ -5071,6 +5148,100 @@
         "AllSortedOverviewPage"
       ],
       "totalLines": 481,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/giveaways/all-sorted-walkthrough/layout.tsx": {
+      "filePath": "src/app/giveaways/all-sorted-walkthrough/layout.tsx",
+      "contentHash": "ccc462a8401cc2e1f3d35fbd02dcf2384967305d77b14222aae083efebf68c0d",
+      "functions": [
+        {
+          "name": "AllSortedWalkthroughLayout",
+          "params": [
+            "{ children }"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "ReactNode"
+          ]
+        },
+        {
+          "source": "next",
+          "specifiers": [
+            "Metadata"
+          ]
+        }
+      ],
+      "exports": [
+        "metadata",
+        "AllSortedWalkthroughLayout"
+      ],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/giveaways/all-sorted-walkthrough/pack.ts": {
+      "filePath": "src/app/giveaways/all-sorted-walkthrough/pack.ts",
+      "contentHash": "a9d23379c66df00e3e731557f758ac3c7d8238c3b2dc9ec2b43d94599994c404",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/lib/giveaway-offer-all-sorted",
+          "specifiers": [
+            "ALL_SORTED_CALL_OFFER"
+          ]
+        },
+        {
+          "source": "@/lib/pack-page",
+          "specifiers": [
+            "PackPageContent"
+          ]
+        }
+      ],
+      "exports": [
+        "WALKTHROUGH_VIDEO",
+        "WALKTHROUGH_POSTER",
+        "ALL_SORTED_WALKTHROUGH_PACK"
+      ],
+      "totalLines": 83,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/giveaways/all-sorted-walkthrough/page.tsx": {
+      "filePath": "src/app/giveaways/all-sorted-walkthrough/page.tsx",
+      "contentHash": "22563d23da52914aa834ea2e148d0d4e3be9bba921f0201da2ddc458226e6e12",
+      "functions": [
+        {
+          "name": "AllSortedWalkthroughPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/components/giveaways/PackPage",
+          "specifiers": [
+            "PackPage"
+          ]
+        },
+        {
+          "source": "./pack",
+          "specifiers": [
+            "ALL_SORTED_WALKTHROUGH_PACK"
+          ]
+        }
+      ],
+      "exports": [
+        "AllSortedWalkthroughPage"
+      ],
+      "totalLines": 10,
       "hasStructuralAnalysis": true
     },
     "src/app/giveaways/anthropic-safety-checklist/layout.tsx": {
@@ -7706,6 +7877,144 @@
         "FreeAiOpenscreenPage"
       ],
       "totalLines": 16,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/giveaways/free-ai-sales-coach/layout.tsx": {
+      "filePath": "src/app/giveaways/free-ai-sales-coach/layout.tsx",
+      "contentHash": "d36e0f29f9bf457ecd2c8326f351b9d7bcda24786d7418d8831ca8ff729a3656",
+      "functions": [
+        {
+          "name": "Layout",
+          "params": [
+            "{ children }"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "ReactNode"
+          ]
+        },
+        {
+          "source": "next",
+          "specifiers": [
+            "Metadata"
+          ]
+        }
+      ],
+      "exports": [
+        "metadata",
+        "Layout"
+      ],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/giveaways/free-ai-sales-coach/pack.ts": {
+      "filePath": "src/app/giveaways/free-ai-sales-coach/pack.ts",
+      "contentHash": "d43a39cd774e481ffb1cc57bfeb41ba6a3177d723822657cc2db4530f4a33478",
+      "functions": [
+        {
+          "name": "versus",
+          "params": [
+            "they",
+            "easy",
+            "coach"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "salesCoachPack",
+          "params": [
+            "base"
+          ],
+          "returnType": "PackPageContent",
+          "exported": true,
+          "lineCount": 121
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/lib/free-ai-tool-pack",
+          "specifiers": [
+            "freeAiToolPack"
+          ]
+        },
+        {
+          "source": "@/lib/pack-page",
+          "specifiers": [
+            "PackPageContent"
+          ]
+        },
+        {
+          "source": "./prompt",
+          "specifiers": [
+            "SALES_COACH_PROMPT"
+          ]
+        }
+      ],
+      "exports": [
+        "salesCoachPack",
+        "SALES_COACH_PACK"
+      ],
+      "totalLines": 137,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/giveaways/free-ai-sales-coach/page.tsx": {
+      "filePath": "src/app/giveaways/free-ai-sales-coach/page.tsx",
+      "contentHash": "d2f5c47d46b173cca26c9737b28a9f768c946c5d8d7c87266019c710dba50a59",
+      "functions": [
+        {
+          "name": "FreeAiSalesCoachPage",
+          "params": [],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/components/giveaways/PackPage",
+          "specifiers": [
+            "PackPage"
+          ]
+        },
+        {
+          "source": "@/lib/free-ai-tool-pack",
+          "specifiers": [
+            "freeAiToolJsonLd",
+            "freeAiToolPack"
+          ]
+        },
+        {
+          "source": "./pack",
+          "specifiers": [
+            "salesCoachPack"
+          ]
+        }
+      ],
+      "exports": [
+        "FreeAiSalesCoachPage"
+      ],
+      "totalLines": 20,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/giveaways/free-ai-sales-coach/prompt.ts": {
+      "filePath": "src/app/giveaways/free-ai-sales-coach/prompt.ts",
+      "contentHash": "83f67b24ceca9823903c68fa93bc05e3e0b835bbf99ddea99ac11f0b70daf4c1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "SALES_COACH_PROMPT"
+      ],
+      "totalLines": 30,
       "hasStructuralAnalysis": true
     },
     "src/app/giveaways/free-ai-salesman/layout.tsx": {
@@ -13771,7 +14080,7 @@
     },
     "src/components/events/EventRegistrationSection.tsx": {
       "filePath": "src/components/events/EventRegistrationSection.tsx",
-      "contentHash": "c18b224317d2f880398812a18edb96d3ba52501a312456125074955294d4f8b8",
+      "contentHash": "c70e78bcf16ede5c14902167a3e8241214a8b79dad9109608bf3767d63d1e0a4",
       "functions": [
         {
           "name": "useAnimatedNumber",
@@ -13789,11 +14098,27 @@
             "{\n  event,\n  publishableKey,\n  initialPromoCode,\n  initialPromoAmount,\n  initialPromoMessage,\n}"
           ],
           "exported": true,
-          "lineCount": 1000
+          "lineCount": 1058
         }
       ],
       "classes": [],
       "imports": [
+        {
+          "source": "@/lib/sms-consent",
+          "specifiers": [
+            "SMS_CONSENT_FINE_PRINT",
+            "SMS_CONSENT_LABEL",
+            "SMS_PRIVACY_URL",
+            "SMS_TERMS_URL"
+          ]
+        },
+        {
+          "source": "@/lib/joechella-tickets",
+          "specifiers": [
+            "JOECHELLA_SLUG",
+            "MAX_JOECHELLA_TICKETS"
+          ]
+        },
         {
           "source": "@/lib/meta-pixel",
           "specifiers": [
@@ -13876,7 +14201,7 @@
       "exports": [
         "EventRegistrationSection"
       ],
-      "totalLines": 1125,
+      "totalLines": 1188,
       "hasStructuralAnalysis": true
     },
     "src/components/events/HeroVideo.tsx": {
@@ -14217,7 +14542,7 @@
     },
     "src/components/events/voice-studio/VoiceStudioPage.tsx": {
       "filePath": "src/components/events/voice-studio/VoiceStudioPage.tsx",
-      "contentHash": "31158f5b67f9a21ce71e244d1c55d88b35d49498dcf5db6a4a593cfa1850034c",
+      "contentHash": "3a2ef1c1952e4a9c0c53db885dd16b625216b9d85cd497177e60da6d8f64a838",
       "functions": [
         {
           "name": "drawPrint",
@@ -14324,7 +14649,7 @@
             "{\n  event,\n  registrationEvent,\n  publishableKey,\n}"
           ],
           "exported": true,
-          "lineCount": 223
+          "lineCount": 224
         }
       ],
       "classes": [],
@@ -14366,7 +14691,7 @@
       "exports": [
         "VoiceStudioPage"
       ],
-      "totalLines": 798,
+      "totalLines": 799,
       "hasStructuralAnalysis": true
     },
     "src/components/events/WaitlistJoinForm.tsx": {
@@ -14563,7 +14888,7 @@
     },
     "src/components/giveaways/PackPage.tsx": {
       "filePath": "src/components/giveaways/PackPage.tsx",
-      "contentHash": "fcc9261731202b00446dce24aaee21ce7396a1b632f36e2caa852c311dae04c7",
+      "contentHash": "829431f4de5d9af3a2dd42f758c2db2369d406becc6b7902b2b04df4a19eff29",
       "functions": [
         {
           "name": "usePackAsk",
@@ -17591,7 +17916,7 @@
     },
     "src/lib/event-checkout.ts": {
       "filePath": "src/lib/event-checkout.ts",
-      "contentHash": "09a8efd2b31fdc55b99ae99feb3358ad32c5f284f52a1890f262314061435211",
+      "contentHash": "d0a6e4e30ae3de9bca3c1a560a1a48bab0c36c771486f8cdf2afdb5712a0681a",
       "functions": [
         {
           "name": "resolveCheckoutMode",
@@ -17615,11 +17940,11 @@
         {
           "name": "buildEventCheckoutSessionParams",
           "params": [
-            "{\n  event,\n  attendeeName,\n  attendeeEmail,\n  amount,\n  promo,\n  baseUrl,\n  mode,\n  seatReservation,\n  metaMetadata,\n}"
+            "{\n  event,\n  attendeeName,\n  attendeeEmail,\n  amount,\n  promo,\n  baseUrl,\n  mode,\n  seatReservation,\n  metaMetadata,\n  ticketNames,\n}"
           ],
           "returnType": "Stripe.Checkout.SessionCreateParams",
           "exported": true,
-          "lineCount": 89
+          "lineCount": 92
         }
       ],
       "classes": [],
@@ -17628,6 +17953,12 @@
           "source": "stripe",
           "specifiers": [
             "Stripe"
+          ]
+        },
+        {
+          "source": "@/lib/joechella-tickets",
+          "specifiers": [
+            "buildTicketMetadata"
           ]
         },
         {
@@ -17661,12 +17992,12 @@
         "resolveEventCheckoutAmount",
         "buildEventCheckoutSessionParams"
       ],
-      "totalLines": 126,
+      "totalLines": 130,
       "hasStructuralAnalysis": true
     },
     "src/lib/event-confirmation-email.ts": {
       "filePath": "src/lib/event-confirmation-email.ts",
-      "contentHash": "65a807d1bda93754f4b6466f828829deec2c73398ef5c68d1bc748a9a4116529",
+      "contentHash": "833ca6dc77d76cc93ccdc9c781dc364dd68d93f8b3d615463672ef3b13e1d8e8",
       "functions": [
         {
           "name": "getSiteUrl",
@@ -17839,7 +18170,7 @@
             "input"
           ],
           "exported": true,
-          "lineCount": 63
+          "lineCount": 71
         },
         {
           "name": "sendAiContentCreationSetupEmail",
@@ -18003,7 +18334,7 @@
         "sendWaitlistSpotNotificationEmail",
         "sendRegistrationBackupAlert"
       ],
-      "totalLines": 1102,
+      "totalLines": 1110,
       "hasStructuralAnalysis": true
     },
     "src/lib/event-email-ledger.ts": {
@@ -18505,7 +18836,7 @@
     },
     "src/lib/event-registration-flow.ts": {
       "filePath": "src/lib/event-registration-flow.ts",
-      "contentHash": "1530eca1b5c1b7d13dd8be37008c62f1b730a87b6f1932d7e186433fa28246c6",
+      "contentHash": "af7b2c7120b27538862db6d922db78cb1355fbeacd8629c10074cc164b2f0ba0",
       "functions": [
         {
           "name": "resolveAcquisitionRef",
@@ -18521,7 +18852,7 @@
             "input"
           ],
           "exported": true,
-          "lineCount": 34
+          "lineCount": 38
         }
       ],
       "classes": [],
@@ -18531,7 +18862,7 @@
         "resolveAcquisitionRef",
         "buildEventCheckoutRequestBody"
       ],
-      "totalLines": 50,
+      "totalLines": 54,
       "hasStructuralAnalysis": true
     },
     "src/lib/event-status.ts": {
@@ -18654,7 +18985,7 @@
     },
     "src/lib/events.tsx": {
       "filePath": "src/lib/events.tsx",
-      "contentHash": "ad8b8e6b94f3165cb0ab5fda707d978a0c0a4f799d42253a277785a3b89966ae",
+      "contentHash": "a290fa369402305f3cc94119868e58cd15c8da6f7716ce60c6b3ac4cf39e8c4c",
       "functions": [
         {
           "name": "getDiscountedPrice",
@@ -18783,7 +19114,7 @@
         "getLiveEvents",
         "getUpcomingLiveEvents"
       ],
-      "totalLines": 2748,
+      "totalLines": 2810,
       "hasStructuralAnalysis": true
     },
     "src/lib/free-ai-tool-email.ts": {
@@ -18982,7 +19313,7 @@
     },
     "src/lib/free-ai-tools.ts": {
       "filePath": "src/lib/free-ai-tools.ts",
-      "contentHash": "4cba958040b9e350b5c51110a79eac05c01903b4c5e77bbe2e0e26616ae0215d",
+      "contentHash": "1ff6530b11c4a04657003453cb8bf690a0b95c83d96506f71c5484d27eb7518b",
       "functions": [
         {
           "name": "getFreeAiTool",
@@ -19029,12 +19360,12 @@
         "isFreeAiToolSource",
         "formatStars"
       ],
-      "totalLines": 2452,
+      "totalLines": 2553,
       "hasStructuralAnalysis": true
     },
     "src/lib/generic-giveaway-email.ts": {
       "filePath": "src/lib/generic-giveaway-email.ts",
-      "contentHash": "a9fe6d1773585ccd21b5335483cf1be64d464a5a41f757c7384a43a3fe5ff690",
+      "contentHash": "6c1fea65c72ce373ba614024e232c6e0fb9bd4f62f0d08459ceca5dc7ec5bdea",
       "functions": [
         {
           "name": "esc",
@@ -19153,7 +19484,7 @@
         "salesKeywordPage",
         "buildSalesKeywordEmail"
       ],
-      "totalLines": 258,
+      "totalLines": 259,
       "hasStructuralAnalysis": true
     },
     "src/lib/giveaway-dm.ts": {
@@ -19509,6 +19840,26 @@
       "totalLines": 883,
       "hasStructuralAnalysis": true
     },
+    "src/lib/giveaway-offer-all-sorted.ts": {
+      "filePath": "src/lib/giveaway-offer-all-sorted.ts",
+      "contentHash": "53001d90dc40de43599383fc51ed2a0c8a188c3fbafd05d8f69c3b72452f352a",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./giveaway-offers",
+          "specifiers": [
+            "GiveawayOffer"
+          ]
+        }
+      ],
+      "exports": [
+        "ALL_SORTED_CALL_URL",
+        "ALL_SORTED_CALL_OFFER"
+      ],
+      "totalLines": 43,
+      "hasStructuralAnalysis": true
+    },
     "src/lib/giveaway-offers.ts": {
       "filePath": "src/lib/giveaway-offers.ts",
       "contentHash": "329d5931d1a0ecaafed51359835abf49623b1daa515e33f8f1b454823e98bda0",
@@ -19540,7 +19891,7 @@
     },
     "src/lib/giveaways.ts": {
       "filePath": "src/lib/giveaways.ts",
-      "contentHash": "545df8d4c93676835f3be8b7d94fbf701966b354056e3faa81e5207414a025b2",
+      "contentHash": "4e0824d51d5c9c63ba5f399052a36b6e96d534a58f6525a1f36dd77cfe1d8451",
       "functions": [
         {
           "name": "getGiveaway",
@@ -19558,7 +19909,7 @@
         "giveaways",
         "getGiveaway"
       ],
-      "totalLines": 533,
+      "totalLines": 541,
       "hasStructuralAnalysis": true
     },
     "src/lib/google-calendar-invite.ts": {
@@ -19721,6 +20072,100 @@
       "totalLines": 38,
       "hasStructuralAnalysis": true
     },
+    "src/lib/joechella-ticket-db.ts": {
+      "filePath": "src/lib/joechella-ticket-db.ts",
+      "contentHash": "cf07dc8cc69f9190c5803e714e07ece5221fbff01718a06c179ce6b1be9ea082",
+      "functions": [
+        {
+          "name": "saveJoechellaTicketHolders",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 21
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "crypto",
+          "specifiers": [
+            "randomUUID"
+          ]
+        },
+        {
+          "source": "@/lib/supabase",
+          "specifiers": [
+            "supabase"
+          ]
+        },
+        {
+          "source": "@/lib/event-tokens",
+          "specifiers": [
+            "generateToken"
+          ]
+        },
+        {
+          "source": "@/lib/joechella-tickets",
+          "specifiers": [
+            "JOECHELLA_SLUG",
+            "validateTicketNames"
+          ]
+        }
+      ],
+      "exports": [
+        "saveJoechellaTicketHolders"
+      ],
+      "totalLines": 28,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/joechella-tickets.ts": {
+      "filePath": "src/lib/joechella-tickets.ts",
+      "contentHash": "77790ed813dc236ce6f242b19e48b3990f2616addc052751bb7d97e0ff92ffe6",
+      "functions": [
+        {
+          "name": "validateTicketNames",
+          "params": [
+            "slug",
+            "value"
+          ],
+          "returnType": "string[] | undefined",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "ticketNamesFromMetadata",
+          "params": [
+            "slug",
+            "metadata"
+          ],
+          "returnType": "string[] | undefined",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "buildTicketMetadata",
+          "params": [
+            "slug",
+            "names"
+          ],
+          "returnType": "Record<string, string>",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "JOECHELLA_SLUG",
+        "MAX_JOECHELLA_TICKETS",
+        "validateTicketNames",
+        "ticketNamesFromMetadata",
+        "buildTicketMetadata"
+      ],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
     "src/lib/lead-magnets.ts": {
       "filePath": "src/lib/lead-magnets.ts",
       "contentHash": "821ac26649c91e0189e3b8a15660d48d2cc3eb7b616aeaf0373ad40b2f5ff953",
@@ -19826,7 +20271,7 @@
     },
     "src/lib/legacy-event-schedule.ts": {
       "filePath": "src/lib/legacy-event-schedule.ts",
-      "contentHash": "aa55707f0bac68f8e8442fedbf47bc68a24689728a890e545dc0e15bddfec86c",
+      "contentHash": "50cd8929457c4c6fd6cb2b3b8a8ccf3a18a24e9f4a26a0c6f2853572fc2d57c9",
       "functions": [
         {
           "name": "inviteAttendeeBestEffort",
@@ -19976,7 +20421,7 @@
           ],
           "returnType": "Promise<LegacySyncResult>",
           "exported": true,
-          "lineCount": 212
+          "lineCount": 234
         },
         {
           "name": "getLegacyEventBySlug",
@@ -19998,6 +20443,18 @@
       ],
       "classes": [],
       "imports": [
+        {
+          "source": "@/lib/joechella-tickets",
+          "specifiers": [
+            "ticketNamesFromMetadata"
+          ]
+        },
+        {
+          "source": "@/lib/joechella-ticket-db",
+          "specifiers": [
+            "saveJoechellaTicketHolders"
+          ]
+        },
         {
           "source": "@/lib/events",
           "specifiers": [
@@ -20056,7 +20513,7 @@
         "getLegacyEventBySlug",
         "listLegacyPaidAttendeesForEvent"
       ],
-      "totalLines": 761,
+      "totalLines": 785,
       "hasStructuralAnalysis": true
     },
     "src/lib/letter-only-events.ts": {
@@ -20640,7 +21097,7 @@
     },
     "src/lib/pack-page.ts": {
       "filePath": "src/lib/pack-page.ts",
-      "contentHash": "d67730d74684bd5761891c3faffca30e448cc9a23059a2b562f563296f7b66ac",
+      "contentHash": "b43ecd4359a8edd0686d546ca5ba6f22eab5b02989ed50a160841eaa33bd3287",
       "functions": [
         {
           "name": "fillPrompt",
@@ -20686,6 +21143,7 @@
           "source": "./giveaway-offers",
           "specifiers": [
             "GiveawayLevel",
+            "GiveawayOffer",
             "GiveawayOfferId"
           ]
         }
@@ -20696,7 +21154,7 @@
         "packHasAction",
         "validatePackContent"
       ],
-      "totalLines": 183,
+      "totalLines": 185,
       "hasStructuralAnalysis": true
     },
     "src/lib/personal-letter-store.ts": {
@@ -21250,6 +21708,81 @@
         "getSession"
       ],
       "totalLines": 144,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/sms-consent-db.ts": {
+      "filePath": "src/lib/sms-consent-db.ts",
+      "contentHash": "372aadf02d2efddafa93f707d969786be53e665e8ee4f6b7acb5e404429ddbd0",
+      "functions": [
+        {
+          "name": "buildSmsConsentRow",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "saveSmsConsent",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/lib/supabase",
+          "specifiers": [
+            "supabase"
+          ]
+        },
+        {
+          "source": "@/lib/sms-consent",
+          "specifiers": [
+            "SMS_CONSENT_SENDER",
+            "SMS_CONSENT_TEXT",
+            "SMS_CONSENT_VERSION"
+          ]
+        }
+      ],
+      "exports": [
+        "buildSmsConsentRow",
+        "saveSmsConsent"
+      ],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/sms-consent.ts": {
+      "filePath": "src/lib/sms-consent.ts",
+      "contentHash": "1fe3503e4ef80fe208bf7cc7f1c51748b53292832ba57f85f3adb5e5ea2fe220",
+      "functions": [
+        {
+          "name": "isSmsConsent",
+          "params": [
+            "value"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "SMS_CONSENT_VERSION",
+        "SMS_CONSENT_SENDER",
+        "SMS_TERMS_URL",
+        "SMS_PRIVACY_URL",
+        "SMS_CONSENT_LABEL",
+        "SMS_CONSENT_FINE_PRINT",
+        "SMS_CONSENT_TEXT",
+        "isSmsConsent"
+      ],
+      "totalLines": 26,
       "hasStructuralAnalysis": true
     },
     "src/lib/speak-human-email.ts": {
@@ -21905,6 +22438,16 @@
       "totalLines": 53,
       "hasStructuralAnalysis": true
     },
+    "supabase/migrations/023_joechella_named_tickets.sql": {
+      "filePath": "supabase/migrations/023_joechella_named_tickets.sql",
+      "contentHash": "d1dc1ff5a2df0f56c93791b3002c189573dbc03bb1cb2b3589c3836b1f1db897",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
     "supabase/migrations/023_personal_letters_display_name.sql": {
       "filePath": "supabase/migrations/023_personal_letters_display_name.sql",
       "contentHash": "7cdef8e557dd3c4a18e12763476ddeebd2605464f5fdfba21d08db69c0cbb381",
@@ -21923,6 +22466,16 @@
       "imports": [],
       "exports": [],
       "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "supabase/migrations/025_sms_consents.sql": {
+      "filePath": "supabase/migrations/025_sms_consents.sql",
+      "contentHash": "4c22238474705eaeedf9a8d8d3ad91b90c14f04a40d092cbaab4eae327682061",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
       "hasStructuralAnalysis": true
     },
     "tailwind.config.ts": {
@@ -22032,6 +22585,55 @@
       ],
       "exports": [],
       "totalLines": 108,
+      "hasStructuralAnalysis": true
+    },
+    "tests/all-sorted-walkthrough.test.ts": {
+      "filePath": "tests/all-sorted-walkthrough.test.ts",
+      "contentHash": "03cdb53b4eb10249fdfc4aad02badc08cd6548fc6394b74b9a367622d163a254",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "../src/app/giveaways/all-sorted-walkthrough/pack",
+          "specifiers": [
+            "ALL_SORTED_WALKTHROUGH_PACK",
+            "WALKTHROUGH_VIDEO"
+          ]
+        },
+        {
+          "source": "../src/lib/giveaway-offer-all-sorted",
+          "specifiers": [
+            "ALL_SORTED_CALL_OFFER"
+          ]
+        },
+        {
+          "source": "../src/lib/generic-giveaway-email",
+          "specifiers": [
+            "websiteGiveawayEmail"
+          ]
+        },
+        {
+          "source": "../src/lib/pack-page",
+          "specifiers": [
+            "packHasAction",
+            "validatePackContent"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 29,
       "hasStructuralAnalysis": true
     },
     "tests/calendar.test.ts": {
@@ -22891,7 +23493,7 @@
     },
     "tests/event-pricing-and-data.test.ts": {
       "filePath": "tests/event-pricing-and-data.test.ts",
-      "contentHash": "09c1c60e6c49e6bd4802a1c61832bd7b74f696c48437d282a4701b155ed25bf6",
+      "contentHash": "b44ff57d5aeba0a79d8822ca7552c09070b395ce70966de83d5bf9344b725250",
       "functions": [
         {
           "name": "nowAt",
@@ -23123,6 +23725,16 @@
       "totalLines": 59,
       "hasStructuralAnalysis": true
     },
+    "tests/fixtures/joechella-weekend-app.json": {
+      "filePath": "tests/fixtures/joechella-weekend-app.json",
+      "contentHash": "fc802410fc11598a16883338a34a0f6cf115937d7633d065f1c7635dedbec266",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 232,
+      "hasStructuralAnalysis": true
+    },
     "tests/free-ai-tools-hub.test.ts": {
       "filePath": "tests/free-ai-tools-hub.test.ts",
       "contentHash": "69076e35258e8ce105f2deafdf27028bfc3987b81b8ea490a2a1253e78d15bb9",
@@ -23204,7 +23816,7 @@
     },
     "tests/free-ai-tools.test.ts": {
       "filePath": "tests/free-ai-tools.test.ts",
-      "contentHash": "f3ae514e686917e5fa81d225f122ac83f106d20bbcd8c88a50d47c6754bab98f",
+      "contentHash": "de04c3176d8929737b89c96148bfad66b9485ddf5feb61997bd117611212518c",
       "functions": [
         {
           "name": "ORIGINAL_TEN",
@@ -23287,10 +23899,22 @@
           "specifiers": [
             "validatePackContent"
           ]
+        },
+        {
+          "source": "node:child_process",
+          "specifiers": [
+            "execFileSync"
+          ]
+        },
+        {
+          "source": "../src/app/giveaways/free-ai-sales-coach/pack",
+          "specifiers": [
+            "SALES_COACH_PACK"
+          ]
         }
       ],
       "exports": [],
-      "totalLines": 220,
+      "totalLines": 244,
       "hasStructuralAnalysis": true
     },
     "tests/generic-giveaway-email.test.ts": {
@@ -23725,7 +24349,7 @@
     },
     "tests/joechella-confirmation.test.ts": {
       "filePath": "tests/joechella-confirmation.test.ts",
-      "contentHash": "b742b307e883c23e7dcc133ec06be003e3057b47a64fe16663c178c5a883ef00",
+      "contentHash": "ebfeb0a1275a15846228c2f8eb16793443d9bfff7b0c8a7932001a25120803fa",
       "functions": [],
       "classes": [],
       "imports": [
@@ -23745,6 +24369,135 @@
           "source": "../src/lib/event-confirmation-email",
           "specifiers": [
             "buildConfirmationEmailHtml"
+          ]
+        },
+        {
+          "source": "../src/lib/events",
+          "specifiers": [
+            "getEventBySlug"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 39,
+      "hasStructuralAnalysis": true
+    },
+    "tests/joechella-group-confirmation.test.ts": {
+      "filePath": "tests/joechella-group-confirmation.test.ts",
+      "contentHash": "145ce73ed285701e8d5f4c459ce0d1417900cfacfaa14ef31ef8dfcc6f2a51c5",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "tests/joechella-group-tickets.test.ts": {
+      "filePath": "tests/joechella-group-tickets.test.ts",
+      "contentHash": "08408ca010f1cc2f18903da95b2ede5adb08264223e5498b42a3ec20467a7dcd",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "../src/lib/joechella-tickets",
+          "specifiers": [
+            "JOECHELLA_SLUG",
+            "validateTicketNames",
+            "ticketNamesFromMetadata",
+            "buildTicketMetadata"
+          ]
+        },
+        {
+          "source": "../src/lib/event-checkout",
+          "specifiers": [
+            "buildEventCheckoutSessionParams"
+          ]
+        },
+        {
+          "source": "../src/lib/event-registration-flow",
+          "specifiers": [
+            "buildEventCheckoutRequestBody"
+          ]
+        },
+        {
+          "source": "../src/lib/events",
+          "specifiers": [
+            "getEventBySlug"
+          ]
+        },
+        {
+          "source": "../src/lib/joechella-ticket-db",
+          "specifiers": [
+            "saveJoechellaTicketHolders"
+          ]
+        },
+        {
+          "source": "../src/lib/supabase",
+          "specifiers": [
+            "supabase"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 67,
+      "hasStructuralAnalysis": true
+    },
+    "tests/joechella-weekend-schedule.test.ts": {
+      "filePath": "tests/joechella-weekend-schedule.test.ts",
+      "contentHash": "7141f50107317638f429fb22d561489d6dc92ced4ab02f1f97a1995acc5e5025",
+      "functions": [
+        {
+          "name": "minutes",
+          "params": [
+            "time"
+          ],
+          "exported": false,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "readFileSync"
           ]
         },
         {
@@ -24766,6 +25519,55 @@
         "DEAD_INSIGHT_COLLECTOR_URL"
       ],
       "totalLines": 120,
+      "hasStructuralAnalysis": true
+    },
+    "tests/sms-consent.test.ts": {
+      "filePath": "tests/sms-consent.test.ts",
+      "contentHash": "bb66ddcb4cdc464abcd3496d539ff63b8fc83b05bdb1970156d24f0ebdff01db",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "readFileSync"
+          ]
+        },
+        {
+          "source": "@/lib/event-registration-flow",
+          "specifiers": [
+            "buildEventCheckoutRequestBody"
+          ]
+        },
+        {
+          "source": "@/lib/sms-consent",
+          "specifiers": [
+            "SMS_CONSENT_TEXT",
+            "SMS_CONSENT_VERSION",
+            "isSmsConsent"
+          ]
+        },
+        {
+          "source": "@/lib/sms-consent-db",
+          "specifiers": [
+            "buildSmsConsentRow"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 46,
       "hasStructuralAnalysis": true
     },
     "tests/subscribe-lead-magnet.test.ts": {
