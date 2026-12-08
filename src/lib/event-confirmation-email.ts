@@ -735,6 +735,8 @@ export async function sendEventConfirmationEmail(input: {
   attendeeEmail: string
   cancelToken?: string
   now?: Date
+  ticketNames?: string[]
+  bookingId?: string
 }) {
   const now = input.now ?? new Date()
   const location = input.event.privateLocationReminder
@@ -751,9 +753,15 @@ export async function sendEventConfirmationEmail(input: {
     ? buildLetterConfirmation(letter, input.attendeeName, input.event.zoomLink)
     : null
   const subject = letter ? letter.subject : input.event.emailConfig?.confirmationContent?.subject ?? `Your seat is reserved for ${input.event.title}`
-  const html = letterParts
+  let html = letterParts
     ? letterParts.html
     : buildConfirmationEmailHtml(input.event, input.attendeeName, input.cancelToken, now)
+
+  if (input.ticketNames?.length) {
+    const escape = (value: string) => value.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]!))
+    const names = `<section style="padding:20px"><h2>Your weekend ticket holders</h2><p>${input.ticketNames.length} named ${input.ticketNames.length === 1 ? 'ticket' : 'tickets'} in this booking:</p><ol>${input.ticketNames.map(name => `<li>${escape(name)}</li>`).join('')}</ol><p>Please share the Weekenders chat and intake form below with everyone in your booking.</p></section>`
+    html = html.includes('<body') ? html.replace(/(<body[^>]*>)/i, `$1${names}`) : names + html
+  }
 
   const attachments = input.event.calendarEvent
     ? [
@@ -788,7 +796,7 @@ export async function sendEventConfirmationEmail(input: {
     subject,
     html,
     ...(letterParts ? { text: letterParts.text } : {}),
-    idempotencyKey: buildConfirmationIdempotencyKey(input.event.slug, input.attendeeEmail),
+    idempotencyKey: input.bookingId ? `event-booking-${input.bookingId}` : buildConfirmationIdempotencyKey(input.event.slug, input.attendeeEmail),
     attachments,
   })
 }

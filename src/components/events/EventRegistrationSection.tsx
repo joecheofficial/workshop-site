@@ -1,5 +1,7 @@
 'use client'
 
+import { JOECHELLA_SLUG, MAX_JOECHELLA_TICKETS } from '@/lib/joechella-tickets'
+
 import { fetchAndTrackPurchase, trackMeta } from '@/lib/meta-pixel'
 
 import { useEffect, useRef, useMemo, useState, useTransition } from 'react'
@@ -196,6 +198,9 @@ export default function EventRegistrationSection({
   const businessContextPlaceholder =
     event.intakeFields?.businessContextPlaceholder ??
     "What you do, what you're building, and where you're at with AI so far."
+  const groupTickets = event.slug === JOECHELLA_SLUG
+  const [extraTicketNames, setExtraTicketNames] = useState<string[]>([])
+  const ticketQuantity = groupTickets ? extraTicketNames.length + 1 : 1
   const [attendeeName, setAttendeeName] = useState('')
   const [attendeeEmail, setAttendeeEmail] = useState('')
   const [whatsappNumber, setWhatsappNumber] = useState('')
@@ -356,7 +361,7 @@ export default function EventRegistrationSection({
     [clientSecret],
   )
 
-  const effectivePrice = event.pricing.donationMode ? donationAmount : (appliedAmount ?? event.pricing.fullPrice)
+  const effectivePrice = (event.pricing.donationMode ? donationAmount : (appliedAmount ?? event.pricing.fullPrice)) * ticketQuantity
   const animatedPrice = useAnimatedNumber(effectivePrice)
   const isAnimating = Math.round(animatedPrice * 100) !== Math.round(effectivePrice * 100)
   const displayedPrice = `${event.pricing.currencySymbol}${
@@ -366,6 +371,9 @@ export default function EventRegistrationSection({
   }`
 
   async function openCheckout(name: string, email: string, promo: string, checkoutMode: CheckoutMode = 'embedded') {
+    if (groupTickets && extraTicketNames.some(name => !name.trim() || name.trim().length > 100)) {
+      setError('Please enter a full name for every ticket.'); return
+    }
     const journeyKey = 'insight_journey_id'
     const journeyId = window.localStorage.getItem(journeyKey) || window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`
     window.localStorage.setItem(journeyKey, journeyId)
@@ -373,6 +381,7 @@ export default function EventRegistrationSection({
     const body = buildEventCheckoutRequestBody({
       slug: event.slug,
       attendeeName: name,
+      ...(groupTickets ? { ticketNames: [name, ...extraTicketNames.map(n => n.trim())] } : {}),
       attendeeEmail: email,
       promoCode: promo,
       journeyId,
@@ -411,7 +420,7 @@ export default function EventRegistrationSection({
       throw new Error(payload.error || 'Unable to start checkout.')
     }
     setAppliedPromoCode(payload.appliedPromoCode)
-    setAppliedAmount(typeof payload.amount === 'number' ? payload.amount : null)
+    setAppliedAmount(typeof payload.unitAmount === 'number' ? payload.unitAmount : typeof payload.amount === 'number' ? payload.amount : null)
     if (payload.completed) {
       trackMeta('CompleteRegistration', { content_name: event.title, value: 0, currency: 'USD', status: 'free' })
       // The free path always returns the same generic message, which would mask
@@ -518,7 +527,7 @@ export default function EventRegistrationSection({
         }
 
         setAppliedPromoCode(payload.appliedPromoCode ?? null)
-        setAppliedAmount(typeof payload.amount === 'number' ? payload.amount : null)
+        setAppliedAmount(typeof payload.unitAmount === 'number' ? payload.unitAmount : typeof payload.amount === 'number' ? payload.amount : null)
         setPromoMessage(payload.message || 'Promo code applied.')
 
         // If Stripe checkout is already open, reopen it with the updated price.
@@ -776,7 +785,7 @@ export default function EventRegistrationSection({
             <div className="grid gap-5 md:grid-cols-2">
               <label className="grid gap-2">
                 <span className="min-h-[14px] text-sm font-semibold leading-none text-[#FCF4EB]">
-                  Full name {collectsIntake ? <span className="text-[#F5C3C6]">*</span> : null}
+                  {groupTickets ? 'Ticket 1 — full name' : 'Full name'} {collectsIntake ? <span className="text-[#F5C3C6]">*</span> : null}
                 </span>
                 <div className="relative h-16">
                   <textarea
@@ -818,6 +827,29 @@ export default function EventRegistrationSection({
                 </div>
               </label>
             </div>
+
+            {groupTickets ? (
+              <div className="grid gap-4">
+                <label className="grid gap-2 text-sm font-semibold text-[#FCF4EB]">
+                  Number of weekend tickets
+                  <select aria-label="Number of weekend tickets" value={ticketQuantity}
+                    onChange={e => { const count = Number(e.target.value) - 1; setExtraTicketNames(previous => Array.from({ length: count }, (_, i) => previous[i] ?? '')); setClientSecret(null); }}
+                    className="rounded-xl bg-white px-4 py-3 text-black">
+                    {Array.from({ length: MAX_JOECHELLA_TICKETS }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
+                  </select>
+                </label>
+                <p className="text-sm text-[#FCF4EB]/75">Enter each guest’s full name for the door list. One payment and confirmation email cover all tickets. The contact email above is for this booking.</p>
+                {extraTicketNames.map((name, index) => (
+                  <label key={index} className="grid gap-2 text-sm font-semibold text-[#FCF4EB]">
+                    Ticket {index + 2} — full name
+                    <input required maxLength={100} aria-label={`Ticket ${index + 2} full name`} value={name}
+                      onChange={e => { const value = e.target.value; setExtraTicketNames(previous => previous.map((n, i) => i === index ? value : n)); setClientSecret(null); }}
+                      className="rounded-xl bg-white px-4 py-3 text-black" placeholder="Guest’s full name" />
+                  </label>
+                ))}
+                <p className="font-semibold text-[#FCF4EB]">{ticketQuantity} {ticketQuantity === 1 ? 'ticket' : 'tickets'} — total {displayedPrice}</p>
+              </div>
+            ) : null}
 
             {collectsWhatsapp ? (
               <label className="grid gap-2">
@@ -934,7 +966,7 @@ export default function EventRegistrationSection({
                 ) : null}
                 <label className="grid gap-2">
                   <span className="text-sm font-semibold text-[#FCF4EB]">
-                    {event.pricing.donationPackages ? 'Total contribution' : 'Donation amount'}{' '}
+                    {groupTickets ? 'Contribution per ticket' : event.pricing.donationPackages ? 'Total contribution' : 'Donation amount'}{' '}
                     <span className="font-normal text-[#FCF4EB]/55">
                       {formatDonationLabelNote(event.pricing)}
                     </span>
