@@ -182,6 +182,14 @@ export const giveaways: Giveaway[] = [
     badgeVariant: 'purple',
   },
   {
+    slug: 'free-ai-sales-coach',
+    title: 'Free AI Tools: Sales Coach setup notes',
+    description: 'Paste the chat with your customer and two coaches write your next message. For "too expensive", "let me think about it" and gone quiet.',
+    icon: '◆',
+    badge: 'Free Tool',
+    badgeVariant: 'purple',
+  },
+  {
     slug: 'free-ai-salesman',
     title: 'Free AI Tools: Salesman Kit setup notes',
     description: "Four Claude skills that find businesses that fit your dream customer and draft a short first email about something real. You read it and send it yourself.",

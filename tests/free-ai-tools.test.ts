@@ -10,6 +10,8 @@ import { offerForLevel } from '../src/lib/giveaway-offers'
 import { giveaways } from '../src/lib/giveaways'
 import { createHash } from 'node:crypto'
 import { validatePackContent } from '../src/lib/pack-page'
+import { execFileSync } from 'node:child_process'
+import { SALES_COACH_PACK } from '../src/app/giveaways/free-ai-sales-coach/pack'
 
 // SKILL became SKILLS on 2 Dec 2026: the W49-1 reel's 10 tested Claude skills replaced the old
 // Anthropic-library page at the same URL (it keeps its place, the SWAP hub links it).
@@ -42,6 +44,8 @@ const WEEK2: Record<string, { slug: string; level: 'beginner' | 'builder'; offer
   EDIT: { slug: 'free-ai-fx-pack', level: 'builder', offer: 'video-agent-fx' },
   // Reel giveaway (Joe 2026-11-30): Yogurt meeting notes app download = beginner.
   NOTETAKER: { slug: 'free-ai-yogurt', level: 'beginner' },
+  // Our own Sales Coach skill (8 Dec 2026), Claude app upload or paste-in prompt = beginner.
+  CLOSE: { slug: 'free-ai-sales-coach', level: 'beginner' },
 }
 
 /** The first ten entries that still render the original 3-step page (SKILLS moved to the skill-list page). */
@@ -216,4 +220,24 @@ test('skill-list email (SKILLS) opens with the gift page, then the Claude settin
   const plain = FREE_AI_TOOLS.find((x) => !x.skills?.length)!
   const e2 = buildFreeAiToolEmail({ source: plain.slug, unsubscribeFooter: '', unsubscribeUrl: null })
   assert.ok((e2.html.match(/href="([^"]+)"/)?.[1] || '') === plain.toolUrl, 'other tools keep the tool link first')
+})
+
+// Sales Coach (8 Dec 2026), keyword CLOSE: our own kit, strong points first, no-install prompt for phones.
+test('Sales Coach: the download is real, the copy card is the shipped prompt, strong points lead the guide', () => {
+  const t = FREE_AI_TOOLS.find((x) => x.slug === 'free-ai-sales-coach')!
+  const pack = SALES_COACH_PACK
+  assert.deepEqual(validatePackContent(pack), [])
+  assert.equal(pack.hero.button.target, 'get')
+  assert.equal(`https://workshop.mastermindshq.business${pack.get?.primary?.href}`, t.toolUrl)
+  assert.equal(offerForLevel(pack.level, t.slug, pack.offerId)?.id, 'website-workshop-demo')
+  const zip = join(__dirname, '..', 'public', 'downloads', 'sales-coach.zip')
+  const sum = readFileSync(`${zip}.sha256`, 'utf8').trim().split(/\s+/)
+  assert.deepEqual(sum, [createHash('sha256').update(readFileSync(zip)).digest('hex'), 'sales-coach.zip'])
+  const shipped = execFileSync('unzip', ['-p', zip, 'sales-coach/START-HERE-PROMPT.md'], { encoding: 'utf8' })
+  assert.equal(pack.use?.cards[0].prompt, shipped.match(/\n---\n\n([\s\S]*?)\n\n---/)?.[1], 'prompt.ts drifted from the zip')
+  const titles = pack.guide!.sections.map((s) => s.title)
+  assert.deepEqual(titles.slice(0, 3), ['1. The stuck reply', '2. Telling you not to sell yet', '3. Telling you to stop talking'])
+  for (const s of pack.guide!.sections.slice(0, 3)) assert.ok(s.prompt?.text.startsWith('Use my sales coach.'), `${s.title} needs a line to copy`)
+  // Our private methods and other people's names never go on the public page.
+  assert.ok(!/GOCSP|GOSP|hormozi|\bmentor\b/i.test(JSON.stringify(pack)))
 })
