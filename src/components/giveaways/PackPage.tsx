@@ -57,7 +57,7 @@ export default function PackPage({
   children?: ReactNode
 }) {
   const c = content
-  const offer = offerForLevel(c.level, slug, c.offerId)
+  const offer = c.offer ?? offerForLevel(c.level, slug, c.offerId)
   const sections = packSections(c)
   // An interactive body is something to use, so the ask waits for a copy or download, not the end of the page.
   const hasAction = packHasAction(c) || Boolean(children)
@@ -764,7 +764,7 @@ function GuideBlock({
       ) : null}
       {s.video ? (
         <figure className={styles.video}>
-          <video src={s.video.src} controls playsInline preload="metadata" />
+          <video src={s.video.src} poster={s.video.poster} controls playsInline preload="metadata" />
           {s.video.caption ? <figcaption>{s.video.caption}</figcaption> : null}
         </figure>
       ) : null}

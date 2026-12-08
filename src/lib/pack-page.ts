@@ -1,4 +1,4 @@
-import type { GiveawayLevel, GiveawayOfferId } from './giveaway-offers'
+import type { GiveawayLevel, GiveawayOffer, GiveawayOfferId } from './giveaway-offers'
 
 // ---------------------------------------------------------------------------
 // Content shape for the pack-style giveaway page (src/components/giveaways/
@@ -35,7 +35,7 @@ export type PackGuideSection = {
   steps?: string[]
   table?: { head: string[]; rows: string[][] }
   prompt?: { label: string; text: string }
-  video?: { src: string; caption?: string }
+  video?: { src: string; caption?: string; /** Still shown before play (phones show a black box without one). */ poster?: string }
   links?: PackLink[]
 }
 
@@ -79,6 +79,8 @@ export type PackPageContent = {
   level: GiveawayLevel
   /** Optional named paid offer that fits this gift better than the level default (giveaway-offers PAGE_OFFERS). */
   offerId?: GiveawayOfferId
+  /** A gift that is already about one product passes that product's next step itself, campaign tags included. Wins over level and offerId. */
+  offer?: GiveawayOffer
   hero: {
     title: string
     free: string
