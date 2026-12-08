@@ -1,0 +1,231 @@
+{
+  "source": "https://joechella.vercel.app",
+  "asset": "/assets/index-GQwSnjQ9.js",
+  "checkedDate": "2026-12-08",
+  "programme": [
+    {
+      "day": 3,
+      "time": "11:00 AM",
+      "durationMin": 105,
+      "space": "Yoga Shala",
+      "name": "Lightning Talks - AI"
+    },
+    {
+      "day": 3,
+      "time": "11:00 AM",
+      "durationMin": 105,
+      "space": "Tea Lounge",
+      "name": "Somatic Leadership: The Art of Holding Women"
+    },
+    {
+      "day": 3,
+      "time": "12:50 PM",
+      "durationMin": 40,
+      "space": "Yoga Shala",
+      "name": "Building decentralised infrastructure underpinning an unowned web"
+    },
+    {
+      "day": 3,
+      "time": "1:00 PM",
+      "durationMin": 90,
+      "space": "Tea Lounge",
+      "name": "Deep Dating: Meet, Flirt & Connect"
+    },
+    {
+      "day": 3,
+      "time": "1:40 PM",
+      "durationMin": 35,
+      "space": "Yoga Shala",
+      "name": "AMA (Ask Me Anything) on Sex, Love, and Leadership"
+    },
+    {
+      "day": 3,
+      "time": "2:30 PM",
+      "durationMin": 90,
+      "space": "Yoga Shala",
+      "name": "Welcome Ceremony"
+    },
+    {
+      "day": 3,
+      "time": "2:00 PM",
+      "durationMin": 240,
+      "space": "Lawn, Beach & Pool",
+      "name": "Pop-up Market & Styling"
+    },
+    {
+      "day": 3,
+      "time": "4:00 PM",
+      "durationMin": 150,
+      "space": "Lawn, Beach & Pool",
+      "name": "Pool Party"
+    },
+    {
+      "day": 3,
+      "time": "4:00 PM",
+      "durationMin": 60,
+      "space": "Lawn, Beach & Pool",
+      "name": "Acro Yoga"
+    },
+    {
+      "day": 3,
+      "time": "4:30 PM",
+      "durationMin": 40,
+      "space": "Yoga Shala",
+      "name": "Canang Sari Making workshop with PKP for 10 people"
+    },
+    {
+      "day": 3,
+      "time": "5:15 PM",
+      "durationMin": 60,
+      "space": "Yoga Shala",
+      "name": "Couples intimacy building using movement & dance"
+    },
+    {
+      "day": 3,
+      "time": "6:30 PM",
+      "durationMin": 15,
+      "space": "Lawn, Beach & Pool",
+      "name": "Sunset Community Photo Moment at the Pool"
+    },
+    {
+      "day": 3,
+      "time": "7:45 PM",
+      "durationMin": 15,
+      "space": "Lawn, Beach & Pool",
+      "name": "Joechella: A Full Tusk Production"
+    },
+    {
+      "day": 3,
+      "time": "8:00 PM",
+      "durationMin": 15,
+      "space": "Yoga Shala",
+      "name": "Fire Show"
+    },
+    {
+      "day": 3,
+      "time": "8:15 PM",
+      "durationMin": 15,
+      "space": "Yoga Shala",
+      "name": "PKP Fundraiser Moment"
+    },
+    {
+      "day": 3,
+      "time": "8:30 PM",
+      "durationMin": 75,
+      "space": "Yoga Shala",
+      "name": "HIMMAT - DJ Set"
+    },
+    {
+      "day": 3,
+      "time": "9:45 PM",
+      "durationMin": 15,
+      "space": "Yoga Shala",
+      "name": "BIRTHDAY SURPRISE"
+    },
+    {
+      "day": 3,
+      "time": "10:00 PM",
+      "durationMin": 120,
+      "space": "Yoga Shala",
+      "name": "JAGWOLF - Live Set"
+    },
+    {
+      "day": 3,
+      "time": "12:00 AM",
+      "durationMin": 90,
+      "space": "Yoga Shala",
+      "name": "Skin Bliss Temple"
+    },
+    {
+      "day": 3,
+      "time": "12:00 AM",
+      "durationMin": 90,
+      "space": "Tea Lounge",
+      "name": "Squish Delish"
+    },
+    {
+      "day": 4,
+      "time": "1:00 PM",
+      "durationMin": 75,
+      "space": "Yoga Shala",
+      "name": "Lightning Talks - Nervous System Regulation"
+    },
+    {
+      "day": 4,
+      "time": "1:00 PM",
+      "durationMin": 270,
+      "space": "Hemingway Wing",
+      "name": "Pop-up Market & Styling"
+    },
+    {
+      "day": 4,
+      "time": "1:15 PM",
+      "durationMin": 75,
+      "space": "Tea Lounge",
+      "name": "Embodied Tantra Activation"
+    },
+    {
+      "day": 4,
+      "time": "2:30 PM",
+      "durationMin": 75,
+      "space": "Yoga Shala",
+      "name": "Unperformed: A Dance of Connection"
+    },
+    {
+      "day": 4,
+      "time": "3:00 PM",
+      "durationMin": 90,
+      "space": "Tea Lounge",
+      "name": "Archetypes of Desire"
+    },
+    {
+      "day": 4,
+      "time": "3:15 PM",
+      "durationMin": 75,
+      "space": "Hemingway Wing",
+      "name": "Kizomba: Slow, Close Partner Dance"
+    },
+    {
+      "day": 4,
+      "time": "4:00 PM",
+      "durationMin": 90,
+      "space": "Yoga Shala",
+      "name": "Lightning Talks - Consciousness"
+    },
+    {
+      "day": 4,
+      "time": "4:45 PM",
+      "durationMin": 60,
+      "space": "Tea Lounge",
+      "name": "Same Sex Intimacy: it’s not what you think"
+    },
+    {
+      "day": 4,
+      "time": "4:30 PM",
+      "durationMin": 150,
+      "space": "Lawn, Beach & Pool",
+      "name": "Hot Air Balloon Rides"
+    },
+    {
+      "day": 4,
+      "time": "7:15 PM",
+      "durationMin": 45,
+      "space": "Yoga Shala",
+      "name": "Thomas Oliver: Live Set"
+    },
+    {
+      "day": 4,
+      "time": "8:00 PM",
+      "durationMin": 120,
+      "space": "Yoga Shala",
+      "name": "Emergent Theatre"
+    },
+    {
+      "day": 4,
+      "time": "10:00 PM",
+      "durationMin": 180,
+      "space": "Tea Lounge",
+      "name": "Squish Delish"
+    }
+  ]
+}

@@ -1089,88 +1089,129 @@ export const events: EventDefinition[] = [
         "id": "schedule",
         "eyebrow": "The Program",
         "title": "Friday, December 11",
-        "intro": "Friday begins at 11:00 AM. Come for Friday, or join us for Friday and Saturday. Your weekend pass covers both days.",
+        "intro": "Friday begins at 11:00 AM. Your weekend pass covers Friday, Saturday or both days. Food and drinks are paid separately; dinner is available from 5:00 PM to 10:00 PM. Check the Joechella app for workshop descriptions and live location updates.",
         "groups": [
           {
-            "label": "Morning",
-            "tone": "morning",
-            "items": [
-              {
-                "time": "7:00 AM to 10:00 AM",
-                "title": "Long, Slow Breakfast"
-              },
-              {
-                "time": "10:00 AM to 11:00 AM",
-                "title": "Free Morning / Get Ready",
-                "body": "Rest and prepare for the celebrations."
-              }
-            ],
-            "note": "For guests staying on site only."
-          },
-          {
-            "label": "Afternoon",
+            "label": "Talks & workshops",
             "tone": "afternoon",
             "items": [
               {
-                "time": "11:00 AM to 2:30 PM",
-                "title": "An Afternoon of Ideas, Connection and Celebration",
-                "body": "AI lightning talks, decentralised technology, somatic therapy for female leaders, Deep Dating and an ask-me-anything on sex, love and relationships."
+                "time": "11:00 AM to 12:45 PM",
+                "title": "Lightning Talks - AI",
+                "body": "Yoga Shala · Erik Desrosiers; Tomcat; Joe Che; Justin Lange; Helix",
+                "highlight": "talk"
               },
               {
-                "time": "2:30 PM to 4:00 PM",
-                "title": "Connection Activation and Welcome Ceremony"
-              }
-            ],
-            "note": "Weekend-pass guests join from 11:00 AM for talks and workshops."
-          },
-          {
-            "label": "Pool party and sunset",
-            "tone": "sunset",
-            "items": [
-              {
-                "time": "4:00 PM to 6:30 PM",
-                "title": "Pool Party and Workshops",
-                "body": "DJs, dancing, floaties, bubbles, acro yoga, a PKP market stall, a Canang Sari offerings workshop, and a couples intimacy workshop through movement and dance."
+                "time": "11:00 AM to 12:45 PM",
+                "title": "Somatic Leadership: The Art of Holding Women",
+                "body": "Tea Lounge · Somatic partnered stretching for men and women, with Ali Sardar · Come solo or with a partner · Open to men and women"
               },
               {
-                "time": "6:30 PM to 8:00 PM",
-                "title": "Sunset, Community Photo and Bonfires",
-                "body": "Gather for a sunset community photo, then settle around the bonfires. Dinner is available at the restaurant."
+                "time": "12:50 PM to 1:30 PM",
+                "title": "Building decentralised infrastructure underpinning an unowned web",
+                "body": "Yoga Shala · with Viktor Tron"
+              },
+              {
+                "time": "1:00 PM to 2:30 PM",
+                "title": "Deep Dating: Meet, Flirt & Connect",
+                "body": "Tea Lounge · with Anna Eden"
+              },
+              {
+                "time": "1:40 PM to 2:15 PM",
+                "title": "AMA (Ask Me Anything) on Sex, Love, and Leadership",
+                "body": "Yoga Shala · with Eri Kardos",
+                "highlight": "talk"
+              },
+              {
+                "time": "2:00 PM to 6:00 PM",
+                "title": "Pop-up Market & Styling",
+                "body": "Lawn, Beach & Pool · with Spirit Luminous, Mason Marvaan, HAYAQI and PKP"
               }
             ]
           },
           {
-            "label": "Night",
+            "label": "Connection, pool & play",
+            "tone": "sunset",
+            "items": [
+              {
+                "time": "2:30 PM to 4:00 PM",
+                "title": "Welcome Ceremony",
+                "body": "Yoga Shala · with Edric, Joe and Casey Lee"
+              },
+              {
+                "time": "4:00 PM to 6:30 PM",
+                "title": "Pool Party",
+                "body": "Lawn, Beach & Pool · with Cacau (4 till 5pm) and Jazzy Oh (5 till 6:30pm)",
+                "highlight": "music"
+              },
+              {
+                "time": "4:00 PM to 5:00 PM",
+                "title": "Acro Yoga",
+                "body": "Lawn, Beach & Pool · with Fabio"
+              },
+              {
+                "time": "4:30 PM to 5:10 PM",
+                "title": "Canang Sari Making workshop with PKP for 10 people",
+                "body": "Yoga Shala"
+              },
+              {
+                "time": "5:15 PM to 6:15 PM",
+                "title": "Couples intimacy building using movement & dance",
+                "body": "Yoga Shala · with Tomcat & Samita",
+                "highlight": "music"
+              }
+            ]
+          },
+          {
+            "label": "Evening & late night",
             "tone": "night",
             "items": [
               {
+                "time": "6:30 PM to 6:45 PM",
+                "title": "Sunset Community Photo Moment at the Pool",
+                "body": "Lawn, Beach & Pool"
+              },
+              {
+                "time": "7:45 PM to 8:00 PM",
+                "title": "Joechella: A Full Tusk Production",
+                "body": "Lawn, Beach & Pool · with Helix Imagen"
+              },
+              {
                 "time": "8:00 PM to 8:15 PM",
-                "title": "Fire Show"
+                "title": "Fire Show",
+                "body": "Yoga Shala · with Sacred Flames and Friends"
               },
               {
                 "time": "8:15 PM to 8:30 PM",
-                "title": "PKP Community Fundraiser"
+                "title": "PKP Fundraiser Moment",
+                "body": "Yoga Shala"
               },
               {
                 "time": "8:30 PM to 9:45 PM",
-                "title": "Live Music"
+                "title": "HIMMAT - DJ Set",
+                "body": "Yoga Shala",
+                "highlight": "music"
               },
               {
                 "time": "9:45 PM to 10:00 PM",
-                "title": "Birthday Moment"
+                "title": "BIRTHDAY SURPRISE",
+                "body": "Yoga Shala"
               },
               {
-                "time": "10:00 PM to midnight",
-                "title": "DJs and Dancing"
+                "time": "10:00 PM to 12:00 AM",
+                "title": "JAGWOLF - Live Set",
+                "body": "Yoga Shala",
+                "highlight": "music"
               },
               {
-                "time": "Midnight to 1:30 AM",
-                "title": "Skin Bliss Temple and Tea Lounge"
+                "time": "12:00 AM to 1:30 AM",
+                "title": "Skin Bliss Temple",
+                "body": "Yoga Shala · with Edric"
               },
               {
-                "time": "1:30 AM until late",
+                "time": "12:00 AM to 1:30 AM",
                 "title": "Squish Delish",
-                "body": "Soft late-night lounge hangs."
+                "body": "Tea Lounge · Cuddle Puddle Lounge vibes"
               }
             ]
           }
@@ -1181,50 +1222,71 @@ export const events: EventDefinition[] = [
         "id": "saturday-program",
         "eyebrow": "The Program",
         "title": "Saturday, December 12",
+        "intro": "Saturday begins at 1:00 PM for weekend-pass guests. Your weekend pass covers either day or both. Food and drinks are paid separately; dinner is available from 5:00 PM to 10:00 PM. Check the Joechella app for workshop descriptions and live location updates.",
         "groups": [
           {
-            "label": "Morning",
-            "tone": "morning",
-            "items": [
-              {
-                "time": "8:00 AM to 11:00 AM",
-                "title": "Recovery Brunch"
-              },
-              {
-                "time": "11:00 AM to 1:00 PM",
-                "title": "Free Time",
-                "body": "Rest, relax and recharge."
-              }
-            ],
-            "note": "For guests staying on site only."
-          },
-          {
-            "label": "Afternoon",
+            "label": "Talks, workshops & pop-ups",
             "tone": "afternoon",
             "items": [
               {
-                "time": "1:00 PM to 5:45 PM",
-                "title": "An Afternoon of Ideas, Connection and Play",
-                "body": "Lightning talks on intuition, consciousness, heart coherence and the nervous system; sensual Tantra, Dance of Connection, Archetypes of Desire, a conversation on same-sex intimacy, Kizomba, and pop-up styling."
+                "time": "1:00 PM to 2:15 PM",
+                "title": "Lightning Talks - Nervous System Regulation",
+                "body": "Yoga Shala · Ed Surman; Naomi Galinski; Salim Najjar",
+                "highlight": "talk"
               },
               {
-                "time": "5:00 PM to 7:00 PM",
-                "title": "Hot Air Balloon Rides"
+                "time": "1:00 PM to 5:30 PM",
+                "title": "Pop-up Market & Styling",
+                "body": "Hemingway Wing · with Yoshi Zen, Spirit Luminous and Mason Marvaan"
+              },
+              {
+                "time": "1:15 PM to 2:30 PM",
+                "title": "Embodied Tantra Activation",
+                "body": "Tea Lounge · with Arja"
+              },
+              {
+                "time": "2:30 PM to 3:45 PM",
+                "title": "Unperformed: A Dance of Connection",
+                "body": "Yoga Shala · with Daniel Winn",
+                "highlight": "music"
+              },
+              {
+                "time": "3:00 PM to 4:30 PM",
+                "title": "Archetypes of Desire",
+                "body": "Tea Lounge · with Camille Vixen · A playful conscious kink workshop with Vixen"
+              },
+              {
+                "time": "3:15 PM to 4:30 PM",
+                "title": "Kizomba: Slow, Close Partner Dance",
+                "body": "Hemingway Wing · with Anna Eden"
+              },
+              {
+                "time": "4:00 PM to 5:30 PM",
+                "title": "Lightning Talks - Consciousness",
+                "body": "Yoga Shala · Oscar Axhede; David Champion; Kolby (Allie) Farnham",
+                "highlight": "talk"
+              },
+              {
+                "time": "4:30 PM to 7:00 PM",
+                "title": "Hot Air Balloon Rides",
+                "body": "Lawn, Beach & Pool · 2 at a time, weather permitting"
+              },
+              {
+                "time": "4:45 PM to 5:45 PM",
+                "title": "Same Sex Intimacy: it’s not what you think",
+                "body": "Tea Lounge · with Jaymin Patel"
               }
-            ],
-            "note": "The event begins at 1:00 PM for weekend-pass guests."
+            ]
           },
           {
-            "label": "Sunset",
+            "label": "Sunset & live music",
             "tone": "sunset",
             "items": [
               {
-                "time": "5:00 PM to 7:15 PM",
-                "title": "Family Sunset Dinner"
-              },
-              {
                 "time": "7:15 PM to 8:00 PM",
-                "title": "Live Music"
+                "title": "Thomas Oliver: Live Set",
+                "body": "Yoga Shala",
+                "highlight": "music"
               }
             ]
           },
@@ -1233,23 +1295,23 @@ export const events: EventDefinition[] = [
             "tone": "night",
             "items": [
               {
-                "time": "8:00 PM to 8:15 PM",
-                "title": "Collective Intention and Opening",
-                "body": "A moment to come together and open the evening."
-              },
-              {
-                "time": "8:15 PM to 10:00 PM",
+                "time": "8:00 PM to 10:00 PM",
                 "title": "Emergent Theatre",
-                "body": "Music, tarot, tea, Sensatorium, poetry, pop-up acts and playful connection."
+                "body": "Yoga Shala · Interactive activation stations, music and performances."
               },
               {
-                "time": "10:00 PM until late",
-                "title": "Squish Delish and Tea Lounge",
-                "body": "Cuddles, ambient music and soft social hangs."
+                "time": "10:00 PM to 1:00 AM",
+                "title": "Squish Delish",
+                "body": "Tea Lounge · Cuddle Puddle Lounge vibes"
               }
             ]
           }
         ]
+      },
+      {
+        type: 'html',
+        id: 'live-weekend-schedule',
+        html: '<p class="text-center text-sm text-[#FCF4EB]/75">For workshop descriptions and live schedule updates, <a href="https://joechella.vercel.app" target="_blank" rel="noopener noreferrer" class="underline">open the Joechella app</a>.</p>',
       },
       {
         type: 'html',
