@@ -192,6 +192,9 @@ export type EventDefinition = {
   // its data stays under its own dated slug so it never mixes with the 1 Dec class).
   // The page route serves this event at publicPath and forwards /events/<slug> there.
   publicPath?: string
+  // Optional extra sentence in the day-before reminder text (sms-reminder.ts),
+  // e.g. a setup step. Keep it short: the text must stay within 2 segments.
+  smsDayBeforeNote?: string
   status: 'live' | 'draft'
   title: string
   shortTitle?: string
@@ -2074,6 +2077,8 @@ export const events: EventDefinition[] = [
     // Page address = the simple one people already have (Illy 2 Dec: "can't it just be simple
     // like the first one?"). The 1 Dec event keeps its data slug but no longer owns the page.
     publicPath: 'make-ai-sound-exactly-like-you',
+    // Illy 9 Dec 2026: the 1 Dec setup lost about 15 people, so the day-before text points to the setup email (e2-setup).
+    smsDayBeforeNote: 'Do the 5-minute setup from our email first, on your laptop.',
     status: 'live',
     title: 'Make AI Sound Exactly Like You',
     shortTitle: 'Make AI Sound Exactly Like You',

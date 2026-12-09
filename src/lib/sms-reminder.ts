@@ -110,7 +110,7 @@ function firstName(name: string): string {
 /** The four approved texts, word for word (Illy 9 Dec 2026). */
 export function buildSmsReminderBody(input: {
   kind: SmsReminderKind
-  event: Pick<EventDefinition, 'slug' | 'publicPath' | 'title'> & { calendarEvent?: { startIso?: string } }
+  event: Pick<EventDefinition, 'slug' | 'publicPath' | 'title' | 'smsDayBeforeNote'> & { calendarEvent?: { startIso?: string } }
   attendeeName: string
 }): string {
   const startIso = input.event.calendarEvent?.startIso
@@ -123,8 +123,10 @@ export function buildSmsReminderBody(input: {
       const hi = name ? `Hi ${name}` : 'Hi'
       return `Masterminds HQ: ${hi}, you're in for ${title} on ${formatSmsWhen(startIso)}. Your Zoom link is in your email. Reply STOP to opt out, HELP for help.`
     }
-    case 'day_before':
-      return `Masterminds HQ: Reminder, ${title} is tomorrow at ${formatSmsTime(startIso)} ET. Details: ${getEventSmsLink(input.event)}. Reply STOP to opt out.`
+    case 'day_before': {
+      const note = input.event.smsDayBeforeNote?.trim()
+      return `Masterminds HQ: Reminder, ${title} is tomorrow at ${formatSmsTime(startIso)} ET.${note ? ` ${note}` : ''} Details: ${getEventSmsLink(input.event)}. Reply STOP to opt out.`
+    }
     case 't15m':
       return 'Masterminds HQ: We start in 15 minutes. Your Zoom link is in your email. Reply STOP to opt out.'
     case 'started':

@@ -30,7 +30,7 @@ test('the four texts are the copy Illy approved on 9 Dec, word for word', () => 
   )
   assert.equal(
     buildSmsReminderBody({ kind: 'day_before', event, attendeeName: 'Sunny' }),
-    'Masterminds HQ: Reminder, Make AI Sound Exactly Like You is tomorrow at 7 AM ET. Details: workshop.mastermindshq.business/events/make-ai-sound-exactly-like-you. Reply STOP to opt out.',
+    'Masterminds HQ: Reminder, Make AI Sound Exactly Like You is tomorrow at 7 AM ET. Do the 5-minute setup from our email first, on your laptop. Details: workshop.mastermindshq.business/events/make-ai-sound-exactly-like-you. Reply STOP to opt out.',
   )
   assert.equal(
     buildSmsReminderBody({ kind: 't15m', event, attendeeName: 'Sunny' }),
@@ -50,9 +50,17 @@ test('every text names the sender, has STOP, no em dash and no sales line', () =
     assert.match(body, /Reply STOP to opt out/, kind)
     assert.doesNotMatch(body, /—/, kind)
     assert.doesNotMatch(body, /apply|offer|price|\$|discount|spots? left/i, kind)
-    assert.ok(body.length <= 320, `${kind} fits in two text segments`)
+    assert.ok(body.length <= 306, `${kind} fits in two text segments`)
   }
   assert.match(buildSmsReminderBody({ kind: 'confirmation', event, attendeeName: '' }), /^Masterminds HQ: Hi, you're in/)
+})
+
+test('a class without a setup note keeps the plain day-before text', () => {
+  const event = { ...jan12(), smsDayBeforeNote: undefined }
+  assert.equal(
+    buildSmsReminderBody({ kind: 'day_before', event, attendeeName: '' }),
+    'Masterminds HQ: Reminder, Make AI Sound Exactly Like You is tomorrow at 7 AM ET. Details: workshop.mastermindshq.business/events/make-ai-sound-exactly-like-you. Reply STOP to opt out.',
+  )
 })
 
 test('times are said in New York time', () => {
