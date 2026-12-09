@@ -20,7 +20,7 @@ const p = (email: string, registeredAt: string, extra: Partial<LetterRecipient> 
 test('12 Jan class exists with its own Zoom, calendar block and Voice Studio page', () => {
   assert.equal(jan.status, 'live')
   assert.ok(jan.voiceStudioLayout)
-  assert.equal(jan.calendarEvent?.startIso, '2027-01-12T15:30:00+08:00')
+  assert.equal(jan.calendarEvent?.startIso, '2027-01-12T20:00:00+08:00')
   assert.equal(jan.calendarEvent?.googleCalendarEventId, 'i788qgbrrjf6cq4jt6aq4vep6k')
   assert.equal(jan.calendarEvent?.disableDefaultReminders, true)
   assert.match(jan.zoomLink!, /83332141656/)
@@ -48,13 +48,13 @@ test('same letter set as 1 Dec (personal letter added for 12 Jan, Illy 4 Dec), s
 test('12 Jan send times (Bali) and the one-hour email never lands after the start', () => {
   assert.equal(L(jan, 'e2-setup').sendAtIso, '2027-01-08T17:00:00+08:00')
   assert.equal(L(jan, 'e3-tomorrow').sendAtIso, '2027-01-11T16:00:00+08:00')
-  assert.equal(L(jan, 'e4-one-hour').sendAtIso, '2027-01-12T14:30:00+08:00')
-  assert.equal(L(jan, 'e5-we-started').sendAtIso, '2027-01-12T15:35:00+08:00')
-  assert.equal(isLetterDue(L(jan, 'e4-one-hour'), new Date('2027-01-12T15:20:00+08:00')), false)
-  assert.equal(isLetterDue(L(jan, 'e2-setup-late'), new Date('2027-01-12T13:20:00+08:00')), true)
-  assert.equal(isLetterDue(L(jan, 'e2-setup-late'), new Date('2027-01-12T13:40:00+08:00')), false)
+  assert.equal(L(jan, 'e4-one-hour').sendAtIso, '2027-01-12T19:00:00+08:00')
+  assert.equal(L(jan, 'e5-we-started').sendAtIso, '2027-01-12T20:05:00+08:00')
+  assert.equal(isLetterDue(L(jan, 'e4-one-hour'), new Date('2027-01-12T19:50:00+08:00')), false)
+  assert.equal(isLetterDue(L(jan, 'e2-setup-late'), new Date('2027-01-12T17:50:00+08:00')), true)
+  assert.equal(isLetterDue(L(jan, 'e2-setup-late'), new Date('2027-01-12T18:10:00+08:00')), false)
   // 1 Dec letters are all past, never due again in January
-  for (const l of dec.letterSchedule!) assert.equal(isLetterDue(l, new Date('2027-01-12T15:35:00+08:00')), false, l.key)
+  for (const l of dec.letterSchedule!) assert.equal(isLetterDue(l, new Date('2027-01-12T20:05:00+08:00')), false, l.key)
 })
 
 test('a3 early-access for 12 Jan is held until Illy sets a3_jan_approved', () => {
