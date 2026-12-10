@@ -53,6 +53,7 @@ import { buildEventCheckoutRequestBody } from '@/lib/event-registration-flow'
 import {
   BUSINESS_CONTEXT_MIN_LENGTH,
   BUSINESS_CONTEXT_MAX_LENGTH,
+  MONTHLY_REVENUE_OPTIONS,
   validateBusinessContext,
   hasIntakeErrors,
   validateIntakeFields,
@@ -109,6 +110,7 @@ export type EventRegistrationData = {
     // Defaults to BUSINESS_CONTEXT_MIN_LENGTH. Set low when the question has a
     // naturally short answer, e.g. "What is the one task you hate the most?"
     businessContextMinLength?: number
+    revenueStep?: boolean
   }
 }
 
@@ -212,6 +214,8 @@ export default function EventRegistrationSection({
   const [businessContext, setBusinessContext] = useState('')
   const [profileStep, setProfileStep] = useState<{ token: string; email: string; detail: string } | null>(null)
   const [aiLevel, setAiLevel] = useState<number | undefined>(undefined)
+  const [monthlyRevenue, setMonthlyRevenue] = useState<string | undefined>(undefined)
+  const asksRevenue = Boolean(event.intakeFields?.revenueStep)
   const [profileError, setProfileError] = useState<string | null>(null)
   const [savingProfile, setSavingProfile] = useState(false)
   const [fieldErrors, setFieldErrors] = useState<IntakeFieldErrors>({})
@@ -628,6 +632,7 @@ export default function EventRegistrationSection({
           profileToken: profileStep.token,
           aiLevel,
           ...(collectsBusinessContext && context ? { businessContext: context } : {}),
+          ...(asksRevenue && monthlyRevenue ? { monthlyRevenue } : {}),
         }),
         signal: AbortSignal.timeout(15000),
       })
@@ -693,6 +698,20 @@ export default function EventRegistrationSection({
                   ))}
                 </div>
               </fieldset>
+              {asksRevenue ? (
+                <fieldset disabled={savingProfile} className="min-w-0">
+                  <legend className="mb-1 text-base font-semibold">Roughly what does your business bring in a month? <span className="text-sm font-normal text-[#FCF4EB]/60">(optional)</span></legend>
+                  <p className="mb-3 text-sm text-[#FCF4EB]/60">So Joe knows who is in the room. Only our team sees it.</p>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {MONTHLY_REVENUE_OPTIONS.map((option) => (
+                      <label key={option.value} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm transition focus-within:ring-2 focus-within:ring-[#BDB3E8] ${monthlyRevenue === option.value ? 'border-[#BDB3E8] bg-[#8B79D4]/20' : 'border-white/15 bg-white/5 hover:border-[#BDB3E8]/60'}`}>
+                        <input type="radio" name="monthlyRevenue" value={option.value} checked={monthlyRevenue === option.value} onChange={() => setMonthlyRevenue(option.value)} className="shrink-0 accent-[#BDB3E8]" />
+                        <span>{option.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              ) : null}
               {collectsBusinessContext ? (
                 <label className="grid gap-2 text-sm font-semibold">
                   <span>{businessContextLabel} <span className="font-normal text-[#FCF4EB]/60">(optional)</span></span>

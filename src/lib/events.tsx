@@ -333,6 +333,8 @@ export type EventDefinition = {
     // Defaults to BUSINESS_CONTEXT_MIN_LENGTH. Set low when the question has a
     // naturally short answer, e.g. "What is the one task you hate the most?"
     businessContextMinLength?: number
+    // Ask the monthly revenue band in the after-sign-up profile step (needs aiLevelStep).
+    revenueStep?: boolean
   }
   emailConfig?: {
     headerLabel?: string | null
@@ -2106,6 +2108,8 @@ export const events: EventDefinition[] = [
       businessContextLabel: 'What will you write in your voice first?',
       businessContextPlaceholder: 'Example: my weekly newsletter, replies to new enquiries, a LinkedIn post',
       businessContextMinLength: 3,
+      // Illy 10 Dec 2026: see who can invest before class (1 Dec gap list, gap 1).
+      revenueStep: true,
     },
     successDetail:
       'You are in. Your Zoom link and calendar invite are on their way from joe@mastermindshq.business. Before the class, put three to five things you have written into one document: an email to a client, a post, a newsletter. If nothing shows up in a couple of minutes, check spam and add that address to your contacts so the reminders reach you.',
