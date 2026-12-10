@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { notFound, redirect } from 'next/navigation'
 import EventPageView from '@/components/events/EventPageView'
 import { getPublicImageSize } from '@/lib/image-size'
-import { eventPagePath, getEventForPagePath, resolvePromoCode } from '@/lib/events'
+import { eventPagePath, getEventForPagePath, isQualifyPagePath, resolvePromoCode } from '@/lib/events'
 import { getStripePublishableKey } from '@/lib/stripe'
 
 type PageProps = {
@@ -43,6 +43,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title,
     description,
+    // The paid-ads address is for ad clicks only: keep it out of search results.
+    ...(isQualifyPagePath(event, slug) ? { robots: { index: false, follow: false } } : {}),
     alternates: { canonical: `https://workshop.mastermindshq.business/events/${eventPagePath(event)}` },
     // Per-event favicon when an event sets one (Joechella uses Joe's face, 2026-11-11).
     ...(event.metadata?.icons ? { icons: event.metadata.icons } : {}),
@@ -75,7 +77,8 @@ export default async function EventDetailPage({ params, searchParams }: PageProp
 
   // /events/<data slug> of an event with its own page address: forward there, keeping
   // ?ref= / utm / promo so sign-up sources still count.
-  if (eventPagePath(event) !== slug) {
+  const qualify = isQualifyPagePath(event, slug)
+  if (!qualify && eventPagePath(event) !== slug) {
     const qs = new URLSearchParams()
     for (const [k, v] of Object.entries(query)) {
       for (const one of Array.isArray(v) ? v : v === undefined ? [] : [v]) qs.append(k, one)
@@ -100,6 +103,7 @@ export default async function EventDetailPage({ params, searchParams }: PageProp
       promo={promo}
       publishableKey={publishableKey}
       initialPromoCode={promo?.code ?? null}
+      qualify={qualify}
     />
   )
 }

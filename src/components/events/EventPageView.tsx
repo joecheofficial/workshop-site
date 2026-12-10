@@ -499,11 +499,14 @@ export default function EventPageView({
   promo,
   publishableKey,
   initialPromoCode,
+  qualify = false,
 }: {
   event: EventDefinition
   promo: EventPromoCode | null
   publishableKey: string | null
   initialPromoCode?: string | null
+  // Paid-ads address: the form asks the qualifying questions (event-qualify.ts).
+  qualify?: boolean
 }) {
   const hasSetupItems = (event.postPurchase?.setupItems?.length ?? 0) > 0
   const isVirtualEvent = Boolean(event.zoomLink)
@@ -567,6 +570,7 @@ export default function EventPageView({
     capacityReservation: Boolean(event.capacityReservation),
     isVirtual: isVirtualEvent,
     intakeFields: event.intakeFields,
+    ...(qualify ? { qualify: true } : {}),
     durationLabel: event.pricing.donationMode && !event.pricing.donationPackages ? undefined : event.durationLabel,
     pricing: {
       currencySymbol: event.pricing.currencySymbol,
