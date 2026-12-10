@@ -23,178 +23,10 @@
       "Vanta"
     ],
     "description": "Masterminds Workshop Site — a Next.js application for displaying workshop information, courses, and giveaways with advanced animations and interactive components.",
-    "analyzedAt": "2026-12-08T20:06:43.391Z",
-    "gitCommitHash": "2f5b030f90ffea4f0e524e6a530512a1e6b51fe9"
+    "analyzedAt": "2026-12-10T20:05:52.805Z",
+    "gitCommitHash": "f17832ec24f1b50307a132eb9d8c332554f3d659"
   },
   "nodes": [
-    {
-      "id": "file:src/lib/event-intake.ts",
-      "type": "file",
-      "name": "event-intake.ts",
-      "filePath": "src/lib/event-intake.ts",
-      "summary": "Shares intake validation between the registration UI and API handlers. Normalizes international phone numbers and validates business context and AI-level answers.",
-      "tags": [
-        "validation",
-        "intake",
-        "registration",
-        "phone-number",
-        "tested"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:src/lib/event-intake.ts:countPhoneDigits",
-      "type": "function",
-      "name": "countPhoneDigits",
-      "filePath": "src/lib/event-intake.ts",
-      "summary": "Counts digits in the supplied phone string independently of its formatting.",
-      "tags": [
-        "phone-number",
-        "utility",
-        "intake"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        18,
-        20
-      ]
-    },
-    {
-      "id": "function:src/lib/event-intake.ts:stripInvisiblePhoneChars",
-      "type": "function",
-      "name": "stripInvisiblePhoneChars",
-      "filePath": "src/lib/event-intake.ts",
-      "summary": "Strips zero-width and direction-control marks from pasted phone numbers and converts nonbreaking spaces to ordinary spaces.",
-      "tags": [
-        "phone-number",
-        "normalization",
-        "intake"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        43,
-        45
-      ]
-    },
-    {
-      "id": "function:src/lib/event-intake.ts:toE164",
-      "type": "function",
-      "name": "toE164",
-      "filePath": "src/lib/event-intake.ts",
-      "summary": "Parses an international phone number and returns its E.164 form when valid, or null when it cannot be normalized.",
-      "tags": [
-        "phone-number",
-        "normalization",
-        "validation"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        66,
-        72
-      ]
-    },
-    {
-      "id": "function:src/lib/event-intake.ts:normalizeWhatsappNumber",
-      "type": "function",
-      "name": "normalizeWhatsappNumber",
-      "filePath": "src/lib/event-intake.ts",
-      "summary": "Returns a valid E.164 number when possible and otherwise preserves the cleaned, trimmed input.",
-      "tags": [
-        "whatsapp",
-        "normalization",
-        "intake"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        74,
-        79
-      ]
-    },
-    {
-      "id": "function:src/lib/event-intake.ts:validateWhatsappNumber",
-      "type": "function",
-      "name": "validateWhatsappNumber",
-      "filePath": "src/lib/event-intake.ts",
-      "summary": "Checks required input, size, permitted characters, and dialability for international WhatsApp or phone numbers, returning user-facing errors.",
-      "tags": [
-        "whatsapp",
-        "validation",
-        "intake"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        81,
-        97
-      ]
-    },
-    {
-      "id": "function:src/lib/event-intake.ts:validateBusinessContext",
-      "type": "function",
-      "name": "validateBusinessContext",
-      "filePath": "src/lib/event-intake.ts",
-      "summary": "Validates trimmed business context against the configured minimum and global maximum, returning a message that includes the remaining length when needed.",
-      "tags": [
-        "validation",
-        "business-context",
-        "intake"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        99,
-        112
-      ]
-    },
-    {
-      "id": "function:src/lib/event-intake.ts:validateIntakeFields",
-      "type": "function",
-      "name": "validateIntakeFields",
-      "filePath": "src/lib/event-intake.ts",
-      "summary": "Returns field-specific errors for phone and business context. Allows blank business context while the optional AI-level step is active.",
-      "tags": [
-        "validation",
-        "registration",
-        "intake"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        114,
-        129
-      ]
-    },
-    {
-      "id": "function:src/lib/event-intake.ts:hasIntakeErrors",
-      "type": "function",
-      "name": "hasIntakeErrors",
-      "filePath": "src/lib/event-intake.ts",
-      "summary": "Reports whether a validation result contains a phone or business-context error.",
-      "tags": [
-        "validation",
-        "utility",
-        "intake"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        131,
-        133
-      ]
-    },
-    {
-      "id": "function:src/lib/event-intake.ts:isValidAiLevel",
-      "type": "function",
-      "name": "isValidAiLevel",
-      "filePath": "src/lib/event-intake.ts",
-      "summary": "Checks that a value is an integer AI-level answer in the supported range of zero through fourteen.",
-      "tags": [
-        "validation",
-        "type-guard",
-        "ai-level"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        135,
-        137
-      ]
-    },
     {
       "id": "file:tests/event-intake.test.ts",
       "type": "file",
@@ -3737,258 +3569,6 @@
       "complexity": "moderate"
     },
     {
-      "id": "file:src/lib/event-registration-db.ts",
-      "type": "file",
-      "name": "event-registration-db.ts",
-      "filePath": "src/lib/event-registration-db.ts",
-      "summary": "Persists event registrations, optional profile answers, pre-checkout intake, and waitlist membership in Supabase. Supports cancellation tokens, capacity release, duplicate checks, and confirmed-attendee queries.",
-      "tags": [
-        "supabase",
-        "event-registration",
-        "waitlist",
-        "persistence"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "function:src/lib/event-registration-db.ts:saveRegistrationProfile",
-      "type": "function",
-      "name": "saveRegistrationProfile",
-      "filePath": "src/lib/event-registration-db.ts",
-      "lineRange": [
-        31,
-        79
-      ],
-      "summary": "Updates optional profile answers only for confirmed registrations after case-insensitive exact email verification, then preserves the answers in the intake table.",
-      "tags": [
-        "supabase",
-        "event-registration",
-        "waitlist"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:src/lib/event-registration-db.ts:saveRegistrationIntake",
-      "type": "function",
-      "name": "saveRegistrationIntake",
-      "filePath": "src/lib/event-registration-db.ts",
-      "lineRange": [
-        99,
-        128
-      ],
-      "summary": "Upserts normalized attendee intake and acquisition details before checkout, throwing on persistence errors to avoid silently losing answers.",
-      "tags": [
-        "supabase",
-        "event-registration",
-        "waitlist"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:src/lib/event-registration-db.ts:getRegistrationIntake",
-      "type": "function",
-      "name": "getRegistrationIntake",
-      "filePath": "src/lib/event-registration-db.ts",
-      "lineRange": [
-        130,
-        152
-      ],
-      "summary": "Loads saved WhatsApp and business-context answers for an event and normalized attendee email, returning null when absent or unreadable.",
-      "tags": [
-        "supabase",
-        "event-registration",
-        "waitlist"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/event-registration-db.ts:saveRegistration",
-      "type": "function",
-      "name": "saveRegistration",
-      "filePath": "src/lib/event-registration-db.ts",
-      "lineRange": [
-        154,
-        219
-      ],
-      "summary": "Creates a confirmed registration with a generated cancellation token, attribution, payment and capacity references, and recovered pre-checkout intake; rejects duplicate registrations.",
-      "tags": [
-        "supabase",
-        "event-registration",
-        "waitlist"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:src/lib/event-registration-db.ts:getConfirmedCancelToken",
-      "type": "function",
-      "name": "getConfirmedCancelToken",
-      "filePath": "src/lib/event-registration-db.ts",
-      "lineRange": [
-        223,
-        242
-      ],
-      "summary": "Finds the cancellation token of an existing confirmed registration, allowing callers to recheck a timed-out insert.",
-      "tags": [
-        "supabase",
-        "event-registration",
-        "waitlist"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/event-registration-db.ts:isAlreadyRegistered",
-      "type": "function",
-      "name": "isAlreadyRegistered",
-      "filePath": "src/lib/event-registration-db.ts",
-      "lineRange": [
-        244,
-        258
-      ],
-      "summary": "Checks whether an attendee email already has a confirmed registration for the specified event.",
-      "tags": [
-        "supabase",
-        "event-registration",
-        "waitlist"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/event-registration-db.ts:isAlreadyOnWaitlist",
-      "type": "function",
-      "name": "isAlreadyOnWaitlist",
-      "filePath": "src/lib/event-registration-db.ts",
-      "lineRange": [
-        260,
-        274
-      ],
-      "summary": "Checks whether an email already belongs to the active waitlist for the specified event.",
-      "tags": [
-        "supabase",
-        "event-registration",
-        "waitlist"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/event-registration-db.ts:cancelRegistration",
-      "type": "function",
-      "name": "cancelRegistration",
-      "filePath": "src/lib/event-registration-db.ts",
-      "lineRange": [
-        276,
-        329
-      ],
-      "summary": "Validates a cancellation token, changes registration status, and releases associated event capacity while handling already-cancelled registrations.",
-      "tags": [
-        "supabase",
-        "event-registration",
-        "waitlist"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:src/lib/event-registration-db.ts:getConfirmedCount",
-      "type": "function",
-      "name": "getConfirmedCount",
-      "filePath": "src/lib/event-registration-db.ts",
-      "lineRange": [
-        331,
-        344
-      ],
-      "summary": "Counts confirmed registrations for an event using a Supabase count query.",
-      "tags": [
-        "supabase",
-        "event-registration",
-        "waitlist"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/event-registration-db.ts:getConfirmedRegistrationsForEvent",
-      "type": "function",
-      "name": "getConfirmedRegistrationsForEvent",
-      "filePath": "src/lib/event-registration-db.ts",
-      "lineRange": [
-        346,
-        364
-      ],
-      "summary": "Retrieves the names and emails of confirmed attendees for event communications.",
-      "tags": [
-        "supabase",
-        "event-registration",
-        "waitlist"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/event-registration-db.ts:addToWaitlist",
-      "type": "function",
-      "name": "addToWaitlist",
-      "filePath": "src/lib/event-registration-db.ts",
-      "lineRange": [
-        366,
-        395
-      ],
-      "summary": "Creates an active waitlist entry with a generated identifier, normalized email, and removal token.",
-      "tags": [
-        "supabase",
-        "event-registration",
-        "waitlist"
-      ],
-      "complexity": "moderate"
-    },
-    {
-      "id": "function:src/lib/event-registration-db.ts:removeFromWaitlist",
-      "type": "function",
-      "name": "removeFromWaitlist",
-      "filePath": "src/lib/event-registration-db.ts",
-      "lineRange": [
-        397,
-        422
-      ],
-      "summary": "Resolves a removal token and marks an active waitlist entry removed, handling invalid or previously removed entries.",
-      "tags": [
-        "supabase",
-        "event-registration",
-        "waitlist"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/event-registration-db.ts:getActiveWaitlist",
-      "type": "function",
-      "name": "getActiveWaitlist",
-      "filePath": "src/lib/event-registration-db.ts",
-      "lineRange": [
-        424,
-        444
-      ],
-      "summary": "Lists active waitlist members for an event in signup order with their removal tokens.",
-      "tags": [
-        "supabase",
-        "event-registration",
-        "waitlist"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/event-registration-db.ts:hasOpenSpots",
-      "type": "function",
-      "name": "hasOpenSpots",
-      "filePath": "src/lib/event-registration-db.ts",
-      "lineRange": [
-        446,
-        450
-      ],
-      "summary": "Compares confirmed registration count against event capacity to determine whether seats remain.",
-      "tags": [
-        "supabase",
-        "event-registration",
-        "waitlist"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "table:supabase/migrations/021_event_letter_flags.sql",
       "type": "table",
       "name": "021_event_letter_flags.sql",
@@ -4013,20 +3593,6 @@
         "letter-scheduling"
       ],
       "complexity": "simple"
-    },
-    {
-      "id": "config:vercel.json",
-      "type": "config",
-      "name": "vercel.json",
-      "filePath": "vercel.json",
-      "summary": "Configures deployment in the Tokyo region, hostname-specific root rewrites, and six scheduled event automation routes, including letter scheduling every ten minutes.",
-      "tags": [
-        "configuration",
-        "deployment",
-        "cron",
-        "routing"
-      ],
-      "complexity": "moderate"
     },
     {
       "id": "file:src/app/voice-setup/page.tsx",
@@ -6209,20 +5775,6 @@
       "complexity": "moderate"
     },
     {
-      "id": "file:tests/voice-class-jan12.test.ts",
-      "type": "file",
-      "name": "voice-class-jan12.test.ts",
-      "filePath": "tests/voice-class-jan12.test.ts",
-      "summary": "Verifies the January 12 voice class configuration, confirmation email and Zoom link, Bali send windows, and the early-access approval flag. Checks that the January class owns the short public event URL while the December class remains identifiable by its data slug.",
-      "tags": [
-        "test",
-        "event-configuration",
-        "letter-schedule",
-        "event-routing"
-      ],
-      "complexity": "moderate"
-    },
-    {
       "id": "function:tests/personal-letter.test.ts:row",
       "type": "function",
       "name": "row",
@@ -6710,190 +6262,6 @@
         "resend",
         "registration",
         "recovery"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "file:src/lib/events.tsx",
-      "type": "file",
-      "name": "events.tsx",
-      "filePath": "src/lib/events.tsx",
-      "summary": "Defines the event catalog, public page content, ticket pricing, registration requirements and communication schedules. Provides route and pricing lookups.",
-      "tags": [
-        "event-catalog",
-        "pricing",
-        "event-pages",
-        "tested"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "function:src/lib/events.tsx:getEventDiscountedPrice",
-      "type": "function",
-      "name": "getEventDiscountedPrice",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        376,
-        378
-      ],
-      "summary": "Applies a fixed or percentage promotion to an event's full price and floors the result at zero.",
-      "tags": [
-        "pricing",
-        "discounts",
-        "checkout"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:resolvePromoCode",
-      "type": "function",
-      "name": "resolvePromoCode",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        380,
-        384
-      ],
-      "summary": "Trims and matches a submitted promotion code against the event's configured codes without regard to case.",
-      "tags": [
-        "pricing",
-        "promo-codes",
-        "validation"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:formatEventPrice",
-      "type": "function",
-      "name": "formatEventPrice",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        386,
-        391
-      ],
-      "summary": "Formats the discounted event price with its currency symbol and appropriate decimal precision, or returns an announcement label while pricing is pending.",
-      "tags": [
-        "pricing",
-        "currency",
-        "formatting"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:formatDonationLabelNote",
-      "type": "function",
-      "name": "formatDonationLabelNote",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        393,
-        403
-      ],
-      "summary": "Formats a parenthetical donation note using the event's custom label or its suggested and minimum amounts.",
-      "tags": [
-        "donations",
-        "pricing",
-        "formatting"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:toggleDonationPreset",
-      "type": "function",
-      "name": "toggleDonationPreset",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        405,
-        422
-      ],
-      "summary": "Adds or removes a preset amount from the current donation, applies the minimum, and returns the new amount and selection state.",
-      "tags": [
-        "donations",
-        "pricing",
-        "selection-state"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:eventPagePath",
-      "type": "function",
-      "name": "eventPagePath",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        2776,
-        2778
-      ],
-      "summary": "Returns an event's explicit public route segment or falls back to its registration slug.",
-      "tags": [
-        "routing",
-        "event-pages",
-        "slugs"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:getEventForPagePath",
-      "type": "function",
-      "name": "getEventForPagePath",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        2782,
-        2784
-      ],
-      "summary": "Looks up the event by its explicit public path first, then falls back to an exact registration slug match.",
-      "tags": [
-        "routing",
-        "event-lookup",
-        "slugs"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:getEventBySlug",
-      "type": "function",
-      "name": "getEventBySlug",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        2786,
-        2788
-      ],
-      "summary": "Finds an event in the catalog by its exact registration slug.",
-      "tags": [
-        "event-catalog",
-        "event-lookup",
-        "slugs"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:getLiveEvents",
-      "type": "function",
-      "name": "getLiveEvents",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        2790,
-        2792
-      ],
-      "summary": "Returns catalog entries marked live.",
-      "tags": [
-        "event-catalog",
-        "event-status",
-        "filtering"
-      ],
-      "complexity": "simple"
-    },
-    {
-      "id": "function:src/lib/events.tsx:getUpcomingLiveEvents",
-      "type": "function",
-      "name": "getUpcomingLiveEvents",
-      "filePath": "src/lib/events.tsx",
-      "lineRange": [
-        2794,
-        2809
-      ],
-      "summary": "Keeps live events that have yet to end, retains entries without calendar dates, and sorts by start time with undated entries last.",
-      "tags": [
-        "event-catalog",
-        "scheduling",
-        "filtering"
       ],
       "complexity": "simple"
     },
@@ -7521,58 +6889,6 @@
         "stripe"
       ],
       "complexity": "simple"
-    },
-    {
-      "id": "file:src/components/events/EventRegistrationSection.tsx",
-      "name": "EventRegistrationSection.tsx",
-      "type": "file",
-      "filePath": "src/components/events/EventRegistrationSection.tsx",
-      "summary": "Coordinates registration, pricing, intake, waitlisting, and embedded or hosted Stripe checkout, including named Joechella tickets and optional class SMS consent.",
-      "tags": [
-        "component",
-        "registration",
-        "stripe",
-        "sms-consent",
-        "tested"
-      ],
-      "complexity": "complex"
-    },
-    {
-      "id": "function:src/components/events/EventRegistrationSection.tsx:useAnimatedNumber",
-      "type": "function",
-      "name": "useAnimatedNumber",
-      "filePath": "src/components/events/EventRegistrationSection.tsx",
-      "summary": "Animates numeric changes with cubic easing and cancels stale animation frames when the target changes or the hook unmounts.",
-      "tags": [
-        "hook",
-        "animation",
-        "pricing",
-        "utility"
-      ],
-      "complexity": "simple",
-      "lineRange": [
-        10,
-        44
-      ]
-    },
-    {
-      "id": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
-      "type": "function",
-      "name": "EventRegistrationSection",
-      "filePath": "src/components/events/EventRegistrationSection.tsx",
-      "summary": "Handles registration intake, optional SMS permission, named ticket quantities and pricing, checkout, and the optional attendee profile.",
-      "tags": [
-        "component",
-        "registration",
-        "checkout",
-        "waitlist",
-        "intake"
-      ],
-      "complexity": "complex",
-      "lineRange": [
-        130,
-        1187
-      ]
     },
     {
       "id": "file:src/components/events/voice-studio/VoiceStudioPage.tsx",
@@ -8519,20 +7835,6 @@
       "complexity": "simple"
     },
     {
-      "id": "config:tests/fixtures/joechella-weekend-app.json",
-      "type": "config",
-      "name": "joechella-weekend-app.json",
-      "filePath": "tests/fixtures/joechella-weekend-app.json",
-      "summary": "Records the Joechella app build and a snapshot of its weekend programme, including session names, times, durations and venues for ticket page comparisons.",
-      "tags": [
-        "test-data",
-        "fixture",
-        "schedule",
-        "joechella"
-      ],
-      "complexity": "simple"
-    },
-    {
       "id": "file:tests/joechella-group-confirmation.test.ts",
       "type": "file",
       "name": "joechella-group-confirmation.test.ts",
@@ -8676,135 +7978,1162 @@
         "checkout"
       ],
       "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/api/events/registration-profile/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/events/registration-profile/route.ts",
+      "summary": "Validates optional post-registration AI level, business task and revenue-band answers, checks the event settings and signed profile token, then saves answers for confirmed attendees.",
+      "tags": [
+        "api-route",
+        "registration",
+        "profile"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/app/api/events/registration-profile/route.ts:POST",
+      "type": "function",
+      "name": "POST",
+      "filePath": "src/app/api/events/registration-profile/route.ts",
+      "summary": "Validates optional post-registration AI level, business task and revenue-band answers, checks the event settings and signed profile token, then saves answers for confirmed attendees.",
+      "tags": [
+        "api-route",
+        "registration",
+        "profile"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        10,
+        59
+      ]
+    },
+    {
+      "id": "file:src/app/api/events/sms-reminders/route.ts",
+      "type": "file",
+      "name": "route.ts",
+      "filePath": "src/app/api/events/sms-reminders/route.ts",
+      "summary": "Authenticates the scheduled class SMS request, selects its event scope and live or dry-run time, and supplies database and Twilio adapters to the reminder runner.",
+      "tags": [
+        "api-route",
+        "cron",
+        "sms-reminders"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/app/api/events/sms-reminders/route.ts:GET",
+      "type": "function",
+      "name": "GET",
+      "filePath": "src/app/api/events/sms-reminders/route.ts",
+      "summary": "Authenticates the scheduled class SMS request, selects its event scope and live or dry-run time, and supplies database and Twilio adapters to the reminder runner.",
+      "tags": [
+        "api-route",
+        "cron",
+        "sms-reminders"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        25,
+        57
+      ]
+    },
+    {
+      "id": "file:src/components/events/EventRegistrationSection.tsx",
+      "name": "EventRegistrationSection.tsx",
+      "type": "file",
+      "filePath": "src/components/events/EventRegistrationSection.tsx",
+      "summary": "Handles paid and free event registrations, waitlisting, checkout, SMS consent and optional post-sign-up profile questions including monthly revenue.",
+      "tags": [
+        "react",
+        "registration",
+        "checkout",
+        "intake",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/components/events/EventRegistrationSection.tsx:useAnimatedNumber",
+      "type": "function",
+      "name": "useAnimatedNumber",
+      "filePath": "src/components/events/EventRegistrationSection.tsx",
+      "summary": "Animates numeric changes with cubic easing and cancels stale animation frames when the target changes or the hook unmounts.",
+      "tags": [
+        "hook",
+        "animation",
+        "pricing",
+        "utility"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        10,
+        44
+      ]
+    },
+    {
+      "id": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
+      "type": "function",
+      "name": "EventRegistrationSection",
+      "filePath": "src/components/events/EventRegistrationSection.tsx",
+      "summary": "Handles paid and free event registrations, waitlisting, checkout, SMS consent and optional post-sign-up profile questions including monthly revenue.",
+      "tags": [
+        "component",
+        "registration",
+        "checkout",
+        "waitlist",
+        "intake"
+      ],
+      "complexity": "complex",
+      "lineRange": [
+        132,
+        1206
+      ]
+    },
+    {
+      "id": "file:src/lib/event-intake.ts",
+      "type": "file",
+      "name": "event-intake.ts",
+      "filePath": "src/lib/event-intake.ts",
+      "summary": "Normalizes phone numbers and validates event intake answers, AI levels and the optional monthly revenue band.",
+      "tags": [
+        "event-registration",
+        "validation",
+        "intake",
+        "tested"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/event-intake.ts:countPhoneDigits",
+      "type": "function",
+      "name": "countPhoneDigits",
+      "filePath": "src/lib/event-intake.ts",
+      "summary": "Counts digits in the supplied phone string independently of its formatting.",
+      "tags": [
+        "phone-number",
+        "utility",
+        "intake"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        18,
+        20
+      ]
+    },
+    {
+      "id": "function:src/lib/event-intake.ts:stripInvisiblePhoneChars",
+      "type": "function",
+      "name": "stripInvisiblePhoneChars",
+      "filePath": "src/lib/event-intake.ts",
+      "summary": "Strips zero-width and direction-control marks from pasted phone numbers and converts nonbreaking spaces to ordinary spaces.",
+      "tags": [
+        "phone-number",
+        "normalization",
+        "intake"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        43,
+        45
+      ]
+    },
+    {
+      "id": "function:src/lib/event-intake.ts:toE164",
+      "type": "function",
+      "name": "toE164",
+      "filePath": "src/lib/event-intake.ts",
+      "summary": "Parses an international phone number and returns its E.164 form when valid, or null when it cannot be normalized.",
+      "tags": [
+        "phone-number",
+        "normalization",
+        "validation"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        66,
+        72
+      ]
+    },
+    {
+      "id": "function:src/lib/event-intake.ts:normalizeWhatsappNumber",
+      "type": "function",
+      "name": "normalizeWhatsappNumber",
+      "filePath": "src/lib/event-intake.ts",
+      "summary": "Returns a valid E.164 number when possible and otherwise preserves the cleaned, trimmed input.",
+      "tags": [
+        "whatsapp",
+        "normalization",
+        "intake"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        74,
+        79
+      ]
+    },
+    {
+      "id": "function:src/lib/event-intake.ts:validateWhatsappNumber",
+      "type": "function",
+      "name": "validateWhatsappNumber",
+      "filePath": "src/lib/event-intake.ts",
+      "summary": "Checks required input, size, permitted characters, and dialability for international WhatsApp or phone numbers, returning user-facing errors.",
+      "tags": [
+        "whatsapp",
+        "validation",
+        "intake"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        81,
+        97
+      ]
+    },
+    {
+      "id": "function:src/lib/event-intake.ts:validateBusinessContext",
+      "type": "function",
+      "name": "validateBusinessContext",
+      "filePath": "src/lib/event-intake.ts",
+      "summary": "Validates trimmed business context against the configured minimum and global maximum, returning a message that includes the remaining length when needed.",
+      "tags": [
+        "validation",
+        "business-context",
+        "intake"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        99,
+        112
+      ]
+    },
+    {
+      "id": "function:src/lib/event-intake.ts:validateIntakeFields",
+      "type": "function",
+      "name": "validateIntakeFields",
+      "filePath": "src/lib/event-intake.ts",
+      "summary": "Returns field-specific errors for phone and business context. Allows blank business context while the optional AI-level step is active.",
+      "tags": [
+        "validation",
+        "registration",
+        "intake"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        114,
+        129
+      ]
+    },
+    {
+      "id": "function:src/lib/event-intake.ts:hasIntakeErrors",
+      "type": "function",
+      "name": "hasIntakeErrors",
+      "filePath": "src/lib/event-intake.ts",
+      "summary": "Reports whether a validation result contains a phone or business-context error.",
+      "tags": [
+        "validation",
+        "utility",
+        "intake"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        131,
+        133
+      ]
+    },
+    {
+      "id": "function:src/lib/event-intake.ts:isValidAiLevel",
+      "type": "function",
+      "name": "isValidAiLevel",
+      "filePath": "src/lib/event-intake.ts",
+      "summary": "Checks that a value is an integer AI-level answer in the supported range of zero through fourteen.",
+      "tags": [
+        "validation",
+        "type-guard",
+        "ai-level"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        135,
+        137
+      ]
+    },
+    {
+      "id": "function:src/lib/event-intake.ts:isValidMonthlyRevenue",
+      "type": "function",
+      "name": "isValidMonthlyRevenue",
+      "filePath": "src/lib/event-intake.ts",
+      "summary": "Checks whether a submitted value exactly matches a supported monthly revenue band.",
+      "tags": [
+        "event-registration",
+        "validation",
+        "intake"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        153,
+        155
+      ]
+    },
+    {
+      "id": "file:src/lib/event-registration-db.ts",
+      "type": "file",
+      "name": "event-registration-db.ts",
+      "filePath": "src/lib/event-registration-db.ts",
+      "summary": "Reads and updates registrations, waitlists, capacity and intake records in Supabase, including optional post-registration revenue answers.",
+      "tags": [
+        "supabase",
+        "event-registration",
+        "waitlist"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/lib/event-registration-db.ts:saveRegistrationProfile",
+      "type": "function",
+      "name": "saveRegistrationProfile",
+      "filePath": "src/lib/event-registration-db.ts",
+      "lineRange": [
+        31,
+        81
+      ],
+      "summary": "Updates supplied AI level, business task and revenue answers for exact-email confirmed registrations, then upserts the same answers into intake.",
+      "tags": [
+        "supabase",
+        "event-registration",
+        "waitlist"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/event-registration-db.ts:saveRegistrationIntake",
+      "type": "function",
+      "name": "saveRegistrationIntake",
+      "filePath": "src/lib/event-registration-db.ts",
+      "lineRange": [
+        101,
+        130
+      ],
+      "summary": "Upserts normalized attendee intake and acquisition details before checkout, throwing on persistence errors to avoid silently losing answers.",
+      "tags": [
+        "supabase",
+        "event-registration",
+        "waitlist"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/event-registration-db.ts:getRegistrationIntake",
+      "type": "function",
+      "name": "getRegistrationIntake",
+      "filePath": "src/lib/event-registration-db.ts",
+      "lineRange": [
+        132,
+        154
+      ],
+      "summary": "Loads saved WhatsApp and business-context answers for an event and normalized attendee email, returning null when absent or unreadable.",
+      "tags": [
+        "supabase",
+        "event-registration",
+        "waitlist"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/event-registration-db.ts:saveRegistration",
+      "type": "function",
+      "name": "saveRegistration",
+      "filePath": "src/lib/event-registration-db.ts",
+      "lineRange": [
+        156,
+        221
+      ],
+      "summary": "Creates a confirmed registration with a generated cancellation token, attribution, payment and capacity references, and recovered pre-checkout intake; rejects duplicate registrations.",
+      "tags": [
+        "supabase",
+        "event-registration",
+        "waitlist"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/event-registration-db.ts:getConfirmedCancelToken",
+      "type": "function",
+      "name": "getConfirmedCancelToken",
+      "filePath": "src/lib/event-registration-db.ts",
+      "lineRange": [
+        225,
+        244
+      ],
+      "summary": "Finds the cancellation token of an existing confirmed registration, allowing callers to recheck a timed-out insert.",
+      "tags": [
+        "supabase",
+        "event-registration",
+        "waitlist"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/event-registration-db.ts:isAlreadyRegistered",
+      "type": "function",
+      "name": "isAlreadyRegistered",
+      "filePath": "src/lib/event-registration-db.ts",
+      "lineRange": [
+        246,
+        260
+      ],
+      "summary": "Checks whether an attendee email already has a confirmed registration for the specified event.",
+      "tags": [
+        "supabase",
+        "event-registration",
+        "waitlist"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/event-registration-db.ts:isAlreadyOnWaitlist",
+      "type": "function",
+      "name": "isAlreadyOnWaitlist",
+      "filePath": "src/lib/event-registration-db.ts",
+      "lineRange": [
+        262,
+        276
+      ],
+      "summary": "Checks whether an email already belongs to the active waitlist for the specified event.",
+      "tags": [
+        "supabase",
+        "event-registration",
+        "waitlist"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/event-registration-db.ts:cancelRegistration",
+      "type": "function",
+      "name": "cancelRegistration",
+      "filePath": "src/lib/event-registration-db.ts",
+      "lineRange": [
+        278,
+        331
+      ],
+      "summary": "Validates a cancellation token, changes registration status, and releases associated event capacity while handling already-cancelled registrations.",
+      "tags": [
+        "supabase",
+        "event-registration",
+        "waitlist"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/event-registration-db.ts:getConfirmedCount",
+      "type": "function",
+      "name": "getConfirmedCount",
+      "filePath": "src/lib/event-registration-db.ts",
+      "lineRange": [
+        333,
+        346
+      ],
+      "summary": "Counts confirmed registrations for an event using a Supabase count query.",
+      "tags": [
+        "supabase",
+        "event-registration",
+        "waitlist"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/event-registration-db.ts:getConfirmedRegistrationsForEvent",
+      "type": "function",
+      "name": "getConfirmedRegistrationsForEvent",
+      "filePath": "src/lib/event-registration-db.ts",
+      "lineRange": [
+        348,
+        366
+      ],
+      "summary": "Retrieves the names and emails of confirmed attendees for event communications.",
+      "tags": [
+        "supabase",
+        "event-registration",
+        "waitlist"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/event-registration-db.ts:addToWaitlist",
+      "type": "function",
+      "name": "addToWaitlist",
+      "filePath": "src/lib/event-registration-db.ts",
+      "lineRange": [
+        368,
+        397
+      ],
+      "summary": "Creates an active waitlist entry with a generated identifier, normalized email, and removal token.",
+      "tags": [
+        "supabase",
+        "event-registration",
+        "waitlist"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/event-registration-db.ts:removeFromWaitlist",
+      "type": "function",
+      "name": "removeFromWaitlist",
+      "filePath": "src/lib/event-registration-db.ts",
+      "lineRange": [
+        399,
+        424
+      ],
+      "summary": "Resolves a removal token and marks an active waitlist entry removed, handling invalid or previously removed entries.",
+      "tags": [
+        "supabase",
+        "event-registration",
+        "waitlist"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/event-registration-db.ts:getActiveWaitlist",
+      "type": "function",
+      "name": "getActiveWaitlist",
+      "filePath": "src/lib/event-registration-db.ts",
+      "lineRange": [
+        426,
+        446
+      ],
+      "summary": "Lists active waitlist members for an event in signup order with their removal tokens.",
+      "tags": [
+        "supabase",
+        "event-registration",
+        "waitlist"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/event-registration-db.ts:hasOpenSpots",
+      "type": "function",
+      "name": "hasOpenSpots",
+      "filePath": "src/lib/event-registration-db.ts",
+      "lineRange": [
+        448,
+        452
+      ],
+      "summary": "Compares confirmed registration count against event capacity to determine whether seats remain.",
+      "tags": [
+        "supabase",
+        "event-registration",
+        "waitlist"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/events.tsx",
+      "type": "file",
+      "name": "events.tsx",
+      "filePath": "src/lib/events.tsx",
+      "summary": "Defines the workshop event catalog, pricing, registration and reminder settings, public paths, and helpers for event lookup and scheduling.",
+      "tags": [
+        "event-catalog",
+        "pricing",
+        "scheduling",
+        "registration",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/lib/events.tsx:getEventDiscountedPrice",
+      "type": "function",
+      "name": "getEventDiscountedPrice",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        381,
+        383
+      ],
+      "summary": "Applies a fixed or percentage promotion to an event's full price and floors the result at zero.",
+      "tags": [
+        "pricing",
+        "discounts",
+        "checkout"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:resolvePromoCode",
+      "type": "function",
+      "name": "resolvePromoCode",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        385,
+        389
+      ],
+      "summary": "Trims and matches a submitted promotion code against the event's configured codes without regard to case.",
+      "tags": [
+        "pricing",
+        "promo-codes",
+        "validation"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:formatEventPrice",
+      "type": "function",
+      "name": "formatEventPrice",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        391,
+        396
+      ],
+      "summary": "Formats the discounted event price with its currency symbol and appropriate decimal precision, or returns an announcement label while pricing is pending.",
+      "tags": [
+        "pricing",
+        "currency",
+        "formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:formatDonationLabelNote",
+      "type": "function",
+      "name": "formatDonationLabelNote",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        398,
+        408
+      ],
+      "summary": "Formats a parenthetical donation note using the event's custom label or its suggested and minimum amounts.",
+      "tags": [
+        "donations",
+        "pricing",
+        "formatting"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:toggleDonationPreset",
+      "type": "function",
+      "name": "toggleDonationPreset",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        410,
+        427
+      ],
+      "summary": "Adds or removes a preset amount from the current donation, applies the minimum, and returns the new amount and selection state.",
+      "tags": [
+        "donations",
+        "pricing",
+        "selection-state"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:eventPagePath",
+      "type": "function",
+      "name": "eventPagePath",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        2786,
+        2788
+      ],
+      "summary": "Returns an event's explicit public route segment or falls back to its registration slug.",
+      "tags": [
+        "routing",
+        "event-pages",
+        "slugs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:getEventForPagePath",
+      "type": "function",
+      "name": "getEventForPagePath",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        2792,
+        2794
+      ],
+      "summary": "Looks up the event by its explicit public path first, then falls back to an exact registration slug match.",
+      "tags": [
+        "routing",
+        "event-lookup",
+        "slugs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "function",
+      "name": "getEventBySlug",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        2796,
+        2798
+      ],
+      "summary": "Finds an event in the catalog by its exact registration slug.",
+      "tags": [
+        "event-catalog",
+        "event-lookup",
+        "slugs"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:getLiveEvents",
+      "type": "function",
+      "name": "getLiveEvents",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        2800,
+        2802
+      ],
+      "summary": "Returns catalog entries marked live.",
+      "tags": [
+        "event-catalog",
+        "event-status",
+        "filtering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/events.tsx:getUpcomingLiveEvents",
+      "type": "function",
+      "name": "getUpcomingLiveEvents",
+      "filePath": "src/lib/events.tsx",
+      "lineRange": [
+        2804,
+        2819
+      ],
+      "summary": "Keeps live events that have yet to end, retains entries without calendar dates, and sorts by start time with undated entries last.",
+      "tags": [
+        "event-catalog",
+        "scheduling",
+        "filtering"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/sms-reminder-db.ts",
+      "type": "file",
+      "name": "sms-reminder-db.ts",
+      "filePath": "src/lib/sms-reminder-db.ts",
+      "summary": "Joins active SMS consents with confirmed registrations, reserves unique reminder sends, and records delivery or failure in Supabase.",
+      "tags": [
+        "supabase",
+        "sms-reminders",
+        "delivery"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/sms-reminder-db.ts:listSmsReminderRecipients",
+      "type": "function",
+      "name": "listSmsReminderRecipients",
+      "filePath": "src/lib/sms-reminder-db.ts",
+      "summary": "Matches unwithdrawn event consents to confirmed attendees by normalized email and returns their phone and consent time.",
+      "tags": [
+        "supabase",
+        "sms-reminders",
+        "delivery"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        8,
+        38
+      ]
+    },
+    {
+      "id": "function:src/lib/sms-reminder-db.ts:claimSmsSend",
+      "type": "function",
+      "name": "claimSmsSend",
+      "filePath": "src/lib/sms-reminder-db.ts",
+      "summary": "Inserts a sending record and returns false when the unique event, phone and reminder-kind claim already exists.",
+      "tags": [
+        "supabase",
+        "sms-reminders",
+        "delivery"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        41,
+        59
+      ]
+    },
+    {
+      "id": "function:src/lib/sms-reminder-db.ts:markSmsSent",
+      "type": "function",
+      "name": "markSmsSent",
+      "filePath": "src/lib/sms-reminder-db.ts",
+      "summary": "Marks a previously claimed send as sent and stores the Twilio message SID.",
+      "tags": [
+        "supabase",
+        "sms-reminders",
+        "delivery"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        61,
+        69
+      ]
+    },
+    {
+      "id": "function:src/lib/sms-reminder-db.ts:markSmsFailed",
+      "type": "function",
+      "name": "markSmsFailed",
+      "filePath": "src/lib/sms-reminder-db.ts",
+      "summary": "Marks a claimed reminder as failed with a bounded provider-error description.",
+      "tags": [
+        "supabase",
+        "sms-reminders",
+        "delivery"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        71,
+        79
+      ]
+    },
+    {
+      "id": "file:src/lib/sms-reminder.ts",
+      "type": "file",
+      "name": "sms-reminder.ts",
+      "filePath": "src/lib/sms-reminder.ts",
+      "summary": "Determines which class reminders are due using New York time, renders the approved text, filters eligible recipients and coordinates dry runs or claimed sends.",
+      "tags": [
+        "sms-reminders",
+        "scheduling",
+        "delivery",
+        "tested"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/lib/sms-reminder.ts:zonedParts",
+      "type": "function",
+      "name": "zonedParts",
+      "filePath": "src/lib/sms-reminder.ts",
+      "summary": "Extracts local date, time and weekday fields in the requested IANA time zone.",
+      "tags": [
+        "sms-reminders",
+        "scheduling",
+        "delivery"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        32,
+        54
+      ]
+    },
+    {
+      "id": "function:src/lib/sms-reminder.ts:zonedWallTimeToDate",
+      "type": "function",
+      "name": "zonedWallTimeToDate",
+      "filePath": "src/lib/sms-reminder.ts",
+      "summary": "Converts a zoned wall-clock time to its UTC instant by refining a UTC estimate.",
+      "tags": [
+        "sms-reminders",
+        "scheduling",
+        "delivery"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        57,
+        69
+      ]
+    },
+    {
+      "id": "function:src/lib/sms-reminder.ts:getDayBeforeSendAt",
+      "type": "function",
+      "name": "getDayBeforeSendAt",
+      "filePath": "src/lib/sms-reminder.ts",
+      "summary": "Finds noon in New York on the calendar day before the event.",
+      "tags": [
+        "sms-reminders",
+        "scheduling",
+        "delivery"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        72,
+        84
+      ]
+    },
+    {
+      "id": "function:src/lib/sms-reminder.ts:formatSmsTime",
+      "type": "function",
+      "name": "formatSmsTime",
+      "filePath": "src/lib/sms-reminder.ts",
+      "summary": "Formats the class time in New York with a twelve-hour clock and omits zero minutes.",
+      "tags": [
+        "sms-reminders",
+        "scheduling",
+        "delivery"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        87,
+        92
+      ]
+    },
+    {
+      "id": "function:src/lib/sms-reminder.ts:formatSmsWhen",
+      "type": "function",
+      "name": "formatSmsWhen",
+      "filePath": "src/lib/sms-reminder.ts",
+      "summary": "Formats the class weekday, date, month and Eastern time for a reminder.",
+      "tags": [
+        "sms-reminders",
+        "scheduling",
+        "delivery"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        95,
+        99
+      ]
+    },
+    {
+      "id": "function:src/lib/sms-reminder.ts:getEventSmsLink",
+      "type": "function",
+      "name": "getEventSmsLink",
+      "filePath": "src/lib/sms-reminder.ts",
+      "summary": "Builds the workshop event address from its public path or slug.",
+      "tags": [
+        "sms-reminders",
+        "scheduling",
+        "delivery"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        101,
+        103
+      ]
+    },
+    {
+      "id": "function:src/lib/sms-reminder.ts:buildSmsReminderBody",
+      "type": "function",
+      "name": "buildSmsReminderBody",
+      "filePath": "src/lib/sms-reminder.ts",
+      "summary": "Selects approved copy for confirmation, day-before, fifteen-minute and started reminders.",
+      "tags": [
+        "sms-reminders",
+        "scheduling",
+        "delivery"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        111,
+        135
+      ]
+    },
+    {
+      "id": "function:src/lib/sms-reminder.ts:getDueSmsReminderKinds",
+      "type": "function",
+      "name": "getDueSmsReminderKinds",
+      "filePath": "src/lib/sms-reminder.ts",
+      "summary": "Tests the current time against the four reminder delivery windows.",
+      "tags": [
+        "sms-reminders",
+        "scheduling",
+        "delivery"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        138,
+        153
+      ]
+    },
+    {
+      "id": "function:src/lib/sms-reminder.ts:runSmsReminders",
+      "type": "function",
+      "name": "runSmsReminders",
+      "filePath": "src/lib/sms-reminder.ts",
+      "summary": "Filters eligible recipients, deduplicates phone numbers, and coordinates dry runs, claim-before-send delivery and failure recording.",
+      "tags": [
+        "sms-reminders",
+        "scheduling",
+        "delivery"
+      ],
+      "complexity": "moderate",
+      "lineRange": [
+        182,
+        246
+      ]
+    },
+    {
+      "id": "function:src/lib/sms-reminder.ts:maskPhone",
+      "type": "function",
+      "name": "maskPhone",
+      "filePath": "src/lib/sms-reminder.ts",
+      "summary": "Masks the middle digits of a phone number for reminder error reports.",
+      "tags": [
+        "sms-reminders",
+        "scheduling",
+        "delivery"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        256,
+        258
+      ]
+    },
+    {
+      "id": "file:src/lib/twilio-sms.ts",
+      "type": "file",
+      "name": "twilio-sms.ts",
+      "filePath": "src/lib/twilio-sms.ts",
+      "summary": "Submits a single class text through the configured Twilio Messaging Service and returns its message SID or a provider error.",
+      "tags": [
+        "twilio",
+        "sms",
+        "delivery"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/twilio-sms.ts:sendTwilioSms",
+      "type": "function",
+      "name": "sendTwilioSms",
+      "filePath": "src/lib/twilio-sms.ts",
+      "summary": "Submits a single class text through the configured Twilio Messaging Service and returns its message SID or a provider error.",
+      "tags": [
+        "twilio",
+        "sms",
+        "delivery"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        6,
+        31
+      ]
+    },
+    {
+      "id": "file:tests/monthly-revenue.test.ts",
+      "type": "file",
+      "name": "monthly-revenue.test.ts",
+      "filePath": "tests/monthly-revenue.test.ts",
+      "summary": "Checks the monthly revenue band allowlist, label ordering and the January 12 event settings that enable this optional profile question.",
+      "tags": [
+        "test",
+        "event-registration",
+        "monthly-revenue"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:tests/sms-reminder.test.ts",
+      "type": "file",
+      "name": "sms-reminder.test.ts",
+      "filePath": "tests/sms-reminder.test.ts",
+      "summary": "Tests approved SMS copy, reminder timing, recipient deduplication, dry runs, consent timing and provider failure handling.",
+      "tags": [
+        "test",
+        "sms-reminders",
+        "scheduling"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:tests/sms-reminder.test.ts:fakeDeps",
+      "type": "function",
+      "name": "fakeDeps",
+      "filePath": "tests/sms-reminder.test.ts",
+      "summary": "Supplies in-memory claim and delivery adapters for testing duplicate sends and opt-out failures.",
+      "tags": [
+        "test",
+        "sms-reminders",
+        "scheduling"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        92,
+        115
+      ]
+    },
+    {
+      "id": "file:tests/voice-class-jan12.test.ts",
+      "type": "file",
+      "name": "voice-class-jan12.test.ts",
+      "filePath": "tests/voice-class-jan12.test.ts",
+      "summary": "Verifies the January 12 voice class page, calendar reminder settings, Zoom confirmation, letter timing and audience gates.",
+      "tags": [
+        "test",
+        "event-catalog",
+        "scheduling"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:supabase/migrations/026_sms_sends.sql",
+      "type": "table",
+      "name": "026_sms_sends.sql",
+      "filePath": "supabase/migrations/026_sms_sends.sql",
+      "summary": "Creates a restricted SMS send ledger with unique event, phone and reminder-kind claims to prevent duplicate sends.",
+      "tags": [
+        "migration",
+        "database",
+        "sms-reminders"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:supabase/migrations/027_monthly_revenue.sql",
+      "type": "table",
+      "name": "027_monthly_revenue.sql",
+      "filePath": "supabase/migrations/027_monthly_revenue.sql",
+      "summary": "Adds a nullable monthly revenue band to confirmed-registration and registration-intake records.",
+      "tags": [
+        "migration",
+        "database",
+        "event-registration"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:supabase/migrations/026_sms_sends.sql:sms_sends",
+      "type": "table",
+      "name": "sms_sends",
+      "filePath": "supabase/migrations/026_sms_sends.sql",
+      "summary": "Stores the unique claim, message body, status, provider SID and error for each event reminder and phone number.",
+      "tags": [
+        "database",
+        "sms-reminders",
+        "delivery"
+      ],
+      "complexity": "simple",
+      "lineRange": [
+        9,
+        22
+      ]
+    },
+    {
+      "id": "config:vercel.json",
+      "type": "config",
+      "name": "vercel.json",
+      "filePath": "vercel.json",
+      "summary": "Selects the Tokyo deployment region, rewrites two host-specific homepages and schedules seven event jobs, including five-minute SMS reminder checks.",
+      "tags": [
+        "deployment",
+        "cron",
+        "routing"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:tests/fixtures/joechella-weekend-app.json",
+      "type": "config",
+      "name": "joechella-weekend-app.json",
+      "filePath": "tests/fixtures/joechella-weekend-app.json",
+      "summary": "Records the Joechella app build and a snapshot of its weekend programme, including session names, times, durations and venues for ticket page comparisons.",
+      "tags": [
+        "test-data",
+        "fixture",
+        "schedule",
+        "joechella"
+      ],
+      "complexity": "complex"
     }
   ],
   "edges": [
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:countPhoneDigits",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:countPhoneDigits",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:stripInvisiblePhoneChars",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:stripInvisiblePhoneChars",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:toE164",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:toE164",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:normalizeWhatsappNumber",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:normalizeWhatsappNumber",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:validateWhatsappNumber",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:validateWhatsappNumber",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:validateBusinessContext",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:validateBusinessContext",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:validateIntakeFields",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:validateIntakeFields",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:hasIntakeErrors",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:hasIntakeErrors",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:isValidAiLevel",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-intake.ts",
-      "target": "function:src/lib/event-intake.ts:isValidAiLevel",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
     {
       "source": "file:src/lib/event-checkout.ts",
       "target": "file:tests/event-intake.test.ts",
@@ -10558,202 +10887,6 @@
       "weight": 0.7
     },
     {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:saveRegistrationProfile",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:saveRegistrationProfile",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:saveRegistrationIntake",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:saveRegistrationIntake",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:getRegistrationIntake",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:getRegistrationIntake",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:saveRegistration",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:saveRegistration",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:getConfirmedCancelToken",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:getConfirmedCancelToken",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:isAlreadyRegistered",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:isAlreadyRegistered",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:isAlreadyOnWaitlist",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:isAlreadyOnWaitlist",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:cancelRegistration",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:cancelRegistration",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:getConfirmedCount",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:getConfirmedCount",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:getConfirmedRegistrationsForEvent",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:getConfirmedRegistrationsForEvent",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:addToWaitlist",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:addToWaitlist",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:removeFromWaitlist",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:removeFromWaitlist",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:getActiveWaitlist",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:getActiveWaitlist",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:hasOpenSpots",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "function:src/lib/event-registration-db.ts:hasOpenSpots",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
       "source": "table:supabase/migrations/021_event_letter_flags.sql",
       "target": "table:supabase/migrations/021_event_letter_flags.sql:event_letter_flags",
       "type": "migrates",
@@ -12371,14 +12504,6 @@
       "recoveredFromImportMap": true
     },
     {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "file:src/lib/supabase.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
       "source": "file:src/lib/free-ai-tool-email.ts",
       "target": "file:src/lib/utm.ts",
       "type": "imports",
@@ -12717,13 +12842,6 @@
       "weight": 0.5
     },
     {
-      "source": "file:src/lib/events.tsx",
-      "target": "file:tests/voice-class-jan12.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "file:src/lib/personal-letter.ts",
       "target": "function:src/lib/personal-letter.ts:newLetterCode",
       "type": "contains",
@@ -12920,27 +13038,6 @@
       "weight": 0.7
     },
     {
-      "source": "file:src/lib/event-confirmation-email.ts",
-      "target": "file:tests/voice-class-jan12.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
-      "source": "file:tests/voice-class-jan12.test.ts",
-      "target": "file:src/lib/letter-schedule.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/letter-schedule.ts",
-      "target": "file:tests/voice-class-jan12.test.ts",
-      "type": "tested_by",
-      "direction": "forward",
-      "weight": 0.5
-    },
-    {
       "source": "file:tests/personal-letter.test.ts",
       "target": "function:tests/personal-letter.test.ts:row",
       "type": "contains",
@@ -12950,13 +13047,6 @@
     {
       "source": "file:tests/personal-letter.test.ts",
       "target": "file:src/lib/personal-letter.ts",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
-      "source": "file:tests/voice-class-jan12.test.ts",
-      "target": "file:src/lib/events.tsx",
       "type": "depends_on",
       "direction": "forward",
       "weight": 0.6
@@ -13862,153 +13952,6 @@
       "weight": 0.5
     },
     {
-      "source": "file:src/lib/events.tsx",
-      "target": "file:src/components/events/DinnerPhotoCarousel.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:resolvePromoCode",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:resolvePromoCode",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:formatEventPrice",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:formatEventPrice",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:formatDonationLabelNote",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:formatDonationLabelNote",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:toggleDonationPreset",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:toggleDonationPreset",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:eventPagePath",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:eventPagePath",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getEventForPagePath",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getEventForPagePath",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getEventBySlug",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getEventBySlug",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getLiveEvents",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getLiveEvents",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getUpcomingLiveEvents",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/lib/events.tsx",
-      "target": "function:src/lib/events.tsx:getUpcomingLiveEvents",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
       "source": "file:src/lib/legacy-event-schedule.ts",
       "target": "file:src/lib/event-confirmation-email.ts",
       "type": "imports",
@@ -14201,27 +14144,6 @@
       "source": "file:src/lib/legacy-event-schedule.ts",
       "target": "function:src/lib/legacy-event-schedule.ts:listLegacyPaidAttendeesForEvent",
       "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/lib/events.tsx:formatEventPrice",
-      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/lib/events.tsx:getEventForPagePath",
-      "target": "function:src/lib/events.tsx:getEventBySlug",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/lib/events.tsx:getUpcomingLiveEvents",
-      "target": "function:src/lib/events.tsx:getLiveEvents",
-      "type": "calls",
       "direction": "forward",
       "weight": 0.8
     },
@@ -14504,13 +14426,6 @@
       "type": "tested_by",
       "direction": "forward",
       "weight": 0.5
-    },
-    {
-      "source": "file:tests/joechella-weekend-schedule.test.ts",
-      "target": "config:tests/fixtures/joechella-weekend-app.json",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
     },
     {
       "source": "file:src/app/giveaways/free-ai-sales-coach/pack.ts",
@@ -15087,97 +15002,6 @@
       "weight": 0.8
     },
     {
-      "source": "file:src/components/events/EventRegistrationSection.tsx",
-      "target": "function:src/components/events/EventRegistrationSection.tsx:useAnimatedNumber",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/components/events/EventRegistrationSection.tsx",
-      "target": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
-      "type": "contains",
-      "direction": "forward",
-      "weight": 1
-    },
-    {
-      "source": "file:src/components/events/EventRegistrationSection.tsx",
-      "target": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
-      "type": "exports",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "file:src/components/events/EventRegistrationSection.tsx",
-      "target": "file:src/components/events/WaitlistJoinForm.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/components/events/EventRegistrationSection.tsx",
-      "target": "file:src/data/ai-levels-signup.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/components/events/EventRegistrationSection.tsx",
-      "target": "file:src/lib/celebrate.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/components/events/EventRegistrationSection.tsx",
-      "target": "file:src/lib/email-validation.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/components/events/EventRegistrationSection.tsx",
-      "target": "file:src/lib/event-intake.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/components/events/EventRegistrationSection.tsx",
-      "target": "file:src/lib/event-registration-flow.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/components/events/EventRegistrationSection.tsx",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/components/events/EventRegistrationSection.tsx",
-      "target": "file:src/lib/joechella-tickets.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/components/events/EventRegistrationSection.tsx",
-      "target": "file:src/lib/meta-pixel.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
-      "source": "file:src/components/events/EventRegistrationSection.tsx",
-      "target": "file:src/lib/sms-consent.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7
-    },
-    {
       "source": "file:src/components/events/voice-studio/VoiceStudioPage.tsx",
       "target": "function:src/components/events/voice-studio/VoiceStudioPage.tsx:drawPrint",
       "type": "contains",
@@ -15341,27 +15165,6 @@
     {
       "source": "function:src/components/events/voice-studio/VoiceStudioPage.tsx:VoicePrint",
       "target": "function:src/components/events/voice-studio/VoiceStudioPage.tsx:drawPrint",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
-      "target": "function:src/components/events/EventRegistrationSection.tsx:useAnimatedNumber",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
-      "target": "function:src/lib/events.tsx:formatDonationLabelNote",
-      "type": "calls",
-      "direction": "forward",
-      "weight": 0.8
-    },
-    {
-      "source": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
-      "target": "function:src/lib/events.tsx:toggleDonationPreset",
       "type": "calls",
       "direction": "forward",
       "weight": 0.8
@@ -16691,22 +16494,6 @@
       "recoveredFromImportMap": true
     },
     {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "file:src/lib/event-registration-flow.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
       "source": "file:src/lib/event-status.ts",
       "target": "file:src/lib/events.tsx",
       "type": "imports",
@@ -16979,22 +16766,6 @@
       "recoveredFromImportMap": true
     },
     {
-      "source": "file:tests/voice-class-jan12.test.ts",
-      "target": "file:src/lib/event-confirmation-email.ts",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
-      "source": "file:tests/voice-class-jan12.test.ts",
-      "target": "file:src/lib/events.tsx",
-      "type": "imports",
-      "direction": "forward",
-      "weight": 0.7,
-      "recoveredFromImportMap": true
-    },
-    {
       "source": "file:src/app/api/events/checkout-session/route.ts",
       "target": "file:src/lib/event-capacity.ts",
       "type": "imports",
@@ -17128,20 +16899,6 @@
       "direction": "forward"
     },
     {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "file:src/lib/event-capacity.ts",
-      "type": "imports",
-      "weight": 0.7,
-      "direction": "forward"
-    },
-    {
-      "source": "file:src/lib/event-registration-db.ts",
-      "target": "file:src/lib/event-tokens.ts",
-      "type": "imports",
-      "weight": 0.7,
-      "direction": "forward"
-    },
-    {
       "source": "file:src/lib/joechella-ticket-db.ts",
       "target": "file:src/lib/event-tokens.ts",
       "type": "imports",
@@ -17205,13 +16962,6 @@
       "direction": "forward"
     },
     {
-      "source": "file:src/components/events/EventRegistrationSection.tsx",
-      "target": "file:src/app/api/events/checkout-session/route.ts",
-      "type": "depends_on",
-      "direction": "forward",
-      "weight": 0.6
-    },
-    {
       "source": "function:src/lib/event-confirmation-email.ts:personalLetterLinks",
       "target": "function:src/lib/personal-letter-store.ts:ensurePersonalLetterCode",
       "type": "calls",
@@ -17231,20 +16981,1513 @@
       "type": "tested_by",
       "direction": "forward",
       "weight": 0.5
+    },
+    {
+      "source": "file:src/app/api/events/registration-profile/route.ts",
+      "target": "function:src/app/api/events/registration-profile/route.ts:POST",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/events/registration-profile/route.ts",
+      "target": "function:src/app/api/events/registration-profile/route.ts:POST",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/events/sms-reminders/route.ts",
+      "target": "function:src/app/api/events/sms-reminders/route.ts:GET",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/app/api/events/sms-reminders/route.ts",
+      "target": "function:src/app/api/events/sms-reminders/route.ts:GET",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/events/EventRegistrationSection.tsx",
+      "target": "function:src/components/events/EventRegistrationSection.tsx:useAnimatedNumber",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/events/EventRegistrationSection.tsx",
+      "target": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/events/EventRegistrationSection.tsx",
+      "target": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/events/registration-profile/route.ts",
+      "target": "file:src/lib/email-validation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/events/registration-profile/route.ts",
+      "target": "file:src/lib/event-intake.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/events/registration-profile/route.ts",
+      "target": "file:src/lib/event-registration-db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/events/registration-profile/route.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/events/registration-profile/route.ts",
+      "target": "file:src/lib/registration-profile-token.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/app/api/events/registration-profile/route.ts:POST",
+      "target": "function:src/lib/email-validation.ts:isValidEmail",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/api/events/registration-profile/route.ts:POST",
+      "target": "function:src/lib/event-intake.ts:isValidAiLevel",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/api/events/registration-profile/route.ts:POST",
+      "target": "function:src/lib/event-intake.ts:isValidMonthlyRevenue",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/api/events/registration-profile/route.ts:POST",
+      "target": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/api/events/registration-profile/route.ts:POST",
+      "target": "function:src/lib/event-intake.ts:validateBusinessContext",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/api/events/registration-profile/route.ts:POST",
+      "target": "function:src/lib/event-registration-db.ts:saveRegistrationProfile",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/app/api/events/sms-reminders/route.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/events/sms-reminders/route.ts",
+      "target": "file:src/lib/sms-reminder-db.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/events/sms-reminders/route.ts",
+      "target": "file:src/lib/sms-reminder.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/app/api/events/sms-reminders/route.ts",
+      "target": "file:src/lib/twilio-sms.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/app/api/events/sms-reminders/route.ts:GET",
+      "target": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/api/events/sms-reminders/route.ts:GET",
+      "target": "function:src/lib/events.tsx:getUpcomingLiveEvents",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/app/api/events/sms-reminders/route.ts:GET",
+      "target": "function:src/lib/sms-reminder.ts:runSmsReminders",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/events/EventRegistrationSection.tsx",
+      "target": "file:src/components/events/WaitlistJoinForm.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/events/EventRegistrationSection.tsx",
+      "target": "file:src/data/ai-levels-signup.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/events/EventRegistrationSection.tsx",
+      "target": "file:src/lib/celebrate.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/events/EventRegistrationSection.tsx",
+      "target": "file:src/lib/email-validation.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/events/EventRegistrationSection.tsx",
+      "target": "file:src/lib/event-intake.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/events/EventRegistrationSection.tsx",
+      "target": "file:src/lib/event-registration-flow.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/events/EventRegistrationSection.tsx",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/events/EventRegistrationSection.tsx",
+      "target": "file:src/lib/joechella-tickets.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/events/EventRegistrationSection.tsx",
+      "target": "file:src/lib/meta-pixel.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/events/EventRegistrationSection.tsx",
+      "target": "file:src/lib/sms-consent.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
+      "target": "function:src/components/events/EventRegistrationSection.tsx:useAnimatedNumber",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
+      "target": "function:src/lib/events.tsx:formatDonationLabelNote",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/components/events/EventRegistrationSection.tsx:EventRegistrationSection",
+      "target": "function:src/lib/events.tsx:toggleDonationPreset",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/events/EventRegistrationSection.tsx",
+      "target": "file:src/app/api/events/checkout-session/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/components/events/EventRegistrationSection.tsx",
+      "target": "file:src/app/api/events/registration-profile/route.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:countPhoneDigits",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:countPhoneDigits",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:stripInvisiblePhoneChars",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:stripInvisiblePhoneChars",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:toE164",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:toE164",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:normalizeWhatsappNumber",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:normalizeWhatsappNumber",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:validateWhatsappNumber",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:validateWhatsappNumber",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:validateBusinessContext",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:validateBusinessContext",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:validateIntakeFields",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:validateIntakeFields",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:hasIntakeErrors",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:hasIntakeErrors",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:isValidAiLevel",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:isValidAiLevel",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:isValidMonthlyRevenue",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "function:src/lib/event-intake.ts:isValidMonthlyRevenue",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:saveRegistrationProfile",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:saveRegistrationProfile",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:saveRegistrationIntake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:saveRegistrationIntake",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:getRegistrationIntake",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:getRegistrationIntake",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:saveRegistration",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:saveRegistration",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:getConfirmedCancelToken",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:getConfirmedCancelToken",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:isAlreadyRegistered",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:isAlreadyRegistered",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:isAlreadyOnWaitlist",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:isAlreadyOnWaitlist",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:cancelRegistration",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:cancelRegistration",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:getConfirmedCount",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:getConfirmedCount",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:getConfirmedRegistrationsForEvent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:getConfirmedRegistrationsForEvent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:addToWaitlist",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:addToWaitlist",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:removeFromWaitlist",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:removeFromWaitlist",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:getActiveWaitlist",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:getActiveWaitlist",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:hasOpenSpots",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "function:src/lib/event-registration-db.ts:hasOpenSpots",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:resolvePromoCode",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:resolvePromoCode",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:formatEventPrice",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:formatEventPrice",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:formatDonationLabelNote",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:formatDonationLabelNote",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:toggleDonationPreset",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:toggleDonationPreset",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:eventPagePath",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:eventPagePath",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getEventForPagePath",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getEventForPagePath",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getLiveEvents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getLiveEvents",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getUpcomingLiveEvents",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "function:src/lib/events.tsx:getUpcomingLiveEvents",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/event-intake.ts:normalizeWhatsappNumber",
+      "target": "function:src/lib/event-intake.ts:toE164",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/event-intake.ts:normalizeWhatsappNumber",
+      "target": "function:src/lib/event-intake.ts:stripInvisiblePhoneChars",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/event-intake.ts:validateWhatsappNumber",
+      "target": "function:src/lib/event-intake.ts:stripInvisiblePhoneChars",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/event-intake.ts:validateIntakeFields",
+      "target": "function:src/lib/event-intake.ts:validateWhatsappNumber",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/event-intake.ts:validateIntakeFields",
+      "target": "function:src/lib/event-intake.ts:validateBusinessContext",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "file:src/lib/event-capacity.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "file:src/lib/event-registration-flow.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "file:src/lib/event-tokens.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/event-registration-db.ts",
+      "target": "file:src/lib/supabase.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/lib/event-registration-db.ts:saveRegistration",
+      "target": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/event-registration-db.ts:saveRegistration",
+      "target": "function:src/lib/event-registration-db.ts:getRegistrationIntake",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/event-registration-db.ts:hasOpenSpots",
+      "target": "function:src/lib/event-registration-db.ts:getConfirmedCount",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:src/components/events/DinnerPhotoCarousel.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/lib/events.tsx:formatEventPrice",
+      "target": "function:src/lib/events.tsx:getEventDiscountedPrice",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/events.tsx:getEventForPagePath",
+      "target": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/events.tsx:getUpcomingLiveEvents",
+      "target": "function:src/lib/events.tsx:getLiveEvents",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/event-intake.ts",
+      "target": "file:tests/monthly-revenue.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:tests/monthly-revenue.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:tests/sms-reminder.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/events.tsx",
+      "target": "file:tests/voice-class-jan12.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/sms-reminder-db.ts",
+      "target": "function:src/lib/sms-reminder-db.ts:listSmsReminderRecipients",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/sms-reminder-db.ts",
+      "target": "function:src/lib/sms-reminder-db.ts:listSmsReminderRecipients",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/sms-reminder-db.ts",
+      "target": "function:src/lib/sms-reminder-db.ts:claimSmsSend",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/sms-reminder-db.ts",
+      "target": "function:src/lib/sms-reminder-db.ts:claimSmsSend",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/sms-reminder-db.ts",
+      "target": "function:src/lib/sms-reminder-db.ts:markSmsSent",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/sms-reminder-db.ts",
+      "target": "function:src/lib/sms-reminder-db.ts:markSmsSent",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/sms-reminder-db.ts",
+      "target": "function:src/lib/sms-reminder-db.ts:markSmsFailed",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/sms-reminder-db.ts",
+      "target": "function:src/lib/sms-reminder-db.ts:markSmsFailed",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:zonedParts",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:zonedWallTimeToDate",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:zonedWallTimeToDate",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:getDayBeforeSendAt",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:getDayBeforeSendAt",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:formatSmsTime",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:formatSmsTime",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:formatSmsWhen",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:formatSmsWhen",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:getEventSmsLink",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:getEventSmsLink",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:buildSmsReminderBody",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:buildSmsReminderBody",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:getDueSmsReminderKinds",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:getDueSmsReminderKinds",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:runSmsReminders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:runSmsReminders",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:maskPhone",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "function:src/lib/sms-reminder.ts:maskPhone",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/twilio-sms.ts",
+      "target": "function:src/lib/twilio-sms.ts:sendTwilioSms",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/twilio-sms.ts",
+      "target": "function:src/lib/twilio-sms.ts:sendTwilioSms",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/sms-reminder-db.ts",
+      "target": "file:src/lib/sms-reminder.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/sms-reminder-db.ts",
+      "target": "file:src/lib/supabase.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:zonedWallTimeToDate",
+      "target": "function:src/lib/sms-reminder.ts:zonedParts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:getDayBeforeSendAt",
+      "target": "function:src/lib/sms-reminder.ts:zonedParts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:getDayBeforeSendAt",
+      "target": "function:src/lib/sms-reminder.ts:zonedWallTimeToDate",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:formatSmsTime",
+      "target": "function:src/lib/sms-reminder.ts:zonedParts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:formatSmsWhen",
+      "target": "function:src/lib/sms-reminder.ts:zonedParts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:formatSmsWhen",
+      "target": "function:src/lib/sms-reminder.ts:formatSmsTime",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:buildSmsReminderBody",
+      "target": "function:src/lib/sms-reminder.ts:formatSmsWhen",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:buildSmsReminderBody",
+      "target": "function:src/lib/sms-reminder.ts:formatSmsTime",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:buildSmsReminderBody",
+      "target": "function:src/lib/sms-reminder.ts:getEventSmsLink",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:getDueSmsReminderKinds",
+      "target": "function:src/lib/sms-reminder.ts:getDayBeforeSendAt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:runSmsReminders",
+      "target": "function:src/lib/sms-reminder.ts:getDueSmsReminderKinds",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:runSmsReminders",
+      "target": "function:src/lib/sms-reminder.ts:buildSmsReminderBody",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:runSmsReminders",
+      "target": "function:src/lib/sms-reminder.ts:maskPhone",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/sms-reminder.ts",
+      "target": "file:tests/sms-reminder.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:runSmsReminders",
+      "target": "function:src/lib/sms-reminder-db.ts:listSmsReminderRecipients",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:runSmsReminders",
+      "target": "function:src/lib/sms-reminder-db.ts:claimSmsSend",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:runSmsReminders",
+      "target": "function:src/lib/twilio-sms.ts:sendTwilioSms",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:runSmsReminders",
+      "target": "function:src/lib/sms-reminder-db.ts:markSmsSent",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/sms-reminder.ts:runSmsReminders",
+      "target": "function:src/lib/sms-reminder-db.ts:markSmsFailed",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/sms-reminder-db.ts",
+      "target": "table:supabase/migrations/026_sms_sends.sql:sms_sends",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:src/lib/sms-reminder-db.ts",
+      "target": "table:supabase/migrations/025_sms_consents.sql:sms_consents",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:tests/sms-reminder.test.ts",
+      "target": "function:tests/sms-reminder.test.ts:fakeDeps",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:tests/monthly-revenue.test.ts",
+      "target": "file:src/lib/event-intake.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/monthly-revenue.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/sms-reminder.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/sms-reminder.test.ts",
+      "target": "file:src/lib/sms-reminder.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/voice-class-jan12.test.ts",
+      "target": "file:src/lib/event-confirmation-email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/event-confirmation-email.ts",
+      "target": "file:tests/voice-class-jan12.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/voice-class-jan12.test.ts",
+      "target": "file:src/lib/events.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:tests/voice-class-jan12.test.ts",
+      "target": "file:src/lib/letter-schedule.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/letter-schedule.ts",
+      "target": "file:tests/voice-class-jan12.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:tests/monthly-revenue.test.ts",
+      "target": "function:src/lib/event-intake.ts:isValidMonthlyRevenue",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/monthly-revenue.test.ts",
+      "target": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/sms-reminder.test.ts",
+      "target": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/sms-reminder.test.ts",
+      "target": "function:src/lib/sms-reminder.ts:getDayBeforeSendAt",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/sms-reminder.test.ts",
+      "target": "function:src/lib/sms-reminder.ts:formatSmsWhen",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/sms-reminder.test.ts",
+      "target": "function:src/lib/sms-reminder.ts:buildSmsReminderBody",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/sms-reminder.test.ts",
+      "target": "function:src/lib/sms-reminder.ts:getDueSmsReminderKinds",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/sms-reminder.test.ts",
+      "target": "function:src/lib/sms-reminder.ts:runSmsReminders",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/voice-class-jan12.test.ts",
+      "target": "function:src/lib/event-confirmation-email.ts:buildLetterConfirmation",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/voice-class-jan12.test.ts",
+      "target": "function:src/lib/events.tsx:eventPagePath",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/voice-class-jan12.test.ts",
+      "target": "function:src/lib/events.tsx:getEventForPagePath",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/voice-class-jan12.test.ts",
+      "target": "function:src/lib/events.tsx:getEventBySlug",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/voice-class-jan12.test.ts",
+      "target": "function:src/lib/letter-schedule.ts:isLetterDue",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:tests/voice-class-jan12.test.ts",
+      "target": "function:src/lib/letter-schedule.ts:letterAudience",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:supabase/migrations/026_sms_sends.sql",
+      "target": "table:supabase/migrations/026_sms_sends.sql:sms_sends",
+      "type": "migrates",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "table:supabase/migrations/027_monthly_revenue.sql",
+      "target": "file:src/lib/event-registration-db.ts",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "table:supabase/migrations/026_sms_sends.sql",
+      "target": "file:src/lib/sms-reminder-db.ts",
+      "type": "defines_schema",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "config:vercel.json",
+      "target": "file:src/app/api/events/reconcile-registrations/route.ts",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:vercel.json",
+      "target": "file:src/app/api/events/letter-schedule/route.ts",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:vercel.json",
+      "target": "file:src/app/api/events/sms-reminders/route.ts",
+      "type": "triggers",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "file:tests/joechella-weekend-schedule.test.ts",
+      "target": "config:tests/fixtures/joechella-weekend-app.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
     }
   ],
   "layers": [
     {
       "id": "layer:api-routes",
       "name": "API Routes",
-      "description": "Next.js route handlers create event checkouts, reconcile registrations, capture leads, process email opt-outs, schedule letters, and record reader engagement.",
+      "description": "Next.js handlers create checkouts, save optional attendee profiles, reconcile registrations, capture leads, process email opt-outs, schedule letters and reminder texts, and record reader engagement.",
       "nodeIds": [
         "file:src/app/api/unsubscribe/route.ts",
         "file:src/app/api/lead-magnet/route.ts",
         "file:src/app/api/events/letter-schedule/route.ts",
         "file:src/app/api/letter/track/route.ts",
         "file:src/app/api/events/reconcile-registrations/route.ts",
-        "file:src/app/api/events/checkout-session/route.ts"
+        "file:src/app/api/events/checkout-session/route.ts",
+        "file:src/app/api/events/registration-profile/route.ts",
+        "file:src/app/api/events/sms-reminders/route.ts"
       ]
     },
     {
@@ -17343,7 +18586,7 @@
     {
       "id": "layer:shared-libraries",
       "name": "Shared Libraries",
-      "description": "Shared modules implement event schedules and pricing, named group tickets, registration persistence, SMS consent, giveaway offers, and email and letter delivery.",
+      "description": "Shared modules implement event schedules and pricing, named group tickets, registration and profile storage, SMS consent and reminder delivery, giveaway offers, and email and letter delivery.",
       "nodeIds": [
         "file:src/lib/event-intake.ts",
         "file:src/lib/email-validation.ts",
@@ -17400,13 +18643,16 @@
         "file:src/lib/with-timeout.ts",
         "file:src/lib/event-tokens.ts",
         "file:src/lib/giveaway-dm.ts",
-        "file:src/lib/masterminds-checkout-branding.ts"
+        "file:src/lib/masterminds-checkout-branding.ts",
+        "file:src/lib/sms-reminder-db.ts",
+        "file:src/lib/sms-reminder.ts",
+        "file:src/lib/twilio-sms.ts"
       ]
     },
     {
       "id": "layer:data",
       "name": "Data",
-      "description": "Supabase migrations define named ticket registrations, SMS consent records, letter scheduling flags, personalized letters, and reader activity.",
+      "description": "Supabase migrations define named ticket registrations, optional monthly revenue bands, SMS consent and send records, letter scheduling flags, personalized letters, and reader activity.",
       "nodeIds": [
         "table:supabase/migrations/021_event_letter_flags.sql",
         "table:supabase/migrations/021_event_letter_flags.sql:event_letter_flags",
@@ -17417,7 +18663,10 @@
         "table:supabase/migrations/024_personal_letter_events_apply.sql",
         "table:supabase/migrations/023_joechella_named_tickets.sql",
         "table:supabase/migrations/025_sms_consents.sql",
-        "table:supabase/migrations/025_sms_consents.sql:sms_consents"
+        "table:supabase/migrations/025_sms_consents.sql:sms_consents",
+        "table:supabase/migrations/026_sms_sends.sql",
+        "table:supabase/migrations/027_monthly_revenue.sql",
+        "table:supabase/migrations/026_sms_sends.sql:sms_sends"
       ]
     },
     {
@@ -17452,7 +18701,7 @@
     {
       "id": "layer:test",
       "name": "Tests",
-      "description": "Automated tests and schedule fixtures cover checkout, group tickets, SMS consent, giveaways, event schedules, and letter delivery.",
+      "description": "Tests and fixtures cover checkout, group tickets, optional attendee profiles, SMS consent and reminder timing, giveaways, event schedules, and letter delivery.",
       "nodeIds": [
         "file:tests/event-intake.test.ts",
         "file:tests/email-typo-guard.test.ts",
@@ -17483,7 +18732,9 @@
         "file:tests/all-sorted-walkthrough.test.ts",
         "file:tests/free-ai-tools.test.ts",
         "config:tests/fixtures/joechella-weekend-app.json",
-        "file:tests/joechella-group-confirmation.test.ts"
+        "file:tests/joechella-group-confirmation.test.ts",
+        "file:tests/monthly-revenue.test.ts",
+        "file:tests/sms-reminder.test.ts"
       ]
     },
     {
@@ -17550,25 +18801,25 @@
     {
       "order": 3,
       "title": "Build a Registration",
-      "description": "The shared form collects the information required by the selected event. Follow a named group booking through the form and payload builder to see where guest names, quantities and acquisition references enter checkout.",
+      "description": "The shared form collects the fields enabled for each event, including guest names and quantities for group tickets. For eligible free events, attendees can add profile answers after registering. The profile endpoint checks the registration token and validates optional answers such as the monthly revenue band before saving them.",
       "nodeIds": [
-        "file:src/components/events/EventPageView.tsx",
         "file:src/components/events/EventRegistrationSection.tsx",
         "file:src/lib/event-intake.ts",
         "file:src/lib/event-registration-flow.ts",
-        "file:src/lib/joechella-tickets.ts"
+        "file:src/lib/joechella-tickets.ts",
+        "file:src/app/api/events/registration-profile/route.ts"
       ]
     },
     {
       "order": 4,
-      "title": "Trace SMS Consent",
-      "description": "Voice Studio offers an optional class-text checkbox during registration. Follow an explicit opt-in to the server-owned disclosure and the Supabase record that preserves the wording, source and timestamp.",
+      "title": "Trace Class Text Reminders",
+      "description": "Voice Studio offers an optional class-text checkbox and records the disclosure the attendee accepted. The scheduled reminder route defaults to a dry run. When live sending is enabled, the reminder worker claims each event, phone number and reminder type in Supabase before calling Twilio, so overlapping runs cannot send the same text twice.",
       "nodeIds": [
-        "file:src/components/events/voice-studio/VoiceStudioPage.tsx",
         "file:src/lib/sms-consent.ts",
-        "file:src/lib/sms-consent-db.ts",
-        "table:supabase/migrations/025_sms_consents.sql",
-        "file:tests/sms-consent.test.ts"
+        "file:src/app/api/events/sms-reminders/route.ts",
+        "file:src/lib/sms-reminder.ts",
+        "table:supabase/migrations/026_sms_sends.sql",
+        "file:src/lib/twilio-sms.ts"
       ]
     },
     {
@@ -17691,7 +18942,7 @@
     {
       "order": 15,
       "title": "Build and Deployment",
-      "description": "Next.js configuration controls build tracing, media exclusions, and legacy redirects. Vercel configuration selects the deployment region, rewrites the root for particular hostnames, and runs scheduled event routes such as the letter scheduler introduced earlier.",
+      "description": "Next.js configuration controls build tracing, media exclusions, and legacy redirects. Vercel configuration selects the deployment region, rewrites the root for particular hostnames, and schedules the SMS reminder route every five minutes and the letter scheduler every ten minutes.",
       "nodeIds": [
         "config:next.config.ts",
         "config:vercel.json"

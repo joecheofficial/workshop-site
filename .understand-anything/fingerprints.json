@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "2f5b030f90ffea4f0e524e6a530512a1e6b51fe9",
-  "generatedAt": "2026-12-08T20:04:59.128Z",
+  "gitCommitHash": "f17832ec24f1b50307a132eb9d8c332554f3d659",
+  "generatedAt": "2026-12-10T20:04:46.970Z",
   "files": {
     ".claude/settings.json": {
       "filePath": ".claude/settings.json",
@@ -3443,7 +3443,7 @@
     },
     "src/app/api/events/registration-profile/route.ts": {
       "filePath": "src/app/api/events/registration-profile/route.ts",
-      "contentHash": "1229802c8d62cfe636ffc13fa3d51cc1e287b809fa6b9e52582ce2c8e7db39eb",
+      "contentHash": "523fa36b81a62b5b683d62416c1fe7f71e24178be58238509c39f095b48b1edb",
       "functions": [
         {
           "name": "POST",
@@ -3451,7 +3451,7 @@
             "request"
           ],
           "exported": true,
-          "lineCount": 45
+          "lineCount": 50
         }
       ],
       "classes": [],
@@ -3478,6 +3478,7 @@
           "source": "@/lib/event-intake",
           "specifiers": [
             "isValidAiLevel",
+            "isValidMonthlyRevenue",
             "validateBusinessContext"
           ]
         },
@@ -3498,7 +3499,7 @@
         "runtime",
         "POST"
       ],
-      "totalLines": 55,
+      "totalLines": 60,
       "hasStructuralAnalysis": true
     },
     "src/app/api/events/session-reminders/route.ts": {
@@ -3583,6 +3584,78 @@
         "GET"
       ],
       "totalLines": 71,
+      "hasStructuralAnalysis": true
+    },
+    "src/app/api/events/sms-reminders/route.ts": {
+      "filePath": "src/app/api/events/sms-reminders/route.ts",
+      "contentHash": "858f29ea0183ede9d07155c52f69d1908298811db46199f8c83ff88d6999eb0e",
+      "functions": [
+        {
+          "name": "isAuthorized",
+          "params": [
+            "request"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "GET",
+          "params": [
+            "request"
+          ],
+          "exported": true,
+          "lineCount": 33
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "next/server",
+          "specifiers": [
+            "NextResponse",
+            "NextRequest"
+          ]
+        },
+        {
+          "source": "crypto",
+          "specifiers": [
+            "timingSafeEqual"
+          ]
+        },
+        {
+          "source": "@/lib/events",
+          "specifiers": [
+            "getEventBySlug",
+            "getUpcomingLiveEvents"
+          ]
+        },
+        {
+          "source": "@/lib/sms-reminder",
+          "specifiers": [
+            "runSmsReminders"
+          ]
+        },
+        {
+          "source": "@/lib/sms-reminder-db",
+          "specifiers": [
+            "claimSmsSend",
+            "listSmsReminderRecipients",
+            "markSmsFailed",
+            "markSmsSent"
+          ]
+        },
+        {
+          "source": "@/lib/twilio-sms",
+          "specifiers": [
+            "sendTwilioSms"
+          ]
+        }
+      ],
+      "exports": [
+        "runtime",
+        "GET"
+      ],
+      "totalLines": 58,
       "hasStructuralAnalysis": true
     },
     "src/app/api/events/validate-promo/route.ts": {
@@ -14080,7 +14153,7 @@
     },
     "src/components/events/EventRegistrationSection.tsx": {
       "filePath": "src/components/events/EventRegistrationSection.tsx",
-      "contentHash": "c70e78bcf16ede5c14902167a3e8241214a8b79dad9109608bf3767d63d1e0a4",
+      "contentHash": "95268fb8b0b1def1570425ecbde8dd7cfdb8d3c2b6972ba247e0064689d3363b",
       "functions": [
         {
           "name": "useAnimatedNumber",
@@ -14098,7 +14171,7 @@
             "{\n  event,\n  publishableKey,\n  initialPromoCode,\n  initialPromoAmount,\n  initialPromoMessage,\n}"
           ],
           "exported": true,
-          "lineCount": 1058
+          "lineCount": 1075
         }
       ],
       "classes": [],
@@ -14191,6 +14264,7 @@
           "specifiers": [
             "BUSINESS_CONTEXT_MIN_LENGTH",
             "BUSINESS_CONTEXT_MAX_LENGTH",
+            "MONTHLY_REVENUE_OPTIONS",
             "validateBusinessContext",
             "hasIntakeErrors",
             "validateIntakeFields",
@@ -14201,7 +14275,7 @@
       "exports": [
         "EventRegistrationSection"
       ],
-      "totalLines": 1188,
+      "totalLines": 1207,
       "hasStructuralAnalysis": true
     },
     "src/components/events/HeroVideo.tsx": {
@@ -18518,7 +18592,7 @@
     },
     "src/lib/event-intake.ts": {
       "filePath": "src/lib/event-intake.ts",
-      "contentHash": "f86df829ee7724dac7c8522f74ebcbe7342b2454407b681d92a0b9ba6153da52",
+      "contentHash": "a3341e31431dd2cbd5869215001e8ad61e8cb46c42de2719df697d8c0cd1f191",
       "functions": [
         {
           "name": "countPhoneDigits",
@@ -18609,6 +18683,14 @@
           ],
           "exported": true,
           "lineCount": 3
+        },
+        {
+          "name": "isValidMonthlyRevenue",
+          "params": [
+            "value"
+          ],
+          "exported": true,
+          "lineCount": 3
         }
       ],
       "classes": [],
@@ -18635,14 +18717,16 @@
         "validateBusinessContext",
         "validateIntakeFields",
         "hasIntakeErrors",
-        "isValidAiLevel"
+        "isValidAiLevel",
+        "MONTHLY_REVENUE_OPTIONS",
+        "isValidMonthlyRevenue"
       ],
-      "totalLines": 138,
+      "totalLines": 156,
       "hasStructuralAnalysis": true
     },
     "src/lib/event-registration-db.ts": {
       "filePath": "src/lib/event-registration-db.ts",
-      "contentHash": "e756d8ff149afd6f3e7fb6134df8618912e274d7f055ef8f2115c35555713bbf",
+      "contentHash": "b7b79faf3887381c66db98c10d677d6a81786d410e554fd4b85ca875eb98f879",
       "functions": [
         {
           "name": "saveRegistrationProfile",
@@ -18651,7 +18735,7 @@
           ],
           "returnType": "Promise<boolean>",
           "exported": true,
-          "lineCount": 49
+          "lineCount": 51
         },
         {
           "name": "saveRegistrationIntake",
@@ -18831,7 +18915,7 @@
         "getActiveWaitlist",
         "hasOpenSpots"
       ],
-      "totalLines": 451,
+      "totalLines": 453,
       "hasStructuralAnalysis": true
     },
     "src/lib/event-registration-flow.ts": {
@@ -18985,7 +19069,7 @@
     },
     "src/lib/events.tsx": {
       "filePath": "src/lib/events.tsx",
-      "contentHash": "a290fa369402305f3cc94119868e58cd15c8da6f7716ce60c6b3ac4cf39e8c4c",
+      "contentHash": "fd7fa9da3e89177bd67e003eebf7d8724450be4ce7482f9a16ae491ec4f3f334",
       "functions": [
         {
           "name": "getDiscountedPrice",
@@ -19114,7 +19198,7 @@
         "getLiveEvents",
         "getUpcomingLiveEvents"
       ],
-      "totalLines": 2810,
+      "totalLines": 2820,
       "hasStructuralAnalysis": true
     },
     "src/lib/free-ai-tool-email.ts": {
@@ -21785,6 +21869,210 @@
       "totalLines": 26,
       "hasStructuralAnalysis": true
     },
+    "src/lib/sms-reminder-db.ts": {
+      "filePath": "src/lib/sms-reminder-db.ts",
+      "contentHash": "2eaf90204c19b33b4e060f3b5bfa434299a689c7cd961512b0d5c3371fccdc47",
+      "functions": [
+        {
+          "name": "listSmsReminderRecipients",
+          "params": [
+            "eventSlug"
+          ],
+          "returnType": "Promise<SmsReminderRecipient[]>",
+          "exported": true,
+          "lineCount": 31
+        },
+        {
+          "name": "claimSmsSend",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<boolean>",
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "markSmsSent",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "markSmsFailed",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/lib/supabase",
+          "specifiers": [
+            "supabase"
+          ]
+        },
+        {
+          "source": "@/lib/sms-reminder",
+          "specifiers": [
+            "SmsReminderKind",
+            "SmsReminderRecipient"
+          ]
+        }
+      ],
+      "exports": [
+        "listSmsReminderRecipients",
+        "claimSmsSend",
+        "markSmsSent",
+        "markSmsFailed"
+      ],
+      "totalLines": 80,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/sms-reminder.ts": {
+      "filePath": "src/lib/sms-reminder.ts",
+      "contentHash": "3715f15ca1cc2e74d18ad78363e5a56700ed4685cdc2c06549f7f80d7b9093da",
+      "functions": [
+        {
+          "name": "zonedParts",
+          "params": [
+            "date",
+            "timeZone"
+          ],
+          "exported": false,
+          "lineCount": 23
+        },
+        {
+          "name": "zonedWallTimeToDate",
+          "params": [
+            "input",
+            "timeZone"
+          ],
+          "returnType": "Date",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "getDayBeforeSendAt",
+          "params": [
+            "startIso"
+          ],
+          "returnType": "Date",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "formatSmsTime",
+          "params": [
+            "iso"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "formatSmsWhen",
+          "params": [
+            "iso"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "getEventSmsLink",
+          "params": [
+            "event"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "firstName",
+          "params": [
+            "name"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "buildSmsReminderBody",
+          "params": [
+            "input"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "getDueSmsReminderKinds",
+          "params": [
+            "startIso",
+            "now"
+          ],
+          "returnType": "SmsReminderKind[]",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "runSmsReminders",
+          "params": [
+            "input",
+            "deps"
+          ],
+          "returnType": "Promise<{ results: SmsReminderRunResult[] }>",
+          "exported": true,
+          "lineCount": 65
+        },
+        {
+          "name": "dedupeByPhone",
+          "params": [
+            "recipients"
+          ],
+          "returnType": "SmsReminderRecipient[]",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "maskPhone",
+          "params": [
+            "phone"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/lib/events",
+          "specifiers": [
+            "EventDefinition"
+          ]
+        }
+      ],
+      "exports": [
+        "SMS_REMINDER_KINDS",
+        "zonedWallTimeToDate",
+        "getDayBeforeSendAt",
+        "formatSmsTime",
+        "formatSmsWhen",
+        "getEventSmsLink",
+        "buildSmsReminderBody",
+        "getDueSmsReminderKinds",
+        "runSmsReminders",
+        "maskPhone"
+      ],
+      "totalLines": 259,
+      "hasStructuralAnalysis": true
+    },
     "src/lib/speak-human-email.ts": {
       "filePath": "src/lib/speak-human-email.ts",
       "contentHash": "9a5af5f03deca34d9ebec81a29161a66c955a3881604315bf0b13c0dde4362ad",
@@ -21962,6 +22250,28 @@
         "supabase"
       ],
       "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/twilio-sms.ts": {
+      "filePath": "src/lib/twilio-sms.ts",
+      "contentHash": "bb1a17adbe2379468dac65c9d0e9650221655017fa05ef0ac8f8ec4182a9dadc",
+      "functions": [
+        {
+          "name": "sendTwilioSms",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<{ sid: string }>",
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "sendTwilioSms"
+      ],
+      "totalLines": 32,
       "hasStructuralAnalysis": true
     },
     "src/lib/url-utils.ts": {
@@ -22476,6 +22786,26 @@
       "imports": [],
       "exports": [],
       "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
+    "supabase/migrations/026_sms_sends.sql": {
+      "filePath": "supabase/migrations/026_sms_sends.sql",
+      "contentHash": "37a95e8461ee93f732d8bdf303f90d1670b10f39d60593f446bf228681084f29",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "supabase/migrations/027_monthly_revenue.sql": {
+      "filePath": "supabase/migrations/027_monthly_revenue.sql",
+      "contentHash": "a3aac968f616d2eec717b8832299905cb29fd5dc500efedbc4d513c8a964f34c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
       "hasStructuralAnalysis": true
     },
     "tailwind.config.ts": {
@@ -23727,7 +24057,7 @@
     },
     "tests/fixtures/joechella-weekend-app.json": {
       "filePath": "tests/fixtures/joechella-weekend-app.json",
-      "contentHash": "fc802410fc11598a16883338a34a0f6cf115937d7633d065f1c7635dedbec266",
+      "contentHash": "e9bbbc18130a19ecc48d5183406ddf51a1ee230fe03fab58078318dd47b38258",
       "functions": [],
       "classes": [],
       "imports": [],
@@ -24952,6 +25282,42 @@
       "totalLines": 170,
       "hasStructuralAnalysis": true
     },
+    "tests/monthly-revenue.test.ts": {
+      "filePath": "tests/monthly-revenue.test.ts",
+      "contentHash": "20a1528e45dd3439fff7e22f2c8637542b3a471e423def3aa639f8ca4f59291e",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "../src/lib/event-intake",
+          "specifiers": [
+            "MONTHLY_REVENUE_OPTIONS",
+            "isValidMonthlyRevenue"
+          ]
+        },
+        {
+          "source": "../src/lib/events",
+          "specifiers": [
+            "getEventBySlug"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
     "tests/pack-page.test.ts": {
       "filePath": "tests/pack-page.test.ts",
       "contentHash": "e294f61cf4b62f650ede0f346a710e194267b113a94474121a98602627461715",
@@ -25570,6 +25936,64 @@
       "totalLines": 46,
       "hasStructuralAnalysis": true
     },
+    "tests/sms-reminder.test.ts": {
+      "filePath": "tests/sms-reminder.test.ts",
+      "contentHash": "481bc5f85f545ee55adacd2a412da33b5625c9cd487254c09fcd29e3ebbc2b6d",
+      "functions": [
+        {
+          "name": "jan12",
+          "params": [],
+          "returnType": "EventDefinition",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "fakeDeps",
+          "params": [
+            "recipients"
+          ],
+          "exported": false,
+          "lineCount": 24
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "../src/lib/events",
+          "specifiers": [
+            "getEventBySlug",
+            "EventDefinition"
+          ]
+        },
+        {
+          "source": "../src/lib/sms-reminder",
+          "specifiers": [
+            "buildSmsReminderBody",
+            "formatSmsWhen",
+            "getDayBeforeSendAt",
+            "getDueSmsReminderKinds",
+            "runSmsReminders",
+            "RunSmsRemindersDeps",
+            "SmsReminderKind"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 157,
+      "hasStructuralAnalysis": true
+    },
     "tests/subscribe-lead-magnet.test.ts": {
       "filePath": "tests/subscribe-lead-magnet.test.ts",
       "contentHash": "8e2dd81282921e3e533a86050b0714a44505cb55576649e7a20aab93248de06a",
@@ -25807,7 +26231,7 @@
     },
     "tests/voice-class-jan12.test.ts": {
       "filePath": "tests/voice-class-jan12.test.ts",
-      "contentHash": "c0b893aa30eea5a03645a090f71b73720c89ace800915a0036ac0c360d6a52fc",
+      "contentHash": "732942bfa3e6b216ddc5358473ba3a3152112497251bca387a9bd84706fe7bf7",
       "functions": [
         {
           "name": "L",
@@ -26001,12 +26425,12 @@
     },
     "vercel.json": {
       "filePath": "vercel.json",
-      "contentHash": "bd9c695ede4bd1595185809dc2a87de57bb71afdac2e875994f1fcb9ad912a57",
+      "contentHash": "9dc7e19d45a3b90458b69ebd73cbbec0d739099f039d253a2612279c8e761188",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 53,
+      "totalLines": 59,
       "hasStructuralAnalysis": true
     }
   }

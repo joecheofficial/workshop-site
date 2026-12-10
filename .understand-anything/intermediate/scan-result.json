@@ -826,13 +826,19 @@
     {
       "path": "src/app/api/events/registration-profile/route.ts",
       "language": "typescript",
-      "sizeLines": 54,
+      "sizeLines": 59,
       "fileCategory": "code"
     },
     {
       "path": "src/app/api/events/session-reminders/route.ts",
       "language": "typescript",
       "sizeLines": 70,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/app/api/events/sms-reminders/route.ts",
+      "language": "typescript",
+      "sizeLines": 57,
       "fileCategory": "code"
     },
     {
@@ -2560,7 +2566,7 @@
     {
       "path": "src/components/events/EventRegistrationSection.tsx",
       "language": "typescript",
-      "sizeLines": 1187,
+      "sizeLines": 1206,
       "fileCategory": "code"
     },
     {
@@ -2998,13 +3004,13 @@
     {
       "path": "src/lib/event-intake.ts",
       "language": "typescript",
-      "sizeLines": 137,
+      "sizeLines": 155,
       "fileCategory": "code"
     },
     {
       "path": "src/lib/event-registration-db.ts",
       "language": "typescript",
-      "sizeLines": 450,
+      "sizeLines": 452,
       "fileCategory": "code"
     },
     {
@@ -3034,7 +3040,7 @@
     {
       "path": "src/lib/events.tsx",
       "language": "typescript",
-      "sizeLines": 2809,
+      "sizeLines": 2819,
       "fileCategory": "code"
     },
     {
@@ -3272,6 +3278,18 @@
       "fileCategory": "code"
     },
     {
+      "path": "src/lib/sms-reminder-db.ts",
+      "language": "typescript",
+      "sizeLines": 79,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/sms-reminder.ts",
+      "language": "typescript",
+      "sizeLines": 258,
+      "fileCategory": "code"
+    },
+    {
       "path": "src/lib/speak-human-email.ts",
       "language": "typescript",
       "sizeLines": 61,
@@ -3299,6 +3317,12 @@
       "path": "src/lib/supabase.ts",
       "language": "typescript",
       "sizeLines": 62,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/twilio-sms.ts",
+      "language": "typescript",
+      "sizeLines": 31,
       "fileCategory": "code"
     },
     {
@@ -3503,6 +3527,18 @@
       "path": "supabase/migrations/025_sms_consents.sql",
       "language": "sql",
       "sizeLines": 30,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/026_sms_sends.sql",
+      "language": "sql",
+      "sizeLines": 28,
+      "fileCategory": "data"
+    },
+    {
+      "path": "supabase/migrations/027_monthly_revenue.sql",
+      "language": "sql",
+      "sizeLines": 4,
       "fileCategory": "data"
     },
     {
@@ -3806,6 +3842,12 @@
       "fileCategory": "code"
     },
     {
+      "path": "tests/monthly-revenue.test.ts",
+      "language": "typescript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
       "path": "tests/pack-page.test.ts",
       "language": "typescript",
       "sizeLines": 233,
@@ -3863,6 +3905,12 @@
       "path": "tests/sms-consent.test.ts",
       "language": "typescript",
       "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/sms-reminder.test.ts",
+      "language": "typescript",
+      "sizeLines": 156,
       "fileCategory": "code"
     },
     {
@@ -3928,22 +3976,22 @@
     {
       "path": "vercel.json",
       "language": "json",
-      "sizeLines": 52,
+      "sizeLines": 58,
       "fileCategory": "config"
     }
   ],
-  "totalFiles": 655,
+  "totalFiles": 663,
   "filteredByIgnore": 100,
   "estimatedComplexity": "very-large",
   "stats": {
-    "filesScanned": 655,
+    "filesScanned": 663,
     "byCategory": {
       "config": 24,
       "docs": 27,
-      "code": 565,
+      "code": 571,
       "markup": 12,
       "script": 1,
-      "data": 26
+      "data": 28
     },
     "byLanguage": {
       "json": 23,
@@ -3952,7 +4000,7 @@
       "patch": 2,
       "jsonl": 1,
       "unknown": 1,
-      "typescript": 512,
+      "typescript": 518,
       "html": 9,
       "javascript": 13,
       "txt": 3,
@@ -3960,11 +4008,11 @@
       "shell": 1,
       "webp": 30,
       "css": 3,
-      "sql": 26
+      "sql": 28
     }
   },
   "projectName": "masterminds-workshop",
-  "projectDescription": "Masterminds Workshop Site \u2014 a Next.js application for displaying workshop information, courses, and giveaways with advanced animations and interactive components.",
+  "projectDescription": "Masterminds Workshop Site — a Next.js application for displaying workshop information, courses, and giveaways with advanced animations and interactive components.",
   "languages": [
     "TypeScript",
     "JavaScript",
@@ -3997,7 +4045,7 @@
       "total": 29
     }
   },
-  "fileCount": 655,
+  "fileCount": 663,
   "importMap": {
     ".claude/settings.json": [],
     ".claude/skills/gitnexus/gitnexus-cli/SKILL.md": [],
@@ -4255,6 +4303,12 @@
       "src/lib/events.tsx",
       "src/lib/session-reminder.ts",
       "src/lib/supabase.ts"
+    ],
+    "src/app/api/events/sms-reminders/route.ts": [
+      "src/lib/events.tsx",
+      "src/lib/sms-reminder-db.ts",
+      "src/lib/sms-reminder.ts",
+      "src/lib/twilio-sms.ts"
     ],
     "src/app/api/events/validate-promo/route.ts": [
       "src/lib/events.tsx",
@@ -5526,6 +5580,13 @@
       "src/lib/supabase.ts"
     ],
     "src/lib/sms-consent.ts": [],
+    "src/lib/sms-reminder-db.ts": [
+      "src/lib/sms-reminder.ts",
+      "src/lib/supabase.ts"
+    ],
+    "src/lib/sms-reminder.ts": [
+      "src/lib/events.tsx"
+    ],
     "src/lib/speak-human-email.ts": [],
     "src/lib/stripe-amount.ts": [],
     "src/lib/stripe.ts": [],
@@ -5534,6 +5595,7 @@
       "src/lib/list-unsubscribe.ts"
     ],
     "src/lib/supabase.ts": [],
+    "src/lib/twilio-sms.ts": [],
     "src/lib/url-utils.ts": [],
     "src/lib/utm.ts": [],
     "src/lib/waitlist-notify-windows.ts": [],
@@ -5576,6 +5638,8 @@
     "supabase/migrations/023_personal_letters_display_name.sql": [],
     "supabase/migrations/024_personal_letter_events_apply.sql": [],
     "supabase/migrations/025_sms_consents.sql": [],
+    "supabase/migrations/026_sms_sends.sql": [],
+    "supabase/migrations/027_monthly_revenue.sql": [],
     "tailwind.config.ts": [],
     "tests/abandoned-checkout-followups.test.ts": [
       "src/lib/abandoned-checkout-followups.ts"
@@ -5787,6 +5851,10 @@
       "src/lib/meta-pixel.ts",
       "src/proxy.ts"
     ],
+    "tests/monthly-revenue.test.ts": [
+      "src/lib/event-intake.ts",
+      "src/lib/events.tsx"
+    ],
     "tests/pack-page.test.ts": [
       "src/app/giveaways/lead-machine/pack.ts",
       "src/app/giveaways/lead-machine/prompt.ts",
@@ -5839,6 +5907,10 @@
       "src/lib/event-registration-flow.ts",
       "src/lib/sms-consent-db.ts",
       "src/lib/sms-consent.ts"
+    ],
+    "tests/sms-reminder.test.ts": [
+      "src/lib/events.tsx",
+      "src/lib/sms-reminder.ts"
     ],
     "tests/subscribe-lead-magnet.test.ts": [
       "src/lib/lead-magnets.ts",
