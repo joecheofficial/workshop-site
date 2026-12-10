@@ -135,3 +135,21 @@ export function hasIntakeErrors(errors: IntakeFieldErrors): boolean {
 export function isValidAiLevel(value: unknown): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 14
 }
+
+// Monthly revenue band, asked in the after-sign-up profile step (Illy 10 Dec 2026:
+// the 1 Dec class review found all 13 applicants under $5K a month, so the team
+// needs to see who can invest before class). Optional, never on the sign-up form.
+export const MONTHLY_REVENUE_OPTIONS = [
+  { value: 'not_selling', label: 'Not selling yet' },
+  { value: 'under_2k', label: 'Under $2,000 a month' },
+  { value: '2k_5k', label: '$2,000 to $5,000 a month' },
+  { value: '5k_10k', label: '$5,000 to $10,000 a month' },
+  { value: '10k_25k', label: '$10,000 to $25,000 a month' },
+  { value: 'over_25k', label: 'Over $25,000 a month' },
+] as const
+
+export type MonthlyRevenue = (typeof MONTHLY_REVENUE_OPTIONS)[number]['value']
+
+export function isValidMonthlyRevenue(value: unknown): value is MonthlyRevenue {
+  return typeof value === 'string' && MONTHLY_REVENUE_OPTIONS.some((option) => option.value === value)
+}
