@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server'
 import { getEventBySlug } from '@/lib/events'
 import { isValidEmail } from '@/lib/email-validation'
-import { isValidAiLevel, validateBusinessContext } from '@/lib/event-intake'
+import { isValidAiLevel, isValidMonthlyRevenue, validateBusinessContext } from '@/lib/event-intake'
 import { verifyRegistrationProfileToken } from '@/lib/registration-profile-token'
 import { saveRegistrationProfile } from '@/lib/event-registration-db'
 
@@ -17,11 +17,12 @@ export async function POST(request: Request) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) {
     return NextResponse.json({ error: 'Invalid input.' }, { status: 400 })
   }
-  const { slug, email, profileToken, aiLevel, businessContext } = body as Record<string, unknown>
+  const { slug, email, profileToken, aiLevel, businessContext, monthlyRevenue } = body as Record<string, unknown>
   if (typeof slug !== 'string' || typeof email !== 'string' || email.length > 256 ||
       !isValidEmail(email.trim()) || typeof profileToken !== 'string' ||
       (aiLevel !== undefined && !isValidAiLevel(aiLevel)) ||
-      (businessContext !== undefined && typeof businessContext !== 'string')) {
+      (businessContext !== undefined && typeof businessContext !== 'string') ||
+      (monthlyRevenue !== undefined && !isValidMonthlyRevenue(monthlyRevenue))) {
     return NextResponse.json({ error: 'Invalid input.' }, { status: 400 })
   }
   const event = getEventBySlug(slug)
@@ -35,6 +36,9 @@ export async function POST(request: Request) {
       : 'This event does not collect a task.'
     if (contextError) return NextResponse.json({ error: contextError }, { status: 400 })
   }
+  if (monthlyRevenue !== undefined && !event.intakeFields.revenueStep) {
+    return NextResponse.json({ error: 'This event does not ask about revenue.' }, { status: 400 })
+  }
   try {
     const normalizedEmail = email.trim().toLowerCase()
     if (!verifyRegistrationProfileToken(slug, normalizedEmail, profileToken)) {
@@ -45,6 +49,7 @@ export async function POST(request: Request) {
       attendeeEmail: normalizedEmail,
       aiLevel,
       businessContext: context || undefined,
+      monthlyRevenue: isValidMonthlyRevenue(monthlyRevenue) ? monthlyRevenue : undefined,
     })
     if (!saved) return NextResponse.json({ error: 'Confirmed registration not found.' }, { status: 404 })
     return NextResponse.json({ saved: true })
