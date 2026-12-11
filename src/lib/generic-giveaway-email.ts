@@ -210,6 +210,11 @@ export const SALES_KEYWORD_PAGES: Readonly<Record<string, { label: string; link:
     label: 'my free live class, Make AI sound exactly like you (Tue 12 Jan, 20:00 Bali)',
     link: 'https://workshop.mastermindshq.business/events/make-ai-sound-exactly-like-you?ref=ig-sound',
   },
+  // OFFSTAGE (Illy 2026-12-11): W51-4 "performance" reel, same free 12 Jan class, own ref so the source stays readable.
+  'kw-offstage': {
+    label: 'my free live class, Make AI sound exactly like you (Tue 12 Jan, 20:00 Bali)',
+    link: 'https://workshop.mastermindshq.business/events/make-ai-sound-exactly-like-you?ref=ig-offstage',
+  },
 }
 
 /** The sales page for an IG sales-keyword source, or null for any other source. */
