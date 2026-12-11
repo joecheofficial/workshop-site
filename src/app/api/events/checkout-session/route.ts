@@ -1,5 +1,6 @@
 import { validateTicketNames } from '@/lib/joechella-tickets'
 import { buildMetaCheckoutMetadata } from '@/lib/meta-consent'
+import { mayTrackServerSide, newSignupEventId, sendSignupToMeta } from '@/lib/meta-capi'
 import { NextResponse, after } from 'next/server'
 import { createRegistrationProfileToken } from '@/lib/registration-profile-token'
 import { getEventBySlug } from '@/lib/events'
@@ -53,6 +54,16 @@ function getBaseUrl(request: Request) {
   if (requestOrigin) return requestOrigin
 
   return 'https://workshop.mastermindshq.business'
+}
+
+// Every place a Meta click id (fbclid) can still be seen on the server.
+function metaExtraUrls(body: Record<string, unknown>, referrer: string, acquisitionQuery: string): string[] {
+  const search = typeof body.search === 'string' ? body.search.trim() : ''
+  return [
+    search && !search.startsWith('?') ? '?' + search : search,
+    referrer,
+    acquisitionQuery && !acquisitionQuery.startsWith('?') ? '?' + acquisitionQuery : acquisitionQuery,
+  ]
 }
 
 export async function POST(request: Request) {
@@ -511,9 +522,32 @@ export async function POST(request: Request) {
         },
       })
 
+      // Server-side copy of the browser's CompleteRegistration (Meta Conversions
+      // API). Same event id in both, so Meta counts the sign-up once. Sent after
+      // the response, and only when the visitor's consent allows tracking.
+      let metaEventId: string | undefined
+      try {
+        const meta = buildMetaCheckoutMetadata(request, { extraUrls: metaExtraUrls(body, referrer, acquisitionQuery) })
+        if (mayTrackServerSide(meta)) {
+          metaEventId = newSignupEventId()
+          const signup = {
+            eventId: metaEventId,
+            eventTitle: event.title,
+            eventSlug: event.slug,
+            email: attendeeEmail,
+            name: attendeeName,
+            phoneE164: whatsappNumber ? toE164(whatsappNumber) : null,
+            meta,
+            sourceUrl: request.headers.get('referer'),
+          }
+          after(() => sendSignupToMeta(signup).then(() => undefined))
+        }
+      } catch { /* Tracking must never block a sign-up. */ }
+
       return NextResponse.json({
         completed: true,
         ...(profileToken ? { profileToken } : {}),
+        ...(metaEventId ? { metaEventId } : {}),
         freeCheckout: true,
         appliedPromoCode: promo?.code ?? null,
         amount,
@@ -539,12 +573,7 @@ export async function POST(request: Request) {
 
     let metaMetadata: Record<string, string> = {}
     try {
-      const search = typeof body.search === 'string' ? body.search.trim() : ''
-      metaMetadata = buildMetaCheckoutMetadata(request, { extraUrls: [
-        search && !search.startsWith('?') ? '?' + search : search,
-        referrer,
-        acquisitionQuery && !acquisitionQuery.startsWith('?') ? '?' + acquisitionQuery : acquisitionQuery,
-      ] })
+      metaMetadata = buildMetaCheckoutMetadata(request, { extraUrls: metaExtraUrls(body, referrer, acquisitionQuery) })
     } catch { /* Metadata must never block checkout. */ }
 
     const session = await stripe.checkout.sessions.create(

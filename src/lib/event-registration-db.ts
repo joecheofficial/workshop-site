@@ -33,6 +33,7 @@ export async function saveRegistrationProfile(input: {
   attendeeEmail: string
   aiLevel?: number
   businessContext?: string
+  monthlyRevenue?: string
 }): Promise<boolean> {
   const email = input.attendeeEmail.trim().toLowerCase()
   // Escape LIKE metacharacters so this is a case-insensitive exact match.
@@ -52,6 +53,7 @@ export async function saveRegistrationProfile(input: {
   const answers = {
     ...(input.aiLevel !== undefined ? { ai_level: input.aiLevel, ai_level_source: 'self' } : {}),
     ...(input.businessContext?.trim() ? { business_context: input.businessContext.trim() } : {}),
+    ...(input.monthlyRevenue ? { monthly_revenue: input.monthlyRevenue } : {}),
   }
   if (!Object.keys(answers).length) return true
   const now = new Date().toISOString()

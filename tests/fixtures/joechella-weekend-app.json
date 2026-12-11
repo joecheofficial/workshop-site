@@ -1,41 +1,41 @@
 {
   "source": "https://joechella.vercel.app",
-  "asset": "/assets/index-GQwSnjQ9.js",
-  "checkedDate": "2026-12-08",
+  "asset": "/assets/index-B7wnRqLo.js",
+  "checkedDate": "2026-12-11",
   "programme": [
     {
       "day": 3,
       "time": "11:00 AM",
       "durationMin": 105,
-      "space": "Yoga Shala",
-      "name": "Lightning Talks - AI"
-    },
-    {
-      "day": 3,
-      "time": "11:00 AM",
-      "durationMin": 105,
       "space": "Tea Lounge",
-      "name": "Somatic Leadership: The Art of Holding Women"
+      "name": "Lightning Talks - AI"
     },
     {
       "day": 3,
       "time": "12:50 PM",
       "durationMin": 40,
       "space": "Yoga Shala",
+      "name": "Somatic Leadership: The Art of Holding Women"
+    },
+    {
+      "day": 3,
+      "time": "12:50 PM",
+      "durationMin": 40,
+      "space": "Tea Lounge",
       "name": "Building decentralised infrastructure underpinning an unowned web"
     },
     {
       "day": 3,
       "time": "1:00 PM",
       "durationMin": 90,
-      "space": "Tea Lounge",
+      "space": "Lawn, Beach & Pool",
       "name": "Deep Dating: Meet, Flirt & Connect"
     },
     {
       "day": 3,
       "time": "1:40 PM",
       "durationMin": 35,
-      "space": "Yoga Shala",
+      "space": "Tea Lounge",
       "name": "AMA (Ask Me Anything) on Sex, Love, and Leadership"
     },
     {
@@ -78,7 +78,7 @@
       "time": "5:15 PM",
       "durationMin": 60,
       "space": "Yoga Shala",
-      "name": "Couples intimacy building using movement & dance"
+      "name": "Partner Intimacy Building through Movement & Dance"
     },
     {
       "day": 3,
