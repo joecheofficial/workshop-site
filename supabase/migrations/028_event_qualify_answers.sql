@@ -1,4 +1,4 @@
--- 027_event_qualify_answers.sql
+-- 028_event_qualify_answers.sql
 --
 -- Answers to the qualifying questions on the paid-ads class sign-up page
 -- (Illy 10 Dec 2026, her sales mentor's "add friction" advice). One row per
