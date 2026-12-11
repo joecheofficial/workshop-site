@@ -95,7 +95,7 @@ test('only authenticated ManyChat calls may supply the link; website callers get
 
 test('IG sales keywords get the short sales-link letter with a fixed link', async () => {
   const { buildSalesKeywordEmail, salesKeywordPage, SALES_KEYWORD_PAGES } = await import('../src/lib/generic-giveaway-email')
-  assert.deepEqual(Object.keys(SALES_KEYWORD_PAGES).sort(), ['kw-ads', 'kw-book', 'kw-build', 'kw-mastermind', 'kw-meta', 'kw-sound', 'kw-team'])
+  assert.deepEqual(Object.keys(SALES_KEYWORD_PAGES).sort(), ['kw-ads', 'kw-book', 'kw-build', 'kw-mastermind', 'kw-meta', 'kw-offstage', 'kw-sound', 'kw-team'])
   assert.equal(salesKeywordPage('the-quiet-epidemic'), null)
   assert.equal(salesKeywordPage('toString'), null)
   const footer = '<p style="font-size: 12px; color: #bbb;">Sent by Masterminds HQ.</p>'
@@ -109,6 +109,9 @@ test('IG sales keywords get the short sales-link letter with a fixed link', asyn
   const sound = buildSalesKeywordEmail({ source: 'kw-sound', unsubscribeFooter: footer, unsubscribeUrl: null })
   assert.ok(sound.html.includes('events/make-ai-sound-exactly-like-you?ref=ig-sound&amp;utm_source=email') || sound.html.includes('events/make-ai-sound-exactly-like-you?ref=ig-sound&utm_source=email'))
   assert.ok(sound.text.includes('Make AI sound exactly like you (Tue 12 Jan, 20:00 Bali)'))
+  const offstage = buildSalesKeywordEmail({ source: 'kw-offstage', unsubscribeFooter: footer, unsubscribeUrl: null })
+  assert.ok(offstage.html.includes('events/make-ai-sound-exactly-like-you?ref=ig-offstage&amp;utm_source=email') || offstage.html.includes('events/make-ai-sound-exactly-like-you?ref=ig-offstage&utm_source=email'))
+  assert.ok(offstage.text.includes('Make AI sound exactly like you (Tue 12 Jan, 20:00 Bali)'))
   for (const src of Object.keys(SALES_KEYWORD_PAGES)) {
     const e = buildSalesKeywordEmail({ source: src, unsubscribeFooter: footer, unsubscribeUrl: null })
     for (const s of [e.subject, e.html, e.text]) assert.ok(!s.includes('—'))
