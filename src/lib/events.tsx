@@ -192,6 +192,9 @@ export type EventDefinition = {
   // its data stays under its own dated slug so it never mixes with the 1 Dec class).
   // The page route serves this event at publicPath and forwards /events/<slug> there.
   publicPath?: string
+  // Second address for paid ads (Illy 10 Dec 2026): same event and data slug, but the
+  // form adds the qualifying questions in event-qualify.ts. Not indexed, never forwarded.
+  qualifyPath?: string
   // Optional extra sentence in the day-before reminder text (sms-reminder.ts),
   // e.g. a setup step. Keep it short: the text must stay within 2 segments.
   smsDayBeforeNote?: string
@@ -2079,6 +2082,7 @@ export const events: EventDefinition[] = [
     // Page address = the simple one people already have (Illy 2 Dec: "can't it just be simple
     // like the first one?"). The 1 Dec event keeps its data slug but no longer owns the page.
     publicPath: 'make-ai-sound-exactly-like-you',
+    qualifyPath: 'voice-class',
     // Illy 9 Dec 2026: the 1 Dec setup lost about 15 people, so the day-before text points to the setup email (e2-setup).
     smsDayBeforeNote: 'Do the 5-minute setup from our email first, on your laptop.',
     status: 'live',
@@ -2790,7 +2794,16 @@ export function eventPagePath(event: Pick<EventDefinition, 'slug' | 'publicPath'
 /** The event whose page is served at /events/<path>. An event that claims the path
  *  with publicPath wins over the event whose data slug happens to equal it. */
 export function getEventForPagePath(path: string) {
-  return events.find((event) => event.publicPath === path) ?? getEventBySlug(path)
+  return (
+    events.find((event) => event.publicPath === path) ??
+    events.find((event) => event.qualifyPath === path) ??
+    getEventBySlug(path)
+  )
+}
+
+/** True when /events/<path> is an event's paid-ads address (qualifying questions on). */
+export function isQualifyPagePath(event: Pick<EventDefinition, 'qualifyPath'>, path: string) {
+  return Boolean(event.qualifyPath) && event.qualifyPath === path
 }
 
 export function getEventBySlug(slug: string) {

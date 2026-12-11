@@ -51,6 +51,13 @@ import WaitlistJoinForm from '@/components/events/WaitlistJoinForm'
 import { formatDonationLabelNote, toggleDonationPreset } from '@/lib/events'
 import { buildEventCheckoutRequestBody } from '@/lib/event-registration-flow'
 import {
+  QUALIFY_MISSING_ERROR,
+  QUALIFY_QUESTIONS,
+  QUALIFY_SCREEN_OUT,
+  parseQualifyAnswers,
+  type QualifyQuestionId,
+} from '@/lib/event-qualify'
+import {
   BUSINESS_CONTEXT_MIN_LENGTH,
   BUSINESS_CONTEXT_MAX_LENGTH,
   MONTHLY_REVENUE_OPTIONS,
@@ -101,6 +108,9 @@ export type EventRegistrationData = {
     smsOptIn?: boolean
     boxNote?: string
   }
+  // Paid-ads address only: three required qualifying questions, and a "no" to
+  // investing ends the form kindly instead of signing up (event-qualify.ts).
+  qualify?: boolean
   intakeFields?: {
     aiLevelStep?: boolean
     whatsappNumber?: boolean
@@ -234,6 +244,11 @@ export default function EventRegistrationSection({
   const [successState, setSuccessState] = useState<SuccessState | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [capacityReached, setCapacityReached] = useState(false)
+  // Paid-ads address only (event.qualify).
+  const qualify = Boolean(event.qualify)
+  const [qualifyAnswers, setQualifyAnswers] = useState<Partial<Record<QualifyQuestionId, string>>>({})
+  const [qualifyMissing, setQualifyMissing] = useState(false)
+  const [screenedOut, setScreenedOut] = useState(false)
   const [isPending, startTransition] = useTransition()
   const [isApplyingPromo, startApplyTransition] = useTransition()
   const checkoutRef = useRef<HTMLDivElement | null>(null)
@@ -403,6 +418,7 @@ export default function EventRegistrationSection({
       ...(collectsWhatsapp ? { whatsappNumber: whatsappNumber.trim() } : {}),
       ...(offersSms ? { smsConsent } : {}),
       ...(collectsBusinessContext && !aiLevelStep ? { businessContext: businessContext.trim() } : {}),
+      ...(qualify ? { qualify: qualifyAnswers as Record<string, string> } : {}),
     })
     // Without a bound, a stalled API leaves the button on "Preparing..." forever.
     let response: Response
@@ -428,6 +444,11 @@ export default function EventRegistrationSection({
         return
       }
       throw new Error(payload.error || 'Unable to start checkout.')
+    }
+    if (payload.screenedOut) {
+      // A "no" to investing: no seat, no CompleteRegistration (Meta must not learn from it).
+      setScreenedOut(true)
+      return
     }
     setAppliedPromoCode(payload.appliedPromoCode)
     setAppliedAmount(typeof payload.unitAmount === 'number' ? payload.unitAmount : typeof payload.amount === 'number' ? payload.amount : null)
@@ -583,6 +604,13 @@ export default function EventRegistrationSection({
 
     setFieldErrors({})
 
+    if (qualify && !parseQualifyAnswers(qualifyAnswers)) {
+      setQualifyMissing(true)
+      setError(QUALIFY_MISSING_ERROR)
+      return
+    }
+    setQualifyMissing(false)
+
     startTransition(async () => {
       setError(null)
       setCompletionMessage(null)
@@ -655,6 +683,17 @@ export default function EventRegistrationSection({
         initialName={attendeeName}
         initialEmail={attendeeEmail}
       />
+    )
+  }
+
+  if (screenedOut) {
+    return (
+      <section id="register" className="mx-auto max-w-6xl px-6 py-8 md:py-10">
+        <div className="event-registration-shell rounded-[2rem] border border-white/10 bg-[linear-gradient(145deg,rgba(252,244,235,0.08),rgba(139,121,212,0.08))] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.26)] md:p-8" role="status">
+          <h2 className="text-2xl font-bold leading-tight text-[#FCF4EB] md:text-3xl">{QUALIFY_SCREEN_OUT.title}</h2>
+          <p className="mt-4 text-base leading-8 text-[#FCF4EB]/75 md:text-lg">{QUALIFY_SCREEN_OUT.detail}</p>
+        </div>
+      </section>
     )
   }
 
@@ -873,6 +912,51 @@ export default function EventRegistrationSection({
                   </label>
                 ))}
                 <p className="font-semibold text-[#FCF4EB]">{ticketQuantity} {ticketQuantity === 1 ? 'ticket' : 'tickets'} — total {displayedPrice}</p>
+              </div>
+            ) : null}
+
+            {qualify ? (
+              <div className="grid gap-5">
+                {QUALIFY_QUESTIONS.map((question) => {
+                  const missing = qualifyMissing && !qualifyAnswers[question.id]
+                  return (
+                    <fieldset key={question.id} className="min-w-0" aria-invalid={missing}>
+                      <legend className="mb-3 text-sm font-semibold leading-snug text-[#FCF4EB]">
+                        {question.label} <span className="text-[#F5C3C6]">*</span>
+                      </legend>
+                      <div className="grid gap-2">
+                        {question.options.map((option) => {
+                          const checked = qualifyAnswers[question.id] === option.value
+                          return (
+                            <label
+                              key={option.value}
+                              className={`qualify-choice flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm transition focus-within:ring-2 focus-within:ring-[#BDB3E8] ${
+                                checked
+                                  ? 'border-[#BDB3E8] bg-[#8B79D4]/20 text-[#FCF4EB]'
+                                  : missing
+                                    ? 'border-[#D9636F] bg-white/5 text-[#FCF4EB]/85'
+                                    : 'border-white/15 bg-white/5 text-[#FCF4EB]/85 hover:border-[#BDB3E8]/60'
+                              }`}
+                            >
+                              <input
+                                type="radio"
+                                name={`qualify-${question.id}`}
+                                value={option.value}
+                                checked={checked}
+                                onChange={() => {
+                                  setQualifyAnswers((prev) => ({ ...prev, [question.id]: option.value }))
+                                  setError(null)
+                                }}
+                                className="shrink-0 accent-[#BDB3E8]"
+                              />
+                              <span>{option.label}</span>
+                            </label>
+                          )
+                        })}
+                      </div>
+                    </fieldset>
+                  )
+                })}
               </div>
             ) : null}
 

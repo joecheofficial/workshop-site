@@ -30,6 +30,8 @@ import { UNTAGGED_ACQUISITION_REF } from '@/lib/event-registration-flow'
 import { normalizeWhatsappNumber, toE164, validateIntakeFields } from '@/lib/event-intake'
 import { isSmsConsent } from '@/lib/sms-consent'
 import { saveSmsConsent } from '@/lib/sms-consent-db'
+import { QUALIFY_MISSING_ERROR, isScreenedOut, parseQualifyAnswers } from '@/lib/event-qualify'
+import { saveQualifyAnswers } from '@/lib/event-qualify-db'
 import { toOrigin } from '@/lib/url-utils'
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit'
 import { trackInsightEvent } from '@/lib/insight-to-fix'
@@ -183,6 +185,42 @@ export async function POST(request: Request) {
         { error: `Donation must be at least ${event.pricing.currencySymbol}${event.pricing.minDonation}.` },
         { status: 400 },
       )
+    }
+
+    // Paid-ads address (event.qualifyPath): the three qualifying questions are
+    // required, and a "no" to investing is screened out before any seat, email or
+    // CRM step. Answers are kept either way (event_qualify_answers), off the
+    // critical path. The normal class page sends no `qualify` and is unchanged.
+    const fromQualifyPage = Boolean(event.qualifyPath) && acquisitionRoute === `/events/${event.qualifyPath}`
+    if (event.qualifyPath && (body.qualify !== undefined || fromQualifyPage)) {
+      const answers = parseQualifyAnswers(body.qualify)
+      if (!answers) {
+        await trackInsightEvent('checkout_failed', {
+          route: '/events/checkout',
+          email: attendeeEmail,
+          properties: { reason: 'invalid_qualify_answers', slug },
+        })
+        return NextResponse.json({ error: QUALIFY_MISSING_ERROR }, { status: 400 })
+      }
+      after(() =>
+        saveQualifyAnswers({
+          eventSlug: slug,
+          attendeeName,
+          attendeeEmail,
+          whatsappNumber: normalizeWhatsappNumber(whatsappNumber) || null,
+          answers,
+          acquisitionRef,
+          pagePath: acquisitionRoute,
+        }).catch((qualifyError) => console.error('qualify answers save failed', qualifyError)),
+      )
+      if (isScreenedOut(answers)) {
+        await trackInsightEvent('lead_screened_out', {
+          route: acquisitionRoute,
+          email: attendeeEmail,
+          properties: { slug, acquisition_ref: acquisitionRef, role: answers.role, revenue: answers.revenue },
+        })
+        return NextResponse.json({ screenedOut: true })
+      }
     }
 
     // Server-side mirror of the form validation. The client checks these too,

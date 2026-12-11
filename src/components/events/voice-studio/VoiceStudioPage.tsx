@@ -737,6 +737,7 @@ footer.footer-glow > div{gap:10px !important}
 .vs-form .event-registration-shell{background:var(--glass) !important;border-color:var(--line) !important;border-radius:24px !important;backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.35) !important}
 .vs-form .event-registration-shell form > div > label > span,
 .vs-form .event-registration-shell form label > span{font-family:var(--sans);font-size:12px !important;letter-spacing:.12em;text-transform:uppercase;color:var(--lilac) !important;font-weight:500 !important}
+.vs-form .event-registration-shell form label.qualify-choice > span{font-size:15px !important;letter-spacing:normal;text-transform:none;color:#FCF4EB !important;font-weight:400 !important}
 .vs-form .event-registration-shell textarea,
 .vs-form .event-registration-shell input,
 .vs-form .event-registration-shell select{background:rgba(0,0,0,.32) !important;color:#fff !important;border:1px solid var(--line) !important;border-radius:14px !important}
