@@ -256,12 +256,12 @@ test('12 Jan class: Joe personal letter Thu 14 Jan 21:00, same text as 1 Dec, an
   assert.equal(jan.letterSchedule!.find((l) => l.key === 'a2-story')!.audience?.skipIfEventFlag, 'joe_letter_approved')
 })
 
-test('a4 recording-down (Illy 11 Dec): Thu 17 Dec 20:00 Bali, missed vs came, skips stop and applied', () => {
+test('a4 recording-down (Illy 11 Dec): Fri 11 Dec 20:00 Bali, missed vs came, skips stop and applied', () => {
   const ls = event.letterSchedule!.filter((l) => l.key.startsWith('a4-'))
   assert.equal(ls.length, 2)
   for (const l of ls) {
-    assert.ok(isLetterDue(l, new Date('2026-12-17T12:05:00Z')))
-    assert.ok(!isLetterDue(l, new Date('2026-12-17T11:55:00Z')))
+    assert.ok(isLetterDue(l, new Date('2026-12-11T12:05:00Z')))
+    assert.ok(!isLetterDue(l, new Date('2026-12-11T11:55:00Z')))
     for (const p of l.body.split('\n\n')) if (/^(Watch|Save|The 12)/.test(p)) assert.ok(l.links![p], p)
   }
   const flags = { event: new Set(['after_class_ready']), person: new Map([['a@x.com', new Set(['applied'])]]) }
