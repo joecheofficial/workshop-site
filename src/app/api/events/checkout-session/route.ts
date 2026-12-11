@@ -461,6 +461,7 @@ export async function POST(request: Request) {
             attendeeName,
             attendeeEmail,
             cancelToken,
+            acquisitionRef,
           })
         }
         if (event.slug === 'ai-avatar-content-creation') {
