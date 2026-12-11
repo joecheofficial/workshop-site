@@ -204,6 +204,12 @@ export const SALES_KEYWORD_PAGES: Readonly<Record<string, { label: string; link:
   'kw-ads': { label: 'Meta Ads with Claude Code', link: 'https://mastermindshq.business/meta-ads-with-claude-code' },
   'kw-team': { label: 'Meta Ads with Claude Code', link: 'https://mastermindshq.business/meta-ads-with-claude-code' },
   'kw-build': { label: 'the Website Workshop', link: 'https://mastermindshq.business/masterminds-website-workshop' },
+  // SOUND (Illy 2026-12-11): W51 reels invite people to the free 12 Jan class. Not a paid offer, but a page link
+  // like the sales keywords, so it gets this short "here's the link" letter, never "Your copy of".
+  'kw-sound': {
+    label: 'my free live class, Make AI sound exactly like you (Tue 12 Jan, 20:00 Bali)',
+    link: 'https://workshop.mastermindshq.business/events/make-ai-sound-exactly-like-you?ref=ig-sound',
+  },
 }
 
 /** The sales page for an IG sales-keyword source, or null for any other source. */
