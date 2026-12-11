@@ -432,7 +432,7 @@ export default function EventRegistrationSection({
     setAppliedPromoCode(payload.appliedPromoCode)
     setAppliedAmount(typeof payload.unitAmount === 'number' ? payload.unitAmount : typeof payload.amount === 'number' ? payload.amount : null)
     if (payload.completed) {
-      trackMeta('CompleteRegistration', { content_name: event.title, value: 0, currency: 'USD', status: 'free' })
+      trackMeta('CompleteRegistration', { content_name: event.title, value: 0, currency: 'USD', status: 'free' }, typeof payload.metaEventId === 'string' ? { eventID: payload.metaEventId } : undefined)
       // The free path always returns the same generic message, which would mask
       // an event's own successDetail. Prefer successDetail on plain success, but
       // still surface payload.message when it carries a real warning (e.g. the
