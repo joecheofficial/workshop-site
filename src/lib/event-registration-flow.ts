@@ -29,6 +29,7 @@ export function buildEventCheckoutRequestBody(input: {
   whatsappNumber?: string
   smsConsent?: boolean
   businessContext?: string
+  qualify?: Record<string, string>
 }) {
   const acquisitionRef =
     resolveAcquisitionRef(input.search) || UNTAGGED_ACQUISITION_REF
@@ -49,5 +50,6 @@ export function buildEventCheckoutRequestBody(input: {
     ...(input.whatsappNumber !== undefined ? { whatsappNumber: input.whatsappNumber } : {}),
     ...(input.smsConsent !== undefined ? { smsConsent: input.smsConsent } : {}),
     ...(input.businessContext !== undefined ? { businessContext: input.businessContext } : {}),
+    ...(input.qualify !== undefined ? { qualify: input.qualify } : {}),
   }
 }

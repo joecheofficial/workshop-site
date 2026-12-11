@@ -192,6 +192,9 @@ export type EventDefinition = {
   // its data stays under its own dated slug so it never mixes with the 1 Dec class).
   // The page route serves this event at publicPath and forwards /events/<slug> there.
   publicPath?: string
+  // Second address for paid ads (Illy 10 Dec 2026): same event and data slug, but the
+  // form adds the qualifying questions in event-qualify.ts. Not indexed, never forwarded.
+  qualifyPath?: string
   // Optional extra sentence in the day-before reminder text (sms-reminder.ts),
   // e.g. a setup step. Keep it short: the text must stay within 2 segments.
   smsDayBeforeNote?: string
@@ -2079,6 +2082,7 @@ export const events: EventDefinition[] = [
     // Page address = the simple one people already have (Illy 2 Dec: "can't it just be simple
     // like the first one?"). The 1 Dec event keeps its data slug but no longer owns the page.
     publicPath: 'make-ai-sound-exactly-like-you',
+    qualifyPath: 'voice-class',
     // Illy 9 Dec 2026: the 1 Dec setup lost about 15 people, so the day-before text points to the setup email (e2-setup).
     smsDayBeforeNote: 'Do the 5-minute setup from our email first, on your laptop.',
     status: 'live',
@@ -2361,6 +2365,10 @@ export const events: EventDefinition[] = [
       // Skips 'stop' AND 'applied' (applied on /voice-apply, set by the Studio job), so applicants still get a2-letter.
       // Draft + coach mapping: projects/mastermind/webinar-brain/class-drafts/2026-12-early-access-close/draft-v2.md (workspace).
       {"key": "a3-early-access", "sendAtIso": "2026-12-13T21:00:00+08:00", "windowMinutes": 360, "subject": "Something I made for you", "preview": "One prompt for your voice profile", "body": "Hi {first},\n\nI made you something small, to help you keep going with your voice profile.\n\nNext time a message lands that you don't feel like answering, open the chat where your voice profile lives and paste this:\n\n\"Here's a message I got. Write my reply in my voice, short and warm: [paste the message]\"\n\nI really appreciate having you in this community. You signed up because you don't wait for things to sort themselves out. That's the proactive part of you, and it's the part that gets results, as long as you keep using it.\n\nOne more thing, because December gets busy. Early access to my next AI Mastermind group closes on Tuesday 15 December.\n\nTo join the live sessions from 8 February, you go through the foundations first. That's how I make sure you get the most out of the group. People with early access start now, use January to get set up, and walk into the first session ready.\n\nI've stood at this kind of fork a few times in my life. Every time I took the step, my life got bigger.\n\nIf you're proactive and you want this handled, apply here:\n\nApply for early access\n\nIt's a one-minute application. Tell us a bit about your business, and if it looks like a fit, Illy reaches out to you personally and we get you on a call.\n\nAnd if now isn't the time, I'd still love to hear what you've written in your voice since the class. Just hit reply.\n\nJoe", "links": {"Apply for early access": "https://mastermindshq.business/voice-apply?utm_source=voice-class&utm_medium=email&utm_campaign=early-access-close"}, "audience": {"requiresEventFlag": "after_class_ready", "stopFlags": ["stop", "applied"]}, "unsubscribeFooter": true},
+      // a4-recording-down (Illy 11 Dec 2026: 'yes schedule it', then 'start sending them now, today' with the dates adjusted; draft, tasks/swarms/2026-12-10-workshop-sales-run/recording-down-email-draft.md).
+      // Deadline Mon 21 Dec is made true by repointing voice-recording to the 12 Jan page that day (Zoom deletes the file ~23 Dec). Skips stop + applied, like a3.
+      {"key": "a4-recording-missed", "sendAtIso": "2026-12-11T20:00:00+08:00", "windowMinutes": 360, "subject": "The recording comes down 21 December", "preview": "10 days left to watch it", "body": "Hi {first},\n\nQuick one. The recording of our class comes down on Monday 21 December, so you have 10 days left to watch it.\n\nWatch the recording\n\nHave your ChatGPT or Claude app open and 3 to 5 things you've written in one document. Then follow along step by step, and you'll have AI writing in your voice by the end.\n\nRather do it live with me? I'm running the class again on Tuesday 12 January.\n\nSave your seat for 12 January\n\nJoe", "links": {"Watch the recording": "https://a.mastermindshq.business/voice-recording", "Save your seat for 12 January": "https://workshop.mastermindshq.business/events/make-ai-sound-exactly-like-you?ref=a4-recording&utm_source=voice-class&utm_medium=email&utm_campaign=recording-down"}, "audience": {"attended": false, "requiresEventFlag": "after_class_ready", "stopFlags": ["stop", "applied"]}, "unsubscribeFooter": true},
+      {"key": "a4-recording-came", "sendAtIso": "2026-12-11T20:00:00+08:00", "windowMinutes": 360, "subject": "The recording comes down 21 December", "preview": "Go back over any step before it's gone", "body": "Hi {first},\n\nThe recording of our class comes down on Monday 21 December. If there's a step you want to go back over, you have 10 days.\n\nWatch the recording\n\nAnd if you know someone who keeps saying AI doesn't sound like them, I'm running it live again on Tuesday 12 January. Send them this:\n\nThe 12 January class\n\nJoe", "links": {"Watch the recording": "https://a.mastermindshq.business/voice-recording", "The 12 January class": "https://a.mastermindshq.business/voice-friend-jan"}, "audience": {"attended": true, "requiresEventFlag": "after_class_ready", "stopFlags": ["stop", "applied"]}, "unsubscribeFooter": true},
     ],
     emailConfig: {
       // Approved v4 copy, Illy 13 Nov 2026 ("looks good" after test sends).
@@ -2790,7 +2798,16 @@ export function eventPagePath(event: Pick<EventDefinition, 'slug' | 'publicPath'
 /** The event whose page is served at /events/<path>. An event that claims the path
  *  with publicPath wins over the event whose data slug happens to equal it. */
 export function getEventForPagePath(path: string) {
-  return events.find((event) => event.publicPath === path) ?? getEventBySlug(path)
+  return (
+    events.find((event) => event.publicPath === path) ??
+    events.find((event) => event.qualifyPath === path) ??
+    getEventBySlug(path)
+  )
+}
+
+/** True when /events/<path> is an event's paid-ads address (qualifying questions on). */
+export function isQualifyPagePath(event: Pick<EventDefinition, 'qualifyPath'>, path: string) {
+  return Boolean(event.qualifyPath) && event.qualifyPath === path
 }
 
 export function getEventBySlug(slug: string) {
