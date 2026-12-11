@@ -30,7 +30,7 @@ test('voice class carries the approved letters (email 5 back 18 Nov, late setup 
   assert.equal(event.calendarEvent?.disableDefaultReminders, true)
   assert.deepEqual(
     event.letterSchedule!.map((l) => l.key),
-    ['e2-setup', 'e2-setup-late', 'e3-tomorrow', 'e4-one-hour', 'e5-we-started', 'a1-came', 'a1-missed', 'a2-story', 'a2-letter', 'a3-early-access'],
+    ['e2-setup', 'e2-setup-late', 'e3-tomorrow', 'e4-one-hour', 'e5-we-started', 'a1-came', 'a1-missed', 'a2-story', 'a2-letter', 'a3-early-access', 'a4-recording-missed', 'a4-recording-came'],
   )
   for (const l of event.letterSchedule!) {
     assert.ok(!/[—]/.test(l.body + l.subject + l.preview), `${l.key} has an em dash`)
@@ -254,4 +254,22 @@ test('12 Jan class: Joe personal letter Thu 14 Jan 21:00, same text as 1 Dec, an
   assert.equal(janLetter.subject, decLetter.subject)
   assert.deepEqual(janLetter.audience?.requiresEventFlags, ['joe_letter_approved'])
   assert.equal(jan.letterSchedule!.find((l) => l.key === 'a2-story')!.audience?.skipIfEventFlag, 'joe_letter_approved')
+})
+
+test('a4 recording-down (Illy 11 Dec): Thu 17 Dec 20:00 Bali, missed vs came, skips stop and applied', () => {
+  const ls = event.letterSchedule!.filter((l) => l.key.startsWith('a4-'))
+  assert.equal(ls.length, 2)
+  for (const l of ls) {
+    assert.ok(isLetterDue(l, new Date('2026-12-17T12:05:00Z')))
+    assert.ok(!isLetterDue(l, new Date('2026-12-17T11:55:00Z')))
+    for (const p of l.body.split('\n\n')) if (/^(Watch|Save|The 12)/.test(p)) assert.ok(l.links![p], p)
+  }
+  const flags = { event: new Set(['after_class_ready']), person: new Map([['a@x.com', new Set(['applied'])]]) }
+  const r = [
+    person('a@x.com', '2026-11-20T00:00:00Z', { attended: false }),
+    person('b@x.com', '2026-11-20T00:00:00Z', { attended: false }),
+    person('c@x.com', '2026-11-20T00:00:00Z', { attended: true }),
+  ]
+  assert.deepEqual(letterAudience(ls.find((l) => l.key === 'a4-recording-missed')!, r, flags).map((x) => x.attendeeEmail), ['b@x.com'])
+  assert.deepEqual(letterAudience(ls.find((l) => l.key === 'a4-recording-came')!, r, flags).map((x) => x.attendeeEmail), ['c@x.com'])
 })
