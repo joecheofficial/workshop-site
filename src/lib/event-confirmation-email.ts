@@ -729,6 +729,22 @@ export async function sendScheduledLetter(input: {
   })
 }
 
+/**
+ * Test sign-ups (Illy 11 Dec 2026: three Claude test sign-ups sent her real
+ * "You're in" emails that did not say TEST). A sign-up counts as a test when the
+ * name has the word "test", the email uses +test, or the ref is internal-test.
+ * Strict on purpose: a real person must never see "TEST:".
+ */
+export function isTestSignup(input: { attendeeName?: string | null; attendeeEmail?: string | null; acquisitionRef?: string | null }): boolean {
+  if (input.acquisitionRef === 'internal-test') return true
+  if (/\btest\b/i.test(input.attendeeName ?? '')) return true
+  return /\+test[^@]*@/i.test(input.attendeeEmail ?? '')
+}
+
+export function testLabelledSubject(subject: string, isTest: boolean): string {
+  return isTest && !/^TEST\b/.test(subject) ? `TEST: ${subject}` : subject
+}
+
 export async function sendEventConfirmationEmail(input: {
   event: EventDefinition
   attendeeName: string
@@ -737,6 +753,7 @@ export async function sendEventConfirmationEmail(input: {
   now?: Date
   ticketNames?: string[]
   bookingId?: string
+  acquisitionRef?: string | null
 }) {
   const now = input.now ?? new Date()
   const location = input.event.privateLocationReminder
@@ -752,7 +769,10 @@ export async function sendEventConfirmationEmail(input: {
   const letterParts = letter
     ? buildLetterConfirmation(letter, input.attendeeName, input.event.zoomLink)
     : null
-  const subject = letter ? letter.subject : input.event.emailConfig?.confirmationContent?.subject ?? `Your seat is reserved for ${input.event.title}`
+  const subject = testLabelledSubject(
+    letter ? letter.subject : input.event.emailConfig?.confirmationContent?.subject ?? `Your seat is reserved for ${input.event.title}`,
+    isTestSignup(input),
+  )
   let html = letterParts
     ? letterParts.html
     : buildConfirmationEmailHtml(input.event, input.attendeeName, input.cancelToken, now)
