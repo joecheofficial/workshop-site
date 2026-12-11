@@ -790,7 +790,7 @@
     {
       "path": "src/app/api/events/checkout-session/route.ts",
       "language": "typescript",
-      "sizeLines": 573,
+      "sizeLines": 641,
       "fileCategory": "code"
     },
     {
@@ -946,7 +946,7 @@
     {
       "path": "src/app/events/[slug]/page.tsx",
       "language": "typescript",
-      "sizeLines": 105,
+      "sizeLines": 109,
       "fileCategory": "code"
     },
     {
@@ -2560,13 +2560,13 @@
     {
       "path": "src/components/events/EventPageView.tsx",
       "language": "typescript",
-      "sizeLines": 735,
+      "sizeLines": 739,
       "fileCategory": "code"
     },
     {
       "path": "src/components/events/EventRegistrationSection.tsx",
       "language": "typescript",
-      "sizeLines": 1206,
+      "sizeLines": 1290,
       "fileCategory": "code"
     },
     {
@@ -2620,7 +2620,7 @@
     {
       "path": "src/components/events/voice-studio/VoiceStudioPage.tsx",
       "language": "typescript",
-      "sizeLines": 798,
+      "sizeLines": 799,
       "fileCategory": "code"
     },
     {
@@ -2986,7 +2986,7 @@
     {
       "path": "src/lib/event-confirmation-email.ts",
       "language": "typescript",
-      "sizeLines": 1109,
+      "sizeLines": 1129,
       "fileCategory": "code"
     },
     {
@@ -3008,6 +3008,18 @@
       "fileCategory": "code"
     },
     {
+      "path": "src/lib/event-qualify-db.ts",
+      "language": "typescript",
+      "sizeLines": 31,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/event-qualify.ts",
+      "language": "typescript",
+      "sizeLines": 78,
+      "fileCategory": "code"
+    },
+    {
       "path": "src/lib/event-registration-db.ts",
       "language": "typescript",
       "sizeLines": 452,
@@ -3016,7 +3028,7 @@
     {
       "path": "src/lib/event-registration-flow.ts",
       "language": "typescript",
-      "sizeLines": 53,
+      "sizeLines": 55,
       "fileCategory": "code"
     },
     {
@@ -3040,7 +3052,7 @@
     {
       "path": "src/lib/events.tsx",
       "language": "typescript",
-      "sizeLines": 2819,
+      "sizeLines": 2836,
       "fileCategory": "code"
     },
     {
@@ -3076,7 +3088,7 @@
     {
       "path": "src/lib/generic-giveaway-email.ts",
       "language": "typescript",
-      "sizeLines": 258,
+      "sizeLines": 269,
       "fileCategory": "code"
     },
     {
@@ -3191,6 +3203,12 @@
       "path": "src/lib/masterminds-checkout-branding.ts",
       "language": "typescript",
       "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/meta-capi.ts",
+      "language": "typescript",
+      "sizeLines": 129,
       "fileCategory": "code"
     },
     {
@@ -3542,6 +3560,12 @@
       "fileCategory": "data"
     },
     {
+      "path": "supabase/migrations/028_event_qualify_answers.sql",
+      "language": "sql",
+      "sizeLines": 30,
+      "fileCategory": "data"
+    },
+    {
       "path": "tailwind.config.ts",
       "language": "typescript",
       "sizeLines": 55,
@@ -3686,6 +3710,12 @@
       "fileCategory": "code"
     },
     {
+      "path": "tests/event-qualify.test.ts",
+      "language": "typescript",
+      "sizeLines": 82,
+      "fileCategory": "code"
+    },
+    {
       "path": "tests/event-registration-flow.test.ts",
       "language": "typescript",
       "sizeLines": 68,
@@ -3730,7 +3760,7 @@
     {
       "path": "tests/generic-giveaway-email.test.ts",
       "language": "typescript",
-      "sizeLines": 124,
+      "sizeLines": 130,
       "fileCategory": "code"
     },
     {
@@ -3820,7 +3850,7 @@
     {
       "path": "tests/letter-schedule.test.ts",
       "language": "typescript",
-      "sizeLines": 257,
+      "sizeLines": 275,
       "fileCategory": "code"
     },
     {
@@ -3833,6 +3863,12 @@
       "path": "tests/list-unsubscribe.test.ts",
       "language": "typescript",
       "sizeLines": 199,
+      "fileCategory": "code"
+    },
+    {
+      "path": "tests/meta-capi.test.ts",
+      "language": "typescript",
+      "sizeLines": 140,
       "fileCategory": "code"
     },
     {
@@ -3932,6 +3968,12 @@
       "fileCategory": "code"
     },
     {
+      "path": "tests/test-signup-subject.test.ts",
+      "language": "typescript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
       "path": "tests/utm.test.ts",
       "language": "typescript",
       "sizeLines": 114,
@@ -3980,18 +4022,18 @@
       "fileCategory": "config"
     }
   ],
-  "totalFiles": 663,
+  "totalFiles": 670,
   "filteredByIgnore": 100,
   "estimatedComplexity": "very-large",
   "stats": {
-    "filesScanned": 663,
+    "filesScanned": 670,
     "byCategory": {
       "config": 24,
       "docs": 27,
-      "code": 571,
+      "code": 577,
       "markup": 12,
       "script": 1,
-      "data": 28
+      "data": 29
     },
     "byLanguage": {
       "json": 23,
@@ -4000,7 +4042,7 @@
       "patch": 2,
       "jsonl": 1,
       "unknown": 1,
-      "typescript": 518,
+      "typescript": 524,
       "html": 9,
       "javascript": 13,
       "txt": 3,
@@ -4008,7 +4050,7 @@
       "shell": 1,
       "webp": 30,
       "css": 3,
-      "sql": 28
+      "sql": 29
     }
   },
   "projectName": "masterminds-workshop",
@@ -4045,7 +4087,7 @@
       "total": 29
     }
   },
-  "fileCount": 663,
+  "fileCount": 670,
   "importMap": {
     ".claude/settings.json": [],
     ".claude/skills/gitnexus/gitnexus-cli/SKILL.md": [],
@@ -4235,6 +4277,8 @@
       "src/lib/event-checkout.ts",
       "src/lib/event-confirmation-email.ts",
       "src/lib/event-intake.ts",
+      "src/lib/event-qualify-db.ts",
+      "src/lib/event-qualify.ts",
       "src/lib/event-registration-db.ts",
       "src/lib/event-registration-flow.ts",
       "src/lib/event-status.ts",
@@ -4242,6 +4286,7 @@
       "src/lib/insight-to-fix.ts",
       "src/lib/joechella-tickets.ts",
       "src/lib/legacy-event-schedule.ts",
+      "src/lib/meta-capi.ts",
       "src/lib/meta-consent.ts",
       "src/lib/rate-limit.ts",
       "src/lib/registration-profile-token.ts",
@@ -5200,6 +5245,7 @@
       "src/lib/celebrate.ts",
       "src/lib/email-validation.ts",
       "src/lib/event-intake.ts",
+      "src/lib/event-qualify.ts",
       "src/lib/event-registration-flow.ts",
       "src/lib/events.tsx",
       "src/lib/joechella-tickets.ts",
@@ -5452,6 +5498,11 @@
       "src/lib/location-reminder.ts"
     ],
     "src/lib/event-intake.ts": [],
+    "src/lib/event-qualify-db.ts": [
+      "src/lib/event-qualify.ts",
+      "src/lib/supabase.ts"
+    ],
+    "src/lib/event-qualify.ts": [],
     "src/lib/event-registration-db.ts": [
       "src/lib/event-capacity.ts",
       "src/lib/event-registration-flow.ts",
@@ -5543,6 +5594,9 @@
     ],
     "src/lib/locks.ts": [],
     "src/lib/masterminds-checkout-branding.ts": [],
+    "src/lib/meta-capi.ts": [
+      "src/lib/meta-consent.ts"
+    ],
     "src/lib/meta-consent.ts": [],
     "src/lib/meta-pixel.ts": [
       "src/lib/meta-consent.ts"
@@ -5640,6 +5694,7 @@
     "supabase/migrations/025_sms_consents.sql": [],
     "supabase/migrations/026_sms_sends.sql": [],
     "supabase/migrations/027_monthly_revenue.sql": [],
+    "supabase/migrations/028_event_qualify_answers.sql": [],
     "tailwind.config.ts": [],
     "tests/abandoned-checkout-followups.test.ts": [
       "src/lib/abandoned-checkout-followups.ts"
@@ -5740,6 +5795,12 @@
       "src/lib/events.tsx",
       "src/lib/url-utils.ts",
       "src/lib/waitlist-notify-windows.ts"
+    ],
+    "tests/event-qualify.test.ts": [
+      "src/lib/event-qualify-db.ts",
+      "src/lib/event-qualify.ts",
+      "src/lib/event-registration-flow.ts",
+      "src/lib/events.tsx"
     ],
     "tests/event-registration-flow.test.ts": [
       "src/lib/event-registration-db.ts",
@@ -5844,6 +5905,9 @@
     "tests/list-unsubscribe.test.ts": [
       "src/lib/list-unsubscribe.ts"
     ],
+    "tests/meta-capi.test.ts": [
+      "src/lib/meta-capi.ts"
+    ],
     "tests/meta-consent.test.ts": [
       "src/lib/event-checkout.ts",
       "src/lib/events.tsx",
@@ -5923,6 +5987,9 @@
     "tests/supabase-test-isolation.test.ts": [
       "src/lib/supabase.ts",
       "tests/setup/no-live-supabase.ts"
+    ],
+    "tests/test-signup-subject.test.ts": [
+      "src/lib/event-confirmation-email.ts"
     ],
     "tests/utm.test.ts": [
       "src/lib/utm.ts"
