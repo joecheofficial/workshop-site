@@ -5,7 +5,7 @@ import { JOECHELLA_SLUG, MAX_JOECHELLA_TICKETS } from '@/lib/joechella-tickets'
 
 import { fetchAndTrackPurchase, trackMeta } from '@/lib/meta-pixel'
 
-import { useEffect, useRef, useMemo, useState, useTransition } from 'react'
+import { useEffect, useRef, useMemo, useState, useTransition, type ReactNode } from 'react'
 
 function useAnimatedNumber(target: number, duration = 750): number {
   const [value, setValue] = useState(target)
@@ -100,6 +100,8 @@ export type EventRegistrationData = {
     eyebrow?: string
     heading?: string
     intro?: string
+    // Shown right under the intro line (the voice class: switch to the other live time).
+    introExtra?: ReactNode
     submitLabel?: string
     hideAside?: boolean
     phoneLabel?: string
@@ -840,6 +842,7 @@ export default function EventRegistrationSection({
               : 'Enter your name and email. I will send the confirmation email right away.'
             : 'Enter your information here. Once you continue, Stripe opens securely to complete your checkout.')}
         </p>
+        {event.appearance?.introExtra}
       </div>
 
       <div className="event-registration-shell rounded-[2rem] border border-white/10 bg-[linear-gradient(145deg,rgba(252,244,235,0.08),rgba(139,121,212,0.08))] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.26)] md:p-8">

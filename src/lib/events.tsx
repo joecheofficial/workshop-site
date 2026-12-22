@@ -1,3 +1,4 @@
+import { shiftIso, shiftLetter } from './class-rooms'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 import DinnerPhotoCarousel from '@/components/events/DinnerPhotoCarousel'
@@ -195,6 +196,13 @@ export type EventDefinition = {
   // Second address for paid ads (Illy 10 Dec 2026): same event and data slug, but the
   // form adds the qualifying questions in event-qualify.ts. Not indexed, never forwarded.
   qualifyPath?: string
+  // A second live room of the same class (class-rooms.ts): the data slug of room 1. It shares
+  // room 1's page (publicPath + qualifyPath are copied) and is never listed on its own.
+  roomOf?: string
+  // ?room=<this> on the class page opens this room's time.
+  roomParam?: string
+  // Time zone the class day is named in ("Tuesday 12 Jan"). Defaults to Singapore.
+  dayTimeZone?: string
   // Optional extra sentence in the day-before reminder text (sms-reminder.ts),
   // e.g. a setup step. Keep it short: the text must stay within 2 segments.
   smsDayBeforeNote?: string
@@ -2779,6 +2787,51 @@ export const events: EventDefinition[] = [
   },
 ]
 
+// Room 2 of the 12 Jan class (Joe 22 Dec 2026, by email: "Yes, let's run the second room, as we
+// agreed ... Room 1 stays as it is. Go ahead and update the page"). Built from room 1, so page and
+// letters stay word for word the same. Every letter moves 12 hours, like the class itself:
+// setup Fri 4 PM, reminder Mon 3 PM, one hour before Tue 6 PM, started 7:05 PM (New York time).
+// Zoom 87523928659 (passcode VOICE112, admission PASS 22 Dec), Joe's calendar tm2ucst5ch00va676hdo684b58.
+// Only wording that differs: the confirmation names the New York time, because "Tuesday" is
+// Wednesday morning in Asia and Australia.
+const JAN12_SLUG = 'make-ai-sound-exactly-like-you-january-12'
+const JAN12_US_SLUG = 'make-ai-sound-exactly-like-you-january-12-us'
+
+function buildJan12UsRoom(room1: EventDefinition): EventDefinition {
+  const hours = 12
+  const zoomLink = 'https://us02web.zoom.us/j/87523928659?pwd=cWgU8tDbaX6fKUVNN1EEa3WfxQwPvL.1'
+  const confirmation = room1.emailConfig!.letterConfirmation!
+  const links = {
+    [`https://workshop.mastermindshq.business/voice-calendar?e=${JAN12_SLUG}`]: `https://workshop.mastermindshq.business/voice-calendar?e=${JAN12_US_SLUG}`,
+    'https://a.mastermindshq.business/voice-recording-jan': 'https://a.mastermindshq.business/voice-recording-jan-us',
+  }
+  return {
+    ...room1,
+    slug: JAN12_US_SLUG,
+    roomOf: room1.slug,
+    roomParam: 'us',
+    dayTimeZone: 'America/New_York',
+    timeLabel: 'Starts 7:00 PM New York, 4:00 PM Los Angeles (Wednesday 13 January, 8:00 AM Singapore, 11:00 AM Sydney)',
+    zoomLink,
+    calendarEvent: {
+      ...room1.calendarEvent!,
+      startIso: shiftIso(room1.calendarEvent!.startIso, hours),
+      endIso: shiftIso(room1.calendarEvent!.endIso, hours),
+      googleCalendarEventId: 'tm2ucst5ch00va676hdo684b58',
+    },
+    letterSchedule: room1.letterSchedule!.map((letter) => shiftLetter(letter, hours, links)),
+    emailConfig: {
+      ...room1.emailConfig!,
+      letterConfirmation: {
+        ...confirmation,
+        body: confirmation.body.replace("You're in for Tuesday 12 Jan.", "You're in for Tuesday 12 Jan, 7 PM New York time."),
+      },
+    },
+  }
+}
+
+events.push(buildJan12UsRoom(events.find((event) => event.slug === JAN12_SLUG)!))
+
 for (const event of events) {
   event.sections = event.sections.map((section) =>
     section.type === 'hosts'
@@ -2816,6 +2869,13 @@ export function getEventBySlug(slug: string) {
 
 export function getLiveEvents() {
   return events.filter((event) => event.status === 'live')
+}
+
+/** All live rooms of a class, room 1 first. One entry for a normal event. */
+export function getClassRooms(event: EventDefinition): EventDefinition[] {
+  const mainSlug = event.roomOf ?? event.slug
+  const main = getEventBySlug(mainSlug) ?? event
+  return [main, ...events.filter((other) => other.roomOf === mainSlug && other.status === 'live')]
 }
 
 export function getUpcomingLiveEvents(now: Date = new Date()) {

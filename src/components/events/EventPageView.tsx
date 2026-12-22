@@ -1,9 +1,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { EventDefinition, EventPromoCode, EventSection } from '@/lib/events'
-import { formatEventPrice, getEventDiscountedPrice } from '@/lib/events'
+import { formatEventPrice, getClassRooms, getEventDiscountedPrice } from '@/lib/events'
 import { buildGoogleCalendarUrl, buildOutlookCalendarUrl } from '@/lib/calendar'
 import { isEventEnded, isRegistrationWindowPassed } from '@/lib/event-status'
+import { toClassRoom } from '@/lib/class-rooms'
 import Reveal from '@/components/Reveal'
 import EventRegistrationSection from '@/components/events/EventRegistrationSection'
 import type { EventRegistrationData } from '@/components/events/EventRegistrationSection'
@@ -599,8 +600,28 @@ export default function EventPageView({
 
   // Opt-in Voice Studio layout (Make AI Sound Exactly Like You). Same
   // registration data and form as every other event, new look only.
+  // A class can have a second live room (class-rooms.ts): same page, own time, Zoom and data slug.
   if (event.voiceStudioLayout) {
-    return <VoiceStudioPage event={event} registrationEvent={registrationEvent} publishableKey={publishableKey} />
+    const rooms = getClassRooms(event).flatMap((roomEvent) => {
+      const room = toClassRoom(roomEvent)
+      if (!room) return []
+      const cal = { title: roomEvent.title, startIso: room.startIso, endIso: room.endIso, location: roomEvent.zoomLink ?? roomEvent.locationLabel, description: roomEvent.zoomLink ? `Join live on Zoom. Link: ${roomEvent.zoomLink}` : undefined }
+      return [
+        {
+          ...room,
+          registration: {
+            ...registrationEvent,
+            slug: roomEvent.slug,
+            manuallyClosed: Boolean(roomEvent.manuallyClosed),
+            registrationWindowPassed: isRegistrationWindowPassed(roomEvent),
+            eventEnded: isEventEnded(roomEvent),
+            calendarEvent: { googleUrl: buildGoogleCalendarUrl(cal), outlookUrl: buildOutlookCalendarUrl(cal), icalUrl: `/api/events/${roomEvent.slug}/calendar` },
+            successRedirect: `/events/${roomEvent.slug}`,
+          },
+        },
+      ]
+    })
+    return <VoiceStudioPage event={event} rooms={rooms} publishableKey={publishableKey} />
   }
 
   // Opt-in festival layout (Joechella). Every other event takes the default

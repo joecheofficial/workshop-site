@@ -52,9 +52,9 @@ export default async function VoiceCalendarPage({
       : '#'
   const googleCopyHref = base ? buildGoogleCalendarUrl(base) : '#'
 
-  // "Tuesday 12 Jan", in Singapore time like the rest of the class copy.
+  // "Tuesday 12 Jan", in Singapore time like the rest of the class copy (New York for the US room).
   const dayLabel = cal
-    ? new Date(cal.startIso).toLocaleDateString('en-GB', { timeZone: 'Asia/Singapore', weekday: 'long', day: 'numeric', month: 'short' }).replace(',', '')
+    ? new Date(cal.startIso).toLocaleDateString('en-GB', { timeZone: event?.dayTimeZone ?? 'Asia/Singapore', weekday: 'long', day: 'numeric', month: 'short' }).replace(',', '')
     : ''
 
   const options = [
