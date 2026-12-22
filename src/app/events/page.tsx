@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import Reveal from '@/components/Reveal'
-import { eventPagePath, formatEventPrice, getUpcomingLiveEvents } from '@/lib/events'
+import { eventPagePath, formatEventPrice, getClassRooms, getUpcomingLiveEvents } from '@/lib/events'
 
 const COHORT_4_HREF = 'https://a.mastermindshq.business/mastermind-events'
 
@@ -11,7 +11,11 @@ export const metadata = {
 }
 
 export default function EventsIndexPage() {
-  const events = getUpcomingLiveEvents()
+  // A class with two live rooms has one page, so it gets one card (the first room still to come).
+  const upcoming = getUpcomingLiveEvents()
+  const events = upcoming.filter(
+    (event) => getClassRooms(event).find((room) => upcoming.includes(room)) === event,
+  )
 
   return (
     <main className="pb-24">

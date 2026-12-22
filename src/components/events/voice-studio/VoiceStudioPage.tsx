@@ -9,6 +9,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Fraunces, Inter } from 'next/font/google'
 import type { EventDefinition } from '@/lib/events'
+import { pickRoom, type ClassRoom } from '@/lib/class-rooms'
 import EventRegistrationSection from '@/components/events/EventRegistrationSection'
 import type { EventRegistrationData } from '@/components/events/EventRegistrationSection'
 
@@ -392,18 +393,51 @@ function zoneLine(startIso: string, tz: string) {
   return `${d.toLocaleDateString('en-US', { timeZone: tz, weekday: 'short' })} ${d.toLocaleTimeString('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' })}`
 }
 
+export type VoiceRoom = ClassRoom & { registration: EventRegistrationData }
+
+/** The room that suits this visitor (or ?room=), and the other one they can switch to. */
+function useRoom(rooms: VoiceRoom[]) {
+  // First paint matches the server: first room that is not over yet.
+  const [slug, setSlug] = useState(() => (rooms.find((r) => !r.registration.eventEnded) ?? rooms[0]).slug)
+  useEffect(() => {
+    if (rooms.length < 2) return
+    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || undefined
+    const param = new URLSearchParams(window.location.search).get('room')
+    setSlug(pickRoom(rooms, { timeZone, param, now: new Date() }).slug)
+    // Once per visit: a visitor's own switch is never overwritten.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+  const room = rooms.find((r) => r.slug === slug) ?? rooms[0]
+  const other = rooms.find((r) => r.slug !== room.slug && !r.registration.eventEnded) ?? null
+  return { room, other, choose: setSlug }
+}
+
+function RoomSwitch({ other, choose }: { other: VoiceRoom | null; choose: (slug: string) => void }) {
+  const time = useLocalTime(other?.startIso ?? '', other?.endIso ?? '')
+  if (!other || !time) return null
+  return (
+    <p className="vs-switch">
+      Can&apos;t make it? I&apos;m also live{' '}
+      <button type="button" onClick={() => choose(other.slug)}>
+        {time.date} at {time.time}
+      </button>
+    </p>
+  )
+}
+
 export default function VoiceStudioPage({
   event,
-  registrationEvent,
+  rooms,
   publishableKey,
 }: {
   event: EventDefinition
-  registrationEvent: EventRegistrationData
+  // One room for most classes. Two when the class runs twice (class-rooms.ts).
+  rooms: VoiceRoom[]
   publishableKey: string | null
 }) {
   const v = event.voiceStudioLayout!
-  const startIso = event.calendarEvent?.startIso ?? ''
-  const endIso = event.calendarEvent?.endIso ?? ''
+  const { room, other, choose } = useRoom(rooms)
+  const { startIso, endIso, registration: registrationEvent } = room
   const local = useLocalTime(startIso, endIso)
   // Before hydration (and without JS) show the Singapore time, never blank.
   // Computed from the event's start so every class date (1 Dec, 12 Jan, ...) is right.
@@ -438,6 +472,7 @@ export default function VoiceStudioPage({
       eyebrow: 'Free registration',
       heading: event.title,
       intro: `${dateText} · ${timeText} ${zoneText} · Live on Zoom`,
+      introExtra: <RoomSwitch other={other} choose={choose} />,
       submitLabel: event.ctaLabel,
       hideAside: true,
       boxNote: 'Only 100 seats in the live room.',
@@ -467,6 +502,7 @@ export default function VoiceStudioPage({
               </span>
               <span className="vs-chip">Live on Zoom</span>
             </div>
+            <RoomSwitch other={other} choose={choose} />
             <a className="vs-cta" href="#register">
               {event.ctaLabel} <span aria-hidden="true">&rarr;</span>
             </a>
@@ -587,7 +623,12 @@ export default function VoiceStudioPage({
             </div>
           </div>
           <div className="vs-form">
-            <EventRegistrationSection event={reg} publishableKey={publishableKey} />
+            {/* The key only changes between open and closed, so switching times keeps what was typed. */}
+            <EventRegistrationSection
+              key={reg.eventEnded || reg.registrationWindowPassed ? 'closed' : 'open'}
+              event={reg}
+              publishableKey={publishableKey}
+            />
           </div>
         </div>
       </section>
@@ -641,6 +682,10 @@ const VS_CSS = `
 @keyframes vsblink{50%{opacity:0}}
 .vs-lede{font-size:clamp(17px,1.7vw,20px);color:#d9d1ee;max-width:560px;margin:0 0 28px}
 .vs-when{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.vs-switch{margin:-12px 0 26px;font-size:14px;color:var(--muted)}
+.vs-form .vs-switch{margin:4px 0 0}
+.vs-switch button{padding:6px 0;background:none;border:0;font:600 14px var(--sans);color:var(--pink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.vs-switch button:focus-visible{outline:2px solid var(--pink);outline-offset:4px;border-radius:4px}
 .vs-chip{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:14px;color:#e9e2fb}
 .vs-chip b{color:#fff;font-weight:600}
 .vs-cta{display:inline-flex;align-items:center;gap:10px;padding:17px 30px;border-radius:999px;font:600 16px var(--sans);color:#fff;text-decoration:none;
@@ -733,7 +778,7 @@ footer.footer-glow > div{gap:10px !important}
 .vs-form #register{max-width:none;padding:0;margin:0}
 .vs-form #register > .mb-5 p:first-child{font-family:var(--sans);letter-spacing:.22em;color:var(--lilac);font-weight:500}
 .vs-form #register > .mb-5 h2{font-family:var(--serif) !important;font-weight:600 !important;font-size:clamp(28px,3vw,36px) !important;line-height:1.1 !important;letter-spacing:-.01em;background:none !important;-webkit-text-fill-color:#fff !important;color:#fff !important}
-.vs-form #register > .mb-5 > p:last-child{font-size:14px !important;line-height:1.6 !important;color:var(--muted) !important}
+.vs-form #register > .mb-5 > h2 + p{font-size:14px !important;line-height:1.6 !important;color:var(--muted) !important}
 .vs-form .event-registration-shell{background:var(--glass) !important;border-color:var(--line) !important;border-radius:24px !important;backdrop-filter:blur(14px);box-shadow:0 30px 80px rgba(0,0,0,.35) !important}
 .vs-form .event-registration-shell form > div > label > span,
 .vs-form .event-registration-shell form label > span{font-family:var(--sans);font-size:12px !important;letter-spacing:.12em;text-transform:uppercase;color:var(--lilac) !important;font-weight:500 !important}

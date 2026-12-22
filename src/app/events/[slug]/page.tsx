@@ -83,6 +83,8 @@ export default async function EventDetailPage({ params, searchParams }: PageProp
     for (const [k, v] of Object.entries(query)) {
       for (const one of Array.isArray(v) ? v : v === undefined ? [] : [v]) qs.append(k, one)
     }
+    // A second room's own address opens the shared page on that room's time.
+    if (event.roomParam && !qs.has('room')) qs.set('room', event.roomParam)
     const tail = qs.toString()
     redirect(`/events/${eventPagePath(event)}${tail ? `?${tail}` : ''}`)
   }

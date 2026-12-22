@@ -84,7 +84,8 @@ test('simple address /events/make-ai-sound-exactly-like-you shows the 12 Jan cla
   assert.notEqual(jan.slug, dec.slug)
   // only one event may claim an address
   const { events } = await import('../src/lib/events')
-  const claimed = events.map((e) => e.publicPath).filter(Boolean)
+  // (a second room of the same class shares its page on purpose)
+  const claimed = events.filter((e) => !e.roomOf).map((e) => e.publicPath).filter(Boolean)
   assert.equal(new Set(claimed).size, claimed.length)
   for (const p of claimed) assert.ok(!events.some((e) => e.slug === p && e.publicPath === undefined && e.status === 'live' && !e.calendarEvent?.startIso.startsWith('2026-12-01')), `${p} also a live data slug`)
 })
