@@ -1,5 +1,8 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "regions": [
+    "hnd1"
+  ],
   "rewrites": [
     {
       "source": "/",
@@ -42,6 +45,14 @@
     {
       "path": "/api/events/reconcile-registrations",
       "schedule": "0 20 * * *"
+    },
+    {
+      "path": "/api/events/letter-schedule",
+      "schedule": "*/10 * * * *"
+    },
+    {
+      "path": "/api/events/sms-reminders",
+      "schedule": "*/5 * * * *"
     }
   ]
 }

@@ -34,8 +34,18 @@ const WHATSAPP_INVALID_MESSAGE =
  * ever assumed: this audience is international and guessing one silently mangles
  * everyone else's number.
  */
+// Phones paste numbers with invisible formatting marks: iOS wraps a number copied
+// from Contacts or autofill in U+202A/U+202C direction marks, and some keyboards
+// add zero-width or non-breaking spaces. They are invisible to the person, so we
+// strip them before validating instead of rejecting a correct number.
+const INVISIBLE_PHONE_CHARS = /[\u00A0\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g
+
+export function stripInvisiblePhoneChars(value: string): string {
+  return String(value ?? '').replace(INVISIBLE_PHONE_CHARS, (ch) => (ch === '\u00A0' ? ' ' : ''))
+}
+
 function toDialableCandidate(value: string): string {
-  const trimmed = String(value ?? '').trim()
+  const trimmed = stripInvisiblePhoneChars(value).trim()
   if (!trimmed) return ''
   if (trimmed.startsWith('+')) return trimmed
   return `+${trimmed.replace(/[^\d]/g, '')}`
@@ -65,12 +75,12 @@ export function normalizeWhatsappNumber(value: string): string {
   // Fall back to the raw trimmed input rather than dropping it. Validation
   // rejects unparseable numbers before this runs on the happy path, and losing
   // a number outright would be worse than storing an odd one.
-  return toE164(value) ?? value.trim()
+  return toE164(value) ?? stripInvisiblePhoneChars(value).trim()
 }
 
 export function validateWhatsappNumber(value: string): string | undefined {
-  const trimmed = value.trim()
-  if (!trimmed) return 'Please add your WhatsApp number.'
+  const trimmed = stripInvisiblePhoneChars(value).trim()
+  if (!trimmed) return 'Please add your WhatsApp or phone number.'
   if (trimmed.length > WHATSAPP_MAX_LENGTH) return 'That number looks too long.'
   if (/[^\d\s+()\-.]/.test(trimmed)) return 'Use digits only, with an optional + for the country code.'
 
@@ -124,4 +134,22 @@ export function hasIntakeErrors(errors: IntakeFieldErrors): boolean {
 
 export function isValidAiLevel(value: unknown): value is number {
   return typeof value === 'number' && Number.isInteger(value) && value >= 0 && value <= 14
+}
+
+// Monthly revenue band, asked in the after-sign-up profile step (Illy 10 Dec 2026:
+// the 1 Dec class review found all 13 applicants under $5K a month, so the team
+// needs to see who can invest before class). Optional, never on the sign-up form.
+export const MONTHLY_REVENUE_OPTIONS = [
+  { value: 'not_selling', label: 'Not selling yet' },
+  { value: 'under_2k', label: 'Under $2,000 a month' },
+  { value: '2k_5k', label: '$2,000 to $5,000 a month' },
+  { value: '5k_10k', label: '$5,000 to $10,000 a month' },
+  { value: '10k_25k', label: '$10,000 to $25,000 a month' },
+  { value: 'over_25k', label: 'Over $25,000 a month' },
+] as const
+
+export type MonthlyRevenue = (typeof MONTHLY_REVENUE_OPTIONS)[number]['value']
+
+export function isValidMonthlyRevenue(value: unknown): value is MonthlyRevenue {
+  return typeof value === 'string' && MONTHLY_REVENUE_OPTIONS.some((option) => option.value === value)
 }

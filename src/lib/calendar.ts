@@ -24,6 +24,32 @@ export function buildGoogleCalendarUrl(params: {
   return url.toString()
 }
 
+/**
+ * Outlook web "add event" link. Works for outlook.com / hotmail / live
+ * accounts (host 'live') and Microsoft 365 work accounts (host 'office').
+ * Outlook desktop users take the .ics download instead. Added 23 Nov 2026
+ * after a registrant on Outlook could not use the Google-only button.
+ */
+export function buildOutlookCalendarUrl(params: {
+  title: string
+  startIso: string
+  endIso: string
+  location?: string
+  description?: string
+  host?: 'live' | 'office'
+}): string {
+  const base = params.host === 'office' ? 'https://outlook.office.com' : 'https://outlook.live.com'
+  const url = new URL(`${base}/calendar/0/deeplink/compose`)
+  url.searchParams.set('path', '/calendar/action/compose')
+  url.searchParams.set('rru', 'addevent')
+  url.searchParams.set('subject', params.title)
+  url.searchParams.set('startdt', new Date(params.startIso).toISOString().replace(/\.\d{3}Z$/, 'Z'))
+  url.searchParams.set('enddt', new Date(params.endIso).toISOString().replace(/\.\d{3}Z$/, 'Z'))
+  if (params.location) url.searchParams.set('location', params.location)
+  if (params.description) url.searchParams.set('body', params.description)
+  return url.toString()
+}
+
 export function buildIcalString(params: {
   uid: string
   title: string
@@ -82,6 +108,7 @@ export function buildEventCalendarDescription(event: {
   title: string
   summary: string
   slug: string
+  publicPath?: string
   zoomLink?: string
   durationLabel?: string
 }) {
@@ -89,6 +116,6 @@ export function buildEventCalendarDescription(event: {
   if (event.zoomLink) lines.push(`Join on Zoom: ${event.zoomLink}`, '')
   lines.push(event.title, '', event.summary)
   if (event.durationLabel) lines.push('', event.durationLabel)
-  lines.push('', `Event page: https://workshop.mastermindshq.business/events/${event.slug}`)
+  lines.push('', `Event page: https://workshop.mastermindshq.business/events/${event.publicPath ?? event.slug}`)
   return lines.join('\n')
 }

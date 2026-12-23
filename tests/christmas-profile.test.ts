@@ -1,0 +1,76 @@
+import assert from 'node:assert/strict'
+import { readFileSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+import test from 'node:test'
+import { CHRISTMAS_PROFILE_PACK, PAULO_INSTAGRAM } from '../src/app/giveaways/christmas-profile/pack'
+import * as PROMPTS from '../src/app/giveaways/christmas-profile/prompts'
+import { getGiveaway } from '../src/lib/giveaways'
+import { packHasAction, validatePackContent } from '../src/lib/pack-page'
+
+const ROOT = join(__dirname, '..')
+const c = CHRISTMAS_PROFILE_PACK
+const sections = c.guide?.sections || []
+
+test('the CHRISTMAS page is a valid pack page, registered, on its own slug', () => {
+  assert.deepEqual(validatePackContent(c), [])
+  assert.equal(c.slug, 'christmas-profile')
+  assert.ok(getGiveaway('christmas-profile'))
+  const page = readFileSync(join(ROOT, 'src', 'app', 'giveaways', 'christmas-profile', 'page.tsx'), 'utf8')
+  assert.match(page, /<PackPage\b[\s\S]{0,200}?slug="christmas-profile"/)
+  const layout = readFileSync(join(ROOT, 'src', 'app', 'giveaways', 'christmas-profile', 'layout.tsx'), 'utf8')
+  assert.ok(layout.includes('https://workshop.mastermindshq.business/giveaways/christmas-profile'))
+  assert.doesNotMatch(JSON.stringify(c) + layout + JSON.stringify(getGiveaway('christmas-profile')), /—/)
+})
+
+test('every prompt is in a copy block, in step order, word for word', () => {
+  assert.equal(packHasAction(c), true)
+  const copied = sections.filter((s) => s.prompt).map((s) => s.prompt!.text)
+  const k = PROMPTS.keyframePrompt
+  assert.deepEqual(copied, [
+    PROMPTS.EMPTY_PHOTO,
+    PROMPTS.DECORATE,
+    PROMPTS.CHARACTER_SHEET,
+    PROMPTS.TREE,
+    PROMPTS.GIFT_BOX,
+    k(PROMPTS.KEYFRAME_1),
+    k(PROMPTS.KEYFRAME_2),
+    k(PROMPTS.KEYFRAME_3),
+    PROMPTS.CLIP_A,
+    PROMPTS.CLIP_B,
+    PROMPTS.CLIP_C,
+  ])
+  // Each keyframe copy is ready to paste: the shared opening, then its own lines.
+  for (const p of copied.slice(5, 8)) assert.ok(p.startsWith('Vertical 9:16, 1080x1920.'))
+  const steps = sections.map((s) => s.title.match(/^Step (\d)/)?.[1]).filter(Boolean)
+  assert.deepEqual([...new Set(steps)], ['1', '2', '3', '4', '5', '6', '7', '8'])
+  assert.equal(new Set(sections.map((s) => s.title)).size, sections.length, 'guide titles are React keys, so they must be unique')
+})
+
+test('Paulo Shimada is credited near the top and at the end, and the tools are named', () => {
+  const credit = /Paulo Shimada \(@pauloshimas/
+  assert.match(c.hero.lede, credit)
+  assert.match(sections[0].text || '', credit)
+  assert.match(sections[0].text || '', /9 December 2026/)
+  const last = sections[sections.length - 1]
+  assert.match(last.text || '', credit)
+  assert.match(last.text || '', /present twist and the three-clip method/)
+  assert.equal(last.links?.[0].href, PAULO_INSTAGRAM)
+  const tools = (sections[1].bullets || []).join(' ')
+  assert.match(tools, /AI image tool/)
+  assert.match(tools, /Google Flow, with Omni 1\.2 Flash in Frames mode/)
+})
+
+test('the example stills ship in public/ as small webp files, and nothing promises a call', () => {
+  const images = sections.filter((s) => s.image).map((s) => s.image!)
+  assert.equal(images.length, 6)
+  for (const img of images) {
+    assert.match(img.src, /^\/giveaways\/christmas-profile\/[a-z0-9-]+\.webp$/)
+    assert.ok(img.alt.length > 10)
+    const size = statSync(join(ROOT, 'public', img.src)).size
+    assert.ok(size > 1000 && size < 200_000, `${img.src} is ${size} bytes`)
+  }
+  assert.ok(statSync(join(ROOT, 'public', 'giveaways', 'christmas-profile', 'og.jpg')).size > 1000)
+  assert.doesNotMatch(JSON.stringify(c), /book a call|hop on|I will look at|I'll look at|send me yours/i)
+  // No email ask until this slug has a link email to send back (see pack.ts).
+  assert.equal(c.noEmailAsk, true)
+})

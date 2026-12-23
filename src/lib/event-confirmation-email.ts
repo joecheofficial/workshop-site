@@ -1,13 +1,15 @@
-import type { EventDefinition } from '@/lib/events'
+import type { EventDefinition, EventLetter } from '@/lib/events'
 import { buildLocationReminderIdempotencyKey, hasLocationRevealWindowClosed } from './location-reminder'
 import {
   buildSessionReminderIdempotencyKey,
   type SessionReminderWindowLabel,
 } from './session-reminder'
-import { buildGoogleCalendarUrl, buildIcalString } from './calendar'
+import { buildGoogleCalendarUrl, buildIcalString, buildOutlookCalendarUrl } from './calendar'
 import { buildUnsubscribeHeaders, buildUnsubscribeUrl } from './list-unsubscribe'
 import { isSuppressed } from './email-suppressions'
 import { withUtm } from './utm'
+import { fillLetterCode, linksNeedLetterCode } from './personal-letter'
+import { ensurePersonalLetterCode } from './personal-letter-store'
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY
 const REGISTRATION_BACKUP_ALERT_TO = 'illy@mastermindshq.business'
@@ -259,6 +261,7 @@ export function buildConfirmationEmailHtml(event: EventDefinition, attendeeName:
   const eventUrl = `${siteUrl}/events/${event.slug}`
 
   const cfg = event.emailConfig
+  const content = cfg?.confirmationContent
   const { contactBlockHtml } = resolveHostContact(event)
   const detailsLabel = cfg?.detailsLabel ?? 'Workshop Details'
   const signatureName = cfg?.signatureName ?? 'Joe Che\nMasterminds HQ'
@@ -299,6 +302,17 @@ export function buildConfirmationEmailHtml(event: EventDefinition, attendeeName:
               ? `Join live on Zoom: ${event.zoomLink}`
               : undefined,
         })
+        const outlookUrl = buildOutlookCalendarUrl({
+          title: event.title,
+          startIso: event.calendarEvent!.startIso,
+          endIso: event.calendarEvent!.endIso,
+          location: event.zoomLink ?? event.locationLabel,
+          description: event.privateLocationReminder
+            ? 'Exact address will be emailed to you before the event.'
+            : event.zoomLink
+              ? `Join live on Zoom: ${event.zoomLink}`
+              : undefined,
+        })
         const icalUrl = `${siteUrl}/api/events/${event.slug}/calendar`
         // No flexbox here. Gmail and Outlook strip `display:flex`, so the old
         // `gap:10px` never applied and the two buttons rendered touching.
@@ -314,8 +328,11 @@ export function buildConfirmationEmailHtml(event: EventDefinition, attendeeName:
           <a href="${googleUrl}" style="${calendarPrimaryStyle} margin: 0 16px 10px 0;">
             Add to Google Calendar
           </a>
+          <a href="${outlookUrl}" style="${calendarSecondaryStyle} margin: 0 10px 10px 0;">
+            Add to Outlook
+          </a>
           <a href="${icalUrl}" style="${calendarSecondaryStyle} margin: 0 0 10px 0;">
-            Download iCal
+            Apple / Outlook app (.ics)
           </a>
         </div>`
       })()
@@ -341,7 +358,7 @@ export function buildConfirmationEmailHtml(event: EventDefinition, attendeeName:
   // the exact address arrives.
   const locationRowHtml = locationIsStillPrivate
     ? ''
-    : `<p style="margin: 0${mapsButtonHtml ? ' 0 10px' : ''}; font-size: 15px; line-height: 1.7; color: #2d2442;"><strong>Location:</strong> ${event.locationLabel}</p>
+    : `<p style="margin: 0${mapsButtonHtml ? ' 0 10px' : ''}; font-size: 15px; line-height: 1.7; color: #2d2442;"><strong>Location:</strong> ${escapeLetterHtml(content?.locationLabel ?? event.locationLabel)}</p>
             ${mapsButtonHtml}`
 
   const cancelHtml = cancelToken
@@ -352,20 +369,30 @@ export function buildConfirmationEmailHtml(event: EventDefinition, attendeeName:
       </div>`
     : ''
 
+  const weekendInformationHtml = content
+    ? `${content.paragraphs.map((paragraph) => `<p style="margin:0 0 18px;font-size:16px;line-height:1.75;color:#4b4263;">${escapeLetterHtml(paragraph)}</p>`).join('')}
+       ${content.actions.map((action) => `<div style="border:1px solid rgba(139,121,212,0.16);border-radius:18px;padding:22px 24px;margin-bottom:20px;background:#faf8ff;">
+         <a href="${escapeLetterHtml(action.href)}" style="display:inline-block;background:#8B79D4;color:#ffffff;text-decoration:none;padding:14px 20px;border-radius:12px;font-size:16px;font-weight:700;">${escapeLetterHtml(action.label)}</a>
+         <p style="margin:14px 0 0;font-size:15px;line-height:1.75;color:#4b4263;">${escapeLetterHtml(action.description)}</p>
+       </div>`).join('')}
+`
+    : ''
+
   return `
     <div style="font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f6f2ff; margin: 0; padding: 32px 16px; color: #1a1a1a;">
       <div style="max-width: 640px; margin: 0 auto; background: #ffffff; border-radius: 22px; overflow: hidden; box-shadow: 0 24px 80px rgba(26, 14, 56, 0.12); border: 1px solid rgba(139, 121, 212, 0.12);">
         <div style="background: linear-gradient(135deg, #110f17 0%, #1a1526 55%, #8B79D4 100%); padding: 36px 32px 32px;">
           ${headerLabelHtml}
           <h1 style="margin: 0; font-size: 34px; line-height: 1.02; font-weight: 800; color: #ffffff;">
-            Your seat is reserved.
+            ${content ? escapeLetterHtml(content.headline) : 'Your seat is reserved.'}
           </h1>
           <p style="margin: 18px 0 0; font-size: 17px; line-height: 1.7; color: rgba(252,244,235,0.84);">
-            ${attendeeName ? `Hi ${attendeeName.split(' ')[0]},` : 'Hi,'} you are confirmed for <strong style="color:#ffffff;">${event.title.replace(/\.\s*$/, '')}</strong>.
+            ${content ? `Hey ${escapeLetterHtml(getFirstName(attendeeName) || 'there')}, ${escapeLetterHtml(content.intro)}` : `${attendeeName ? `Hi ${attendeeName.split(' ')[0]},` : 'Hi,'} you are confirmed for <strong style="color:#ffffff;">${event.title.replace(/\.\s*$/, '')}</strong>.`}
           </p>
         </div>
 
         <div style="padding: 30px 32px 10px;">
+          ${weekendInformationHtml}
           ${calendarButtonsHtml}
 
           <div style="border: 1px solid rgba(139, 121, 212, 0.16); border-radius: 18px; background: #faf8ff; padding: 22px 24px; margin-bottom: 24px;">
@@ -545,6 +572,7 @@ async function sendResendEmail(input: {
   attendeeEmail: string
   subject: string
   html: string
+  text?: string
   idempotencyKey?: string
   attachments?: ResendAttachment[]
   /**
@@ -571,6 +599,7 @@ async function sendResendEmail(input: {
       to: [input.attendeeEmail],
       subject: input.subject,
       html: input.html,
+      ...(input.text ? { text: input.text } : {}),
       ...(input.attachments?.length ? { attachments: input.attachments } : {}),
       ...(input.headers ? { headers: input.headers } : {}),
     }),
@@ -600,12 +629,131 @@ export function buildAskAnAiExpertWelcomeIdempotencyKey(email: string): string {
   return `ask-an-ai-expert-welcome/${email.trim().toLowerCase()}`
 }
 
+function escapeLetterHtml(value: string): string {
+  return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
+
+/**
+ * Plain-letter confirmation (Illy 12-13 Nov 2026; 17 Nov: normal sans email, inline links): no logo, no images,
+ * no buttons, one text link, hidden preview line, plus a plain-text part. This
+ * format landed in Gmail Primary where the branded template went to spam.
+ */
+export function buildLetterConfirmation(
+  letter: { subject: string; preview: string; body: string },
+  attendeeName: string,
+  zoomLink?: string,
+  options?: { links?: Record<string, string>; unsubscribeUrl?: string | null },
+): { html: string; text: string } {
+  const first = (attendeeName || '').trim().split(/\s+/)[0] || 'there'
+  const paragraphs = letter.body.replace(/\{first\}/g, first).split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean)
+  const links: Record<string, string> = { ...(options?.links ?? {}) }
+  if (zoomLink && !links['Join the class on Zoom']) links['Join the class on Zoom'] = zoomLink
+  // Looks like a normal email Joe typed (Illy 17 Nov: "all in plain letter"):
+  // default sans font, left aligned, ordinary blue links inside the sentence.
+  const linkStyle = 'color:#1155cc;text-decoration:underline'
+  const labels = Object.keys(links).sort((x, y) => y.length - x.length)
+  const linkify = (escapedLine: string) => {
+    let out = escapedLine
+    for (const label of labels) {
+      const esc = escapeLetterHtml(label)
+      if (out.includes(esc)) {
+        out = out.replace(esc, `<a href="${escapeLetterHtml(links[label])}" style="${linkStyle}">${esc}</a>`)
+      }
+    }
+    return out
+  }
+  const htmlParts = paragraphs.map(
+    (p) => `<p style="margin:0 0 14px">${p.split('\n').map((l) => linkify(escapeLetterHtml(l))).join('<br>')}</p>`,
+  )
+  const textParts = paragraphs.map((p) => {
+    let out = p
+    for (const label of labels) {
+      if (out.includes(label)) out = out.replace(label, `${label}: ${links[label]}`)
+    }
+    return out
+  })
+  if (options?.unsubscribeUrl) {
+    htmlParts.push(
+      `<p style="margin:24px 0 0;font-size:12px;color:#888">Sent by Masterminds HQ. <a href="${escapeLetterHtml(options.unsubscribeUrl)}" style="color:#888">Unsubscribe</a> any time.</p>`,
+    )
+    textParts.push(`Sent by Masterminds HQ. Unsubscribe any time: ${options.unsubscribeUrl}`)
+  }
+  const html =
+    '<!doctype html><html><body>' +
+    `<div style="display:none;max-height:0;overflow:hidden;opacity:0">${escapeLetterHtml(letter.preview)}</div>` +
+    '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222222">' +
+    htmlParts.join('') +
+    '</div></body></html>'
+  return { html, text: textParts.join('\n\n') + '\n' }
+}
+
+/** Links holding {letter_code} get this reader's own letter link (Joe's personal letter,
+ *  src/lib/personal-letter.ts). Throws rather than send a letter with a broken link. */
+export async function personalLetterLinks(
+  links: Record<string, string> | undefined,
+  slug: string | undefined,
+  email: string,
+  ensureCode: (slug: string, email: string) => Promise<string> = ensurePersonalLetterCode,
+): Promise<Record<string, string> | undefined> {
+  if (!links || !linksNeedLetterCode(links)) return links
+  if (!slug) throw new Error('personal letter link needs the event slug')
+  const code = await ensureCode(slug, email)
+  return Object.fromEntries(Object.entries(links).map(([label, url]) => [label, fillLetterCode(url, code)]))
+}
+
+/** Sends one scheduled letter (src/lib/letter-schedule.ts). Same plain-letter
+ *  format as the confirmation. Sales letters (unsubscribeFooter) also get the
+ *  footer line and the one-click List-Unsubscribe header. */
+export async function sendScheduledLetter(input: {
+  event: Pick<EventDefinition, 'zoomLink'> & { slug?: string }
+  letter: EventLetter
+  body: string
+  attendeeName: string
+  attendeeEmail: string
+  idempotencyKey: string
+}) {
+  const unsubscribeUrl = input.letter.unsubscribeFooter ? buildUnsubscribeUrl(input.attendeeEmail) : null
+  const parts = buildLetterConfirmation(
+    { subject: input.letter.subject, preview: input.letter.preview, body: input.body },
+    input.attendeeName,
+    input.event.zoomLink,
+    { links: await personalLetterLinks(input.letter.links, input.event.slug, input.attendeeEmail), unsubscribeUrl },
+  )
+  return sendResendEmail({
+    attendeeEmail: input.attendeeEmail,
+    subject: input.letter.subject,
+    html: parts.html,
+    text: parts.text,
+    idempotencyKey: input.idempotencyKey,
+    ...(input.letter.unsubscribeFooter ? { headers: buildUnsubscribeHeaders(input.attendeeEmail) } : {}),
+  })
+}
+
+/**
+ * Test sign-ups (Illy 11 Dec 2026: three Claude test sign-ups sent her real
+ * "You're in" emails that did not say TEST). A sign-up counts as a test when the
+ * name has the word "test", the email uses +test, or the ref is internal-test.
+ * Strict on purpose: a real person must never see "TEST:".
+ */
+export function isTestSignup(input: { attendeeName?: string | null; attendeeEmail?: string | null; acquisitionRef?: string | null }): boolean {
+  if (input.acquisitionRef === 'internal-test') return true
+  if (/\btest\b/i.test(input.attendeeName ?? '')) return true
+  return /\+test[^@]*@/i.test(input.attendeeEmail ?? '')
+}
+
+export function testLabelledSubject(subject: string, isTest: boolean): string {
+  return isTest && !/^TEST\b/.test(subject) ? `TEST: ${subject}` : subject
+}
+
 export async function sendEventConfirmationEmail(input: {
   event: EventDefinition
   attendeeName: string
   attendeeEmail: string
   cancelToken?: string
   now?: Date
+  ticketNames?: string[]
+  bookingId?: string
+  acquisitionRef?: string | null
 }) {
   const now = input.now ?? new Date()
   const location = input.event.privateLocationReminder
@@ -617,8 +765,23 @@ export async function sendEventConfirmationEmail(input: {
       now,
     })
 
-  const subject = `Your seat is reserved for ${input.event.title}`
-  const html = buildConfirmationEmailHtml(input.event, input.attendeeName, input.cancelToken, now)
+  const letter = input.event.emailConfig?.letterConfirmation
+  const letterParts = letter
+    ? buildLetterConfirmation(letter, input.attendeeName, input.event.zoomLink)
+    : null
+  const subject = testLabelledSubject(
+    letter ? letter.subject : input.event.emailConfig?.confirmationContent?.subject ?? `Your seat is reserved for ${input.event.title}`,
+    isTestSignup(input),
+  )
+  let html = letterParts
+    ? letterParts.html
+    : buildConfirmationEmailHtml(input.event, input.attendeeName, input.cancelToken, now)
+
+  if (input.ticketNames?.length) {
+    const escape = (value: string) => value.replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]!))
+    const names = `<section style="padding:20px"><h2>Your weekend ticket holders</h2><p>${input.ticketNames.length} named ${input.ticketNames.length === 1 ? 'ticket' : 'tickets'} in this booking:</p><ol>${input.ticketNames.map(name => `<li>${escape(name)}</li>`).join('')}</ol><p>Please share the Weekenders chat and intake form below with everyone in your booking.</p></section>`
+    html = html.includes('<body') ? html.replace(/(<body[^>]*>)/i, `$1${names}`) : names + html
+  }
 
   const attachments = input.event.calendarEvent
     ? [
@@ -652,7 +815,8 @@ export async function sendEventConfirmationEmail(input: {
     attendeeEmail: input.attendeeEmail,
     subject,
     html,
-    idempotencyKey: buildConfirmationIdempotencyKey(input.event.slug, input.attendeeEmail),
+    ...(letterParts ? { text: letterParts.text } : {}),
+    idempotencyKey: input.bookingId ? `event-booking-${input.bookingId}` : buildConfirmationIdempotencyKey(input.event.slug, input.attendeeEmail),
     attachments,
   })
 }

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import Reveal from '@/components/Reveal'
-import { formatEventPrice, getUpcomingLiveEvents } from '@/lib/events'
+import { eventPagePath, formatEventPrice, getClassRooms, getUpcomingLiveEvents } from '@/lib/events'
 
 const COHORT_4_HREF = 'https://a.mastermindshq.business/mastermind-events'
 
@@ -11,7 +11,11 @@ export const metadata = {
 }
 
 export default function EventsIndexPage() {
-  const events = getUpcomingLiveEvents()
+  // A class with two live rooms has one page, so it gets one card (the first room still to come).
+  const upcoming = getUpcomingLiveEvents()
+  const events = upcoming.filter(
+    (event) => getClassRooms(event).find((room) => upcoming.includes(room)) === event,
+  )
 
   return (
     <main className="pb-24">
@@ -41,12 +45,12 @@ export default function EventsIndexPage() {
       <section className="mx-auto max-w-6xl px-6">
         <div className="flex flex-col gap-6">
           {events.map((event) => {
-            const priceLabel = event.pricing.fullPrice === 0 ? 'Free' : formatEventPrice(event)
+            const priceLabel = event.ticketPricePending ? formatEventPrice(event) : event.pricing.fullPrice === 0 ? 'Free' : formatEventPrice(event)
             const modalityLabel = event.badge ?? (event.zoomLink ? 'Online' : null)
             return (
               <Link
                 key={event.slug}
-                href={`/events/${event.slug}`}
+                href={`/events/${eventPagePath(event)}`}
                 className="card-hover group flex flex-col overflow-hidden rounded-[1.8rem] border border-white/10 bg-white/[0.04] shadow-[0_22px_70px_rgba(0,0,0,0.26)] sm:flex-row"
               >
                 <div className="relative aspect-[16/9] w-full flex-shrink-0 self-center bg-black/20 sm:w-96">

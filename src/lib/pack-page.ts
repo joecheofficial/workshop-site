@@ -1,4 +1,4 @@
-import type { GiveawayLevel } from './giveaway-offers'
+import type { GiveawayLevel, GiveawayOffer, GiveawayOfferId } from './giveaway-offers'
 
 // ---------------------------------------------------------------------------
 // Content shape for the pack-style giveaway page (src/components/giveaways/
@@ -35,7 +35,9 @@ export type PackGuideSection = {
   steps?: string[]
   table?: { head: string[]; rows: string[][] }
   prompt?: { label: string; text: string }
-  video?: { src: string; caption?: string }
+  video?: { src: string; caption?: string; /** Still shown before play (phones show a black box without one). */ poster?: string }
+  /** A still that shows what this step should look like. Site-relative file in public/, real pixel size. */
+  image?: { src: string; alt: string; width: number; height: number; caption?: string }
   links?: PackLink[]
 }
 
@@ -77,6 +79,10 @@ export type PackPageContent = {
   slug: string
   /** The buyer's AI level. Picks the end offer (match offers to AI level). */
   level: GiveawayLevel
+  /** Optional named paid offer that fits this gift better than the level default (giveaway-offers PAGE_OFFERS). */
+  offerId?: GiveawayOfferId
+  /** A gift that is already about one product passes that product's next step itself, campaign tags included. Wins over level and offerId. */
+  offer?: GiveawayOffer
   hero: {
     title: string
     free: string
@@ -167,7 +173,7 @@ export function validatePackContent(c: PackPageContent): string[] {
     for (const k of keys) if (!card.prompt.includes(`{{${k}}}`)) problems.push(`prompt card "${card.title}" has a field "${k}" the prompt never uses`)
   }
   for (const s of c.guide?.sections || []) {
-    if (!(s.text || s.bullets?.length || s.steps?.length || s.table || s.prompt || s.video || s.links?.length)) problems.push(`guide block "${s.title}" is empty`)
+    if (!(s.text || s.bullets?.length || s.steps?.length || s.table || s.prompt || s.video || s.image || s.links?.length)) problems.push(`guide block "${s.title}" is empty`)
     if (s.table && s.table.rows.some((r) => r.length !== s.table!.head.length)) problems.push(`table in "${s.title}" has ragged rows`)
   }
   const json = JSON.stringify(c)

@@ -1,8 +1,11 @@
 'use client'
 
+import { SMS_CONSENT_FINE_PRINT, SMS_CONSENT_LABEL, SMS_PRIVACY_URL, SMS_TERMS_URL } from '@/lib/sms-consent'
+import { JOECHELLA_SLUG, MAX_JOECHELLA_TICKETS } from '@/lib/joechella-tickets'
+
 import { fetchAndTrackPurchase, trackMeta } from '@/lib/meta-pixel'
 
-import { useEffect, useRef, useMemo, useState, useTransition } from 'react'
+import { useEffect, useRef, useMemo, useState, useTransition, type ReactNode } from 'react'
 
 function useAnimatedNumber(target: number, duration = 750): number {
   const [value, setValue] = useState(target)
@@ -43,13 +46,21 @@ import { EmbeddedCheckout, EmbeddedCheckoutProvider } from '@stripe/react-stripe
 import { loadStripe } from '@stripe/stripe-js'
 import { celebrate } from '@/lib/celebrate'
 import { AI_LEVELS_SIGNUP } from '@/data/ai-levels-signup'
-import { isValidEmail } from '@/lib/email-validation'
+import { emailProblem } from '@/lib/email-validation'
 import WaitlistJoinForm from '@/components/events/WaitlistJoinForm'
 import { formatDonationLabelNote, toggleDonationPreset } from '@/lib/events'
 import { buildEventCheckoutRequestBody } from '@/lib/event-registration-flow'
 import {
+  QUALIFY_MISSING_ERROR,
+  QUALIFY_QUESTIONS,
+  QUALIFY_SCREEN_OUT,
+  parseQualifyAnswers,
+  type QualifyQuestionId,
+} from '@/lib/event-qualify'
+import {
   BUSINESS_CONTEXT_MIN_LENGTH,
   BUSINESS_CONTEXT_MAX_LENGTH,
+  MONTHLY_REVENUE_OPTIONS,
   validateBusinessContext,
   hasIntakeErrors,
   validateIntakeFields,
@@ -66,11 +77,13 @@ export type EventRegistrationData = {
     checkoutNote: string
     donationMode?: boolean
     minDonation?: number
+    donationPackages?: Array<{ amount: number; label: string; description: string }>
     donationPresets?: Array<{ amount: number; label: string; description?: string }>
     donationLabelNote?: string
   }
   calendarEvent?: {
     googleUrl: string
+    outlookUrl?: string
     icalUrl: string
   }
   successLabel?: string
@@ -81,6 +94,25 @@ export type EventRegistrationData = {
   eventEnded?: boolean
   isVirtual?: boolean
   capacityReservation?: boolean
+  // Optional per-event wording and layout for the registration block. Events
+  // without it render exactly as before (voice-studio layout, 2026-11-12).
+  appearance?: {
+    eyebrow?: string
+    heading?: string
+    intro?: string
+    // Shown right under the intro line (the voice class: switch to the other live time).
+    introExtra?: ReactNode
+    submitLabel?: string
+    hideAside?: boolean
+    phoneLabel?: string
+    phoneHelp?: string
+    // Optional, unticked text-message choice under the phone field (sms-consent.ts).
+    smsOptIn?: boolean
+    boxNote?: string
+  }
+  // Paid-ads address only: three required qualifying questions, and a "no" to
+  // investing ends the form kindly instead of signing up (event-qualify.ts).
+  qualify?: boolean
   intakeFields?: {
     aiLevelStep?: boolean
     whatsappNumber?: boolean
@@ -90,6 +122,7 @@ export type EventRegistrationData = {
     // Defaults to BUSINESS_CONTEXT_MIN_LENGTH. Set low when the question has a
     // naturally short answer, e.g. "What is the one task you hate the most?"
     businessContextMinLength?: number
+    revenueStep?: boolean
   }
 }
 
@@ -170,6 +203,7 @@ export default function EventRegistrationSection({
   const isFreeRegistration = event.pricing.fullPrice === 0 && !event.pricing.donationMode
   const aiLevelStep = isFreeRegistration && Boolean(event.intakeFields?.aiLevelStep)
   const collectsWhatsapp = Boolean(event.intakeFields?.whatsappNumber)
+  const offersSms = collectsWhatsapp && Boolean(event.appearance?.smsOptIn)
   const collectsBusinessContext = Boolean(event.intakeFields?.businessContext)
   const businessContextMinLength =
     event.intakeFields?.businessContextMinLength ?? BUSINESS_CONTEXT_MIN_LENGTH
@@ -182,12 +216,18 @@ export default function EventRegistrationSection({
   const businessContextPlaceholder =
     event.intakeFields?.businessContextPlaceholder ??
     "What you do, what you're building, and where you're at with AI so far."
+  const groupTickets = event.slug === JOECHELLA_SLUG
+  const [extraTicketNames, setExtraTicketNames] = useState<string[]>([])
+  const ticketQuantity = groupTickets ? extraTicketNames.length + 1 : 1
   const [attendeeName, setAttendeeName] = useState('')
   const [attendeeEmail, setAttendeeEmail] = useState('')
   const [whatsappNumber, setWhatsappNumber] = useState('')
+  const [smsConsent, setSmsConsent] = useState(false)
   const [businessContext, setBusinessContext] = useState('')
   const [profileStep, setProfileStep] = useState<{ token: string; email: string; detail: string } | null>(null)
   const [aiLevel, setAiLevel] = useState<number | undefined>(undefined)
+  const [monthlyRevenue, setMonthlyRevenue] = useState<string | undefined>(undefined)
+  const asksRevenue = Boolean(event.intakeFields?.revenueStep)
   const [profileError, setProfileError] = useState<string | null>(null)
   const [savingProfile, setSavingProfile] = useState(false)
   const [fieldErrors, setFieldErrors] = useState<IntakeFieldErrors>({})
@@ -206,6 +246,11 @@ export default function EventRegistrationSection({
   const [successState, setSuccessState] = useState<SuccessState | null>(null)
   const [error, setError] = useState<string | null>(null)
   const [capacityReached, setCapacityReached] = useState(false)
+  // Paid-ads address only (event.qualify).
+  const qualify = Boolean(event.qualify)
+  const [qualifyAnswers, setQualifyAnswers] = useState<Partial<Record<QualifyQuestionId, string>>>({})
+  const [qualifyMissing, setQualifyMissing] = useState(false)
+  const [screenedOut, setScreenedOut] = useState(false)
   const [isPending, startTransition] = useTransition()
   const [isApplyingPromo, startApplyTransition] = useTransition()
   const checkoutRef = useRef<HTMLDivElement | null>(null)
@@ -342,7 +387,7 @@ export default function EventRegistrationSection({
     [clientSecret],
   )
 
-  const effectivePrice = event.pricing.donationMode ? donationAmount : (appliedAmount ?? event.pricing.fullPrice)
+  const effectivePrice = (event.pricing.donationMode ? donationAmount : (appliedAmount ?? event.pricing.fullPrice)) * ticketQuantity
   const animatedPrice = useAnimatedNumber(effectivePrice)
   const isAnimating = Math.round(animatedPrice * 100) !== Math.round(effectivePrice * 100)
   const displayedPrice = `${event.pricing.currencySymbol}${
@@ -352,6 +397,9 @@ export default function EventRegistrationSection({
   }`
 
   async function openCheckout(name: string, email: string, promo: string, checkoutMode: CheckoutMode = 'embedded') {
+    if (groupTickets && extraTicketNames.some(name => !name.trim() || name.trim().length > 100)) {
+      setError('Please enter a full name for every ticket.'); return
+    }
     const journeyKey = 'insight_journey_id'
     const journeyId = window.localStorage.getItem(journeyKey) || window.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`
     window.localStorage.setItem(journeyKey, journeyId)
@@ -359,6 +407,7 @@ export default function EventRegistrationSection({
     const body = buildEventCheckoutRequestBody({
       slug: event.slug,
       attendeeName: name,
+      ...(groupTickets ? { ticketNames: [name, ...extraTicketNames.map(n => n.trim())] } : {}),
       attendeeEmail: email,
       promoCode: promo,
       journeyId,
@@ -369,7 +418,9 @@ export default function EventRegistrationSection({
       checkoutMode,
       ...(event.pricing.donationMode ? { donationAmount } : {}),
       ...(collectsWhatsapp ? { whatsappNumber: whatsappNumber.trim() } : {}),
+      ...(offersSms ? { smsConsent } : {}),
       ...(collectsBusinessContext && !aiLevelStep ? { businessContext: businessContext.trim() } : {}),
+      ...(qualify ? { qualify: qualifyAnswers as Record<string, string> } : {}),
     })
     // Without a bound, a stalled API leaves the button on "Preparing..." forever.
     let response: Response
@@ -396,10 +447,15 @@ export default function EventRegistrationSection({
       }
       throw new Error(payload.error || 'Unable to start checkout.')
     }
+    if (payload.screenedOut) {
+      // A "no" to investing: no seat, no CompleteRegistration (Meta must not learn from it).
+      setScreenedOut(true)
+      return
+    }
     setAppliedPromoCode(payload.appliedPromoCode)
-    setAppliedAmount(typeof payload.amount === 'number' ? payload.amount : null)
+    setAppliedAmount(typeof payload.unitAmount === 'number' ? payload.unitAmount : typeof payload.amount === 'number' ? payload.amount : null)
     if (payload.completed) {
-      trackMeta('CompleteRegistration', { content_name: event.title, value: 0, currency: 'USD', status: 'free' })
+      trackMeta('CompleteRegistration', { content_name: event.title, value: 0, currency: 'USD', status: 'free' }, typeof payload.metaEventId === 'string' ? { eventID: payload.metaEventId } : undefined)
       // The free path always returns the same generic message, which would mask
       // an event's own successDetail. Prefer successDetail on plain success, but
       // still surface payload.message when it carries a real warning (e.g. the
@@ -445,8 +501,9 @@ export default function EventRegistrationSection({
       return
     }
 
-    if (!isValidEmail(nextEmail)) {
-      setError('Please enter a valid email address, like name@example.com.')
+    const nextEmailProblem = emailProblem(nextEmail)
+    if (nextEmailProblem) {
+      setError(nextEmailProblem)
       return
     }
 
@@ -503,7 +560,7 @@ export default function EventRegistrationSection({
         }
 
         setAppliedPromoCode(payload.appliedPromoCode ?? null)
-        setAppliedAmount(typeof payload.amount === 'number' ? payload.amount : null)
+        setAppliedAmount(typeof payload.unitAmount === 'number' ? payload.unitAmount : typeof payload.amount === 'number' ? payload.amount : null)
         setPromoMessage(payload.message || 'Promo code applied.')
 
         // If Stripe checkout is already open, reopen it with the updated price.
@@ -529,8 +586,9 @@ export default function EventRegistrationSection({
       return
     }
 
-    if (!isValidEmail(nextEmail)) {
-      setError('Please enter a valid email address, like name@example.com.')
+    const nextEmailProblem = emailProblem(nextEmail)
+    if (nextEmailProblem) {
+      setError(nextEmailProblem)
       return
     }
 
@@ -547,6 +605,13 @@ export default function EventRegistrationSection({
     }
 
     setFieldErrors({})
+
+    if (qualify && !parseQualifyAnswers(qualifyAnswers)) {
+      setQualifyMissing(true)
+      setError(QUALIFY_MISSING_ERROR)
+      return
+    }
+    setQualifyMissing(false)
 
     startTransition(async () => {
       setError(null)
@@ -597,6 +662,7 @@ export default function EventRegistrationSection({
           profileToken: profileStep.token,
           aiLevel,
           ...(collectsBusinessContext && context ? { businessContext: context } : {}),
+          ...(asksRevenue && monthlyRevenue ? { monthlyRevenue } : {}),
         }),
         signal: AbortSignal.timeout(15000),
       })
@@ -619,6 +685,17 @@ export default function EventRegistrationSection({
         initialName={attendeeName}
         initialEmail={attendeeEmail}
       />
+    )
+  }
+
+  if (screenedOut) {
+    return (
+      <section id="register" className="mx-auto max-w-6xl px-6 py-8 md:py-10">
+        <div className="event-registration-shell rounded-[2rem] border border-white/10 bg-[linear-gradient(145deg,rgba(252,244,235,0.08),rgba(139,121,212,0.08))] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.26)] md:p-8" role="status">
+          <h2 className="text-2xl font-bold leading-tight text-[#FCF4EB] md:text-3xl">{QUALIFY_SCREEN_OUT.title}</h2>
+          <p className="mt-4 text-base leading-8 text-[#FCF4EB]/75 md:text-lg">{QUALIFY_SCREEN_OUT.detail}</p>
+        </div>
+      </section>
     )
   }
 
@@ -662,6 +739,20 @@ export default function EventRegistrationSection({
                   ))}
                 </div>
               </fieldset>
+              {asksRevenue ? (
+                <fieldset disabled={savingProfile} className="min-w-0">
+                  <legend className="mb-1 text-base font-semibold">Roughly what does your business bring in a month? <span className="text-sm font-normal text-[#FCF4EB]/60">(optional)</span></legend>
+                  <p className="mb-3 text-sm text-[#FCF4EB]/60">So Joe knows who is in the room. Only our team sees it.</p>
+                  <div className="grid gap-2 sm:grid-cols-2">
+                    {MONTHLY_REVENUE_OPTIONS.map((option) => (
+                      <label key={option.value} className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm transition focus-within:ring-2 focus-within:ring-[#BDB3E8] ${monthlyRevenue === option.value ? 'border-[#BDB3E8] bg-[#8B79D4]/20' : 'border-white/15 bg-white/5 hover:border-[#BDB3E8]/60'}`}>
+                        <input type="radio" name="monthlyRevenue" value={option.value} checked={monthlyRevenue === option.value} onChange={() => setMonthlyRevenue(option.value)} className="shrink-0 accent-[#BDB3E8]" />
+                        <span>{option.label}</span>
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              ) : null}
               {collectsBusinessContext ? (
                 <label className="grid gap-2 text-sm font-semibold">
                   <span>{businessContextLabel} <span className="font-normal text-[#FCF4EB]/60">(optional)</span></span>
@@ -706,12 +797,23 @@ export default function EventRegistrationSection({
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
                   Google Calendar
                 </a>
+                {event.calendarEvent.outlookUrl ? (
+                  <a
+                    href={event.calendarEvent.outlookUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#8B79D4]/50 px-4 py-2.5 text-sm font-semibold text-[#BDB3E8] transition hover:border-[#8B79D4] hover:text-white"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                    Outlook
+                  </a>
+                ) : null}
                 <a
                   href={event.calendarEvent.icalUrl}
                   className="inline-flex items-center gap-2 rounded-xl border border-[#8B79D4]/50 px-4 py-2.5 text-sm font-semibold text-[#BDB3E8] transition hover:border-[#8B79D4] hover:text-white"
                 >
                   <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-                  iCal
+                  Apple / Outlook app (.ics)
                 </a>
               </div>
             ) : null}
@@ -729,26 +831,28 @@ export default function EventRegistrationSection({
         </div>
       ) : null}
       <div className="mb-5">
-        <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.24em] text-[#BDB3E8] md:text-[13px]">Reserve Your Spot</p>
+        <p className="mb-3 text-[12px] font-semibold uppercase tracking-[0.24em] text-[#BDB3E8] md:text-[13px]">{event.appearance?.eyebrow ?? 'Reserve Your Spot'}</p>
         <h2 className="event-gradient-title text-[2.2rem] font-extrabold leading-[0.92] tracking-tight md:text-[4.1rem]">
-          {isFreeRegistration ? 'Register free below.' : 'Reserve your seat and check out below.'}
+          {event.appearance?.heading ?? (isFreeRegistration ? 'Register free below.' : 'Reserve your seat and check out below.')}
         </h2>
         <p className="mt-4 text-base leading-8 text-[#FCF4EB]/68 md:text-lg">
-          {isFreeRegistration
+          {event.appearance?.intro ?? (isFreeRegistration
             ? event.isVirtual
               ? 'Enter your name and email. I will send the confirmation email and Zoom link right away.'
               : 'Enter your name and email. I will send the confirmation email right away.'
-            : 'Enter your information here. Once you continue, Stripe opens securely to complete your checkout.'}
+            : 'Enter your information here. Once you continue, Stripe opens securely to complete your checkout.')}
         </p>
+        {event.appearance?.introExtra}
       </div>
 
       <div className="event-registration-shell rounded-[2rem] border border-white/10 bg-[linear-gradient(145deg,rgba(252,244,235,0.08),rgba(139,121,212,0.08))] p-6 shadow-[0_24px_70px_rgba(0,0,0,0.26)] md:p-8">
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
+        {event.appearance?.boxNote ? <p className="event-box-note mb-4 text-sm font-semibold text-[#F5C3C6]">{event.appearance.boxNote}</p> : null}
+        <div className={event.appearance?.hideAside ? 'grid gap-6' : 'grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]'}>
           <form action={handleSubmit} autoComplete="off" className="grid gap-5">
             <div className="grid gap-5 md:grid-cols-2">
               <label className="grid gap-2">
                 <span className="min-h-[14px] text-sm font-semibold leading-none text-[#FCF4EB]">
-                  Full name {collectsIntake ? <span className="text-[#F5C3C6]">*</span> : null}
+                  {groupTickets ? 'Ticket 1 — full name' : 'Full name'} {collectsIntake ? <span className="text-[#F5C3C6]">*</span> : null}
                 </span>
                 <div className="relative h-16">
                   <textarea
@@ -791,13 +895,81 @@ export default function EventRegistrationSection({
               </label>
             </div>
 
+            {groupTickets ? (
+              <div className="grid gap-4">
+                <label className="grid gap-2 text-sm font-semibold text-[#FCF4EB]">
+                  Number of weekend tickets
+                  <select aria-label="Number of weekend tickets" value={ticketQuantity}
+                    onChange={e => { const count = Number(e.target.value) - 1; setExtraTicketNames(previous => Array.from({ length: count }, (_, i) => previous[i] ?? '')); setClientSecret(null); }}
+                    className="rounded-xl bg-white px-4 py-3 text-black">
+                    {Array.from({ length: MAX_JOECHELLA_TICKETS }, (_, i) => <option key={i + 1} value={i + 1}>{i + 1}</option>)}
+                  </select>
+                </label>
+                <p className="text-sm text-[#FCF4EB]/75">Enter each guest’s full name for the door list. One payment and confirmation email cover all tickets. The contact email above is for this booking.</p>
+                {extraTicketNames.map((name, index) => (
+                  <label key={index} className="grid gap-2 text-sm font-semibold text-[#FCF4EB]">
+                    Ticket {index + 2} — full name
+                    <input required maxLength={100} aria-label={`Ticket ${index + 2} full name`} value={name}
+                      onChange={e => { const value = e.target.value; setExtraTicketNames(previous => previous.map((n, i) => i === index ? value : n)); setClientSecret(null); }}
+                      className="rounded-xl bg-white px-4 py-3 text-black" placeholder="Guest’s full name" />
+                  </label>
+                ))}
+                <p className="font-semibold text-[#FCF4EB]">{ticketQuantity} {ticketQuantity === 1 ? 'ticket' : 'tickets'} — total {displayedPrice}</p>
+              </div>
+            ) : null}
+
+            {qualify ? (
+              <div className="grid gap-5">
+                {QUALIFY_QUESTIONS.map((question) => {
+                  const missing = qualifyMissing && !qualifyAnswers[question.id]
+                  return (
+                    <fieldset key={question.id} className="min-w-0" aria-invalid={missing}>
+                      <legend className="mb-3 text-sm font-semibold leading-snug text-[#FCF4EB]">
+                        {question.label} <span className="text-[#F5C3C6]">*</span>
+                      </legend>
+                      <div className="grid gap-2">
+                        {question.options.map((option) => {
+                          const checked = qualifyAnswers[question.id] === option.value
+                          return (
+                            <label
+                              key={option.value}
+                              className={`qualify-choice flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm transition focus-within:ring-2 focus-within:ring-[#BDB3E8] ${
+                                checked
+                                  ? 'border-[#BDB3E8] bg-[#8B79D4]/20 text-[#FCF4EB]'
+                                  : missing
+                                    ? 'border-[#D9636F] bg-white/5 text-[#FCF4EB]/85'
+                                    : 'border-white/15 bg-white/5 text-[#FCF4EB]/85 hover:border-[#BDB3E8]/60'
+                              }`}
+                            >
+                              <input
+                                type="radio"
+                                name={`qualify-${question.id}`}
+                                value={option.value}
+                                checked={checked}
+                                onChange={() => {
+                                  setQualifyAnswers((prev) => ({ ...prev, [question.id]: option.value }))
+                                  setError(null)
+                                }}
+                                className="shrink-0 accent-[#BDB3E8]"
+                              />
+                              <span>{option.label}</span>
+                            </label>
+                          )
+                        })}
+                      </div>
+                    </fieldset>
+                  )
+                })}
+              </div>
+            ) : null}
+
             {collectsWhatsapp ? (
               <label className="grid gap-2">
                 <span className="min-h-[14px] text-sm font-semibold leading-none text-[#FCF4EB]">
-                  WhatsApp number <span className="text-[#F5C3C6]">*</span>
+                  {event.appearance?.phoneLabel ?? 'WhatsApp number'} <span className="text-[#F5C3C6]">*</span>
                 </span>
                 <input
-                  aria-label="WhatsApp number"
+                  aria-label={event.appearance?.phoneLabel ?? 'WhatsApp number'}
                   aria-invalid={Boolean(fieldErrors.whatsappNumber)}
                   aria-describedby={fieldErrors.whatsappNumber ? 'whatsapp-error' : undefined}
                   autoComplete="off"
@@ -824,12 +996,37 @@ export default function EventRegistrationSection({
                   </p>
                 ) : (
                   <p className="text-sm text-[#FCF4EB]/55">
-                    {event.isVirtual
+                    {event.appearance?.phoneHelp ?? (event.isVirtual
                       ? 'Include your country code. This is how I send you reminders and the Zoom link.'
-                      : 'Include your country code. This is how I send you the venue details.'}
+                      : 'Include your country code. This is how I send you the venue details.')}
                   </p>
                 )}
               </label>
+            ) : null}
+
+            {offersSms ? (
+              <div className="flex items-start gap-3">
+                <input
+                  id="sms-consent"
+                  type="checkbox"
+                  name="smsConsent"
+                  checked={smsConsent}
+                  onChange={(inputEvent) => setSmsConsent(inputEvent.target.checked)}
+                  aria-describedby="sms-consent-details"
+                  className="mt-0.5 h-5 w-5 flex-shrink-0 cursor-pointer accent-[#8B79D4]"
+                />
+                <div className="grid gap-1">
+                  <label htmlFor="sms-consent" className="cursor-pointer text-sm leading-snug text-[#FCF4EB]">
+                    {SMS_CONSENT_LABEL}
+                  </label>
+                  <p id="sms-consent-details" className="text-xs leading-relaxed text-[#FCF4EB]/55">
+                    {SMS_CONSENT_FINE_PRINT}{' '}
+                    <a href={SMS_TERMS_URL} target="_blank" rel="noopener" className="underline underline-offset-2">Terms</a>
+                    {' · '}
+                    <a href={SMS_PRIVACY_URL} target="_blank" rel="noopener" className="underline underline-offset-2">Privacy</a>
+                  </p>
+                </div>
+              </div>
             ) : null}
 
             {collectsBusinessContext && !aiLevelStep ? (
@@ -887,9 +1084,26 @@ export default function EventRegistrationSection({
 
             {event.pricing.donationMode ? (
               <div className="grid gap-3">
+                {event.pricing.donationPackages?.length ? (
+                  <div role="radiogroup" aria-label="Choose your two-day ticket" className="grid gap-3">
+                    {event.pricing.donationPackages.map((option) => {
+                      const selected = donationAmount === option.amount
+                      return (
+                        <label
+                          key={option.amount}
+                          className={`block min-h-[52px] cursor-pointer rounded-xl border px-4 py-4 text-left transition focus-within:outline focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[#BDB3E8] ${selected ? 'border-[#BDB3E8] bg-[#8B79D4]/25 ring-1 ring-[#BDB3E8]/50' : 'border-white/15 bg-white/5 hover:border-[#BDB3E8]/60'}`}
+                        >
+                          <input type="radio" name="weekend-ticket" value={option.amount} checked={selected} onChange={() => setDonationAmount(option.amount)} className="sr-only" />
+                          <span className="block text-base font-semibold text-[#FCF4EB]">{option.label}</span>
+                          <span className="mt-2 block text-sm leading-6 text-[#FCF4EB]/75">{option.description}</span>
+                        </label>
+                      )
+                    })}
+                  </div>
+                ) : null}
                 <label className="grid gap-2">
                   <span className="text-sm font-semibold text-[#FCF4EB]">
-                    Donation amount{' '}
+                    {groupTickets ? 'Contribution per ticket' : event.pricing.donationPackages ? 'Total contribution' : 'Donation amount'}{' '}
                     <span className="font-normal text-[#FCF4EB]/55">
                       {formatDonationLabelNote(event.pricing)}
                     </span>
@@ -1005,13 +1219,14 @@ export default function EventRegistrationSection({
                 disabled={isPending}
                 className="copy-button-glass copy-button-primary inline-flex min-w-[220px] items-center justify-center rounded-xl px-6 py-4 text-base font-semibold shadow-[0_16px_38px_rgba(139,121,212,0.22)] disabled:cursor-wait disabled:opacity-70"
               >
-                {isPending ? 'Preparing...' : isFreeRegistration ? 'Register Free' : 'Continue To Checkout'}
+                {isPending ? 'Preparing...' : event.appearance?.submitLabel ?? (isFreeRegistration ? 'Register Free' : 'Continue To Checkout')}
               </button>
               {completionMessage ? <p className="text-sm text-[#BDE7C0]">{completionMessage}</p> : null}
               {error ? <p className="text-sm text-[#F5C3C6]">{error}</p> : null}
             </div>
           </form>
 
+          {event.appearance?.hideAside ? null : (
           <aside className="relative overflow-hidden rounded-[1.6rem] border border-[#8B79D4]/55 bg-[#0C0715] px-6 py-7 text-center shadow-[0_0_0_1px_rgba(139,121,212,0.10),0_24px_70px_rgba(0,0,0,0.32)]">
             <div className="pointer-events-none absolute inset-x-10 top-0 h-px bg-[#BDB3E8]/70" />
             <p className="text-[11px] font-semibold uppercase tracking-[0.28em] text-[#BDB3E8]">
@@ -1048,6 +1263,7 @@ export default function EventRegistrationSection({
               <p className="mt-4 text-sm leading-6 text-[#FCF4EB]/58">{event.pricing.checkoutNote}</p>
             )}
           </aside>
+          )}
         </div>
 
         {clientSecret && stripePromise && embeddedCheckoutOptions ? (

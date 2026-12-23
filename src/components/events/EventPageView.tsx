@@ -1,9 +1,10 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import type { EventDefinition, EventPromoCode, EventSection } from '@/lib/events'
-import { formatEventPrice, getEventDiscountedPrice } from '@/lib/events'
-import { buildGoogleCalendarUrl } from '@/lib/calendar'
+import { formatEventPrice, getClassRooms, getEventDiscountedPrice } from '@/lib/events'
+import { buildGoogleCalendarUrl, buildOutlookCalendarUrl } from '@/lib/calendar'
 import { isEventEnded, isRegistrationWindowPassed } from '@/lib/event-status'
+import { toClassRoom } from '@/lib/class-rooms'
 import Reveal from '@/components/Reveal'
 import EventRegistrationSection from '@/components/events/EventRegistrationSection'
 import type { EventRegistrationData } from '@/components/events/EventRegistrationSection'
@@ -15,6 +16,7 @@ import FestivalHero from '@/components/events/joechella/FestivalHero'
 import FestivalMotion from '@/components/events/joechella/FestivalMotion'
 import ProgramTimeline from '@/components/events/joechella/ProgramTimeline'
 import VenueGallery from '@/components/events/joechella/VenueGallery'
+import VoiceStudioPage from '@/components/events/voice-studio/VoiceStudioPage'
 
 function sectionTitleClass(sectionId?: string) {
   if (sectionId === 'creative-lab' || sectionId === 'outcomes') {
@@ -498,11 +500,14 @@ export default function EventPageView({
   promo,
   publishableKey,
   initialPromoCode,
+  qualify = false,
 }: {
   event: EventDefinition
   promo: EventPromoCode | null
   publishableKey: string | null
   initialPromoCode?: string | null
+  // Paid-ads address: the form asks the qualifying questions (event-qualify.ts).
+  qualify?: boolean
 }) {
   const hasSetupItems = (event.postPurchase?.setupItems?.length ?? 0) > 0
   const isVirtualEvent = Boolean(event.zoomLink)
@@ -542,6 +547,17 @@ export default function EventPageView({
               ? `Join live on Zoom. Link: ${event.zoomLink}`
               : undefined,
         }),
+        outlookUrl: buildOutlookCalendarUrl({
+          title: event.title,
+          startIso: event.calendarEvent.startIso,
+          endIso: event.calendarEvent.endIso,
+          location: event.zoomLink ?? event.locationLabel,
+          description: event.privateLocationReminder
+            ? 'Exact address will be emailed to you before the event.'
+            : isVirtualEvent
+              ? `Join live on Zoom. Link: ${event.zoomLink}`
+              : undefined,
+        }),
         icalUrl: `/api/events/${event.slug}/calendar`,
       }
     : undefined
@@ -555,13 +571,15 @@ export default function EventPageView({
     capacityReservation: Boolean(event.capacityReservation),
     isVirtual: isVirtualEvent,
     intakeFields: event.intakeFields,
-    durationLabel: event.pricing.donationMode ? undefined : event.durationLabel,
+    ...(qualify ? { qualify: true } : {}),
+    durationLabel: event.pricing.donationMode && !event.pricing.donationPackages ? undefined : event.durationLabel,
     pricing: {
       currencySymbol: event.pricing.currencySymbol,
       fullPrice: event.pricing.fullPrice,
       checkoutNote: event.pricing.checkoutNote,
       donationMode: event.pricing.donationMode,
       minDonation: event.pricing.minDonation,
+      donationPackages: event.pricing.donationPackages,
       donationPresets: event.pricing.donationPresets,
       donationLabelNote: event.pricing.donationLabelNote,
     },
@@ -580,6 +598,32 @@ export default function EventPageView({
   }
   const initialPromoAmount = promo ? getEventDiscountedPrice(event, promo) : null
 
+  // Opt-in Voice Studio layout (Make AI Sound Exactly Like You). Same
+  // registration data and form as every other event, new look only.
+  // A class can have a second live room (class-rooms.ts): same page, own time, Zoom and data slug.
+  if (event.voiceStudioLayout) {
+    const rooms = getClassRooms(event).flatMap((roomEvent) => {
+      const room = toClassRoom(roomEvent)
+      if (!room) return []
+      const cal = { title: roomEvent.title, startIso: room.startIso, endIso: room.endIso, location: roomEvent.zoomLink ?? roomEvent.locationLabel, description: roomEvent.zoomLink ? `Join live on Zoom. Link: ${roomEvent.zoomLink}` : undefined }
+      return [
+        {
+          ...room,
+          registration: {
+            ...registrationEvent,
+            slug: roomEvent.slug,
+            manuallyClosed: Boolean(roomEvent.manuallyClosed),
+            registrationWindowPassed: isRegistrationWindowPassed(roomEvent),
+            eventEnded: isEventEnded(roomEvent),
+            calendarEvent: { googleUrl: buildGoogleCalendarUrl(cal), outlookUrl: buildOutlookCalendarUrl(cal), icalUrl: `/api/events/${roomEvent.slug}/calendar` },
+            successRedirect: `/events/${roomEvent.slug}`,
+          },
+        },
+      ]
+    })
+    return <VoiceStudioPage event={event} rooms={rooms} publishableKey={publishableKey} />
+  }
+
   // Opt-in festival layout (Joechella). Every other event takes the default
   // branch below and renders exactly as before.
   if (event.festivalLayout) {
@@ -587,7 +631,7 @@ export default function EventPageView({
       <main className="pb-24">
         <FestivalMotion />
         <FestivalHero event={event} eventEnded={eventEnded} />
-        {event.sections.map((section) =>
+        {event.sections.filter((section) => section.type !== 'hosts').map((section) =>
           section.type === 'timeline' || section.type === 'gallery' ? (
             renderSection(section, event, promo, eventEnded)
           ) : (
@@ -597,13 +641,29 @@ export default function EventPageView({
           ),
         )}
         {event.video ? <EventVideoSection video={event.video} /> : null}
-        <EventRegistrationSection
-          event={registrationEvent}
-          publishableKey={publishableKey}
-          initialPromoCode={initialPromoCode}
-          initialPromoAmount={initialPromoAmount}
-          initialPromoMessage={promo ? promo.description || 'Promo code applied.' : null}
-        />
+        {event.ticketPricePending ? (
+          <section id="register" className="mx-auto max-w-4xl scroll-mt-24 px-6 py-12">
+            <div className="rounded-2xl border border-white/15 bg-white/[0.04] p-6 md:p-10">
+              <h2 className="text-3xl font-bold text-[#FCF4EB]">Get a Weekend Pass</h2>
+              <p className="mt-4 text-xl font-semibold text-[#F5C3C6]">Ticket price to be announced.</p>
+              <p className="mt-3 leading-8 text-[#FCF4EB]/80">Come for Friday, or join us for Friday and Saturday. Your donation includes both days and helps cover the celebration costs.</p>
+              <p className="mt-3 leading-8 text-[#FCF4EB]/80">You can add an optional donation to PKP on top of your ticket price. Ticket sales will open once the price is confirmed.</p>
+            </div>
+          </section>
+        ) : (
+          <EventRegistrationSection
+            event={registrationEvent}
+            publishableKey={publishableKey}
+            initialPromoCode={initialPromoCode}
+            initialPromoAmount={initialPromoAmount}
+            initialPromoMessage={promo ? promo.description || 'Promo code applied.' : null}
+          />
+        )}
+        {event.sections.filter((section) => section.type === 'hosts').map((section) => (
+          <div key={section.id} data-jc-reveal="">
+            {renderSection(section, event, promo, eventEnded)}
+          </div>
+        ))}
       </main>
     )
   }
@@ -661,7 +721,7 @@ export default function EventPageView({
                     {event.ctaLabel ?? 'Buy Ticket'}
                   </ScrollToRegisterButton>
                 )}
-                {!eventEnded ? (
+                {!eventEnded && event.pricing.promoCodes?.length ? (
                   <p className="pl-1 text-xs leading-5 text-[#FCF4EB]/42">
                     Have a promo code? Enter it in the registration section below.
                   </p>

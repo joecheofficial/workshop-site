@@ -1,3 +1,6 @@
+import { finalizeLegacyCheckoutSession } from '@/lib/legacy-event-schedule'
+import { getEventBySlug } from '@/lib/events'
+import { JOECHELLA_SLUG } from '@/lib/joechella-tickets'
 import { NextResponse, type NextRequest } from 'next/server'
 import { randomUUID, timingSafeEqual } from 'crypto'
 import Stripe from 'stripe'
@@ -100,6 +103,14 @@ export async function GET(request: NextRequest) {
     if (isLikelyTest(name, email)) continue
     const bucket = knownByEvent.get(slug)
     if (!bucket) continue
+    if (slug === JOECHELLA_SLUG && s.metadata?.ticket_quantity) {
+      // Reconcile a whole booking even if one row already exists; fulfillment
+      // atomically restores every name and deduplicates by session/ticket.
+      try {
+        await finalizeLegacyCheckoutSession({ event: getEventBySlug(slug)!, sessionId: s.id })
+      } catch (error) { console.error('Named ticket reconciliation failed', s.id, error) }
+      continue
+    }
     if (bucket.emails.has(email) || bucket.sessions.has(s.id)) continue
 
     const id = randomUUID()

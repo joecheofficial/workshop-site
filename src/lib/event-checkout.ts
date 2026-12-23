@@ -1,4 +1,5 @@
 import type Stripe from 'stripe'
+import { buildTicketMetadata } from '@/lib/joechella-tickets'
 import type { EventDefinition, EventPromoCode } from '@/lib/events'
 import { resolvePromoCode } from '@/lib/events'
 import { toStripeUnitAmount } from '@/lib/stripe-amount'
@@ -44,6 +45,7 @@ export function buildEventCheckoutSessionParams({
   mode,
   seatReservation,
   metaMetadata,
+  ticketNames,
 }: {
   event: EventDefinition
   attendeeName: string
@@ -52,6 +54,7 @@ export function buildEventCheckoutSessionParams({
   promo: EventPromoCode | null
   baseUrl: string
   mode: EventCheckoutMode
+  ticketNames?: string[]
   metaMetadata?: Record<string, string>
   seatReservation?: {
     reservationId: string
@@ -65,10 +68,15 @@ export function buildEventCheckoutSessionParams({
   }
 
   const metadata = {
+    ...buildTicketMetadata(event.slug, ticketNames),
     event_slug: event.slug,
     attendee_name: attendeeName,
     attendee_email: attendeeEmail,
     promo_code: promo?.code ?? '',
+    ...(event.pricing.donationPackages ? {
+      ticket_amount_usd: event.pricing.fullPrice.toFixed(2),
+      pkp_donation_usd: Math.max(0, amount - event.pricing.fullPrice).toFixed(2),
+    } : {}),
     ...(seatReservation ? { event_seat_reservation_id: seatReservation.reservationId } : {}),
   }
 
@@ -97,7 +105,7 @@ export function buildEventCheckoutSessionParams({
     allow_promotion_codes: false,
     line_items: [
       {
-        quantity: 1,
+        quantity: ticketNames?.length ?? 1,
         price_data: {
           currency: 'usd',
           unit_amount: unitAmount,

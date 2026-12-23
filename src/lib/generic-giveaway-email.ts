@@ -158,6 +158,7 @@ export function buildGenericGiveawayEmail({
 export const WEBSITE_GENERIC_GIVEAWAYS: Readonly<Record<string, string>> = {
   'agent-infrastructure': 'The Agent Infrastructure Guide',
   'anthropic-safety-checklist': 'The Anthropic Ban Risk Audit',
+  'all-sorted-walkthrough': 'The All Sorted Walkthrough',
   benchmark: 'The AI Model Benchmark Comparison',
   'claude-md': 'The Ultimate CLAUDE.md file',
   compare: 'The 5 Versions of Claude',
@@ -175,7 +176,9 @@ export const WEBSITE_GENERIC_GIVEAWAYS: Readonly<Record<string, string>> = {
   'video-editor': 'Video Editor',
   'desk-pet': 'Desk Pet',
   'ray-dalio-council': 'The Ray Dalio Council',
+  slop: 'How to Make AI Sound Like You',
   'squarespace-escape': 'The Squarespace Escape Kit',
+  'stop-paying': 'Stop Paying: 5 free swaps for the AI tools you pay for',
   'viral-hooks': 'The Visual Hooks guide',
 }
 
@@ -201,6 +204,17 @@ export const SALES_KEYWORD_PAGES: Readonly<Record<string, { label: string; link:
   'kw-ads': { label: 'Meta Ads with Claude Code', link: 'https://mastermindshq.business/meta-ads-with-claude-code' },
   'kw-team': { label: 'Meta Ads with Claude Code', link: 'https://mastermindshq.business/meta-ads-with-claude-code' },
   'kw-build': { label: 'the Website Workshop', link: 'https://mastermindshq.business/masterminds-website-workshop' },
+  // SOUND (Illy 2026-12-11): W51 reels invite people to the free 12 Jan class. Not a paid offer, but a page link
+  // like the sales keywords, so it gets this short "here's the link" letter, never "Your copy of".
+  'kw-sound': {
+    label: 'my free live class, Make AI sound exactly like you (Tue 12 Jan, 20:00 Bali)',
+    link: 'https://workshop.mastermindshq.business/events/make-ai-sound-exactly-like-you?ref=ig-sound',
+  },
+  // OFFSTAGE (Illy 2026-12-11): W51-4 "performance" reel, same free 12 Jan class, own ref so the source stays readable.
+  'kw-offstage': {
+    label: 'my free live class, Make AI sound exactly like you (Tue 12 Jan, 20:00 Bali)',
+    link: 'https://workshop.mastermindshq.business/events/make-ai-sound-exactly-like-you?ref=ig-offstage',
+  },
 }
 
 /** The sales page for an IG sales-keyword source, or null for any other source. */

@@ -33,6 +33,7 @@ export async function saveRegistrationProfile(input: {
   attendeeEmail: string
   aiLevel?: number
   businessContext?: string
+  monthlyRevenue?: string
 }): Promise<boolean> {
   const email = input.attendeeEmail.trim().toLowerCase()
   // Escape LIKE metacharacters so this is a case-insensitive exact match.
@@ -52,6 +53,7 @@ export async function saveRegistrationProfile(input: {
   const answers = {
     ...(input.aiLevel !== undefined ? { ai_level: input.aiLevel, ai_level_source: 'self' } : {}),
     ...(input.businessContext?.trim() ? { business_context: input.businessContext.trim() } : {}),
+    ...(input.monthlyRevenue ? { monthly_revenue: input.monthlyRevenue } : {}),
   }
   if (!Object.keys(answers).length) return true
   const now = new Date().toISOString()
@@ -216,6 +218,29 @@ export async function saveRegistration(input: {
   }
 
   return { id, cancelToken }
+}
+
+// Used after a save timed out: the insert often still lands a moment later,
+// so look for the row before raising a backup alert.
+export async function getConfirmedCancelToken(
+  eventSlug: string,
+  email: string,
+): Promise<string | null> {
+  const { data, error } = await supabase
+    .from('event_registrations')
+    .select('cancel_token')
+    .eq('event_slug', eventSlug)
+    .eq('attendee_email', email.trim().toLowerCase())
+    .eq('status', 'confirmed')
+    .limit(1)
+    .maybeSingle()
+
+  if (error) {
+    console.error('getConfirmedCancelToken error', error)
+    return null
+  }
+
+  return (data?.cancel_token as string | undefined) ?? null
 }
 
 export async function isAlreadyRegistered(eventSlug: string, email: string): Promise<boolean> {

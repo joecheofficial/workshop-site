@@ -1,5 +1,7 @@
+import { validateTicketNames } from '@/lib/joechella-tickets'
 import { buildMetaCheckoutMetadata } from '@/lib/meta-consent'
-import { NextResponse } from 'next/server'
+import { mayTrackServerSide, newSignupEventId, sendSignupToMeta } from '@/lib/meta-capi'
+import { NextResponse, after } from 'next/server'
 import { createRegistrationProfileToken } from '@/lib/registration-profile-token'
 import { getEventBySlug } from '@/lib/events'
 import {
@@ -9,9 +11,14 @@ import {
   sendRegistrationBackupAlert,
 } from '@/lib/event-confirmation-email'
 import { withTimeout } from '@/lib/with-timeout'
+import { recoverRegistration } from '@/lib/registration-recovery'
 import { inviteAttendeeBestEffort, syncLegacyRegistration } from '@/lib/legacy-event-schedule'
 import { createStripeClient, getStripePublishableKey } from '@/lib/stripe'
-import { saveRegistration, saveRegistrationIntake } from '@/lib/event-registration-db'
+import {
+  getConfirmedCancelToken,
+  saveRegistration,
+  saveRegistrationIntake,
+} from '@/lib/event-registration-db'
 import {
   attachCheckoutToEventSeat,
   claimEventSeat,
@@ -20,7 +27,11 @@ import {
   settleAttachedCheckout,
 } from '@/lib/event-capacity'
 import { UNTAGGED_ACQUISITION_REF } from '@/lib/event-registration-flow'
-import { normalizeWhatsappNumber, validateIntakeFields } from '@/lib/event-intake'
+import { normalizeWhatsappNumber, toE164, validateIntakeFields } from '@/lib/event-intake'
+import { isSmsConsent } from '@/lib/sms-consent'
+import { saveSmsConsent } from '@/lib/sms-consent-db'
+import { QUALIFY_MISSING_ERROR, isScreenedOut, parseQualifyAnswers } from '@/lib/event-qualify'
+import { saveQualifyAnswers } from '@/lib/event-qualify-db'
 import { toOrigin } from '@/lib/url-utils'
 import { checkRateLimit, getClientIp } from '@/lib/rate-limit'
 import { trackInsightEvent } from '@/lib/insight-to-fix'
@@ -30,7 +41,7 @@ import {
   resolveEventCheckoutAmount,
 } from '@/lib/event-checkout'
 import { toStripeUnitAmount } from '@/lib/stripe-amount'
-import { isValidEmail } from '@/lib/email-validation'
+import { emailProblem } from '@/lib/email-validation'
 import { isEventEnded, isEventRegistrationClosed } from '@/lib/event-status'
 
 export const runtime = 'nodejs'
@@ -43,6 +54,16 @@ function getBaseUrl(request: Request) {
   if (requestOrigin) return requestOrigin
 
   return 'https://workshop.mastermindshq.business'
+}
+
+// Every place a Meta click id (fbclid) can still be seen on the server.
+function metaExtraUrls(body: Record<string, unknown>, referrer: string, acquisitionQuery: string): string[] {
+  const search = typeof body.search === 'string' ? body.search.trim() : ''
+  return [
+    search && !search.startsWith('?') ? '?' + search : search,
+    referrer,
+    acquisitionQuery && !acquisitionQuery.startsWith('?') ? '?' + acquisitionQuery : acquisitionQuery,
+  ]
 }
 
 export async function POST(request: Request) {
@@ -59,6 +80,10 @@ export async function POST(request: Request) {
 
     const body = await request.json()
     const slug = typeof body.slug === 'string' ? body.slug : ''
+    let ticketNames: string[] | undefined
+    try { ticketNames = validateTicketNames(slug, body.ticketNames) } catch (error) {
+      return NextResponse.json({ error: error instanceof Error ? error.message : 'Invalid guest names.' }, { status: 400 })
+    }
     const attendeeName = typeof body.attendeeName === 'string' ? body.attendeeName.trim() : ''
     const attendeeEmail = typeof body.attendeeEmail === 'string' ? body.attendeeEmail.trim().toLowerCase() : ''
     const promoCode = typeof body.promoCode === 'string' ? body.promoCode.trim() : ''
@@ -91,12 +116,13 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Invalid input.' }, { status: 400 })
     }
 
-    if (!isValidEmail(attendeeEmail)) {
+    const attendeeEmailProblem = emailProblem(attendeeEmail)
+    if (attendeeEmailProblem) {
       await trackInsightEvent('checkout_failed', {
         route: '/events/checkout',
         properties: { reason: 'invalid_email', slug },
       })
-      return NextResponse.json({ error: 'Please enter a valid email address.' }, { status: 400 })
+      return NextResponse.json({ error: attendeeEmailProblem }, { status: 400 })
     }
 
     if (
@@ -161,6 +187,42 @@ export async function POST(request: Request) {
       )
     }
 
+    // Paid-ads address (event.qualifyPath): the three qualifying questions are
+    // required, and a "no" to investing is screened out before any seat, email or
+    // CRM step. Answers are kept either way (event_qualify_answers), off the
+    // critical path. The normal class page sends no `qualify` and is unchanged.
+    const fromQualifyPage = Boolean(event.qualifyPath) && acquisitionRoute === `/events/${event.qualifyPath}`
+    if (event.qualifyPath && (body.qualify !== undefined || fromQualifyPage)) {
+      const answers = parseQualifyAnswers(body.qualify)
+      if (!answers) {
+        await trackInsightEvent('checkout_failed', {
+          route: '/events/checkout',
+          email: attendeeEmail,
+          properties: { reason: 'invalid_qualify_answers', slug },
+        })
+        return NextResponse.json({ error: QUALIFY_MISSING_ERROR }, { status: 400 })
+      }
+      after(() =>
+        saveQualifyAnswers({
+          eventSlug: slug,
+          attendeeName,
+          attendeeEmail,
+          whatsappNumber: normalizeWhatsappNumber(whatsappNumber) || null,
+          answers,
+          acquisitionRef,
+          pagePath: acquisitionRoute,
+        }).catch((qualifyError) => console.error('qualify answers save failed', qualifyError)),
+      )
+      if (isScreenedOut(answers)) {
+        await trackInsightEvent('lead_screened_out', {
+          route: acquisitionRoute,
+          email: attendeeEmail,
+          properties: { slug, acquisition_ref: acquisitionRef, role: answers.role, revenue: answers.revenue },
+        })
+        return NextResponse.json({ screenedOut: true })
+      }
+    }
+
     // Server-side mirror of the form validation. The client checks these too,
     // but the client can be bypassed.
     let intakeSaveError: unknown = null
@@ -204,6 +266,16 @@ export async function POST(request: Request) {
       } catch (intakeError) {
         intakeSaveError = intakeError
         console.error('registration intake save failed', intakeError)
+      }
+
+      // Only a ticked box leaves a record, and no record means no texts. Runs
+      // after the response so it can never slow down or block a sign-up.
+      const smsPhone = isSmsConsent(body.smsConsent) ? toE164(whatsappNumber) : null
+      if (smsPhone) {
+        after(() =>
+          saveSmsConsent({ eventSlug: slug, attendeeEmail, phone: smsPhone, pagePath: acquisitionRoute })
+            .catch((smsError) => console.error('sms consent save failed', smsError)),
+        )
       }
     }
 
@@ -282,6 +354,10 @@ export async function POST(request: Request) {
         },
       })
 
+    if (ticketNames && unitAmount === 0) {
+      return NextResponse.json({ error: 'Named group bookings require a paid ticket.' }, { status: 400 })
+    }
+
     if (unitAmount === 0) {
       const profileToken = event.intakeFields?.aiLevelStep && event.pricing.fullPrice === 0 && !event.pricing.donationMode
         ? createRegistrationProfileToken(slug, attendeeEmail)
@@ -302,40 +378,72 @@ export async function POST(request: Request) {
 
       // Save registration to Supabase and include cancel token in confirmation email
       let cancelToken: string | undefined
+      let saveError: unknown = null
+      const registrationInput = {
+        eventSlug: slug,
+        attendeeName,
+        attendeeEmail,
+        acquisitionRef,
+        amountPaid: amount,
+        whatsappNumber: normalizeWhatsappNumber(whatsappNumber) || null,
+        businessContext: businessContext || null,
+        capacityReservationId: seatClaim?.reservationId,
+      }
+      // Kept so a slow first insert can still finish in the background below.
+      let firstSave: Promise<{ id: string; cancelToken: string }> | null = null
       try {
+        firstSave = saveRegistration(registrationInput)
+        firstSave.catch(() => {})
         const saved = await withTimeout(
-          saveRegistration({
-            eventSlug: slug,
-            attendeeName,
-            attendeeEmail,
-            acquisitionRef,
-            amountPaid: amount,
-            whatsappNumber: normalizeWhatsappNumber(whatsappNumber) || null,
-            businessContext: businessContext || null,
-            capacityReservationId: seatClaim?.reservationId,
-          }),
-          intakeSaveError ? 500 : 3000,
+          firstSave,
+          // Always the full window. A slow intake save is usually a short DB
+          // blip, and cutting this one to 500ms lost real sign-ups (Frank 17 Nov,
+          // Kara 19 Nov): once we return, the in-flight insert dies with the function.
+          3000,
           'save registration',
         )
         cancelToken = saved.cancelToken
       } catch (regErr) {
         console.error('event registration save error', regErr)
         if (seatClaim) throw regErr
-        // Confirmed to the attendee anyway, so keep a record they can be
-        // re-added from. Never let the backup itself fail the sign-up.
-        await withTimeout(
-          sendRegistrationBackupAlert({
-            event,
-            attendeeName,
-            attendeeEmail,
-            whatsappNumber: normalizeWhatsappNumber(whatsappNumber) || null,
-            businessContext: businessContext || null,
-            acquisitionRef,
-            reason: regErr instanceof Error ? regErr.message : 'unknown error',
-          }),
-          5000,
-          'registration backup alert',
-        ).catch((alertErr) => console.error('registration backup alert failed', alertErr))
+        saveError = regErr
+        // A timed-out insert often still lands. Re-check before alerting, so
+        // a saved person does not trigger a false "[Backup] Unsaved" email.
+        const landedToken = await withTimeout(
+          getConfirmedCancelToken(slug, attendeeEmail),
+          3000,
+          'recheck registration',
+        ).catch(() => null)
+        if (landedToken) cancelToken = landedToken
+      }
+
+      if (saveError && !cancelToken) {
+        // Confirmed to the attendee anyway. Never drop them: keep the function
+        // alive after the response, let the first insert finish, then retry
+        // (re-checking first so nobody is saved twice). Only if every attempt
+        // fails, email a backup record they can be re-added from.
+        const pendingFirstSave = firstSave
+        const failedReason = saveError instanceof Error ? saveError.message : 'unknown error'
+        after(async () => {
+          const landed = await recoverRegistration({
+            firstSave: pendingFirstSave,
+            input: registrationInput,
+          })
+          if (landed) return
+          await withTimeout(
+            sendRegistrationBackupAlert({
+              event,
+              attendeeName,
+              attendeeEmail,
+              whatsappNumber: normalizeWhatsappNumber(whatsappNumber) || null,
+              businessContext: businessContext || null,
+              acquisitionRef,
+              reason: `${failedReason}; background retries also failed`,
+            }),
+            5000,
+            'registration backup alert',
+          ).catch((alertErr) => console.error('registration backup alert failed', alertErr))
+        })
       }
 
       seatReservationToRelease = null
@@ -353,6 +461,7 @@ export async function POST(request: Request) {
             attendeeName,
             attendeeEmail,
             cancelToken,
+            acquisitionRef,
           })
         }
         if (event.slug === 'ai-avatar-content-creation') {
@@ -414,9 +523,32 @@ export async function POST(request: Request) {
         },
       })
 
+      // Server-side copy of the browser's CompleteRegistration (Meta Conversions
+      // API). Same event id in both, so Meta counts the sign-up once. Sent after
+      // the response, and only when the visitor's consent allows tracking.
+      let metaEventId: string | undefined
+      try {
+        const meta = buildMetaCheckoutMetadata(request, { extraUrls: metaExtraUrls(body, referrer, acquisitionQuery) })
+        if (mayTrackServerSide(meta)) {
+          metaEventId = newSignupEventId()
+          const signup = {
+            eventId: metaEventId,
+            eventTitle: event.title,
+            eventSlug: event.slug,
+            email: attendeeEmail,
+            name: attendeeName,
+            phoneE164: whatsappNumber ? toE164(whatsappNumber) : null,
+            meta,
+            sourceUrl: request.headers.get('referer'),
+          }
+          after(() => sendSignupToMeta(signup).then(() => undefined))
+        }
+      } catch { /* Tracking must never block a sign-up. */ }
+
       return NextResponse.json({
         completed: true,
         ...(profileToken ? { profileToken } : {}),
+        ...(metaEventId ? { metaEventId } : {}),
         freeCheckout: true,
         appliedPromoCode: promo?.code ?? null,
         amount,
@@ -442,12 +574,7 @@ export async function POST(request: Request) {
 
     let metaMetadata: Record<string, string> = {}
     try {
-      const search = typeof body.search === 'string' ? body.search.trim() : ''
-      metaMetadata = buildMetaCheckoutMetadata(request, { extraUrls: [
-        search && !search.startsWith('?') ? '?' + search : search,
-        referrer,
-        acquisitionQuery && !acquisitionQuery.startsWith('?') ? '?' + acquisitionQuery : acquisitionQuery,
-      ] })
+      metaMetadata = buildMetaCheckoutMetadata(request, { extraUrls: metaExtraUrls(body, referrer, acquisitionQuery) })
     } catch { /* Metadata must never block checkout. */ }
 
     const session = await stripe.checkout.sessions.create(
@@ -461,6 +588,7 @@ export async function POST(request: Request) {
         mode: checkoutMode,
         seatReservation,
         metaMetadata,
+        ticketNames,
       }),
     )
 
@@ -493,7 +621,8 @@ export async function POST(request: Request) {
       sessionId: session.id,
       completed: false,
       appliedPromoCode: promo?.code ?? null,
-      amount,
+      amount: amount * (ticketNames?.length ?? 1),
+      unitAmount: amount,
       checkoutMode,
     })
   } catch (error) {
