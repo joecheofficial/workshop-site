@@ -366,6 +366,12 @@ function CountUpKicker({ text }: { text: string }) {
   )
 }
 
+/** "New York" from America/New_York. People in Bali know their time as Bali, not Makassar. */
+function cityName(tz: string) {
+  if (tz === 'Asia/Makassar') return 'Bali'
+  return (tz.split('/').pop() || tz).replace(/_/g, ' ')
+}
+
 function useLocalTime(startIso: string, endIso: string) {
   const [local, setLocal] = useState<{ date: string; time: string; zone: string } | null>(null)
   useEffect(() => {
@@ -379,7 +385,7 @@ function useLocalTime(startIso: string, endIso: string) {
       setLocal({
         date: start.toLocaleDateString('en-US', { timeZone: tz, weekday: 'long', month: 'long', day: 'numeric' }),
         time: t(start),
-        zone: `your time (${(tz.split('/').pop() || tz).replace(/_/g, ' ')})`,
+        zone: `your time (${cityName(tz)})`,
       })
     } catch {
       setLocal(null)
@@ -408,20 +414,34 @@ function useRoom(rooms: VoiceRoom[]) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
   const room = rooms.find((r) => r.slug === slug) ?? rooms[0]
-  const other = rooms.find((r) => r.slug !== room.slug && !r.registration.eventEnded) ?? null
-  return { room, other, choose: setSlug }
+  const open = rooms.filter((r) => !r.registration.eventEnded)
+  return { room, open, choose: setSlug }
 }
 
-function RoomSwitch({ other, choose }: { other: VoiceRoom | null; choose: (slug: string) => void }) {
-  const time = useLocalTime(other?.startIso ?? '', other?.endIso ?? '')
-  if (!other || !time) return null
+/** Both live times side by side, equally visible (Illy 24 Dec 2026: "i still only see one"). */
+function RoomPicker({ rooms, picked, choose }: { rooms: VoiceRoom[]; picked: string; choose: (slug: string) => void }) {
+  // Singapore time until the visitor's own zone is known, same as the rest of the page.
+  const [tz, setTz] = useState('Asia/Singapore')
+  useEffect(() => {
+    setTz(Intl.DateTimeFormat().resolvedOptions().timeZone || 'UTC')
+  }, [])
   return (
-    <p className="vs-switch">
-      Can&apos;t make it? I&apos;m also live{' '}
-      <button type="button" onClick={() => choose(other.slug)}>
-        {time.date} at {time.time}
-      </button>
-    </p>
+    <div className="vs-pick" role="group" aria-label="Pick your time">
+      <div className="vs-pick-label">
+        Two live classes. Pick your time <span>({cityName(tz)} time)</span>
+      </div>
+      <div className="vs-pick-row">
+        {rooms.map((r) => {
+          const start = new Date(r.startIso)
+          return (
+            <button key={r.slug} type="button" aria-pressed={r.slug === picked} onClick={() => choose(r.slug)}>
+              <b>{start.toLocaleDateString('en-US', { timeZone: tz, weekday: 'short', month: 'long', day: 'numeric' })}</b>
+              <span>{start.toLocaleTimeString('en-US', { timeZone: tz, hour: 'numeric', minute: '2-digit' })}</span>
+            </button>
+          )
+        })}
+      </div>
+    </div>
   )
 }
 
@@ -436,7 +456,8 @@ export default function VoiceStudioPage({
   publishableKey: string | null
 }) {
   const v = event.voiceStudioLayout!
-  const { room, other, choose } = useRoom(rooms)
+  const { room, open, choose } = useRoom(rooms)
+  const picker = open.length > 1 ? <RoomPicker rooms={open} picked={room.slug} choose={choose} /> : null
   const { startIso, endIso, registration: registrationEvent } = room
   const local = useLocalTime(startIso, endIso)
   // Before hydration (and without JS) show the Singapore time, never blank.
@@ -472,7 +493,7 @@ export default function VoiceStudioPage({
       eyebrow: 'Free registration',
       heading: event.title,
       intro: `${dateText} · ${timeText} ${zoneText} · Live on Zoom`,
-      introExtra: <RoomSwitch other={other} choose={choose} />,
+      introExtra: picker,
       submitLabel: event.ctaLabel,
       hideAside: true,
       boxNote: 'Only 100 seats in the live room.',
@@ -493,16 +514,17 @@ export default function VoiceStudioPage({
             <div className="vs-kicker">{event.eyebrow}</div>
             <TypedHeadline text={v.headline} />
             <p className="vs-lede">{v.lede}</p>
-            <div className="vs-when">
-              <span className="vs-chip">
-                <b>{dateText}</b>
-              </span>
-              <span className="vs-chip">
-                <b>{timeText}</b> {zoneText}
-              </span>
-              <span className="vs-chip">Live on Zoom</span>
-            </div>
-            <RoomSwitch other={other} choose={choose} />
+            {picker ?? (
+              <div className="vs-when">
+                <span className="vs-chip">
+                  <b>{dateText}</b>
+                </span>
+                <span className="vs-chip">
+                  <b>{timeText}</b> {zoneText}
+                </span>
+                <span className="vs-chip">Live on Zoom</span>
+              </div>
+            )}
             <a className="vs-cta" href="#register">
               {event.ctaLabel} <span aria-hidden="true">&rarr;</span>
             </a>
@@ -682,10 +704,18 @@ const VS_CSS = `
 @keyframes vsblink{50%{opacity:0}}
 .vs-lede{font-size:clamp(17px,1.7vw,20px);color:#d9d1ee;max-width:560px;margin:0 0 28px}
 .vs-when{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
-.vs-switch{margin:-12px 0 26px;font-size:14px;color:var(--muted)}
-.vs-form .vs-switch{margin:4px 0 0}
-.vs-switch button{padding:6px 0;background:none;border:0;font:600 14px var(--sans);color:var(--pink);text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.vs-switch button:focus-visible{outline:2px solid var(--pink);outline-offset:4px;border-radius:4px}
+.vs-pick{margin:0 0 28px;max-width:560px}
+.vs-form .vs-pick{margin:18px 0 0;max-width:none}
+.vs-pick-label{margin-bottom:10px;font-size:15px;font-weight:600;color:#fff}
+.vs-pick-label span{font-weight:400;color:var(--muted)}
+.vs-pick-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vs-pick button{display:flex;flex-direction:column;gap:2px;padding:14px 16px;text-align:left;border-radius:16px;border:1px solid rgba(255,255,255,.28);background:rgba(12,10,18,.72);font-family:var(--sans);color:#e9e2fb;cursor:pointer;transition:border-color .2s,background .2s}
+.vs-pick button b{font-size:14px;font-weight:500}
+.vs-pick button span{white-space:nowrap;font-size:clamp(18px,5.4vw,22px);font-weight:600;color:#fff}
+.vs-pick button:hover{border-color:var(--lilac)}
+.vs-pick button[aria-pressed=true]{border-color:var(--pink);background:rgba(139,121,212,.42);box-shadow:0 0 0 1px var(--pink)}
+.vs-pick button[aria-pressed=true] span::after{content:" \\2713";color:var(--pink)}
+.vs-pick button:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .vs-chip{padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);font-size:14px;color:#e9e2fb}
 .vs-chip b{color:#fff;font-weight:600}
 .vs-cta{display:inline-flex;align-items:center;gap:10px;padding:17px 30px;border-radius:999px;font:600 16px var(--sans);color:#fff;text-decoration:none;
