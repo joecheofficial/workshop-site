@@ -26,3 +26,12 @@ test('stays pretty-light and the hosted file exists and is small', () => {
   assert.ok(existsSync(file))
   assert.ok(statSync(file).size < 200 * 1024)
 })
+
+test('every lead-magnet email goes out with the logo (route sends withEmailLogo(html))', async () => {
+  const { readFileSync } = await import('node:fs')
+  const route = readFileSync(join(process.cwd(), 'src/app/api/lead-magnet/route.ts'), 'utf8')
+  assert.ok(route.includes("import { withEmailLogo } from '@/lib/email-logo'"))
+  assert.ok(route.includes('html: withEmailLogo(html),'))
+  // the plain-text part is still built from the logo-free html
+  assert.ok(route.includes('text: text ?? htmlToText(html),'))
+})

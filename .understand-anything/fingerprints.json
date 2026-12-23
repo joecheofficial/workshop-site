@@ -1,7 +1,7 @@
 {
   "version": "1.0.0",
-  "gitCommitHash": "dae10cef5554a1870536c9a15dd2fdd5f435f188",
-  "generatedAt": "2026-12-11T20:08:25.357Z",
+  "gitCommitHash": "91cf0909b036764c5f952d7e29850662069dd4c6",
+  "generatedAt": "2026-12-23T20:05:09.619Z",
   "files": {
     ".claude/settings.json": {
       "filePath": ".claude/settings.json",
@@ -4075,7 +4075,7 @@
     },
     "src/app/api/lead-magnet/route.ts": {
       "filePath": "src/app/api/lead-magnet/route.ts",
-      "contentHash": "62ad03b5588b4586d7d03dd5cbf4bbfee5c856348c16c23128313ca8f73d101b",
+      "contentHash": "e2ddc0443b4d98948f98569570e9c449bf153560492a36463e8412d0fd04e4e0",
       "functions": [
         {
           "name": "sendViaResend",
@@ -4086,7 +4086,7 @@
             "generic"
           ],
           "exported": false,
-          "lineCount": 577
+          "lineCount": 573
         },
         {
           "name": "ingestIntoCrm",
@@ -4247,7 +4247,7 @@
       "exports": [
         "POST"
       ],
-      "totalLines": 827,
+      "totalLines": 823,
       "hasStructuralAnalysis": true
     },
     "src/app/api/lead-magnets/claudemd/route 2.ts": {
@@ -4783,7 +4783,7 @@
     },
     "src/app/events/[slug]/page.tsx": {
       "filePath": "src/app/events/[slug]/page.tsx",
-      "contentHash": "7290d3d75225e339bd0887c48f10c76645a4d44e3c015f2ffeb71cd465df4537",
+      "contentHash": "0268fd3648af1a555d8fb937f802586e6da5e501d75738a7133271a9be684a82",
       "functions": [
         {
           "name": "getPromoParam",
@@ -4808,7 +4808,7 @@
             "{ params, searchParams }"
           ],
           "exported": true,
-          "lineCount": 42
+          "lineCount": 44
         }
       ],
       "classes": [],
@@ -4859,7 +4859,7 @@
         "generateMetadata",
         "EventDetailPage"
       ],
-      "totalLines": 110,
+      "totalLines": 112,
       "hasStructuralAnalysis": true
     },
     "src/app/events/[slug]/setup/page.tsx": {
@@ -4920,13 +4920,13 @@
     },
     "src/app/events/page.tsx": {
       "filePath": "src/app/events/page.tsx",
-      "contentHash": "2fff7b4fe1b5815a8acfc0ce88f1c9f614d4234b7465393c5b63b3780ed8c9f0",
+      "contentHash": "e87e478c5d017ac4c1c5aa9880ee56d15d3068f35dcb739e8b44916563282453",
       "functions": [
         {
           "name": "EventsIndexPage",
           "params": [],
           "exported": true,
-          "lineCount": 94
+          "lineCount": 98
         }
       ],
       "classes": [],
@@ -4954,6 +4954,7 @@
           "specifiers": [
             "eventPagePath",
             "formatEventPrice",
+            "getClassRooms",
             "getUpcomingLiveEvents"
           ]
         }
@@ -4962,7 +4963,7 @@
         "metadata",
         "EventsIndexPage"
       ],
-      "totalLines": 107,
+      "totalLines": 111,
       "hasStructuralAnalysis": true
     },
     "src/app/giveaways/agent-infrastructure/layout.tsx": {
@@ -13612,7 +13613,7 @@
     },
     "src/app/voice-calendar/page.tsx": {
       "filePath": "src/app/voice-calendar/page.tsx",
-      "contentHash": "b2c0407d81b922ee2df0b8c9f83753beed21ad1154b708ff618c70b87fae067e",
+      "contentHash": "3b7d97a6dbdff8d02e5483baa29f2ec8bd8aad40c8629c9c3a06e69e05c40bab",
       "functions": [
         {
           "name": "googleInviteUrl",
@@ -13827,14 +13828,14 @@
     },
     "src/components/events/ask-an-ai-expert-quotes.ts": {
       "filePath": "src/components/events/ask-an-ai-expert-quotes.ts",
-      "contentHash": "038b7b3deaff449e5606a3a6b2aeb62094906c5f169539eb483def01116674bc",
+      "contentHash": "e708e3374b2ea7d57de54117a7ea9eae3a73f8723647bac1eb9f9212d6812cc9",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [
         "askAnAiExpertQuotes"
       ],
-      "totalLines": 311,
+      "totalLines": 293,
       "hasStructuralAnalysis": true
     },
     "src/components/events/AskAnAiExpertQuoteStrip.tsx": {
@@ -13921,7 +13922,7 @@
     },
     "src/components/events/EventPageView.tsx": {
       "filePath": "src/components/events/EventPageView.tsx",
-      "contentHash": "44b14f0341b8f6199d432c84da404619a68504faeb103871d7abf1fe1cca83a0",
+      "contentHash": "3cd19463e3b7ce53aac2c4141c743638f786085e8c0e30e7a8f8dcfef2deb5fb",
       "functions": [
         {
           "name": "sectionTitleClass",
@@ -14060,7 +14061,7 @@
             "{\n  event,\n  promo,\n  publishableKey,\n  initialPromoCode,\n  qualify = false,\n}"
           ],
           "exported": true,
-          "lineCount": 243
+          "lineCount": 263
         }
       ],
       "classes": [],
@@ -14089,6 +14090,7 @@
           "source": "@/lib/events",
           "specifiers": [
             "formatEventPrice",
+            "getClassRooms",
             "getEventDiscountedPrice"
           ]
         },
@@ -14104,6 +14106,12 @@
           "specifiers": [
             "isEventEnded",
             "isRegistrationWindowPassed"
+          ]
+        },
+        {
+          "source": "@/lib/class-rooms",
+          "specifiers": [
+            "toClassRoom"
           ]
         },
         {
@@ -14182,12 +14190,12 @@
       "exports": [
         "EventPageView"
       ],
-      "totalLines": 740,
+      "totalLines": 761,
       "hasStructuralAnalysis": true
     },
     "src/components/events/EventRegistrationSection.tsx": {
       "filePath": "src/components/events/EventRegistrationSection.tsx",
-      "contentHash": "310b44dcf27b0ddd853a1e50f5ce303d34a6895d4d9b631c80dfe012f0eb28a6",
+      "contentHash": "4dd3abfb7b5b4ad4e00be75600fa1564df1d821a92192c9e2cfb360e6d7827ff",
       "functions": [
         {
           "name": "useAnimatedNumber",
@@ -14205,7 +14213,7 @@
             "{\n  event,\n  publishableKey,\n  initialPromoCode,\n  initialPromoAmount,\n  initialPromoMessage,\n}"
           ],
           "exported": true,
-          "lineCount": 1149
+          "lineCount": 1150
         }
       ],
       "classes": [],
@@ -14240,7 +14248,8 @@
             "useRef",
             "useMemo",
             "useState",
-            "useTransition"
+            "useTransition",
+            "ReactNode"
           ]
         },
         {
@@ -14319,7 +14328,7 @@
       "exports": [
         "EventRegistrationSection"
       ],
-      "totalLines": 1291,
+      "totalLines": 1294,
       "hasStructuralAnalysis": true
     },
     "src/components/events/HeroVideo.tsx": {
@@ -14660,7 +14669,7 @@
     },
     "src/components/events/voice-studio/VoiceStudioPage.tsx": {
       "filePath": "src/components/events/voice-studio/VoiceStudioPage.tsx",
-      "contentHash": "04c21b204e590573eda941566f9a2105505aca07752786fd2086bec353cdf434",
+      "contentHash": "6e6c7de0e65cade0a8a868e96d34f84519da68047376fb2c881f98abafd47ca9",
       "functions": [
         {
           "name": "drawPrint",
@@ -14744,6 +14753,14 @@
           "lineCount": 36
         },
         {
+          "name": "cityName",
+          "params": [
+            "tz"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
           "name": "useLocalTime",
           "params": [
             "startIso",
@@ -14762,12 +14779,28 @@
           "lineCount": 4
         },
         {
+          "name": "useRoom",
+          "params": [
+            "rooms"
+          ],
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "RoomPicker",
+          "params": [
+            "{ rooms, picked, choose }"
+          ],
+          "exported": false,
+          "lineCount": 25
+        },
+        {
           "name": "VoiceStudioPage",
           "params": [
-            "{\n  event,\n  registrationEvent,\n  publishableKey,\n}"
+            "{\n  event,\n  rooms,\n  publishableKey,\n}"
           ],
           "exported": true,
-          "lineCount": 224
+          "lineCount": 234
         }
       ],
       "classes": [],
@@ -14794,6 +14827,13 @@
           ]
         },
         {
+          "source": "@/lib/class-rooms",
+          "specifiers": [
+            "pickRoom",
+            "ClassRoom"
+          ]
+        },
+        {
           "source": "@/components/events/EventRegistrationSection",
           "specifiers": [
             "EventRegistrationSection"
@@ -14809,7 +14849,7 @@
       "exports": [
         "VoiceStudioPage"
       ],
-      "totalLines": 800,
+      "totalLines": 875,
       "hasStructuralAnalysis": true
     },
     "src/components/events/WaitlistJoinForm.tsx": {
@@ -14996,17 +15036,17 @@
     },
     "src/components/giveaways/PackPage.module.css": {
       "filePath": "src/components/giveaways/PackPage.module.css",
-      "contentHash": "dd5f663d6c106e89f094544be0f1e1f91eeea6138e59441aac0304fbb003a570",
+      "contentHash": "24810e2f1798cb6be0d5ca0c8503ed41637b82db931289a1f7f44e695b9a1b17",
       "functions": [],
       "classes": [],
       "imports": [],
       "exports": [],
-      "totalLines": 1104,
+      "totalLines": 1125,
       "hasStructuralAnalysis": false
     },
     "src/components/giveaways/PackPage.tsx": {
       "filePath": "src/components/giveaways/PackPage.tsx",
-      "contentHash": "829431f4de5d9af3a2dd42f758c2db2369d406becc6b7902b2b04df4a19eff29",
+      "contentHash": "27549f8f6e7cd5daa3268c2e2f47e7b1f7b270e1a90e0ed761ff64afae13cb54",
       "functions": [
         {
           "name": "usePackAsk",
@@ -15044,7 +15084,7 @@
             "{\n  section,\n  copyKey,\n  buttonLabel,\n  buttonClass,\n  onCopy,\n}"
           ],
           "exported": false,
-          "lineCount": 84
+          "lineCount": 96
         }
       ],
       "classes": [],
@@ -15120,7 +15160,7 @@
         "usePackAsk",
         "PackPage"
       ],
-      "totalLines": 795,
+      "totalLines": 807,
       "hasStructuralAnalysis": true
     },
     "src/components/PageParticles.tsx": {
@@ -18789,6 +18829,85 @@
       "totalLines": 156,
       "hasStructuralAnalysis": true
     },
+    "src/lib/event-qualify-db.ts": {
+      "filePath": "src/lib/event-qualify-db.ts",
+      "contentHash": "50610d014daa628ce276aca7a4689ed8b01f3cc01149145f37ad75ec850b0926",
+      "functions": [
+        {
+          "name": "buildQualifyRow",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "saveQualifyAnswers",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@/lib/supabase",
+          "specifiers": [
+            "supabase"
+          ]
+        },
+        {
+          "source": "@/lib/event-qualify",
+          "specifiers": [
+            "isScreenedOut",
+            "QualifyAnswers"
+          ]
+        }
+      ],
+      "exports": [
+        "buildQualifyRow",
+        "saveQualifyAnswers"
+      ],
+      "totalLines": 32,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/event-qualify.ts": {
+      "filePath": "src/lib/event-qualify.ts",
+      "contentHash": "a880f70e0e3395e5a31704356775f3a463d288d0fbd360b5b4a33f4389dbda57",
+      "functions": [
+        {
+          "name": "isScreenedOut",
+          "params": [
+            "answers"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "parseQualifyAnswers",
+          "params": [
+            "raw"
+          ],
+          "returnType": "QualifyAnswers | null",
+          "exported": true,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "QUALIFY_QUESTIONS",
+        "isScreenedOut",
+        "QUALIFY_SCREEN_OUT",
+        "QUALIFY_MISSING_ERROR",
+        "parseQualifyAnswers"
+      ],
+      "totalLines": 79,
+      "hasStructuralAnalysis": true
+    },
     "src/lib/event-registration-db.ts": {
       "filePath": "src/lib/event-registration-db.ts",
       "contentHash": "b7b79faf3887381c66db98c10d677d6a81786d410e554fd4b85ca875eb98f879",
@@ -19134,7 +19253,7 @@
     },
     "src/lib/events.tsx": {
       "filePath": "src/lib/events.tsx",
-      "contentHash": "82d193c5c67a7a6201908e21d022475e3ff836188ebe6c2c95c56b2fed92cd8f",
+      "contentHash": "28aff68661f8869b35ed7116b31cac3bcc7dec4ec6ab53003fd55400a36a0708",
       "functions": [
         {
           "name": "getDiscountedPrice",
@@ -19191,6 +19310,15 @@
           "lineCount": 18
         },
         {
+          "name": "buildJan12UsRoom",
+          "params": [
+            "room1"
+          ],
+          "returnType": "EventDefinition",
+          "exported": false,
+          "lineCount": 32
+        },
+        {
           "name": "eventPagePath",
           "params": [
             "event"
@@ -19230,6 +19358,15 @@
           "lineCount": 3
         },
         {
+          "name": "getClassRooms",
+          "params": [
+            "event"
+          ],
+          "returnType": "EventDefinition[]",
+          "exported": true,
+          "lineCount": 5
+        },
+        {
           "name": "getUpcomingLiveEvents",
           "params": [
             "now"
@@ -19240,6 +19377,13 @@
       ],
       "classes": [],
       "imports": [
+        {
+          "source": "./class-rooms",
+          "specifiers": [
+            "shiftIso",
+            "shiftLetter"
+          ]
+        },
         {
           "source": "next",
           "specifiers": [
@@ -19271,9 +19415,10 @@
         "isQualifyPagePath",
         "getEventBySlug",
         "getLiveEvents",
+        "getClassRooms",
         "getUpcomingLiveEvents"
       ],
-      "totalLines": 2837,
+      "totalLines": 2897,
       "hasStructuralAnalysis": true
     },
     "src/lib/free-ai-tool-email.ts": {
@@ -20050,7 +20195,7 @@
     },
     "src/lib/giveaways.ts": {
       "filePath": "src/lib/giveaways.ts",
-      "contentHash": "4e0824d51d5c9c63ba5f399052a36b6e96d534a58f6525a1f36dd77cfe1d8451",
+      "contentHash": "e97fecd9159458c3e63f5f368874c9ec109d7aee8cb03a850d384dfd50605319",
       "functions": [
         {
           "name": "getGiveaway",
@@ -20068,7 +20213,7 @@
         "giveaways",
         "getGiveaway"
       ],
-      "totalLines": 541,
+      "totalLines": 549,
       "hasStructuralAnalysis": true
     },
     "src/lib/google-calendar-invite.ts": {
@@ -21029,6 +21174,111 @@
       "totalLines": 37,
       "hasStructuralAnalysis": true
     },
+    "src/lib/meta-capi.ts": {
+      "filePath": "src/lib/meta-capi.ts",
+      "contentHash": "856c9892831c362bcf76c73cb5c7206b14e4378895291865a9d1325b41cfbc8f",
+      "functions": [
+        {
+          "name": "newSignupEventId",
+          "params": [],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "sha256",
+          "params": [
+            "value"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "normalizedName",
+          "params": [
+            "value"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "mayTrackServerSide",
+          "params": [
+            "meta"
+          ],
+          "returnType": "boolean",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "safeSourceUrl",
+          "params": [
+            "value",
+            "slug"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "buildCompleteRegistrationEvent",
+          "params": [
+            "input",
+            "now"
+          ],
+          "returnType": "Record<string, unknown>",
+          "exported": true,
+          "lineCount": 23
+        },
+        {
+          "name": "postToPixel",
+          "params": [
+            "pixelId",
+            "token",
+            "event",
+            "testEventCode"
+          ],
+          "returnType": "Promise<boolean>",
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "sendSignupToMeta",
+          "params": [
+            "input",
+            "options"
+          ],
+          "returnType": "Promise<MetaSendResult>",
+          "exported": true,
+          "lineCount": 21
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "crypto",
+          "specifiers": [
+            "crypto"
+          ]
+        },
+        {
+          "source": "@/lib/meta-consent",
+          "specifiers": [
+            "META_PIXEL_IDS"
+          ]
+        }
+      ],
+      "exports": [
+        "newSignupEventId",
+        "mayTrackServerSide",
+        "buildCompleteRegistrationEvent",
+        "sendSignupToMeta"
+      ],
+      "totalLines": 130,
+      "hasStructuralAnalysis": true
+    },
     "src/lib/meta-consent.ts": {
       "filePath": "src/lib/meta-consent.ts",
       "contentHash": "81d623684019bffffe3521908afeb59dea19eae40f15e371a8ad6f0241602abe",
@@ -21256,7 +21506,7 @@
     },
     "src/lib/pack-page.ts": {
       "filePath": "src/lib/pack-page.ts",
-      "contentHash": "b43ecd4359a8edd0686d546ca5ba6f22eab5b02989ed50a160841eaa33bd3287",
+      "contentHash": "31bdb9850e6f26747ed97680c6b9d867dcf7516d82e58b98300c3f220ad5c84a",
       "functions": [
         {
           "name": "fillPrompt",
@@ -21313,7 +21563,7 @@
         "packHasAction",
         "validatePackContent"
       ],
-      "totalLines": 185,
+      "totalLines": 187,
       "hasStructuralAnalysis": true
     },
     "src/lib/personal-letter-store.ts": {
@@ -22883,6 +23133,16 @@
       "totalLines": 5,
       "hasStructuralAnalysis": true
     },
+    "supabase/migrations/028_event_qualify_answers.sql": {
+      "filePath": "supabase/migrations/028_event_qualify_answers.sql",
+      "contentHash": "b69d843b4e3c3378bff78e0758f102f7652aede50be7f5d98023799560cdfafa",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 31,
+      "hasStructuralAnalysis": true
+    },
     "tailwind.config.ts": {
       "filePath": "tailwind.config.ts",
       "contentHash": "d0e7f5430c09256c9b9429fcb4cc15b67b88af912ce3fabb1cbd858eacecc361",
@@ -23366,7 +23626,7 @@
     },
     "tests/email-logo.test.ts": {
       "filePath": "tests/email-logo.test.ts",
-      "contentHash": "6fd12126eadad35060eccdcc36dbb53b6db6e52d9e357153a92b23aea81a8536",
+      "contentHash": "be619a834f7f460985c7a1dad56e72adeb799420d62623f01e6e2c3fd5dc8d75",
       "functions": [],
       "classes": [],
       "imports": [
@@ -23404,7 +23664,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 29,
+      "totalLines": 38,
       "hasStructuralAnalysis": true
     },
     "tests/email-typo-guard.test.ts": {
@@ -23970,6 +24230,64 @@
       ],
       "exports": [],
       "totalLines": 416,
+      "hasStructuralAnalysis": true
+    },
+    "tests/event-qualify.test.ts": {
+      "filePath": "tests/event-qualify.test.ts",
+      "contentHash": "2fa8f1c12809cb28aad8ba494fb5ef3b5dba0f5081f065a8bc3ce2b451265ea6",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "node:fs",
+          "specifiers": [
+            "readFileSync"
+          ]
+        },
+        {
+          "source": "@/lib/events",
+          "specifiers": [
+            "eventPagePath",
+            "getEventBySlug",
+            "getEventForPagePath",
+            "isQualifyPagePath"
+          ]
+        },
+        {
+          "source": "@/lib/event-registration-flow",
+          "specifiers": [
+            "buildEventCheckoutRequestBody"
+          ]
+        },
+        {
+          "source": "@/lib/event-qualify",
+          "specifiers": [
+            "QUALIFY_QUESTIONS",
+            "isScreenedOut",
+            "parseQualifyAnswers"
+          ]
+        },
+        {
+          "source": "@/lib/event-qualify-db",
+          "specifiers": [
+            "buildQualifyRow"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 83,
       "hasStructuralAnalysis": true
     },
     "tests/event-registration-flow.test.ts": {
@@ -25284,6 +25602,63 @@
       "totalLines": 200,
       "hasStructuralAnalysis": true
     },
+    "tests/meta-capi.test.ts": {
+      "filePath": "tests/meta-capi.test.ts",
+      "contentHash": "2edf5b9a6bf6ec5127eb9d6b978d34e86c2e53c1ca00cbbc53a38ea59a035fd9",
+      "functions": [
+        {
+          "name": "sha",
+          "params": [
+            "v"
+          ],
+          "exported": false,
+          "lineCount": 1
+        },
+        {
+          "name": "withEnv",
+          "params": [
+            "values",
+            "fn"
+          ],
+          "exported": false,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "test"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "crypto",
+          "specifiers": [
+            "crypto"
+          ]
+        },
+        {
+          "source": "@/lib/meta-capi",
+          "specifiers": [
+            "buildCompleteRegistrationEvent",
+            "mayTrackServerSide",
+            "newSignupEventId",
+            "sendSignupToMeta",
+            "MetaSignupInput"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 141,
+      "hasStructuralAnalysis": true
+    },
     "tests/meta-consent.test.ts": {
       "filePath": "tests/meta-consent.test.ts",
       "contentHash": "a12294bca4da2758b394f403a437589d6469544b53b279ab671a713b2ead569e",
@@ -26206,6 +26581,37 @@
       "totalLines": 79,
       "hasStructuralAnalysis": true
     },
+    "tests/test-signup-subject.test.ts": {
+      "filePath": "tests/test-signup-subject.test.ts",
+      "contentHash": "a97abdbcd74de37c96601dfe7b5e1112af1207022620b9f2f2ab771567c480e9",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:test",
+          "specifiers": [
+            "describe",
+            "it"
+          ]
+        },
+        {
+          "source": "node:assert/strict",
+          "specifiers": [
+            "assert"
+          ]
+        },
+        {
+          "source": "../src/lib/event-confirmation-email",
+          "specifiers": [
+            "isTestSignup",
+            "testLabelledSubject"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
     "tests/utm.test.ts": {
       "filePath": "tests/utm.test.ts",
       "contentHash": "9570f8bc41c00ba5ab072c9f91dd332655e6868edc0a7510a621eac5ac914e7e",
@@ -26306,7 +26712,7 @@
     },
     "tests/voice-class-jan12.test.ts": {
       "filePath": "tests/voice-class-jan12.test.ts",
-      "contentHash": "732942bfa3e6b216ddc5358473ba3a3152112497251bca387a9bd84706fe7bf7",
+      "contentHash": "9f00debe627e77d81c79fcd971c0ea306a077566b18d675efdc7ed51d66d9061",
       "functions": [
         {
           "name": "L",
@@ -26378,7 +26784,7 @@
         }
       ],
       "exports": [],
-      "totalLines": 91,
+      "totalLines": 92,
       "hasStructuralAnalysis": true
     },
     "tests/waitlist-join-validation.test.ts": {
@@ -26506,346 +26912,6 @@
       "imports": [],
       "exports": [],
       "totalLines": 59,
-      "hasStructuralAnalysis": true
-    },
-    "src/lib/event-qualify-db.ts": {
-      "filePath": "src/lib/event-qualify-db.ts",
-      "contentHash": "50610d014daa628ce276aca7a4689ed8b01f3cc01149145f37ad75ec850b0926",
-      "functions": [
-        {
-          "name": "buildQualifyRow",
-          "params": [
-            "input"
-          ],
-          "exported": true,
-          "lineCount": 22
-        },
-        {
-          "name": "saveQualifyAnswers",
-          "params": [
-            "input"
-          ],
-          "returnType": "Promise<void>",
-          "exported": true,
-          "lineCount": 4
-        }
-      ],
-      "classes": [],
-      "imports": [
-        {
-          "source": "@/lib/supabase",
-          "specifiers": [
-            "supabase"
-          ]
-        },
-        {
-          "source": "@/lib/event-qualify",
-          "specifiers": [
-            "isScreenedOut",
-            "QualifyAnswers"
-          ]
-        }
-      ],
-      "exports": [
-        "buildQualifyRow",
-        "saveQualifyAnswers"
-      ],
-      "totalLines": 32,
-      "hasStructuralAnalysis": true
-    },
-    "src/lib/event-qualify.ts": {
-      "filePath": "src/lib/event-qualify.ts",
-      "contentHash": "a880f70e0e3395e5a31704356775f3a463d288d0fbd360b5b4a33f4389dbda57",
-      "functions": [
-        {
-          "name": "isScreenedOut",
-          "params": [
-            "answers"
-          ],
-          "exported": true,
-          "lineCount": 3
-        },
-        {
-          "name": "parseQualifyAnswers",
-          "params": [
-            "raw"
-          ],
-          "returnType": "QualifyAnswers | null",
-          "exported": true,
-          "lineCount": 11
-        }
-      ],
-      "classes": [],
-      "imports": [],
-      "exports": [
-        "QUALIFY_QUESTIONS",
-        "isScreenedOut",
-        "QUALIFY_SCREEN_OUT",
-        "QUALIFY_MISSING_ERROR",
-        "parseQualifyAnswers"
-      ],
-      "totalLines": 79,
-      "hasStructuralAnalysis": true
-    },
-    "src/lib/meta-capi.ts": {
-      "filePath": "src/lib/meta-capi.ts",
-      "contentHash": "856c9892831c362bcf76c73cb5c7206b14e4378895291865a9d1325b41cfbc8f",
-      "functions": [
-        {
-          "name": "newSignupEventId",
-          "params": [],
-          "returnType": "string",
-          "exported": true,
-          "lineCount": 3
-        },
-        {
-          "name": "sha256",
-          "params": [
-            "value"
-          ],
-          "returnType": "string",
-          "exported": false,
-          "lineCount": 3
-        },
-        {
-          "name": "normalizedName",
-          "params": [
-            "value"
-          ],
-          "returnType": "string",
-          "exported": false,
-          "lineCount": 4
-        },
-        {
-          "name": "mayTrackServerSide",
-          "params": [
-            "meta"
-          ],
-          "returnType": "boolean",
-          "exported": true,
-          "lineCount": 3
-        },
-        {
-          "name": "safeSourceUrl",
-          "params": [
-            "value",
-            "slug"
-          ],
-          "returnType": "string",
-          "exported": false,
-          "lineCount": 13
-        },
-        {
-          "name": "buildCompleteRegistrationEvent",
-          "params": [
-            "input",
-            "now"
-          ],
-          "returnType": "Record<string, unknown>",
-          "exported": true,
-          "lineCount": 23
-        },
-        {
-          "name": "postToPixel",
-          "params": [
-            "pixelId",
-            "token",
-            "event",
-            "testEventCode"
-          ],
-          "returnType": "Promise<boolean>",
-          "exported": false,
-          "lineCount": 14
-        },
-        {
-          "name": "sendSignupToMeta",
-          "params": [
-            "input",
-            "options"
-          ],
-          "returnType": "Promise<MetaSendResult>",
-          "exported": true,
-          "lineCount": 21
-        }
-      ],
-      "classes": [],
-      "imports": [
-        {
-          "source": "crypto",
-          "specifiers": [
-            "crypto"
-          ]
-        },
-        {
-          "source": "@/lib/meta-consent",
-          "specifiers": [
-            "META_PIXEL_IDS"
-          ]
-        }
-      ],
-      "exports": [
-        "newSignupEventId",
-        "mayTrackServerSide",
-        "buildCompleteRegistrationEvent",
-        "sendSignupToMeta"
-      ],
-      "totalLines": 130,
-      "hasStructuralAnalysis": true
-    },
-    "supabase/migrations/028_event_qualify_answers.sql": {
-      "filePath": "supabase/migrations/028_event_qualify_answers.sql",
-      "contentHash": "b69d843b4e3c3378bff78e0758f102f7652aede50be7f5d98023799560cdfafa",
-      "functions": [],
-      "classes": [],
-      "imports": [],
-      "exports": [],
-      "totalLines": 31,
-      "hasStructuralAnalysis": true
-    },
-    "tests/event-qualify.test.ts": {
-      "filePath": "tests/event-qualify.test.ts",
-      "contentHash": "2fa8f1c12809cb28aad8ba494fb5ef3b5dba0f5081f065a8bc3ce2b451265ea6",
-      "functions": [],
-      "classes": [],
-      "imports": [
-        {
-          "source": "node:test",
-          "specifiers": [
-            "test"
-          ]
-        },
-        {
-          "source": "node:assert/strict",
-          "specifiers": [
-            "assert"
-          ]
-        },
-        {
-          "source": "node:fs",
-          "specifiers": [
-            "readFileSync"
-          ]
-        },
-        {
-          "source": "@/lib/events",
-          "specifiers": [
-            "eventPagePath",
-            "getEventBySlug",
-            "getEventForPagePath",
-            "isQualifyPagePath"
-          ]
-        },
-        {
-          "source": "@/lib/event-registration-flow",
-          "specifiers": [
-            "buildEventCheckoutRequestBody"
-          ]
-        },
-        {
-          "source": "@/lib/event-qualify",
-          "specifiers": [
-            "QUALIFY_QUESTIONS",
-            "isScreenedOut",
-            "parseQualifyAnswers"
-          ]
-        },
-        {
-          "source": "@/lib/event-qualify-db",
-          "specifiers": [
-            "buildQualifyRow"
-          ]
-        }
-      ],
-      "exports": [],
-      "totalLines": 83,
-      "hasStructuralAnalysis": true
-    },
-    "tests/meta-capi.test.ts": {
-      "filePath": "tests/meta-capi.test.ts",
-      "contentHash": "2edf5b9a6bf6ec5127eb9d6b978d34e86c2e53c1ca00cbbc53a38ea59a035fd9",
-      "functions": [
-        {
-          "name": "sha",
-          "params": [
-            "v"
-          ],
-          "exported": false,
-          "lineCount": 1
-        },
-        {
-          "name": "withEnv",
-          "params": [
-            "values",
-            "fn"
-          ],
-          "exported": false,
-          "lineCount": 12
-        }
-      ],
-      "classes": [],
-      "imports": [
-        {
-          "source": "node:test",
-          "specifiers": [
-            "test"
-          ]
-        },
-        {
-          "source": "node:assert/strict",
-          "specifiers": [
-            "assert"
-          ]
-        },
-        {
-          "source": "crypto",
-          "specifiers": [
-            "crypto"
-          ]
-        },
-        {
-          "source": "@/lib/meta-capi",
-          "specifiers": [
-            "buildCompleteRegistrationEvent",
-            "mayTrackServerSide",
-            "newSignupEventId",
-            "sendSignupToMeta",
-            "MetaSignupInput"
-          ]
-        }
-      ],
-      "exports": [],
-      "totalLines": 141,
-      "hasStructuralAnalysis": true
-    },
-    "tests/test-signup-subject.test.ts": {
-      "filePath": "tests/test-signup-subject.test.ts",
-      "contentHash": "a97abdbcd74de37c96601dfe7b5e1112af1207022620b9f2f2ab771567c480e9",
-      "functions": [],
-      "classes": [],
-      "imports": [
-        {
-          "source": "node:test",
-          "specifiers": [
-            "describe",
-            "it"
-          ]
-        },
-        {
-          "source": "node:assert/strict",
-          "specifiers": [
-            "assert"
-          ]
-        },
-        {
-          "source": "../src/lib/event-confirmation-email",
-          "specifiers": [
-            "isTestSignup",
-            "testLabelledSubject"
-          ]
-        }
-      ],
-      "exports": [],
-      "totalLines": 23,
       "hasStructuralAnalysis": true
     }
   }
