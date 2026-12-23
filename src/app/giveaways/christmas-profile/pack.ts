@@ -1,0 +1,184 @@
+import type { PackPageContent } from '@/lib/pack-page'
+import {
+  CHARACTER_SHEET,
+  CLIP_A,
+  CLIP_B,
+  CLIP_C,
+  DECORATE,
+  EMPTY_PHOTO,
+  GIFT_BOX,
+  KEYFRAME_1,
+  KEYFRAME_2,
+  KEYFRAME_3,
+  TREE,
+  keyframePrompt,
+} from './prompts'
+
+// Christmas profile reel giveaway (Instagram keyword CHRISTMAS, 23 Dec 2026).
+// Joe climbs out of his profile photo, decorates his profile and opens a present.
+// Steps, tools, tips and the credit are from Joe's own PROMPTS.md for that reel.
+// The prompts themselves live in ./prompts.ts, word for word.
+//
+// noEmailAsk: people arrive from the DM, which already has their email. Website
+// visitors are not asked until this slug has a "here is your link" email
+// (WEBSITE_GENERIC_GIVEAWAYS in src/lib/generic-giveaway-email.ts). Add the slug
+// there, then remove noEmailAsk.
+
+const IMG = '/giveaways/christmas-profile'
+const PHONE = { width: 720, height: 1280 }
+
+export const PAULO_INSTAGRAM = 'https://www.instagram.com/pauloshimas/'
+
+export const CHRISTMAS_PROFILE_PACK: PackPageContent = {
+  slug: 'christmas-profile',
+  level: 'beginner',
+  noEmailAsk: true,
+  hero: {
+    title: 'Decorate your Instagram profile for Christmas.',
+    free: 'The exact prompts.',
+    lede:
+      'You saw me climb out of my profile photo, hang the lights and open a present. This is what was in the box: every prompt I used, in order. The idea is from Paulo Shimada (@pauloshimas). I added the present and the three-clip method.',
+    button: { label: 'Take me to the prompts', meta: 'free · on this page', target: 'guide' },
+    ticks: ['Free', 'No sign-up', '8 steps, copy and paste'],
+  },
+  jumps: [
+    { target: 'guide', label: 'The prompts', text: '8 steps, in order. Each prompt has a Copy button.' },
+    { target: 'stuck', label: 'Get unstuck', text: 'The usual problems, and the fix for each.' },
+  ],
+  guide: {
+    eyebrow: 'The prompts',
+    heading: 'Do these in order.',
+    intro:
+      'You make the still pictures first, then three short video clips that join end to start. Where a prompt has square brackets, swap them for your own details before you send it.',
+    sections: [
+      {
+        title: 'Where the idea came from',
+        text: 'The "decorate your own Instagram profile" idea is from Paulo Shimada (@pauloshimas on Instagram). His original reel went up on 9 December 2026. My version adds one twist, opening the present, and builds the video as three short clips.',
+        links: [{ label: 'Paulo Shimada on Instagram', href: PAULO_INSTAGRAM }],
+      },
+      {
+        title: 'What I used',
+        bullets: [
+          'Stills: an AI image tool that can edit a screenshot and keep the rest unchanged. I used the image tool inside ChatGPT. Nano Banana works too.',
+          'Video: Google Flow, with Omni 1.2 Flash in Frames mode, 9:16, 720p.',
+          'Any video tool that takes a start frame and an end frame will work.',
+        ],
+      },
+      {
+        title: 'Step 1. Screenshot your profile',
+        steps: [
+          'Switch Instagram to dark mode.',
+          'Take a screenshot of your profile.',
+          'Crop off the floating nav bar at the bottom.',
+          'Crop it to 9:16 (1080x1920).',
+        ],
+      },
+      {
+        title: 'Step 2. Empty the profile photo',
+        text: 'Attach your screenshot and send this. In the square brackets, list your handle, name, counts, every bio line, your link and your button labels.',
+        prompt: { label: 'Prompt: empty the profile photo', text: EMPTY_PHOTO },
+        image: { src: `${IMG}/empty-photo.webp`, alt: 'My Instagram profile in dark mode with the round profile photo empty.', ...PHONE, caption: 'Mine after this step.' },
+      },
+      {
+        title: 'Step 3. Decorate the screen',
+        text: 'Attach the picture from step 2. In the square brackets, list every word and number on your profile.',
+        prompt: { label: 'Prompt: decorate the screen', text: DECORATE },
+        image: { src: `${IMG}/decorated-screen.webp`, alt: 'The same profile with fairy lights, falling snow and a Santa hat on the empty profile photo.', ...PHONE, caption: 'Mine after this step.' },
+      },
+      {
+        title: 'Step 4. Make a character sheet of you',
+        text: 'Attach 2 clear photos of yourself. In the square brackets, describe your outfit.',
+        prompt: { label: 'Prompt: character sheet', text: CHARACTER_SHEET },
+        image: { src: `${IMG}/character-sheet.webp`, alt: 'A character sheet of Joe: head from four angles, two full-body views and three expressions.', width: 1200, height: 676, caption: 'My character sheet.' },
+      },
+      {
+        title: 'Step 5a. The tree',
+        text: 'No attachments. This one makes the Christmas tree on its own.',
+        prompt: { label: 'Prompt: tree', text: TREE },
+      },
+      {
+        title: 'Step 5b. The gift box',
+        text: 'No attachments. This one makes the present on its own.',
+        prompt: { label: 'Prompt: gift box', text: GIFT_BOX },
+      },
+      {
+        title: 'Step 6a. Keyframe 1: you, climbed out',
+        text: 'Now you put yourself inside your profile, three times. For this one attach the empty-photo screen from step 2, then your character sheet.',
+        prompt: { label: 'Prompt: keyframe 1', text: keyframePrompt(KEYFRAME_1) },
+        image: { src: `${IMG}/keyframe-1-climbed-out.webp`, alt: 'Joe standing in front of his profile with a coil of unlit fairy lights over one shoulder.', ...PHONE, caption: 'My keyframe 1.' },
+      },
+      {
+        title: 'Step 6b. Keyframe 2: lights on',
+        text: 'Attach the decorated screen from step 3, then your character sheet.',
+        prompt: { label: 'Prompt: keyframe 2', text: keyframePrompt(KEYFRAME_2) },
+        image: { src: `${IMG}/keyframe-2-lights-on.webp`, alt: 'Joe in a Santa hat, arms wide, in front of his decorated profile.', ...PHONE, caption: 'My keyframe 2.' },
+      },
+      {
+        title: 'Step 6c. Keyframe 3: the present',
+        text: 'Attach the decorated screen, your character sheet, the gift box and the tree, in that order.',
+        prompt: { label: 'Prompt: keyframe 3', text: keyframePrompt(KEYFRAME_3) },
+        image: { src: `${IMG}/keyframe-3-open-present.webp`, alt: 'Joe in a Santa hat opening a black and gold gift box, with a small Christmas tree beside him.', ...PHONE, caption: 'My keyframe 3.' },
+      },
+      {
+        title: 'Step 7a. Clip A, 6 seconds',
+        text: 'Frames mode, 9:16. Start frame: your original screenshot from step 1. End frame: keyframe 1. My profile photo is a black and white portrait of a man, so the prompt says that. Change those words to match yours.',
+        prompt: { label: 'Prompt: clip A', text: CLIP_A },
+      },
+      {
+        title: 'Step 7b. Clip B, 8 seconds',
+        text: 'Start frame: keyframe 1. End frame: keyframe 2.',
+        prompt: { label: 'Prompt: clip B', text: CLIP_B },
+      },
+      {
+        title: 'Step 7c. Clip C, 8 seconds',
+        text: 'Start frame: keyframe 2. End frame: keyframe 3.',
+        prompt: { label: 'Prompt: clip C', text: CLIP_C },
+      },
+      {
+        title: 'Step 8. Edit',
+        steps: [
+          'Join the three clips in order. Each one ends on the frame the next one starts on.',
+          'Add music.',
+          'Add your call to action as text on the final shot.',
+        ],
+      },
+      {
+        title: 'Tips that mattered',
+        bullets: [
+          'Use dark mode, or the lights barely show.',
+          'List every word and number on your profile in the edit prompts, then check each one after every edit.',
+          'Use search by file name when you pick frames in Flow. The list reorders itself.',
+          'Write "fixed camera, no zoom" and "the background stays unchanged" in every video prompt.',
+          'Keep generated speech out. Add your real voice or text in the edit.',
+        ],
+      },
+      {
+        title: 'Credit',
+        text: 'This idea belongs to Paulo Shimada (@pauloshimas on Instagram), from his reel of 9 December 2026. Go and watch the original. What I added is the present twist and the three-clip method. If you post your own, credit him too.',
+        links: [{ label: 'Paulo Shimada on Instagram', href: PAULO_INSTAGRAM }],
+      },
+    ],
+  },
+  stuck: [
+    { q: 'The lights barely show', a: 'Use dark mode for the screenshot. On a light profile the lights barely show.' },
+    {
+      q: 'The edit changed or misspelled my text',
+      a: 'List every word and number on your profile in the prompt, where the square brackets are. Then check each one after every edit, and run it again if one is wrong.',
+    },
+    {
+      q: 'The video zooms, or my profile moves',
+      a: 'Keep "fixed camera, no zoom" and "the background stays unchanged" in every video prompt. They are already in the three clip prompts, so do not cut them.',
+    },
+    { q: 'I picked the wrong frame in Flow', a: 'Use search by file name when you pick frames. The list reorders itself.' },
+    { q: 'The video has a voice I did not ask for', a: 'Keep generated speech out. The clip prompts say no speech. Add your real voice or text in the edit.' },
+    { q: 'I do not use Google Flow', a: 'Any video tool that takes a start frame and an end frame will work. I used Google Flow with Omni 1.2 Flash in Frames mode.' },
+    {
+      q: 'Whose idea is this?',
+      a: 'Paulo Shimada (@pauloshimas on Instagram). His original reel went up on 9 December 2026. My version adds the present twist and the three-clip method.',
+    },
+    { q: 'None of these fixed it', email: 'joe@mastermindshq.business', a: 'Say which step you were on and paste what you saw.' },
+  ],
+  bridge:
+    'You came to dress up your Instagram profile. When people tap the link on it, they need a good place to land, and a website you own is that place.',
+  emailHeading: 'Want the prompts link by email too?',
+}

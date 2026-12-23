@@ -768,6 +768,18 @@ function GuideBlock({
           {s.video.caption ? <figcaption>{s.video.caption}</figcaption> : null}
         </figure>
       ) : null}
+      {s.image ? (
+        <figure className={`${styles.still} ${s.image.width > s.image.height ? styles.stillWide : ''}`}>
+          <Image
+            src={s.image.src}
+            alt={s.image.alt}
+            width={s.image.width}
+            height={s.image.height}
+            sizes={s.image.width > s.image.height ? '(max-width: 720px) 92vw, 640px' : '(max-width: 480px) 70vw, 300px'}
+          />
+          {s.image.caption ? <figcaption>{s.image.caption}</figcaption> : null}
+        </figure>
+      ) : null}
       {s.prompt ? (
         <CommandBlock
           label={s.prompt.label}

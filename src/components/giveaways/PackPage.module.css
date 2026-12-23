@@ -949,6 +949,27 @@
   font-size: 13px;
   color: var(--faint);
 }
+/* a still inside a guide block: phone screenshots stay phone-sized, wide images fill the block */
+.still {
+  margin: 12px 0 0;
+  max-width: 300px;
+}
+.stillWide {
+  max-width: 100%;
+}
+.still img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--well);
+}
+.still figcaption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--faint);
+}
 .links {
   list-style: none;
   margin: 10px 0 0;
