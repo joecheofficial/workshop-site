@@ -533,6 +533,14 @@ export const giveaways: Giveaway[] = [
     badge: 'Build',
     badgeVariant: 'pink',
   },
+  {
+    slug: 'christmas-profile',
+    title: 'Decorate your Instagram profile for Christmas (the exact prompts)',
+    description: 'The prompts I used to climb out of my profile photo, hang fairy lights on my own profile and open a present. Stills first, then three short video clips.',
+    icon: '✦',
+    badge: 'Prompts',
+    badgeVariant: 'pink',
+  },
 ]
 
 export function getGiveaway(slug: string): Giveaway | undefined {

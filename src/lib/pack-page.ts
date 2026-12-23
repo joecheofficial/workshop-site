@@ -36,6 +36,8 @@ export type PackGuideSection = {
   table?: { head: string[]; rows: string[][] }
   prompt?: { label: string; text: string }
   video?: { src: string; caption?: string; /** Still shown before play (phones show a black box without one). */ poster?: string }
+  /** A still that shows what this step should look like. Site-relative file in public/, real pixel size. */
+  image?: { src: string; alt: string; width: number; height: number; caption?: string }
   links?: PackLink[]
 }
 
@@ -171,7 +173,7 @@ export function validatePackContent(c: PackPageContent): string[] {
     for (const k of keys) if (!card.prompt.includes(`{{${k}}}`)) problems.push(`prompt card "${card.title}" has a field "${k}" the prompt never uses`)
   }
   for (const s of c.guide?.sections || []) {
-    if (!(s.text || s.bullets?.length || s.steps?.length || s.table || s.prompt || s.video || s.links?.length)) problems.push(`guide block "${s.title}" is empty`)
+    if (!(s.text || s.bullets?.length || s.steps?.length || s.table || s.prompt || s.video || s.image || s.links?.length)) problems.push(`guide block "${s.title}" is empty`)
     if (s.table && s.table.rows.some((r) => r.length !== s.table!.head.length)) problems.push(`table in "${s.title}" has ragged rows`)
   }
   const json = JSON.stringify(c)
