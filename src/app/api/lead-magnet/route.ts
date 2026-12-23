@@ -425,17 +425,13 @@ async function sendViaResend(
         </p>
 
         <p style="font-size:15px;line-height:1.7;color:#444;margin-bottom:10px;">
-          Three numbers from people in the room, in their own words:
+          Two numbers from people in the room, in their own words:
         </p>
 
         <div style="border-left:3px solid #8B79D4;padding-left:16px;margin-bottom:24px;">
           <p style="font-size:14px;color:#555;line-height:1.7;margin:0 0 12px;">
             <strong>Beata</strong> was quoted $200,000 over two years to build her app. She built the
             bones of it in one night. Her API spend at the time was $13.45.
-          </p>
-          <p style="font-size:14px;color:#555;line-height:1.7;margin:0 0 12px;">
-            <strong>Vonetta</strong> paid a contractor $4,000 for a website she did not like, then
-            rebuilt it herself in five minutes. She used to charge her own clients $40,000 for that work.
           </p>
           <p style="font-size:14px;color:#555;line-height:1.7;margin:0;">
             <strong>Quincee</strong> dropped her video hosting, moved her mail subscription and brought
