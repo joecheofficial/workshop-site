@@ -52,13 +52,12 @@ test('every prompt is in a copy block, in step order, word for word', () => {
 test('Paulo Shimada is credited near the top and at the end, and the tools are named', () => {
   const credit = /Paulo Shimada \(@pauloshimas/
   assert.match(c.hero.lede, credit)
-  assert.match(sections[0].text || '', credit)
-  assert.match(sections[0].text || '', /9 December 2026/)
   const last = sections[sections.length - 1]
   assert.match(last.text || '', credit)
+  assert.match(last.text || '', /9 December 2026/)
   assert.match(last.text || '', /present twist and the three-clip method/)
   assert.equal(last.links?.[0].href, PAULO_INSTAGRAM)
-  const tools = (sections[1].bullets || []).join(' ')
+  const tools = (sections[0].bullets || []).join(' ')
   assert.match(tools, /AI image tool/)
   assert.match(tools, /Google Flow, with Omni 1\.2 Flash in Frames mode/)
 })
