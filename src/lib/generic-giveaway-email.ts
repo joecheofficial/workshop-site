@@ -172,6 +172,7 @@ export const WEBSITE_GENERIC_GIVEAWAYS: Readonly<Record<string, string>> = {
   'logo-maker-guide': 'The Logo Maker Guide',
   film: 'Make a Film with Claude',
   'chat-to-flowchart': 'Chat to Flowchart',
+  'christmas-profile': 'The Christmas Profile Prompts',
   'posture-coach': 'Posture Coach',
   'video-editor': 'Video Editor',
   'desk-pet': 'Desk Pet',
