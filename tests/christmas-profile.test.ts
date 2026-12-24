@@ -3,6 +3,7 @@ import { readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import test from 'node:test'
 import { CHRISTMAS_PROFILE_PACK, PAULO_INSTAGRAM } from '../src/app/giveaways/christmas-profile/pack'
+import { DIRECTOR } from '../src/app/giveaways/christmas-profile/director'
 import * as PROMPTS from '../src/app/giveaways/christmas-profile/prompts'
 import { getGiveaway } from '../src/lib/giveaways'
 import { packHasAction, validatePackContent } from '../src/lib/pack-page'
@@ -27,6 +28,7 @@ test('every prompt is in a copy block, in step order, word for word', () => {
   const copied = sections.filter((s) => s.prompt).map((s) => s.prompt!.text)
   const k = PROMPTS.keyframePrompt
   assert.deepEqual(copied, [
+    DIRECTOR,
     PROMPTS.EMPTY_PHOTO,
     PROMPTS.DECORATE,
     PROMPTS.CHARACTER_SHEET,
@@ -40,7 +42,7 @@ test('every prompt is in a copy block, in step order, word for word', () => {
     PROMPTS.CLIP_C,
   ])
   // Each keyframe copy is ready to paste: the shared opening, then its own lines.
-  for (const p of copied.slice(5, 8)) assert.ok(p.startsWith('Vertical 9:16, 1080x1920.'))
+  for (const p of copied.slice(6, 9)) assert.ok(p.startsWith('Vertical 9:16, 1080x1920.'))
   const steps = sections.map((s) => s.title.match(/^Step (\d)/)?.[1]).filter(Boolean)
   assert.deepEqual([...new Set(steps)], ['1', '2', '3', '4', '5', '6', '7', '8'])
   assert.equal(new Set(sections.map((s) => s.title)).size, sections.length, 'guide titles are React keys, so they must be unique')
@@ -73,4 +75,16 @@ test('the example stills ship in public/ as small webp files, and nothing promis
   assert.doesNotMatch(JSON.stringify(c), /book a call|hop on|I will look at|I'll look at|send me yours/i)
   // No email ask until this slug has a link email to send back (see pack.ts).
   assert.equal(c.noEmailAsk, true)
+})
+
+test('the Director prompt meets the prompt standard and names the strong models', () => {
+  assert.match(DIRECTOR, /^GOAL: /)
+  for (const part of ['PASS OR FAIL CHECKS', 'SELF-HEALING', 'NEEDS_INPUT', 'NEEDS_REVIEW', 'DONE', 'Fresh-eyes review', 'FINISH']) assert.ok(DIRECTOR.includes(part), part)
+  assert.match(DIRECTOR, /Figure it out yourself\. Do not stop and ask me how, and do not hand the problem back to me\./)
+  assert.match(DIRECTOR, /Never ask an image model to redraw my profile screen/)
+  assert.match(DIRECTOR, /Claude Fable or Astra 6\.3/)
+  assert.doesNotMatch(DIRECTOR, /\u2014|\bDM\b/)
+  const s = sections.find((x) => x.prompt?.text === DIRECTOR)!
+  assert.match(s.text || '', /Claude Fable or Astra 6\.3/)
+  assert.ok(sections.indexOf(s) < sections.findIndex((x) => /^Step 1/.test(x.title)), 'Director prompt comes before the manual steps')
 })
