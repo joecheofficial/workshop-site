@@ -13,6 +13,7 @@ import {
   TREE,
   keyframePrompt,
 } from './prompts'
+import { DIRECTOR } from './director'
 
 // Christmas profile reel giveaway (Instagram keyword CHRISTMAS, 23 Dec 2026).
 // Joe climbs out of his profile photo, decorates his profile and opens a present.
@@ -39,17 +40,17 @@ export const CHRISTMAS_PROFILE_PACK: PackPageContent = {
     lede:
       'You saw me climb out of my profile photo, hang the lights and open a present. This is what was in the box: every prompt I used, in order. The idea is from Paulo Shimada (@pauloshimas). I added the present and the three-clip method.',
     button: { label: 'Take me to the prompts', meta: 'free · on this page', target: 'guide' },
-    ticks: ['Free', 'No sign-up', '8 steps, copy and paste'],
+    ticks: ['Free', 'No sign-up', 'One Director prompt, or 8 steps by hand'],
   },
   jumps: [
-    { target: 'guide', label: 'The prompts', text: '8 steps, in order. Each prompt has a Copy button.' },
+    { target: 'guide', label: 'The prompts', text: 'One Director prompt that runs it with you, then the 8 steps by hand. Each has a Copy button.' },
     { target: 'stuck', label: 'Get unstuck', text: 'The usual problems, and the fix for each.' },
   ],
   guide: {
     eyebrow: 'The prompts',
-    heading: 'Do these in order.',
+    heading: 'Start with the Director prompt.',
     intro:
-      'You make the still pictures first, then three short video clips that join end to start. Where a prompt has square brackets, swap them for your own details before you send it.',
+      'The Director prompt is the better way: one paste, and your AI runs the whole job with you and checks its own work. The 8 steps under it are how I did mine by hand. Either way you make the still pictures first, then three short video clips that join end to start.',
     sections: [
       {
         title: 'Where the idea came from',
@@ -62,7 +63,17 @@ export const CHRISTMAS_PROFILE_PACK: PackPageContent = {
           'Stills: an AI image tool that can edit a screenshot and keep the rest unchanged. I used the image tool inside ChatGPT. Nano Banana works too.',
           'Video: Google Flow, with Omni 1.2 Flash in Frames mode, 9:16, 720p.',
           'Any video tool that takes a start frame and an end frame will work.',
+          'The brain: use the strongest model you can get, Claude Fable or Astra 6.3. A smaller model skips the checks, and that is when the screen starts to jump.',
         ],
+      },
+      {
+        title: 'The better way: one Director prompt',
+        text: 'Open a new chat in your strongest model, Claude Fable or Astra 6.3, with image generation and code tools on. Attach your profile screenshot and two or three photos of you, then paste this. It keeps your real screenshot locked as the background and pastes you and the decorations on top, so the screen never jumps. That was the glitch in my first cut. It shows you four keyframes, waits for your OK, then writes your three video prompts.',
+        prompt: { label: 'Prompt: the Director', text: DIRECTOR },
+      },
+      {
+        title: 'Or do it by hand',
+        text: 'These are the 8 steps and prompts from my first cut. Where a prompt has square brackets, swap them for your own details before you send it. In steps 6a to 6c the image tool redraws your screen, so check that the layout matches in all three keyframes before you make any video.',
       },
       {
         title: 'Step 1. Screenshot your profile',
@@ -160,6 +171,7 @@ export const CHRISTMAS_PROFILE_PACK: PackPageContent = {
     ],
   },
   stuck: [
+    { q: 'My profile jumps or resizes between clips', a: 'Your keyframes do not share one background. Use the Director prompt: it locks your real screenshot as the background and pastes you on top, so all three clips match.' },
     { q: 'The lights barely show', a: 'Use dark mode for the screenshot. On a light profile the lights barely show.' },
     {
       q: 'The edit changed or misspelled my text',
