@@ -51,9 +51,9 @@ export const CHRISTMAS_PROFILE_PACK: PackPageContent = {
     intro:
       'Both make the same reel. The giant prompt is below. Open a new chat and pick the top model in its model menu. For me that is Claude Fable or Astra 6.3. It works best in a chat that can draw pictures and run code, and on a computer. If your chat cannot do one of those, the prompt notices and tells you which steps to do by hand. Attach your profile screenshot and two or three photos of you, then paste it. It keeps your real screenshot locked as the background and pastes you and the decorations on top, so the screen never jumps. It shows you four pictures, waits for your OK, then writes your three video prompts.',
     note: {
-      lead: 'On a free or smaller model, or want to make each picture yourself?',
-      link: { label: 'Use the little prompts instead.', target: 'guide' },
-      rest: 'They are the 8 steps I did by hand, and they work on a phone.',
+      lead: 'On your phone with 10 minutes, or on a free model?',
+      link: { label: 'Jump to the little prompts.', target: 'guide' },
+      rest: 'Steps 1 to 3 give you a decorated picture of your profile, and they work on a phone.',
     },
     secondary: [
       { label: 'Open Claude', href: 'https://claude.ai/new' },
@@ -73,20 +73,14 @@ export const CHRISTMAS_PROFILE_PACK: PackPageContent = {
       'This is how I made my first cut. You make the still pictures first, then three short video clips that join end to start. Each prompt does one job and has its own Copy button. Where a prompt has square brackets, swap them for your own details before you send it.',
     sections: [
       {
-        title: 'Where the idea came from',
-        text: 'The "decorate your own Instagram profile" idea is from Paulo Shimada (@pauloshimas on Instagram). His original reel went up on 9 December 2026. My version adds one twist, opening the present, and builds the video as three short clips.',
-        links: [{ label: 'Paulo Shimada on Instagram', href: PAULO_INSTAGRAM }],
-      },
-      {
         title: 'What you need',
         bullets: [
           'About 10 minutes for a first win: steps 1 to 3 give you a decorated picture of your profile, which you can post as a still.',
           'For the pictures: an AI image tool that can edit a screenshot and keep the rest unchanged. I used the image tool inside ChatGPT. Nano Banana, the image tool inside Google Gemini, works too.',
-          'For the video: Google Flow, with Omni 1.2 Flash in Frames mode, 9:16, 720p. Flow is the video maker from Google. Omni 1.2 Flash is the video model I picked in it. Frames mode means you give it a first picture and a last picture, and it fills in the movement.',
+          'For the video: Google Flow, with Omni 1.2 Flash in Frames mode, 9:16, 720p (the standard quality setting). Flow is the video maker from Google. Omni 1.2 Flash is the video model I picked in it. Frames mode means you give it a first picture and a last picture, and it fills in the movement.',
           'Any video tool that takes a start frame and an end frame will work.',
           'Video tools charge credits for each clip. This reel is three clips, plus any you redo, so check what your plan includes before you start.',
           'A phone is fine for the little prompts. The giant prompt is easier on a computer.',
-          'For the giant prompt: the strongest model you can get, Claude Fable or Astra 6.3. A smaller model skips the checks, and that is when the screen starts to jump.',
         ],
         links: [
           { label: 'Google Flow', href: 'https://labs.google/fx/tools/flow' },
@@ -95,7 +89,7 @@ export const CHRISTMAS_PROFILE_PACK: PackPageContent = {
       },
       {
         title: 'Before you start',
-        text: 'In steps 6a to 6c the image tool redraws your screen, so check that the layout matches in all three keyframes before you make any video. If it keeps drifting, switch to the giant prompt at the top of this page: it locks your real screenshot in place.',
+        text: 'A keyframe is one still picture that a video clip starts or ends on. You make three. In steps 6a to 6c the image tool redraws your screen, so check that the layout matches in all three keyframes before you make any video. If it keeps drifting, switch to the giant prompt at the top of this page: it locks your real screenshot in place.',
       },
       {
         title: 'Step 1. Screenshot your profile',
@@ -136,7 +130,7 @@ export const CHRISTMAS_PROFILE_PACK: PackPageContent = {
       },
       {
         title: 'Step 6a. Keyframe 1: you, climbed out',
-        text: 'A keyframe is one still picture that a video clip starts or ends on. Now you put yourself inside your profile, three times. For this one attach the empty-photo screen from step 2, then your character sheet.',
+        text: 'Now you put yourself inside your profile, three times. For this one attach the empty-photo screen from step 2, then your character sheet.',
         prompt: { label: 'Prompt: keyframe 1', text: keyframePrompt(KEYFRAME_1) },
         image: { src: `${IMG}/keyframe-1-climbed-out.webp`, alt: 'Joe standing in front of his profile with a coil of unlit fairy lights over one shoulder.', ...PHONE, caption: 'My keyframe 1.' },
       },
