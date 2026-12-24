@@ -161,7 +161,7 @@ useEffect(() => {
 />
 ```
 
-The modal submission is shared — `/api/lead-magnet` with `{ email, source: slug, journeyId }`. Do not bypass it. Do not customize the modal's body copy. `headingOverride` is the only per-giveaway adjustment. Modal component: `src/components/giveaways/GiveawayEmailModal.tsx`. Reference implementation for copy-prompt: `src/app/giveaways/guardog/page.tsx`. Reference implementation for auto-popup: `src/app/giveaways/compare/page.tsx`.
+The modal submission is shared — `/api/lead-magnet` with `{ email, source: slug, journeyId }`. Do not bypass it. Do not customize the modal's body copy. `headingOverride` is the only per-giveaway adjustment. Exception (Joe, 2026-12-24): a pack page may set `emailBody` and `emailButton` when the free thing needs no email, so the ask reads as "this is free, want more like it?" (see `christmas-profile`). Modal component: `src/components/giveaways/GiveawayEmailModal.tsx`. Reference implementation for copy-prompt: `src/app/giveaways/guardog/page.tsx`. Reference implementation for auto-popup: `src/app/giveaways/compare/page.tsx`.
 
 **Preferred component for auto-popup pages:** use `<GiveawayAutoModal slug="<slug>" headingOverride="..." />`. It encapsulates the state, timer, sessionStorage, and `showCopiedBadge={false}` so the page only adds two lines: an import and a single JSX tag. Source: `src/components/giveaways/GiveawayAutoModal.tsx`. The legacy inline pattern (useState + useEffect + setTimeout + sessionStorage + GiveawayEmailModal) is still accepted by the test but should not be used in new pages.
 

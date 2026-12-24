@@ -555,6 +555,8 @@ export default function PackPage({
           onClose={() => setEmailOpen(false)}
           showCopiedBadge={askedAfterCopy}
           headingOverride={c.emailHeading}
+          bodyOverride={c.emailBody}
+          buttonOverride={c.emailButton}
         />
       )}
     </div>

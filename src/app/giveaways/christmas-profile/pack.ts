@@ -195,5 +195,7 @@ export const CHRISTMAS_PROFILE_PACK: PackPageContent = {
   ],
   bridge:
     'You came to dress up your Instagram profile. When people tap the link on it, they need a good place to land, and a website you own is that place.',
-  emailHeading: 'Want the prompts link by email too?',
+  emailHeading: 'Want more free prompts like this?',
+  emailBody: "This one is free. No email needed, it's already yours. If you'd like more free giveaways like it, put in your email and I'll send you each new one as I make it. Unsubscribe anytime.",
+  emailButton: 'Send me the free ones',
 }
