@@ -126,6 +126,9 @@ export type PackPageContent = {
   bridge: string
   /** Heading for the one email ask (only shown to people who did not come from the DM). */
   emailHeading: string
+  /** Optional body and button label for the email ask on this page. */
+  emailBody?: string
+  emailButton?: string
   /** True for giveaways promised as "no sign-up at all" (never ask for an email, even once). */
   noEmailAsk?: boolean
 }
