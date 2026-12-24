@@ -49,11 +49,11 @@ export const CHRISTMAS_PROFILE_PACK: PackPageContent = {
   get: {
     heading: 'Pick your way: one giant prompt, or lots of little ones.',
     intro:
-      'Both make the same reel. The giant prompt is below: open a new chat in your strongest model, Claude Fable or Astra 6.3, with image generation and code tools on. Attach your profile screenshot and two or three photos of you, then paste it. It keeps your real screenshot locked as the background and pastes you and the decorations on top, so the screen never jumps. It shows you four pictures, waits for your OK, then writes your three video prompts.',
+      'Both make the same reel. The giant prompt is below. Open a new chat and pick the top model in its model menu. For me that is Claude Fable or Astra 6.3. It works best in a chat that can draw pictures and run code, and on a computer. If your chat cannot do one of those, the prompt notices and tells you which steps to do by hand. Attach your profile screenshot and two or three photos of you, then paste it. It keeps your real screenshot locked as the background and pastes you and the decorations on top, so the screen never jumps. It shows you four pictures, waits for your OK, then writes your three video prompts.',
     note: {
       lead: 'On a free or smaller model, or want to make each picture yourself?',
-      link: { label: 'Use the little prompts', target: 'guide' },
-      rest: 'They are the 8 steps I did by hand.',
+      link: { label: 'Use the little prompts instead.', target: 'guide' },
+      rest: 'They are the 8 steps I did by hand, and they work on a phone.',
     },
     secondary: [
       { label: 'Open Claude', href: 'https://claude.ai/new' },
@@ -78,12 +78,19 @@ export const CHRISTMAS_PROFILE_PACK: PackPageContent = {
         links: [{ label: 'Paulo Shimada on Instagram', href: PAULO_INSTAGRAM }],
       },
       {
-        title: 'What I used',
+        title: 'What you need',
         bullets: [
-          'Stills: an AI image tool that can edit a screenshot and keep the rest unchanged. I used the image tool inside ChatGPT. Nano Banana works too.',
-          'Video: Google Flow, with Omni 1.2 Flash in Frames mode, 9:16, 720p.',
+          'About 10 minutes for a first win: steps 1 to 3 give you a decorated picture of your profile, which you can post as a still.',
+          'For the pictures: an AI image tool that can edit a screenshot and keep the rest unchanged. I used the image tool inside ChatGPT. Nano Banana, the image tool inside Google Gemini, works too.',
+          'For the video: Google Flow, with Omni 1.2 Flash in Frames mode, 9:16, 720p. Flow is the video maker from Google. Omni 1.2 Flash is the video model I picked in it. Frames mode means you give it a first picture and a last picture, and it fills in the movement.',
           'Any video tool that takes a start frame and an end frame will work.',
+          'Video tools charge credits for each clip. This reel is three clips, plus any you redo, so check what your plan includes before you start.',
+          'A phone is fine for the little prompts. The giant prompt is easier on a computer.',
           'For the giant prompt: the strongest model you can get, Claude Fable or Astra 6.3. A smaller model skips the checks, and that is when the screen starts to jump.',
+        ],
+        links: [
+          { label: 'Google Flow', href: 'https://labs.google/fx/tools/flow' },
+          { label: 'Google Gemini', href: 'https://gemini.google.com/' },
         ],
       },
       {
@@ -93,10 +100,10 @@ export const CHRISTMAS_PROFILE_PACK: PackPageContent = {
       {
         title: 'Step 1. Screenshot your profile',
         steps: [
-          'Switch Instagram to dark mode.',
-          'Take a screenshot of your profile.',
-          'Crop off the floating nav bar at the bottom.',
-          'Crop it to 9:16 (1080x1920).',
+          'Switch to dark mode. Instagram follows your phone, so turn on dark mode in your phone display settings.',
+          'Open your own profile and take a screenshot.',
+          'In your phone photo editor, crop off the row of buttons at the very bottom (home, search, reels).',
+          'Crop it to 9:16, the tall phone shape. Most photo editors have a 9:16 button.',
         ],
       },
       {
@@ -113,7 +120,7 @@ export const CHRISTMAS_PROFILE_PACK: PackPageContent = {
       },
       {
         title: 'Step 4. Make a character sheet of you',
-        text: 'Attach 2 clear photos of yourself. In the square brackets, describe your outfit.',
+        text: 'A character sheet is one picture that shows you from several angles, so the AI draws the same person every time. Attach 2 clear photos of yourself. In the square brackets, describe your outfit.',
         prompt: { label: 'Prompt: character sheet', text: CHARACTER_SHEET },
         image: { src: `${IMG}/character-sheet.webp`, alt: 'A character sheet of Joe: head from four angles, two full-body views and three expressions.', width: 1200, height: 676, caption: 'My character sheet.' },
       },
@@ -129,7 +136,7 @@ export const CHRISTMAS_PROFILE_PACK: PackPageContent = {
       },
       {
         title: 'Step 6a. Keyframe 1: you, climbed out',
-        text: 'Now you put yourself inside your profile, three times. For this one attach the empty-photo screen from step 2, then your character sheet.',
+        text: 'A keyframe is one still picture that a video clip starts or ends on. Now you put yourself inside your profile, three times. For this one attach the empty-photo screen from step 2, then your character sheet.',
         prompt: { label: 'Prompt: keyframe 1', text: keyframePrompt(KEYFRAME_1) },
         image: { src: `${IMG}/keyframe-1-climbed-out.webp`, alt: 'Joe standing in front of his profile with a coil of unlit fairy lights over one shoulder.', ...PHONE, caption: 'My keyframe 1.' },
       },
@@ -152,30 +159,21 @@ export const CHRISTMAS_PROFILE_PACK: PackPageContent = {
       },
       {
         title: 'Step 7b. Clip B, 8 seconds',
-        text: 'Start frame: keyframe 1. End frame: keyframe 2.',
+        text: 'Start frame: keyframe 1. End frame: keyframe 2. The prompt says "the man" and "he". Change those words to match you.',
         prompt: { label: 'Prompt: clip B', text: CLIP_B },
       },
       {
         title: 'Step 7c. Clip C, 8 seconds',
-        text: 'Start frame: keyframe 2. End frame: keyframe 3.',
+        text: 'Start frame: keyframe 2. End frame: keyframe 3. The prompt says "the man" and "he". Change those words to match you.',
         prompt: { label: 'Prompt: clip C', text: CLIP_C },
       },
       {
         title: 'Step 8. Edit',
         steps: [
-          'Join the three clips in order. Each one ends on the frame the next one starts on.',
+          'Join the three clips in order in any free video editor. CapCut and Edits, the editor from Instagram, both work. Each clip ends on the frame the next one starts on.',
           'Add music.',
           'Add your call to action as text on the final shot.',
-        ],
-      },
-      {
-        title: 'Tips that mattered',
-        bullets: [
-          'Use dark mode, or the lights barely show.',
-          'List every word and number on your profile in the edit prompts, then check each one after every edit.',
-          'Use search by file name when you pick frames in Flow. The list reorders itself.',
-          'Write "fixed camera, no zoom" and "the background stays unchanged" in every video prompt.',
-          'Keep generated speech out. Add your real voice or text in the edit.',
+          'Post it, and credit Paulo Shimada (@pauloshimas) in your caption.',
         ],
       },
       {
@@ -199,10 +197,6 @@ export const CHRISTMAS_PROFILE_PACK: PackPageContent = {
     { q: 'I picked the wrong frame in Flow', a: 'Use search by file name when you pick frames. The list reorders itself.' },
     { q: 'The video has a voice I did not ask for', a: 'Keep generated speech out. The clip prompts say no speech. Add your real voice or text in the edit.' },
     { q: 'I do not use Google Flow', a: 'Any video tool that takes a start frame and an end frame will work. I used Google Flow with Omni 1.2 Flash in Frames mode.' },
-    {
-      q: 'Whose idea is this?',
-      a: 'Paulo Shimada (@pauloshimas on Instagram). His original reel went up on 9 December 2026. My version adds the present twist and the three-clip method.',
-    },
     { q: 'None of these fixed it', email: 'joe@mastermindshq.business', a: 'Say which step you were on and paste what you saw.' },
   ],
   bridge:
