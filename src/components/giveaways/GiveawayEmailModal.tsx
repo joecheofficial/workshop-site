@@ -10,13 +10,17 @@ type Props = {
   onClose: () => void
   /** If set, replaces the default "Your prompt is ready to paste..." heading. */
   headingOverride?: string
+  /** Per-page body copy for the ask. Falls back to the shared line. */
+  bodyOverride?: string
+  /** Per-page label for the submit button. */
+  buttonOverride?: string
   /** Default true. Set false for overview/guide giveaways where nothing was copied. */
   showCopiedBadge?: boolean
 }
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-export default function GiveawayEmailModal({ slug, isOpen, onClose, headingOverride, showCopiedBadge = true }: Props) {
+export default function GiveawayEmailModal({ slug, isOpen, onClose, headingOverride, bodyOverride, buttonOverride, showCopiedBadge = true }: Props) {
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
@@ -130,7 +134,7 @@ export default function GiveawayEmailModal({ slug, isOpen, onClose, headingOverr
               {headingOverride || 'Your prompt is ready to paste into Claude Code or Codex.'}
             </h3>
             <p className="mt-3 sm:mt-4 text-[13px] sm:text-[15px] leading-[1.55] sm:leading-7 text-[#FCF4EB]/70">
-              Drop your email and I&apos;ll send you more detailed instructions, setup notes, and everything I ship as it comes out. Every week there is something new. Unsubscribe anytime.
+              {bodyOverride || 'Drop your email and I\'ll send you more detailed instructions, setup notes, and everything I ship as it comes out. Every week there is something new. Unsubscribe anytime.'}
             </p>
 
             <form onSubmit={handleSubmit} noValidate className="mt-4 sm:mt-5 flex flex-col gap-2.5 sm:gap-3">
@@ -154,7 +158,7 @@ export default function GiveawayEmailModal({ slug, isOpen, onClose, headingOverr
                 disabled={status === 'submitting'}
                 className="inline-flex items-center justify-center rounded-xl bg-[#8B79D4] px-6 py-3 sm:py-3.5 text-[14px] sm:text-[15px] font-bold text-[#FCF4EB] transition hover:bg-[#6e5db8] active:scale-[0.98] disabled:opacity-60"
               >
-                {status === 'submitting' ? 'Sending...' : 'Send me future skills'}
+                {status === 'submitting' ? 'Sending...' : (buttonOverride || 'Send me future skills')}
               </button>
               {errorMsg ? (
                 <p className="text-[13px] text-[#F5C3C6]">{errorMsg}</p>
