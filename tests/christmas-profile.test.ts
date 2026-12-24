@@ -6,6 +6,7 @@ import { CHRISTMAS_PROFILE_PACK, PAULO_INSTAGRAM } from '../src/app/giveaways/ch
 import { DIRECTOR } from '../src/app/giveaways/christmas-profile/director'
 import * as PROMPTS from '../src/app/giveaways/christmas-profile/prompts'
 import { getGiveaway } from '../src/lib/giveaways'
+import { websiteGiveawayEmail } from '../src/lib/generic-giveaway-email'
 import { packHasAction, validatePackContent } from '../src/lib/pack-page'
 
 const ROOT = join(__dirname, '..')
@@ -27,8 +28,8 @@ test('every prompt is in a copy block, in step order, word for word', () => {
   assert.equal(packHasAction(c), true)
   const copied = sections.filter((s) => s.prompt).map((s) => s.prompt!.text)
   const k = PROMPTS.keyframePrompt
+  assert.equal(c.get?.command?.text, DIRECTOR, 'the giant prompt is the first copy block on the page')
   assert.deepEqual(copied, [
-    DIRECTOR,
     PROMPTS.EMPTY_PHOTO,
     PROMPTS.DECORATE,
     PROMPTS.CHARACTER_SHEET,
@@ -42,7 +43,7 @@ test('every prompt is in a copy block, in step order, word for word', () => {
     PROMPTS.CLIP_C,
   ])
   // Each keyframe copy is ready to paste: the shared opening, then its own lines.
-  for (const p of copied.slice(6, 9)) assert.ok(p.startsWith('Vertical 9:16, 1080x1920.'))
+  for (const p of copied.slice(5, 8)) assert.ok(p.startsWith('Vertical 9:16, 1080x1920.'))
   const steps = sections.map((s) => s.title.match(/^Step (\d)/)?.[1]).filter(Boolean)
   assert.deepEqual([...new Set(steps)], ['1', '2', '3', '4', '5', '6', '7', '8'])
   assert.equal(new Set(sections.map((s) => s.title)).size, sections.length, 'guide titles are React keys, so they must be unique')
@@ -73,8 +74,9 @@ test('the example stills ship in public/ as small webp files, and nothing promis
   }
   assert.ok(statSync(join(ROOT, 'public', 'giveaways', 'christmas-profile', 'og.jpg')).size > 1000)
   assert.doesNotMatch(JSON.stringify(c), /book a call|hop on|I will look at|I'll look at|send me yours/i)
-  // No email ask until this slug has a link email to send back (see pack.ts).
-  assert.equal(c.noEmailAsk, true)
+  // One email ask after the first copy, and the website link email exists for this slug.
+  assert.notEqual(c.noEmailAsk, true)
+  assert.ok(websiteGiveawayEmail('christmas-profile'))
 })
 
 test('the Director prompt meets the prompt standard and names the strong models', () => {
@@ -84,7 +86,8 @@ test('the Director prompt meets the prompt standard and names the strong models'
   assert.match(DIRECTOR, /Never ask an image model to redraw my profile screen/)
   assert.match(DIRECTOR, /Claude Fable or Astra 6\.3/)
   assert.doesNotMatch(DIRECTOR, /\u2014|\bDM\b/)
-  const s = sections.find((x) => x.prompt?.text === DIRECTOR)!
-  assert.match(s.text || '', /Claude Fable or Astra 6\.3/)
-  assert.ok(sections.indexOf(s) < sections.findIndex((x) => /^Step 1/.test(x.title)), 'Director prompt comes before the manual steps')
+  assert.match(c.get?.intro || '', /Claude Fable or Astra 6\.3/)
+  // The choice is offered up front: giant prompt first, little prompts second.
+  assert.deepEqual(c.jumps.map((x) => [x.target, x.label]), [['get', 'One giant prompt'], ['guide', 'Lots of little prompts'], ['stuck', 'Get unstuck']])
+  assert.equal(c.get?.note?.link?.target, 'guide')
 })
