@@ -2546,10 +2546,10 @@ My rules:
       'You start on your computer, because that is where the work happens. Then you add the phone app and sign in with the same account. After that you can be out for a walk, say what to change, and it starts at home. T3 Code is free and open source. You still pay for the AI you connect to it.',
     steps: [
       'Reading this on your phone? Open this page on your computer first. Click the download button above and install T3 Code. It works on Mac, Windows and Linux. The app may show up as T3 Code (Beta). That is the right one.',
-      'Open it and connect the AI you already use. On the Welcome page, click Set up next to Claude, Codex or Antigravity (that is how you use Gemini), then sign in. One is enough to start.',
+      'Open it and connect the AI you already use. On the Welcome page, click Set up next to Claude, Codex or Antigravity (that is how you use Gemini), then sign in. One is enough to start. Then pick a project. A project is just the folder with your work in it. T3 Code finds the ones you already used with Claude Code or Codex. Not there? Drag your folder onto the list on the left.',
       'Make it ask before it acts. Go to Settings, Threads, New threads, Permissions and pick Supervised. Do this before your first job, because it starts on Full access, which does not ask.',
       'Switch on the phone link. On your computer, go to Settings, then Sharing & access. Sign in and turn on T3 Connect. On the same page, turn on Require approval for new devices.',
-      'Get the T3 Code app on your phone (the links are below) and sign in with the same T3 Connect account. If it asks for a code, approve it on your computer. Your computer shows up by itself. Pick it and send your first job.',
+      'Get the T3 Code app on your phone (the links are below) and sign in with the same T3 Connect account. If it asks for a code, approve it on your computer. Your computer shows up by itself. Pick your project and send the first job from this page.',
     ],
     howIUse: [
       'Start with something small and safe, like changing one line on a page. Watch how it asks for your OK.',
@@ -2573,7 +2573,7 @@ My rules:
     level: 'builder',
     who: 'You already use Claude Code or Codex and want to keep work moving when you are away from your desk. New to all this? Start with one tool and get good with it first. This page will still be here.',
     needs:
-      'A computer that can stay on, an iPhone or Android phone, and your own plan with Claude, Codex or Gemini. Mac, Windows and Linux all work.',
+      'A computer that can stay on, a phone, and your own plan with Claude, Codex or Gemini.',
     ticks: ['No sign-up here', 'Free and open source', 'iPhone and Android'],
     claudePrompt: `Help me set up T3 Code on this computer so I can use it from my phone.
 
@@ -2593,7 +2593,7 @@ Do not sign me up for anything, do not type any password, and ask me before you 
       'One T3 Connect account. You use the same one on the computer and the phone.',
     ],
     usePrompt: {
-      title: 'Your first job from the phone',
+      title: 'Your first job from the phone (pick your project, then paste this)',
       text: `Look at this project and tell me in plain English what it does.
 Then suggest one small improvement I can check in under five minutes.
 Do not change anything until I say yes.`,
@@ -2612,9 +2612,7 @@ Do not change anything until I say yes.`,
     ],
     limits: [
       'It is still in beta, so expect a few rough edges.',
-      'The app costs nothing. The AI behind it is your own plan, with its normal limits.',
       'The phone link (T3 Connect) is free for up to 3 computers. Phones do not count.',
-      'New jobs start on Full access unless you change it. That means it runs commands and edits files without asking. Pick Supervised first.',
       'Even on Supervised, some AIs can read files without asking you.',
       'Your code goes from your computer to the AI you picked, not to T3. The app does send usage numbers by default. You can turn that off in Settings, General, Privacy & telemetry.',
       'Free and open source under the MIT licence. These steps follow the official T3 Code guide, checked on 29 December 2026. Apps change, so your screen may look a little different.',
@@ -2622,7 +2620,11 @@ Do not change anything until I say yes.`,
     stuck: [
       {
         q: 'My phone does not see my computer',
-        a: 'Check three things. The computer is on and awake, T3 Code is open on it, and both use the same T3 Connect account. Still nothing? On your computer open Settings, Environments, pick the computer and click Details. The first failed check tells you why.',
+        a: 'Check three things. The computer is on and awake, T3 Code is open on it, and both use the same T3 Connect account. Still nothing? On your phone open Settings, then Environments, pick the computer and tap Details. The first failed check tells you why.',
+      },
+      {
+        q: 'How do I stop my computer from going to sleep?',
+        a: 'Keep it plugged in. On a MacBook, open System Settings, Battery, Options and turn on Prevent automatic sleeping on power adapter when the display is off. Keep the lid open. On Windows, open Settings, System, Power and set sleep to Never while it is plugged in.',
       },
       {
         q: 'It stopped when I closed the window on my computer',
