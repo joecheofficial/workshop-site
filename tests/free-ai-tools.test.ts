@@ -46,6 +46,8 @@ const WEEK2: Record<string, { slug: string; level: 'beginner' | 'builder'; offer
   NOTETAKER: { slug: 'free-ai-yogurt', level: 'beginner' },
   // Our own Sales Coach skill (8 Dec 2026), Claude app upload or paste-in prompt = beginner.
   CLOSE: { slug: 'free-ai-sales-coach', level: 'beginner' },
+  // Carousel Mon 4 Jan 2027 (Illy approved 2026-12-29): T3 Code from your phone, for people already on Claude Code or Codex = builder.
+  PHONE: { slug: 'free-ai-t3-code', level: 'builder' },
 }
 
 /** The first ten entries that still render the original 3-step page (SKILLS moved to the skill-list page). */
@@ -240,4 +242,18 @@ test('Sales Coach: the download is real, the copy card is the shipped prompt, st
   for (const s of pack.guide!.sections.slice(0, 3)) assert.ok(s.prompt?.text.startsWith('Use my sales coach.'), `${s.title} needs a line to copy`)
   // Our private methods and other people's names never go on the public page.
   assert.ok(!/GOCSP|GOSP|hormozi|\bmentor\b/i.test(JSON.stringify(pack)))
+})
+
+// PHONE carousel (4 Jan 2027): T3 Code starts on Full access, so the safe setting must come before the first job.
+test('T3 Code: Supervised comes before the phone link, both phone apps are linked, costs are said up front', () => {
+  const t = FREE_AI_TOOLS.find((x) => x.keyword === 'PHONE')!
+  const safe = t.steps.findIndex((s) => s.includes('Supervised'))
+  const link = t.steps.findIndex((s) => s.includes('T3 Connect'))
+  assert.ok(safe >= 0 && link > safe, 'the Supervised step must come before the phone link')
+  for (const host of ['https://apps.apple.com/', 'https://play.google.com/']) {
+    assert.ok(t.links.some((l) => l.url.startsWith(host)), `missing ${host}`)
+  }
+  assert.ok(t.intro.includes('You still pay for the AI'), 'say the AI is not free')
+  assert.ok(JSON.stringify(t).includes('stay on and awake'), 'say the computer must stay on')
+  assert.deepEqual(validatePackContent(freeAiToolPack(t.slug)), [])
 })

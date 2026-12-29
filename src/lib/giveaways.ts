@@ -541,6 +541,14 @@ export const giveaways: Giveaway[] = [
     badge: 'Prompts',
     badgeVariant: 'pink',
   },
+  {
+    slug: 'free-ai-t3-code',
+    title: 'Free AI Tools: T3 Code setup notes',
+    description: 'Run Claude, Codex and Gemini from your phone. Your computer does the work, your phone is the remote control. Five steps, with the safe setting first.',
+    icon: '◆',
+    badge: 'Free Tool',
+    badgeVariant: 'purple',
+  },
 ]
 
 export function getGiveaway(slug: string): Giveaway | undefined {

@@ -2530,6 +2530,120 @@ My rules:
       },
     ],
   },
+  {
+    // Carousel "Run your AI team from your phone" (Mon 4 Jan 2027), keyword PHONE, Illy approved 2026-12-29.
+    // Facts: T3 Code's own docs (github.com/pingdotgg/t3code/tree/main/docs/user: install, remote-access,
+    // permission-modes, faq), read 29 Dec 2026, version 0.1.18. Stars from the GitHub API the same day.
+    slug: 'free-ai-t3-code',
+    keyword: 'PHONE',
+    name: 'T3 Code',
+    tagline: 'Your computer does the work. Your phone is the remote control.',
+    subline:
+      'T3 Code is a free app that puts Claude, Codex and Gemini in one place. You set it up once on your computer, then you run it from your phone. This page walks you through both.',
+    toolUrl: 'https://t3.codes/download',
+    primaryLabel: 'Download T3 Code for your computer',
+    intro:
+      'You start on your computer, because that is where the work happens. Then you add the phone app and sign in with the same account. After that you can be out for a walk, say what to change, and it starts at home. T3 Code is free and open source. You still pay for the AI you connect to it.',
+    steps: [
+      'Reading this on your phone? Open this page on your computer first. Click the download button above and install T3 Code. It works on Mac, Windows and Linux. The app may show up as T3 Code (Beta). That is the right one.',
+      'Open it and connect the AI you already use. On the Welcome page, click Set up next to Claude, Codex or Antigravity (that is how you use Gemini), then sign in. One is enough to start. Then pick a project. A project is just the folder with your work in it. T3 Code finds the ones you already used with Claude Code or Codex. Not there? Drag your folder onto the list on the left.',
+      'Make it ask before it acts. Go to Settings, Threads, New threads, Permissions and pick Supervised. Do this before your first job, because it starts on Full access, which does not ask.',
+      'Switch on the phone link. On your computer, go to Settings, then Sharing & access. Sign in and turn on T3 Connect. On the same page, turn on Require approval for new devices.',
+      'Get the T3 Code app on your phone (the links are below) and sign in with the same T3 Connect account. If it asks for a code, approve it on your computer. Your computer shows up by itself. Pick your project and send the first job from this page.',
+    ],
+    howIUse: [
+      'Start with something small and safe, like changing one line on a page. Watch how it asks for your OK.',
+      'Talk instead of typing. The phone app has voice input, so you can say what you want changed.',
+      'Ask one AI to build and a second one to check the work. Two different AIs catch different mistakes.',
+      'Read each request before you tap yes. If you do not understand it, ask what it does first.',
+    ],
+    goodToKnow:
+      'The app is free and open source (MIT). You pay for the AI you connect, like your Claude or ChatGPT plan, and work you start from your phone counts towards that plan. The phone link is free for up to 3 computers. Your computer has to stay on and awake.',
+    links: [
+      { label: 'Download T3 Code for your computer', url: 'https://t3.codes/download' },
+      { label: 'T3 Code for iPhone (App Store)', url: 'https://apps.apple.com/us/app/t3-code-remote-claude-more/id6787819824' },
+      { label: 'T3 Code for Android (Google Play)', url: 'https://play.google.com/store/apps/details?id=com.t3tools.t3code' },
+      { label: 'The official phone setup guide', url: 'https://github.com/pingdotgg/t3code/blob/main/docs/user/remote-access.md' },
+      { label: 'The code on GitHub', url: 'https://github.com/pingdotgg/t3code' },
+    ],
+    githubUrl: 'https://github.com/pingdotgg/t3code',
+    stars: 116572,
+    license: 'MIT',
+    why: 'Claude, Codex and Gemini in one free app, and your phone becomes the remote control for the computer at home.',
+    level: 'builder',
+    who: 'You already use Claude Code or Codex and want to keep work moving when you are away from your desk. New to all this? Start with one tool and get good with it first. This page will still be here.',
+    needs:
+      'A computer that can stay on, a phone, and your own plan with Claude, Codex or Gemini.',
+    ticks: ['No sign-up here', 'Free and open source', 'iPhone and Android'],
+    claudePrompt: `Help me set up T3 Code on this computer so I can use it from my phone.
+
+1. Check which system this is (Mac, Windows or Linux) and whether T3 Code is already installed.
+2. If it is not installed, use the official way only. On a Mac: brew install --cask t3-code. On Windows: winget install T3Tools.T3Code. If that does not work, send me to https://t3.codes/download and stop there.
+3. Check that Claude Code or Codex is installed and signed in here. If not, tell me the one command to run. I will sign in myself.
+4. Then walk me through these in the T3 Code app, one at a time, and wait for me after each one:
+   a. Settings, Threads, New threads, Permissions: pick Supervised.
+   b. Settings, Sharing & access: sign in, turn on T3 Connect, and turn on Require approval for new devices.
+5. Tell me how to stop this computer from going to sleep while it is plugged in. Do not change that setting yourself.
+
+Do not sign me up for anything, do not type any password, and ask me before you install anything.`,
+    requirements: [
+      'A computer that stays on and awake while you are out. That is where the work runs.',
+      'At least one AI that is signed in on that computer: Claude, Codex, or Gemini through Google Antigravity.',
+      'An iPhone or Android phone with the T3 Code app.',
+      'One T3 Connect account. You use the same one on the computer and the phone.',
+    ],
+    usePrompt: {
+      title: 'Your first job from the phone (pick your project, then paste this)',
+      text: `Look at this project and tell me in plain English what it does.
+Then suggest one small improvement I can check in under five minutes.
+Do not change anything until I say yes.`,
+    },
+    does: [
+      'Put Claude, Codex, Gemini and others in one app',
+      'Show every job in one list, with the ones that need your OK',
+      'Let you start, steer and approve work from your phone',
+      'Take voice input on iPhone and Android',
+      'Run on Mac, Windows and Linux',
+    ],
+    doesNot: [
+      'Come with its own AI. You connect the one you already pay for',
+      'Work when your computer is off or asleep',
+      'Ask before it acts, until you switch it to Supervised',
+    ],
+    limits: [
+      'It is still in beta, so expect a few rough edges.',
+      'The phone link (T3 Connect) is free for up to 3 computers. Phones do not count.',
+      'Even on Supervised, some AIs can read files without asking you.',
+      'Your code goes from your computer to the AI you picked, not to T3. The app does send usage numbers by default. You can turn that off in Settings, General, Privacy & telemetry.',
+      'Free and open source under the MIT licence. These steps follow the official T3 Code guide, checked on 29 December 2026. Apps change, so your screen may look a little different.',
+    ],
+    stuck: [
+      {
+        q: 'My phone does not see my computer',
+        a: 'Check three things. The computer is on and awake, T3 Code is open on it, and both use the same T3 Connect account. Still nothing? On your phone open Settings, then Environments, pick the computer and tap Details. The first failed check tells you why.',
+      },
+      {
+        q: 'How do I stop my computer from going to sleep?',
+        a: 'Keep it plugged in. On a MacBook, open System Settings, Battery, Options and turn on Prevent automatic sleeping on power adapter when the display is off. Keep the lid open. On Windows, open Settings, System, Power and set sleep to Never while it is plugged in.',
+      },
+      {
+        q: 'It stopped when I closed the window on my computer',
+        a: 'Closing the last window stops T3 Code. Leave it open and minimise it. On Windows and Linux you can also turn on Keep running in tray in Settings, Labs.',
+      },
+      {
+        q: 'Claude or Codex does not show up',
+        a: 'It has to be installed and signed in on the computer, not on the phone. Open Settings, then Providers, and sign in there.',
+      },
+      {
+        q: 'It did something without asking me',
+        a: 'That job was on Full access. Change the permissions on that job to Supervised, then set Supervised as the default in Settings, Threads, New threads.',
+      },
+      {
+        q: 'Can I use it without a computer?',
+        a: 'Not on its own. The phone is the remote control. The work needs a computer or a server that stays on.',
+      },
+    ],
+  },
 ]
 
 const BY_SLUG: Record<string, FreeAiTool> = Object.fromEntries(FREE_AI_TOOLS.map((t) => [t.slug, t]))
