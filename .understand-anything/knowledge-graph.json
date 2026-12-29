@@ -1,23 +1,20 @@
 {
   "version": "1.0.0",
   "project": {
-    "name": "masterminds-workshop",
+    "name": "workshop-site",
     "languages": [
       "TypeScript",
-      "JavaScript",
-      "CSS",
-      "HTML",
-      "JSON"
+      "TSX",
+      "Markdown",
+      "JavaScript"
     ],
     "frameworks": [
       "Next.js",
-      "React",
-      "Framer Motion",
-      "Tailwind CSS"
+      "React"
     ],
-    "description": "Masterminds Workshop Site — a Next.js application for displaying workshop information, courses, and giveaways with advanced animations and interactive components.",
-    "analyzedAt": "2026-12-24T20:07:40Z",
-    "gitCommitHash": "4a12d8f1469fed1f27fa30674f63be32223f42e0"
+    "description": "The site for Joe Che's workshop, event booking, giveaway distribution, and AI tool links.",
+    "analyzedAt": "2026-12-29T20:02:50Z",
+    "gitCommitHash": "a5f8a48e9d6efade3227b7fc31714c2865d9a8ab"
   },
   "nodes": [
     {
@@ -1696,6 +1693,321 @@
       "complexity": "moderate"
     },
     {
+      "id": "file:src/app/giveaways/free-ai-t3-code/layout.tsx:metadata",
+      "name": "metadata",
+      "type": "export",
+      "category": "constant",
+      "file": "src/app/giveaways/free-ai-t3-code/layout.tsx",
+      "line": 6,
+      "summary": "Next.js metadata export for T3 Code giveaway page; defines SEO metadata including title, description, keywords, OpenGraph and Twitter cards",
+      "tags": [
+        "seo",
+        "metadata",
+        "next.js-layout"
+      ],
+      "returnType": "Metadata",
+      "scope": "export",
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/giveaways/free-ai-t3-code/layout.tsx:Layout",
+      "name": "Layout",
+      "type": "component",
+      "category": "function",
+      "file": "src/app/giveaways/free-ai-t3-code/layout.tsx",
+      "line": 29,
+      "summary": "Next.js layout component for /giveaways/free-ai-t3-code; renders children passed to nested pages",
+      "tags": [
+        "react",
+        "layout",
+        "wrapper"
+      ],
+      "params": [
+        {
+          "name": "children",
+          "type": "ReactNode"
+        }
+      ],
+      "scope": "export",
+      "isDefault": false,
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/giveaways/free-ai-t3-code/layout.tsx:URL",
+      "name": "URL",
+      "type": "constant",
+      "category": "constant",
+      "file": "src/app/giveaways/free-ai-t3-code/layout.tsx",
+      "line": 4,
+      "value": "https://workshop.mastermindshq.business/giveaways/free-ai-t3-code",
+      "summary": "Canonical URL for T3 Code giveaway page; used in metadata for SEO",
+      "tags": [
+        "url",
+        "seo-canonical"
+      ],
+      "scope": "const",
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/giveaways/free-ai-t3-code/page.tsx:FreeAiT3CodePage",
+      "name": "FreeAiT3CodePage",
+      "type": "component",
+      "category": "function",
+      "file": "src/app/giveaways/free-ai-t3-code/page.tsx",
+      "line": 8,
+      "summary": "Next.js page component for T3 Code setup guide; renders structured data (LD+JSON) and PackPage with free AI tool content",
+      "tags": [
+        "react",
+        "page",
+        "giveaway"
+      ],
+      "scope": "export",
+      "isDefault": true,
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/app/giveaways/free-ai-t3-code/page.tsx:SLUG",
+      "name": "SLUG",
+      "type": "constant",
+      "category": "constant",
+      "file": "src/app/giveaways/free-ai-t3-code/page.tsx",
+      "line": 6,
+      "value": "free-ai-t3-code",
+      "summary": "Identifier slug for T3 Code tool; used to fetch and render tool-specific content",
+      "tags": [
+        "slug",
+        "identifier"
+      ],
+      "scope": "const",
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/free-ai-tools.test.ts:KEYWORDS",
+      "name": "KEYWORDS",
+      "type": "constant",
+      "category": "constant",
+      "file": "tests/free-ai-tools.test.ts",
+      "line": 18,
+      "summary": "Array of original 10 Free AI Tool keywords (SKILLS, HANDY, BRAIN, PAPER, CALLS, SHARP, SLOTS, DRAW, INKED, LOCAL); used for validation and tracking",
+      "tags": [
+        "test-data",
+        "keywords"
+      ],
+      "value": [
+        "SKILLS",
+        "HANDY",
+        "BRAIN",
+        "PAPER",
+        "CALLS",
+        "SHARP",
+        "SLOTS",
+        "DRAW",
+        "INKED",
+        "LOCAL"
+      ],
+      "scope": "const",
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/free-ai-tools.test.ts:WEEK2",
+      "name": "WEEK2",
+      "type": "constant",
+      "category": "constant",
+      "file": "tests/free-ai-tools.test.ts",
+      "line": 22,
+      "summary": "Record mapping Week 2+ giveaway keywords to their slug, difficulty level (beginner/builder), and optional offer ID; defines 28 tools including PHONE (T3 Code)",
+      "tags": [
+        "test-data",
+        "config",
+        "giveaways"
+      ],
+      "scope": "const",
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:__nofilepath__:ORIGINAL_TEN",
+      "name": "ORIGINAL_TEN",
+      "type": "function",
+      "category": "function",
+      "file": "tests/free-ai-tools.test.ts",
+      "line": 54,
+      "summary": "Helper function; filters first ten Free AI Tools from FREE_AI_TOOLS array, excluding those with skills property",
+      "tags": [
+        "helper",
+        "filter"
+      ],
+      "scope": "const",
+      "returnType": "FreeTool[]",
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/free-ai-tools.test.ts:test_every_free_ai_tool_present",
+      "name": "test: every Free AI Tool is present, one per keyword",
+      "type": "test",
+      "category": "test-case",
+      "file": "tests/free-ai-tools.test.ts",
+      "line": 56,
+      "summary": "Validates that FREE_AI_TOOLS array matches all keywords; checks slug uniqueness, naming pattern, step count (3-5), required copy fields, and URL format",
+      "tags": [
+        "validation",
+        "structure"
+      ],
+      "scope": "test",
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/free-ai-tools.test.ts:test_every_free_ai_tool_has_pages",
+      "name": "test: every Free AI Tool has a page, a layout and a registry entry",
+      "type": "test",
+      "category": "test-case",
+      "file": "tests/free-ai-tools.test.ts",
+      "line": 69,
+      "summary": "Verifies filesystem and code structure: each tool has page.tsx and layout.tsx files with correct SLUG constant, appears in giveaways registry, and is included in sitemap",
+      "tags": [
+        "filesystem",
+        "integration"
+      ],
+      "scope": "test",
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/free-ai-tools.test.ts:test_deliverable_and_email",
+      "name": "test: every Free AI Tool slug is deliverable and its email carries the real link",
+      "type": "test",
+      "category": "test-case",
+      "file": "tests/free-ai-tools.test.ts",
+      "line": 83,
+      "summary": "Validates email delivery: each tool is deliverable via /api/lead-magnet, generated email has correct subject, includes tool and page links, displays step count, and contains no em dashes or placeholders",
+      "tags": [
+        "email",
+        "delivery"
+      ],
+      "scope": "test",
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/free-ai-tools.test.ts:test_week2_honest_level",
+      "name": "test: Week 2 setup notes honest level, matched offer, Claude Code prompt and limits up front",
+      "type": "test",
+      "category": "test-case",
+      "file": "tests/free-ai-tools.test.ts",
+      "line": 98,
+      "summary": "Week 2 tools validation: level matches WEEK2 config, page includes offer, first block has Claude prompt (80+ chars), tool link in primary CTA, note describes requirements, guide has 4 required sections, 5+ stuck fixes, GitHub repo link, no results claims",
+      "tags": [
+        "week2",
+        "content-quality"
+      ],
+      "scope": "test",
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/free-ai-tools.test.ts:test_original_ten_unchanged",
+      "name": "test: the first ten Free AI Tools pages are unchanged by the Week 2 extras",
+      "type": "test",
+      "category": "test-case",
+      "file": "tests/free-ai-tools.test.ts",
+      "line": 125,
+      "summary": "Original 10 tools must keep their structure: no Claude prompt, level=beginner, hero button targets 'guide' instead of 'get'",
+      "tags": [
+        "regression",
+        "backwards-compat"
+      ],
+      "scope": "test",
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/free-ai-tools.test.ts:test_no_em_dashes",
+      "name": "test: page copy has no em dashes",
+      "type": "test",
+      "category": "test-case",
+      "file": "tests/free-ai-tools.test.ts",
+      "line": 135,
+      "summary": "Content quality gate: scans all tool copy source files and generated pages for em dash character (—); enforces brand consistency and email deliverability",
+      "tags": [
+        "brand-rule",
+        "content"
+      ],
+      "scope": "test",
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/free-ai-tools.test.ts:test_fx_pack_v2",
+      "name": "test: FX Pack v2.0 both keywords land on one page, v2.0 zip is real and v1.0 stays",
+      "type": "test",
+      "category": "test-case",
+      "file": "tests/free-ai-tools.test.ts",
+      "line": 147,
+      "summary": "FX Pack multi-keyword handling: keyword EDIT points to fx-pack page, FX (alsoKeywords) also maps to fx-pack, checksums match, v1.0 and v2.0 zips exist and are verified, copy mentions both 20 and 37 effects, layout metadata updated",
+      "tags": [
+        "fx-pack",
+        "versioning",
+        "checksum"
+      ],
+      "scope": "test",
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/free-ai-tools.test.ts:test_skills_10_tested",
+      "name": "test: SKILLS the 10 tested Claude skills in reel order honest about plans and tests",
+      "type": "test",
+      "category": "test-case",
+      "file": "tests/free-ai-tools.test.ts",
+      "line": 177,
+      "summary": "Claude Skills kit validation: 10 skills in exact reel order, 5 paid skills identified, all have does/test/tryIt/short/get/maker copy, link count >= 1, paid skills only have Small Business plugin, GitHub stars dated, page content validates, no results claims or exclamation marks",
+      "tags": [
+        "skills",
+        "content-audit"
+      ],
+      "scope": "test",
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/free-ai-tools.test.ts:test_skills_email_order",
+      "name": "test: skill-list email (SKILLS) opens with the gift page then the Claude settings link",
+      "type": "test",
+      "category": "test-case",
+      "file": "tests/free-ai-tools.test.ts",
+      "line": 214,
+      "summary": "Email link ordering for skill-list tools: first href targets gift page (/giveaways/slug), then text link on page URL, tool settings link comes after page link; non-skill tools keep tool link first",
+      "tags": [
+        "email",
+        "ux"
+      ],
+      "scope": "test",
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/free-ai-tools.test.ts:test_sales_coach",
+      "name": "test: Sales Coach the download is real the copy card is the shipped prompt strong points lead the guide",
+      "type": "test",
+      "category": "test-case",
+      "file": "tests/free-ai-tools.test.ts",
+      "line": 228,
+      "summary": "Sales Coach pack validation: SALES_COACH_PACK content validates, hero target=get, download zip matches tool URL, checksum verified, prompt matches START-HERE-PROMPT.md in zip, guide starts with stuck-reply/no-sell/stop-talking sections, no internal method names (GOCSP/GOSP/hormozi/mentor)",
+      "tags": [
+        "sales-coach",
+        "artifact-sync"
+      ],
+      "scope": "test",
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:tests/free-ai-tools.test.ts:test_t3_code_phone",
+      "name": "test: T3 Code Supervised comes before the phone link both phone apps are linked costs are said up front",
+      "type": "test",
+      "category": "test-case",
+      "file": "tests/free-ai-tools.test.ts",
+      "line": 248,
+      "summary": "T3 Code giveaway validation (PHONE keyword, 4 Jan 2027 carousel): Supervised safety setting step comes before T3 Connect phone link, Apple and Play Store app links present, intro states 'You still pay for the AI', mentions computer must stay on and awake, pack content validates",
+      "tags": [
+        "t3-code",
+        "safety",
+        "safety-first"
+      ],
+      "scope": "test",
+      "complexity": "moderate"
+    },
+    {
       "id": "file:src/lib/abandoned-checkout-followups.ts",
       "type": "file",
       "name": "abandoned-checkout-followups.ts",
@@ -2304,7 +2616,12 @@
         "default export function"
       ],
       "summary": "Page component for bonus workshops section with hero, tab navigation, and coming-soon panel",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/app/bonus-workshops/page.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/app/bonus-workshops/page.tsx:metadata",
@@ -2359,7 +2676,12 @@
         "default export function"
       ],
       "summary": "Index page displaying upcoming live workshop events with filtering and event details",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/app/events/page.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/app/events/page.tsx:metadata",
@@ -2412,7 +2734,12 @@
         "useMagnet custom hook"
       ],
       "summary": "All Sorted overview page with 30 capability groups, particle canvas, smooth scroll, and email capture modals",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/app/giveaways/all-sorted-overview/page.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/app/giveaways/all-sorted-overview/page.tsx:AllSortedOverviewPage",
@@ -2452,7 +2779,12 @@
         "children prop: ReactNode"
       ],
       "summary": "Layout wrapper for giveaways section with email gate component",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/app/giveaways/layout.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/app/giveaways/layout.tsx:metadata",
@@ -2507,7 +2839,12 @@
         "default export function"
       ],
       "summary": "Index page listing all available giveaways with reveal animations and staggered list",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/app/giveaways/page.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/app/giveaways/page.tsx:metadata",
@@ -2561,7 +2898,12 @@
         "default export function"
       ],
       "summary": "Home page displaying session guides with reveal animations and session cards",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/app/page.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/app/page.tsx:metadata",
@@ -2610,7 +2952,12 @@
         "default export function"
       ],
       "summary": "Resource vault page with featured resources and request information",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/app/resource-vault/page.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/app/resource-vault/page.tsx:metadata",
@@ -2700,7 +3047,12 @@
         "default export function"
       ],
       "summary": "Session 4 wrap-up page with video recording, key takeaways, participant profiles, and improvements",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/app/session/4/wrapup/page.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/app/session/4/wrapup/page.tsx:metadata",
@@ -2754,7 +3106,12 @@
         "default export function"
       ],
       "summary": "Session 5 wrap-up page (similar structure to Session 4)",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/app/session/5/wrapup/page.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/app/session/5/wrapup/page.tsx:metadata",
@@ -2801,7 +3158,12 @@
         "responsive table/card layout"
       ],
       "summary": "Displays participant data in responsive table (desktop) or card view (mobile) with avatars and participant details",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/components/ParticipantCarousel.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/components/ParticipantCarousel.tsx:ParticipantCarousel",
@@ -2838,7 +3200,12 @@
         "motion animation states"
       ],
       "summary": "Scroll-triggered reveal animation component with configurable delay and direction",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/components/Reveal.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/components/Reveal.tsx:Reveal",
@@ -2872,7 +3239,12 @@
         "conditional badge rendering"
       ],
       "summary": "Session card component displaying session number, title, description, and content badges (Prep, Guide, Bonus)",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/components/SessionCard.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/components/SessionCard.tsx:SessionCard",
@@ -2914,7 +3286,12 @@
         "motion variants"
       ],
       "summary": "Staggered list animation components: StaggerList container with StaggerItem children for sequence animations",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/components/StaggerList.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/components/StaggerList.tsx:StaggerList",
@@ -2960,7 +3337,12 @@
         "dynamic active state detection"
       ],
       "summary": "Navigation tabs component with active state detection based on current pathname",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/components/TabNav.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/components/TabNav.tsx:TabNav",
@@ -2996,7 +3378,12 @@
         "sessionStorage for dismissal tracking"
       ],
       "summary": "Auto-trigger email modal component with configurable delay and sessionStorage-based one-per-session display",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/components/giveaways/GiveawayAutoModal.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/components/giveaways/GiveawayAutoModal.tsx:GiveawayAutoModal",
@@ -3037,7 +3424,12 @@
         "NO_SIGNUP_PATHS set for exclusions"
       ],
       "summary": "Email gate wrapper triggered on copy-with-confetti success, with pathname-based slug extraction and exclusion list",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/components/giveaways/GiveawayCopyEmailGate.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/components/giveaways/GiveawayCopyEmailGate.tsx:GiveawayCopyEmailGate",
@@ -3077,7 +3469,12 @@
         "journey ID from localStorage"
       ],
       "summary": "Email capture modal with validation, submission, success state, and Meta pixel tracking integration",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/components/giveaways/GiveawayEmailModal.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/components/giveaways/GiveawayEmailModal.tsx:GiveawayEmailModal",
@@ -3114,7 +3511,12 @@
         "pause on hover"
       ],
       "summary": "Mastermind reactions carousel displaying member quotes with auto-scroll, manual navigation, and pause-on-hover",
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "src/components/sections/MastermindReactionsSection.tsx",
+      "tags": [
+        "untagged"
+      ],
+      "type": "unknown"
     },
     {
       "id": "file:symbol:src/components/sections/MastermindReactionsSection.tsx:MastermindReactionsSection",
@@ -3691,7 +4093,11 @@
         "PackPage",
         "SPEAK_HUMAN_PACK"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:speak-human/prompts:SPEAK_HUMAN_INSTALL",
@@ -3702,7 +4108,11 @@
         "SPEAK_HUMAN_INSTALL"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:speak-human/pack:SPEAK_HUMAN_PACK",
@@ -3715,7 +4125,11 @@
       "imports": [
         "PackPageContent"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:squarespace-escape/prompts:SQUARESPACE_PROMPT",
@@ -3726,7 +4140,11 @@
         "SQUARESPACE_PROMPT"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:squarespace-escape/pack:SQUARESPACE_ESCAPE_PACK",
@@ -3741,7 +4159,11 @@
         "CLAUDE_REFERRAL_URL",
         "SQUARESPACE_PROMPT"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:squarespace-escape/page:SquarespaceEscapePage",
@@ -3755,7 +4177,11 @@
         "PackPage",
         "SQUARESPACE_ESCAPE_PACK"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:stop-paying/pack:STOP_PAYING_PACK",
@@ -3768,7 +4194,11 @@
       "imports": [
         "PackPageContent"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:stop-paying/page:StopPayingPage",
@@ -3782,7 +4212,11 @@
         "PackPage",
         "STOP_PAYING_PACK"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:terminal-to-claude-desktop/pack:TERMINAL_TO_CLAUDE_DESKTOP_PACK",
@@ -3795,7 +4229,11 @@
       "imports": [
         "PackPageContent"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:terminal-to-claude-desktop/page:TerminalToClaudeDesktopPage",
@@ -3809,7 +4247,11 @@
         "PackPage",
         "TERMINAL_TO_CLAUDE_DESKTOP_PACK"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:tokens/prompts:RTK_COMMANDS",
@@ -3820,7 +4262,11 @@
         "RTK_COMMANDS"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:tokens/prompts:STARTUP_TEMPLATE",
@@ -3831,7 +4277,11 @@
         "STARTUP_TEMPLATE"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:tokens/pack:RTK_URL",
@@ -3842,7 +4292,11 @@
         "RTK_URL"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:tokens/pack:TYPESAFE_URL",
@@ -3853,7 +4307,11 @@
         "TYPESAFE_URL"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:tokens/pack:DISPATCH_URL",
@@ -3864,7 +4322,11 @@
         "DISPATCH_URL"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:tokens/pack:TOKENS_PACK",
@@ -3879,7 +4341,11 @@
         "RTK_COMMANDS",
         "STARTUP_TEMPLATE"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:tokens/page:TokensPage",
@@ -3893,7 +4359,11 @@
         "PackPage",
         "TOKENS_PACK"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:video-editor/pack:ZIP_PATH",
@@ -3904,7 +4374,11 @@
         "ZIP_PATH"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:video-editor/pack:EXAMPLE_PATH",
@@ -3915,7 +4389,11 @@
         "EXAMPLE_PATH"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:video-editor/pack:TERMINAL_LINE",
@@ -3926,7 +4404,11 @@
         "TERMINAL_LINE"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:video-editor/pack:VIDEO_EDITOR_CONTENT",
@@ -3939,7 +4421,11 @@
       "imports": [
         "PackPageContent"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:video-editor/page:VideoEditorPage",
@@ -3953,7 +4439,11 @@
         "PackPage",
         "VIDEO_EDITOR_CONTENT"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:viral-hooks/pack:VIRAL_HOOKS_PACK",
@@ -3967,7 +4457,11 @@
         "PackPageContent",
         "PackGuideSection"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:viral-hooks/page:ViralHooksPage",
@@ -3981,7 +4475,11 @@
         "PackPage",
         "VIRAL_HOOKS_PACK"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:web-design-arsenal/prompts:WEB_DESIGNER_PROMPT",
@@ -3992,7 +4490,11 @@
         "WEB_DESIGNER_PROMPT"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:web-design-arsenal/pack:WEB_DESIGN_ARSENAL_PACK",
@@ -4006,7 +4508,11 @@
         "PackPageContent",
         "WEB_DESIGNER_PROMPT"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:web-design-arsenal/page:WebDesignArsenalPage",
@@ -4020,7 +4526,11 @@
         "PackPage",
         "WEB_DESIGN_ARSENAL_PACK"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:whatsapp-agent/prompt:WHATSAPP_AGENT_PROMPT",
@@ -4031,7 +4541,11 @@
         "WHATSAPP_AGENT_PROMPT"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:whatsapp-agent/pack:ZIP_PATH",
@@ -4042,7 +4556,11 @@
         "ZIP_PATH"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:whatsapp-agent/pack:GUIDE_PDF_PATH",
@@ -4053,7 +4571,11 @@
         "GUIDE_PDF_PATH"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:whatsapp-agent/pack:WHATSAPP_AGENT_CONTENT",
@@ -4067,7 +4589,11 @@
         "PackPageContent",
         "WHATSAPP_AGENT_PROMPT"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:whatsapp-agent/page:WhatsAppAgentPage",
@@ -4081,7 +4607,11 @@
         "PackPage",
         "WHATSAPP_AGENT_CONTENT"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "function:__nofilepath__:usePackAsk",
@@ -4095,7 +4625,11 @@
         "createContext",
         "useContext"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:components/giveaways/PackPage:PackPage",
@@ -4116,7 +4650,11 @@
         "packSections",
         "PackPageContent types"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "function:__nofilepath__:freeAiToolPack",
@@ -4134,7 +4672,11 @@
         "PackGuideSection",
         "PackPageContent"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "function:__nofilepath__:freeAiToolJsonLd",
@@ -4147,7 +4689,11 @@
       "imports": [
         "getFreeAiTool"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:lib/giveaway-dm:DM_MARKER_PARAM",
@@ -4158,7 +4704,11 @@
         "DM_MARKER_PARAM"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:lib/giveaway-dm:DM_MARKER_VALUE",
@@ -4169,7 +4719,11 @@
         "DM_MARKER_VALUE"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:lib/giveaway-dm:DM_SESSION_KEY",
@@ -4180,7 +4734,11 @@
         "DM_SESSION_KEY"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "function:__nofilepath__:hasDmMarker",
@@ -4193,7 +4751,11 @@
       "imports": [
         "URLSearchParams"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "function:__nofilepath__:isFromDmVisit",
@@ -4207,7 +4769,11 @@
         "window",
         "sessionStorage"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:lib/giveaway-offer-all-sorted:ALL_SORTED_CALL_URL",
@@ -4218,7 +4784,11 @@
         "ALL_SORTED_CALL_URL"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:lib/giveaway-offer-all-sorted:ALL_SORTED_CALL_OFFER",
@@ -4231,7 +4801,11 @@
       "imports": [
         "GiveawayOffer"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:lib/pack-page:PackSectionId",
@@ -4242,7 +4816,11 @@
         "PackSectionId"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:lib/pack-page:PackTagTone",
@@ -4253,7 +4831,11 @@
         "PackTagTone"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:lib/pack-page:PackChatMessage",
@@ -4264,7 +4846,11 @@
         "PackChatMessage"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:lib/pack-page:PackTerminalLine",
@@ -4275,7 +4861,11 @@
         "PackTerminalLine"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:lib/pack-page:PackLink",
@@ -4286,7 +4876,11 @@
         "PackLink"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:lib/pack-page:PackGuideSection",
@@ -4297,7 +4891,11 @@
         "PackGuideSection"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:lib/pack-page:PackPromptField",
@@ -4308,7 +4906,11 @@
         "PackPromptField"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:lib/pack-page:PackPromptCard",
@@ -4319,7 +4921,11 @@
         "PackPromptCard"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "function:__nofilepath__:fillPrompt",
@@ -4332,7 +4938,11 @@
       "imports": [
         "PackPromptCard"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:lib/pack-page:PackWay",
@@ -4343,7 +4953,11 @@
         "PackWay"
       ],
       "imports": [],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:lib/pack-page:PackPageContent",
@@ -4358,7 +4972,11 @@
         "GiveawayOffer",
         "GiveawayOfferId"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "function:__nofilepath__:packSections",
@@ -4372,7 +4990,11 @@
         "PackPageContent",
         "PackSectionId"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "function:__nofilepath__:packHasAction",
@@ -4385,7 +5007,11 @@
       "imports": [
         "PackPageContent"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "function:__nofilepath__:validatePackContent",
@@ -4400,7 +5026,11 @@
         "PackSectionId",
         "GiveawayLevel"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:tests/all-sorted-walkthrough.test",
@@ -4416,7 +5046,11 @@
         "packHasAction",
         "validatePackContent"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:tests/desk-pet.test",
@@ -4435,7 +5069,11 @@
         "validatePackContent",
         "websiteGiveawayEmail"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:tests/pack-page.test",
@@ -4455,7 +5093,11 @@
         "WHATSAPP_AGENT_CONTENT",
         "WHATSAPP_AGENT_PROMPT"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:tests/video-editor.test",
@@ -4472,7 +5114,11 @@
         "validatePackContent",
         "websiteGiveawayEmail"
       ],
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_scripts_abandoned-checkout-run_ts",
@@ -4483,7 +5129,11 @@
       "category": "code",
       "exports": [],
       "exportCount": 0,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_app_api_events_abandoned-checkout-followups-t12h_route_ts",
@@ -4497,7 +5147,11 @@
         "GET"
       ],
       "exportCount": 2,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_app_api_events_abandoned-checkout-followups_route_ts",
@@ -4511,7 +5165,11 @@
         "GET"
       ],
       "exportCount": 2,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_app_api_lead-magnet_route_ts",
@@ -4524,7 +5182,11 @@
         "POST"
       ],
       "exportCount": 1,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_app_api_lead-magnets_claudemd_route_ts",
@@ -4537,7 +5199,11 @@
         "POST"
       ],
       "exportCount": 1,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_app_api_lead-magnets_passive-income-100_route_ts",
@@ -4550,7 +5216,11 @@
         "POST"
       ],
       "exportCount": 1,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_app_api_subscribe_route_ts",
@@ -4563,7 +5233,11 @@
         "POST"
       ],
       "exportCount": 1,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_app_api_unsubscribe_route_ts",
@@ -4578,7 +5252,11 @@
         "GET"
       ],
       "exportCount": 3,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_app_giveaways_free-ai-tools_pack_ts",
@@ -4591,7 +5269,11 @@
         "FREE_AI_TOOLS_HUB_PACK"
       ],
       "exportCount": 1,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_app_giveaways_free-ai-tools_page_tsx",
@@ -4604,7 +5286,11 @@
         "FreeAiToolsHubPage"
       ],
       "exportCount": 1,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_app_giveaways_linkedin-kit_pack_ts",
@@ -4618,7 +5304,11 @@
         "LINKEDIN_KIT_CONTENT"
       ],
       "exportCount": 2,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_app_giveaways_linkedin-kit_page_tsx",
@@ -4631,7 +5321,11 @@
         "LinkedinKitPage"
       ],
       "exportCount": 1,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_app_giveaways_linkedin-kit_prompt_ts",
@@ -4644,7 +5338,11 @@
         "LINKEDIN_KIT_PROMPT"
       ],
       "exportCount": 1,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_app_giveaways_posture-coach_pack_ts",
@@ -4661,7 +5359,11 @@
         "POSTURE_COACH_CONTENT"
       ],
       "exportCount": 5,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_app_giveaways_posture-coach_page_tsx",
@@ -4674,7 +5376,11 @@
         "PostureCoachPage"
       ],
       "exportCount": 1,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_app_giveaways_posture-coach_prompt_ts",
@@ -4687,7 +5393,11 @@
         "POSTURE_COACH_PROMPT"
       ],
       "exportCount": 1,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_app_sitemap_ts",
@@ -4700,7 +5410,11 @@
         "sitemap"
       ],
       "exportCount": 1,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_lib_abandoned-checkout-followups_ts",
@@ -4739,7 +5453,11 @@
         "resolveEventFromSlug"
       ],
       "exportCount": 27,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_lib_email-suppressions_ts",
@@ -4753,7 +5471,11 @@
         "recordSuppression"
       ],
       "exportCount": 2,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_lib_free-ai-tool-email_ts",
@@ -4766,7 +5488,11 @@
         "buildFreeAiToolEmail"
       ],
       "exportCount": 1,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_lib_free-ai-tools-hub-email_ts",
@@ -4779,7 +5505,11 @@
         "buildFreeAiToolsHubEmail"
       ],
       "exportCount": 1,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_lib_free-ai-tools-hub_ts",
@@ -4795,7 +5525,11 @@
         "freeAiSwapRows"
       ],
       "exportCount": 4,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_lib_free-ai-tools_ts",
@@ -4812,7 +5546,11 @@
         "formatStars"
       ],
       "exportCount": 5,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_lib_generic-giveaway-email_ts",
@@ -4833,7 +5571,11 @@
         "buildSalesKeywordEmail"
       ],
       "exportCount": 9,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:node_src_lib_giveaway-offers_ts",
@@ -4851,7 +5593,11 @@
         "PAGE_OFFERS"
       ],
       "exportCount": 6,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_supabase_ts",
@@ -4863,7 +5609,11 @@
         "supabase"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_app_giveaways_guardog_prompts_ts",
@@ -4876,7 +5626,11 @@
         "GUARDOG_SETUP_PROMPT"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_email-logo_ts",
@@ -4889,7 +5643,11 @@
         "withEmailLogo"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_giveaway-followups_ts",
@@ -4963,7 +5721,11 @@
         "planFollowups"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_html-to-text_ts",
@@ -4974,7 +5736,11 @@
         "htmlToText"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_insight-to-fix_ts",
@@ -4985,7 +5751,11 @@
         "trackInsightEvent"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_lead-magnets_ts",
@@ -5003,7 +5773,11 @@
         "buildWelcomeEmail"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_list-unsubscribe_ts",
@@ -5017,7 +5791,11 @@
         "buildUnsubscribeHeaders"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_quiz-giveaway-email_ts",
@@ -5032,7 +5810,11 @@
         "buildQuizGiveawayEmail"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_rate-limit_ts",
@@ -5044,7 +5826,11 @@
         "checkRateLimit"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_speak-human-email_ts",
@@ -5055,7 +5841,11 @@
         "buildSpeakHumanEmail"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_utm_ts",
@@ -5066,7 +5856,11 @@
         "withUtm"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_whatsapp-agent-email_ts",
@@ -5077,7 +5871,11 @@
         "buildWhatsAppAgentEmail"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_resend-sender_ts",
@@ -5089,7 +5887,11 @@
         "sendViaResend"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_subscribe_ts",
@@ -5102,7 +5904,11 @@
         "handleSubscribe"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_pack-page_ts",
@@ -5116,7 +5922,11 @@
         "validatePackContent"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_tests_free-ai-tools-hub_test_ts",
@@ -5125,7 +5935,11 @@
       "batchIndex": 13,
       "symbols": [],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_components_giveaways_PackPage_tsx",
@@ -5137,7 +5951,11 @@
         "PackPage"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_tests_linkedin-kit_test_ts",
@@ -5146,7 +5964,11 @@
       "batchIndex": 13,
       "symbols": [],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_tests_posture-coach_test_ts",
@@ -5155,7 +5977,11 @@
       "batchIndex": 13,
       "symbols": [],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_events_tsx",
@@ -5178,7 +6004,11 @@
         "getUpcomingLiveEvents"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_stripe_ts",
@@ -5191,7 +6021,11 @@
         "createStripeClient"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_url-utils_ts",
@@ -5202,7 +6036,11 @@
         "toOrigin"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_tests_abandoned-checkout-followups_test_ts",
@@ -5211,7 +6049,11 @@
       "batchIndex": 13,
       "symbols": [],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_app_api_events_followups_route_ts",
@@ -5223,7 +6065,11 @@
         "GET"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_app_api_events_letter-schedule_route_ts",
@@ -5235,7 +6081,11 @@
         "GET"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_event-confirmation-email_ts",
@@ -5265,7 +6115,11 @@
         "sendRegistrationBackupAlert"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_event-followup_ts",
@@ -5285,7 +6139,11 @@
         "runEventFollowups"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_tests_free-ai-tools_test_ts",
@@ -5294,7 +6152,11 @@
       "batchIndex": 13,
       "symbols": [],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_free-ai-tool-pack_ts",
@@ -5306,7 +6168,11 @@
         "freeAiToolJsonLd"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_tests_registration-invite-and-lead-magnet-fail-closed_test_ts",
@@ -5315,7 +6181,11 @@
       "batchIndex": 13,
       "symbols": [],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_tests_all-sorted-walkthrough_test_ts",
@@ -5324,7 +6194,11 @@
       "batchIndex": 7,
       "symbols": [],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_tests_desk-pet_test_ts",
@@ -5333,7 +6207,11 @@
       "batchIndex": 7,
       "symbols": [],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_tests_generic-giveaway-email_test_ts",
@@ -5342,7 +6220,11 @@
       "batchIndex": 13,
       "symbols": [],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_tests_video-editor_test_ts",
@@ -5351,7 +6233,11 @@
       "batchIndex": 7,
       "symbols": [],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_src_lib_giveaway-offer-all-sorted_ts",
@@ -5363,7 +6249,11 @@
         "ALL_SORTED_CALL_OFFER"
       ],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "file:external_tests_pack-page_test_ts",
@@ -5372,7 +6262,11 @@
       "batchIndex": 7,
       "symbols": [],
       "isExternal": true,
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "summary": "No summary available",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "document:workshop-site:docs-giveaways-backlog",
@@ -5406,7 +6300,11 @@
         "sections": 4,
         "tables": 2
       },
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "docs-giveaways-backlog",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "document:workshop-site:docs-giveaways-lessons",
@@ -5474,7 +6372,11 @@
         "incidents": 6,
         "rules": 7
       },
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "docs-giveaways-lessons",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "document:workshop-site:docs-giveaways-process",
@@ -5551,7 +6453,11 @@
         "phases": 3,
         "gates": 4
       },
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "docs-giveaways-process",
+      "tags": [
+        "untagged"
+      ]
     },
     {
       "id": "document:workshop-site:docs-giveaways-usefulness-rubric",
@@ -5660,7 +6566,11 @@
         "deterministic_checks": 5,
         "persona_checks": 9
       },
-      "complexity": "moderate"
+      "complexity": "moderate",
+      "name": "docs-giveaways-usefulness-rubric",
+      "tags": [
+        "untagged"
+      ]
     }
   ],
   "edges": [
@@ -6523,6 +7433,83 @@
       "target": "file:src/lib/with-timeout.ts",
       "type": "export",
       "weight": 0.95,
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/app/giveaways/free-ai-t3-code/layout.tsx:metadata",
+      "target": "file:src/app/giveaways/free-ai-t3-code/layout.tsx:URL",
+      "type": "depends-on",
+      "summary": "metadata references URL constant for canonical link and OpenGraph URL",
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/app/giveaways/free-ai-t3-code/page.tsx:FreeAiT3CodePage",
+      "target": "file:src/app/giveaways/free-ai-t3-code/page.tsx:SLUG",
+      "type": "uses",
+      "summary": "FreeAiT3CodePage component uses SLUG constant to fetch tool-specific content",
+      "direction": "forward"
+    },
+    {
+      "source": "function:__nofilepath__:ORIGINAL_TEN",
+      "target": "file:tests/free-ai-tools.test.ts:KEYWORDS",
+      "type": "depends-on",
+      "summary": "ORIGINAL_TEN function uses KEYWORDS length to slice first 10 tools",
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/free-ai-tools.test.ts:test_every_free_ai_tool_present",
+      "target": "file:tests/free-ai-tools.test.ts:KEYWORDS",
+      "type": "uses",
+      "summary": "Test validates FREE_AI_TOOLS matches KEYWORDS array and WEEK2 keys",
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/free-ai-tools.test.ts:test_every_free_ai_tool_present",
+      "target": "file:tests/free-ai-tools.test.ts:WEEK2",
+      "type": "uses",
+      "summary": "Test validates all WEEK2 keywords have corresponding tools",
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/free-ai-tools.test.ts:test_every_free_ai_tool_has_pages",
+      "target": "file:src/app/giveaways/free-ai-t3-code/page.tsx:SLUG",
+      "type": "validates",
+      "summary": "Test checks that T3 Code page contains correct SLUG constant and freeAiToolPack call",
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/free-ai-tools.test.ts:test_every_free_ai_tool_has_pages",
+      "target": "file:src/app/giveaways/free-ai-t3-code/layout.tsx:URL",
+      "type": "validates",
+      "summary": "Test validates that T3 Code layout includes canonical URL in metadata",
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/free-ai-tools.test.ts:test_week2_honest_level",
+      "target": "file:tests/free-ai-tools.test.ts:WEEK2",
+      "type": "uses",
+      "summary": "Test iterates over WEEK2 entries to validate each tool's content, offer, and level",
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/free-ai-tools.test.ts:test_original_ten_unchanged",
+      "target": "function:__nofilepath__:ORIGINAL_TEN",
+      "type": "uses",
+      "summary": "Test calls ORIGINAL_TEN function to validate backwards compatibility",
+      "direction": "forward"
+    },
+    {
+      "source": "file:tests/free-ai-tools.test.ts:test_t3_code_phone",
+      "target": "file:tests/free-ai-tools.test.ts:WEEK2",
+      "type": "uses",
+      "summary": "Test references WEEK2['PHONE'] to validate T3 Code as 4 Jan 2027 carousel entry",
+      "direction": "forward"
+    },
+    {
+      "source": "file:src/app/giveaways/free-ai-t3-code/layout.tsx:Layout",
+      "target": "file:src/app/giveaways/free-ai-t3-code/page.tsx:FreeAiT3CodePage",
+      "type": "parent-of",
+      "summary": "Layout wraps FreeAiT3CodePage; both are in same route segment",
       "direction": "forward"
     },
     {
@@ -9599,374 +10586,6 @@
       "recoveredFromImportMap": true
     }
   ],
-  "layers": [
-    {
-      "id": "layer:abandoned-checkout-followups-ts",
-      "name": "abandoned-checkout-followups.ts",
-      "description": "Module: abandoned-checkout-followups.ts",
-      "nodeIds": [
-        "file:src/lib/abandoned-checkout-followups.ts"
-      ]
-    },
-    {
-      "id": "layer:api",
-      "name": "api",
-      "description": "Module: api",
-      "nodeIds": [
-        "file:src/app/api/subscribe/route.ts",
-        "file:src/app/api/unsubscribe/route.ts",
-        "file:src/app/api/lead-magnet/route.ts",
-        "file:src/app/api/lead-magnets/claudemd/route.ts",
-        "file:src/app/api/lead-magnets/passive-income-100/route.ts",
-        "file:src/app/api/events/abandoned-checkout-followups/route.ts",
-        "file:src/app/api/events/abandoned-checkout-followups-t12h/route.ts"
-      ]
-    },
-    {
-      "id": "layer:email-suppressions-ts",
-      "name": "email-suppressions.ts",
-      "description": "Module: email-suppressions.ts",
-      "nodeIds": [
-        "file:src/lib/email-suppressions.ts"
-      ]
-    },
-    {
-      "id": "layer:event-templates-ts",
-      "name": "event-templates.ts",
-      "description": "Module: event-templates.ts",
-      "nodeIds": [
-        "file:src/lib/event-templates.ts"
-      ]
-    },
-    {
-      "id": "layer:event-tokens-ts",
-      "name": "event-tokens.ts",
-      "description": "Module: event-tokens.ts",
-      "nodeIds": [
-        "file:src/lib/event-tokens.ts"
-      ]
-    },
-    {
-      "id": "layer:events-tsx",
-      "name": "events.tsx",
-      "description": "Module: events.tsx",
-      "nodeIds": [
-        "file:src/lib/events.tsx"
-      ]
-    },
-    {
-      "id": "layer:free-ai-tool-email-ts",
-      "name": "free-ai-tool-email.ts",
-      "description": "Module: free-ai-tool-email.ts",
-      "nodeIds": [
-        "file:src/lib/free-ai-tool-email.ts"
-      ]
-    },
-    {
-      "id": "layer:free-ai-tools-hub-email-ts",
-      "name": "free-ai-tools-hub-email.ts",
-      "description": "Module: free-ai-tools-hub-email.ts",
-      "nodeIds": [
-        "file:src/lib/free-ai-tools-hub-email.ts"
-      ]
-    },
-    {
-      "id": "layer:free-ai-tools-hub-ts",
-      "name": "free-ai-tools-hub.ts",
-      "description": "Module: free-ai-tools-hub.ts",
-      "nodeIds": [
-        "file:src/lib/free-ai-tools-hub.ts"
-      ]
-    },
-    {
-      "id": "layer:free-ai-tools-ts",
-      "name": "free-ai-tools.ts",
-      "description": "Module: free-ai-tools.ts",
-      "nodeIds": [
-        "file:src/lib/free-ai-tools.ts"
-      ]
-    },
-    {
-      "id": "layer:generic-giveaway-email-ts",
-      "name": "generic-giveaway-email.ts",
-      "description": "Module: generic-giveaway-email.ts",
-      "nodeIds": [
-        "file:src/lib/generic-giveaway-email.ts"
-      ]
-    },
-    {
-      "id": "layer:giveaway-offers-ts",
-      "name": "giveaway-offers.ts",
-      "description": "Module: giveaway-offers.ts",
-      "nodeIds": [
-        "file:src/lib/giveaway-offers.ts"
-      ]
-    },
-    {
-      "id": "layer:giveaways",
-      "name": "giveaways",
-      "description": "Module: giveaways",
-      "nodeIds": [
-        "file:src/app/giveaways/free-ai-tools/pack.ts",
-        "file:src/app/giveaways/free-ai-tools/page.tsx",
-        "file:src/app/giveaways/linkedin-kit/pack.ts",
-        "file:src/app/giveaways/posture-coach/pack.ts"
-      ]
-    },
-    {
-      "id": "layer:google-calendar-invite-ts",
-      "name": "google-calendar-invite.ts",
-      "description": "Module: google-calendar-invite.ts",
-      "nodeIds": [
-        "file:src/lib/google-calendar-invite.ts"
-      ]
-    },
-    {
-      "id": "layer:insight-to-fix-ts",
-      "name": "insight-to-fix.ts",
-      "description": "Module: insight-to-fix.ts",
-      "nodeIds": [
-        "file:src/lib/insight-to-fix.ts"
-      ]
-    },
-    {
-      "id": "layer:joechella-ticket-db-ts",
-      "name": "joechella-ticket-db.ts",
-      "description": "Module: joechella-ticket-db.ts",
-      "nodeIds": [
-        "file:src/lib/joechella-ticket-db.ts"
-      ]
-    },
-    {
-      "id": "layer:joechella-tickets-ts",
-      "name": "joechella-tickets.ts",
-      "description": "Module: joechella-tickets.ts",
-      "nodeIds": [
-        "file:src/lib/joechella-tickets.ts"
-      ]
-    },
-    {
-      "id": "layer:legacy-event-schedule-ts",
-      "name": "legacy-event-schedule.ts",
-      "description": "Module: legacy-event-schedule.ts",
-      "nodeIds": [
-        "file:src/lib/legacy-event-schedule.ts"
-      ]
-    },
-    {
-      "id": "layer:letter-only-events-ts",
-      "name": "letter-only-events.ts",
-      "description": "Module: letter-only-events.ts",
-      "nodeIds": [
-        "file:src/lib/letter-only-events.ts"
-      ]
-    },
-    {
-      "id": "layer:letter-schedule-ts",
-      "name": "letter-schedule.ts",
-      "description": "Module: letter-schedule.ts",
-      "nodeIds": [
-        "file:src/lib/letter-schedule.ts"
-      ]
-    },
-    {
-      "id": "layer:location-reminder-ts",
-      "name": "location-reminder.ts",
-      "description": "Module: location-reminder.ts",
-      "nodeIds": [
-        "file:src/lib/location-reminder.ts"
-      ]
-    },
-    {
-      "id": "layer:masterminds-checkout-branding-ts",
-      "name": "masterminds-checkout-branding.ts",
-      "description": "Module: masterminds-checkout-branding.ts",
-      "nodeIds": [
-        "file:src/lib/masterminds-checkout-branding.ts"
-      ]
-    },
-    {
-      "id": "layer:rate-limit-ts",
-      "name": "rate-limit.ts",
-      "description": "Module: rate-limit.ts",
-      "nodeIds": [
-        "file:src/lib/rate-limit.ts"
-      ]
-    },
-    {
-      "id": "layer:registration-profile-token-ts",
-      "name": "registration-profile-token.ts",
-      "description": "Module: registration-profile-token.ts",
-      "nodeIds": [
-        "file:src/lib/registration-profile-token.ts"
-      ]
-    },
-    {
-      "id": "layer:registration-recovery-ts",
-      "name": "registration-recovery.ts",
-      "description": "Module: registration-recovery.ts",
-      "nodeIds": [
-        "file:src/lib/registration-recovery.ts"
-      ]
-    },
-    {
-      "id": "layer:root",
-      "name": "root",
-      "description": "Module: root",
-      "nodeIds": [
-        "file:tests/calendar.test.ts",
-        "file:tests/checkout-branding.test.ts",
-        "file:tests/email-content.test.ts",
-        "file:tests/email-idempotency.test.ts",
-        "file:tests/event-cancellation.test.ts",
-        "file:tests/event-capacity-checkout-route.test.ts",
-        "file:tests/event-capacity.test.ts",
-        "file:scripts/abandoned-checkout-run.ts"
-      ]
-    },
-    {
-      "id": "layer:session",
-      "name": "session",
-      "description": "Module: session",
-      "nodeIds": [
-        "file:src/app/session/4/wrapup/page 2.tsx"
-      ]
-    },
-    {
-      "id": "layer:session-reminder-ts",
-      "name": "session-reminder.ts",
-      "description": "Module: session-reminder.ts",
-      "nodeIds": [
-        "file:src/lib/session-reminder.ts"
-      ]
-    },
-    {
-      "id": "layer:sitemap-ts",
-      "name": "sitemap.ts",
-      "description": "Module: sitemap.ts",
-      "nodeIds": [
-        "file:src/app/sitemap.ts"
-      ]
-    },
-    {
-      "id": "layer:sms-consent-db-ts",
-      "name": "sms-consent-db.ts",
-      "description": "Module: sms-consent-db.ts",
-      "nodeIds": [
-        "file:src/lib/sms-consent-db.ts"
-      ]
-    },
-    {
-      "id": "layer:sms-consent-ts",
-      "name": "sms-consent.ts",
-      "description": "Module: sms-consent.ts",
-      "nodeIds": [
-        "file:src/lib/sms-consent.ts"
-      ]
-    },
-    {
-      "id": "layer:sms-reminder-db-ts",
-      "name": "sms-reminder-db.ts",
-      "description": "Module: sms-reminder-db.ts",
-      "nodeIds": [
-        "file:src/lib/sms-reminder-db.ts"
-      ]
-    },
-    {
-      "id": "layer:sms-reminder-ts",
-      "name": "sms-reminder.ts",
-      "description": "Module: sms-reminder.ts",
-      "nodeIds": [
-        "file:src/lib/sms-reminder.ts"
-      ]
-    },
-    {
-      "id": "layer:stripe-amount-ts",
-      "name": "stripe-amount.ts",
-      "description": "Module: stripe-amount.ts",
-      "nodeIds": [
-        "file:src/lib/stripe-amount.ts"
-      ]
-    },
-    {
-      "id": "layer:stripe-ts",
-      "name": "stripe.ts",
-      "description": "Module: stripe.ts",
-      "nodeIds": [
-        "file:src/lib/stripe.ts"
-      ]
-    },
-    {
-      "id": "layer:supabase-ts",
-      "name": "supabase.ts",
-      "description": "Module: supabase.ts",
-      "nodeIds": [
-        "file:src/lib/supabase.ts"
-      ]
-    },
-    {
-      "id": "layer:twilio-sms-ts",
-      "name": "twilio-sms.ts",
-      "description": "Module: twilio-sms.ts",
-      "nodeIds": [
-        "file:src/lib/twilio-sms.ts"
-      ]
-    },
-    {
-      "id": "layer:waitlist-notify-windows-ts",
-      "name": "waitlist-notify-windows.ts",
-      "description": "Module: waitlist-notify-windows.ts",
-      "nodeIds": [
-        "file:src/lib/waitlist-notify-windows.ts"
-      ]
-    },
-    {
-      "id": "layer:with-timeout-ts",
-      "name": "with-timeout.ts",
-      "description": "Module: with-timeout.ts",
-      "nodeIds": [
-        "file:src/lib/with-timeout.ts"
-      ]
-    }
-  ],
-  "tour": [
-    {
-      "order": 1,
-      "title": "Project Architecture",
-      "description": "Masterminds Workshop is a Next.js application for displaying workshops, courses, and giveaways with interactive components.",
-      "nodeIds": [
-        "file:src/app/page.tsx",
-        "file:src/lib/events.tsx"
-      ]
-    },
-    {
-      "order": 2,
-      "title": "Event Management",
-      "description": "Core event configuration, registration, and reminder systems.",
-      "nodeIds": [
-        "file:src/lib/events.tsx",
-        "file:src/lib/event-templates.ts",
-        "file:src/lib/event-registration-flow.ts"
-      ]
-    },
-    {
-      "order": 3,
-      "title": "Giveaways & Lead Magnets",
-      "description": "Giveaway pages, email templates, and lead magnet distribution.",
-      "nodeIds": [
-        "file:src/lib/giveaways.ts",
-        "file:src/lib/generic-giveaway-email.ts",
-        "file:src/lib/lead-magnets.ts"
-      ]
-    },
-    {
-      "order": 4,
-      "title": "Payment & Checkout",
-      "description": "Stripe integration for event checkout and subscription management.",
-      "nodeIds": [
-        "file:src/lib/event-checkout.ts",
-        "file:src/app/api/events/checkout-session/route.ts"
-      ]
-    }
-  ]
+  "layers": [],
+  "tour": []
 }
